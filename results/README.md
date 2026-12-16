@@ -1,0 +1,1 @@
+One short evidence directory per stream. Validate receipt hashes using run.ps1 status. Only the coordinator appends results/runs.jsonl. Each line records UTC time, phase, commit or source digest, plan and lock hashes, worker, model if known, command, evidence path, status and unresolved issues. Preserve earlier evidence before resuming a stream.

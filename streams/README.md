@@ -1,0 +1,1 @@
+Each worker creates its own package here. Run modules from the repository root. Use deterministic small fixtures for unit tests and keep generated arrays under local/. A worker owns its namespace only.

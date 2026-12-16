@@ -1,0 +1,5 @@
+# Baseline · EXP-001
+
+Read docs/PROTOCOL.md and the released cohort. Verify the pilot replay or use the coordinator's logged invocation. Implement a reusable, tested fold runner on the aligned inputs and write scores.csv. Match pilot fraction ridge with alpha 100 on the original 11 as a separate regression test. Never use the pilot's global variable-gene ranking for new results.
+
+Run eligible development cohorts. Compare density, ten fractions, class counts, full 28 descriptors, and a regularized nonlinear composition control. Separate target centering, feature centering and scaling. Use held-out training studies for tuning when sufficient, otherwise fix parameters in advance. Save signed per-study effects, sensitivity to donor uncertainty, and how much gain the design can resolve. Produce an importable inference interface and a small example for methods. Choose a single primary comparator on development only. On continuation apply the frozen comparator to locked replication folds without inspecting candidate predictions.

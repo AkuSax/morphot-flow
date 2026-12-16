@@ -1,0 +1,5 @@
+Open this repository as the Claude Code working directory and paste the following prompt.
+
+```text
+Act as the skeptical PI and coordinator for this spatial transcriptomics feasibility study. Read AGENTS.md, STATE.md and COORDINATE.md, then execute the plan. Use the project feasibility-worker subagent on Haiku for parallel research and implementation, with at most three active workers. Start data, vision and biology concurrently if still pending. Assign narrowly scoped briefs and verify receipts, tests and evidence before releasing dependencies. Reuse the local HEST cache. Protect replication outcomes until the analysis is locked. Work through recoverable issues and finish all independent local work. Do not spend cloud money or train a large model. Deliver a reproducible GO, TARGETED, STOP or INCONCLUSIVE verdict on whether frozen embeddings improve cross-study spatial RNA prediction beyond composition, with the strongest counterevidence and the smallest justified next experiment. Follow the handoff procedure so a fresh session can resume without this chat.
+```

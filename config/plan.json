@@ -1,0 +1,45 @@
+{
+  "revision": "P0-draft",
+  "seed": 48317,
+  "manifest_sha256": "5703d7169c7a31aa4cc74a900df9179326e0cc51bda617a1cf7ac179b6ed5d63",
+  "organs": [
+    "Bowel",
+    "Kidney",
+    "Brain"
+  ],
+  "development": "Bowel",
+  "replication": [
+    "Kidney",
+    "Brain"
+  ],
+  "technology": "Visium",
+  "panel_size": 100,
+  "alpha": 100,
+  "pilot": [
+    "MEND33",
+    "MEND36",
+    "MEND91",
+    "MEND92",
+    "MISC42",
+    "MISC52",
+    "TENX152",
+    "TENX29",
+    "TENX49",
+    "ZEN38",
+    "ZEN45"
+  ],
+  "extra": "TENX70",
+  "streams": [
+    "data",
+    "baseline",
+    "vision",
+    "methods",
+    "biology",
+    "review"
+  ],
+  "triage": {
+    "strong": 0.03,
+    "consider": 0.01
+  },
+  "max_concurrent_agents": 3
+}

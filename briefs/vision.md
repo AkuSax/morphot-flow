@@ -1,0 +1,5 @@
+# Vision · encoder availability, cost and frozen features
+
+Initial assignment uses only cached bowel patches and authorized existing weights. Inventory feasible encoders, model revisions, preprocessing, training overlap and access restrictions. Select one pathology encoder before replication and a credible fallback. Implement batched frozen extraction to the contract with an exact barcode test, row mismatch test, resume test and cache invalidation on transform or weight change. Benchmark elapsed time, peak memory and bytes for a small real subset if possible. Separate loading, inference and storage. Report measured throughput and projected ranges for the eligible slides. No credential dumps, license acceptance, cloud launch or placeholder embeddings presented as evidence.
+
+On continuation, encode only the coordinator's frozen IDs. Preserve a common support mask. If genuine weights are unavailable, run pipeline tests on a labeled fixture and report the exact missing prerequisite. A handcrafted patch baseline alone cannot clear the embedding gate.

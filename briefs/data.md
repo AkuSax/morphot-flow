@@ -1,0 +1,5 @@
+# Data · cohort identity, QC and aligned inputs
+
+Read docs/PROTOCOL.md through the cohort section. Use tools.project.rows() and path_for("MORPH_HEST"). Inventory 177 candidates without loading images. Reconcile dataset titles against publications and specimen IDs. Check duplicates across studies, unknown donors, tissue, preservation, available assay genes and modality files. Treat MEND33/36 as linked. Track missingness and why a slide was excluded. Verify barcode and physical coordinate alignment. Write cohort.csv per contract, source map, counts by organ and a machine-readable exclusion log.
+
+Implement and run a tested per-slide adapter for cached bowel slides. Reuse verified derived CellViT arrays and verify matching coordinates. Document the 28 columns. Defer replication expression access until lock. Before any additional acquisition give the coordinator a deduplicated file list, storage estimate, panel compatibility risks and smallest informative batch. Own dataset retrieval if authorized. Use atomic resumable cache writes and checksums. Keep provenance separate from patient details.
