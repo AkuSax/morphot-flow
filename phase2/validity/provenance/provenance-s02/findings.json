@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "run": "provenance-s02",
+  "status": "complete",
+  "question": "Does panel-s01.json reference an unreachable base_commit (0dbd8ae), what caused it, do all 12 sealed receipts verify, and can a backward-compatible verifier distinguish artifact integrity from historical provenance without rewriting history?",
+  "recommendation": "Accept 12/12 receipts for artifact integrity, retain PROVENANCE_ATTESTATION.json alongside unmodified panel-s01.json, adopt verifier.py's split integrity/provenance checks, and prohibit git commit --amend after sealing future receipts.",
+  "next": "Coordinator integrates provenance-s02 attestation and proceeds to challenge-s02 without amending sealed s01 receipts or Git history.",
+  "findings": [
+    {
+      "id": "prov-s02-01",
+      "claim": "panel-s01.json records base_commit 0dbd8ae20c98c31b8f94dac31aef3d8815471fc9, which is not an ancestor of 5439ba6 (git merge-base --is-ancestor exit 1) and is contained by no branch or tag, whereas 3bfc975 is an ancestor of 5439ba6 (exit 0).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/receipts/panel-s01.json",
+        "git:0dbd8ae20c98c31b8f94dac31aef3d8815471fc9",
+        "git:5439ba6a9d9387327b6dec0bfb73265c1b8f9af2",
+        "git:3bfc975d3be7e17e4fe074f22bcf2ac97cf5ba00"
+      ]
+    },
+    {
+      "id": "prov-s02-02",
+      "claim": "Root cause confirmed via reflog and diff: panel-s01 was re-sealed at 2026-12-18T22:10:49.589163Z against 0dbd8ae (committed 22:10:42Z) to fix stale hashes for findings.json, REPORT.md, and SUMMARY.md; git commit --amend at 22:11:02Z replaced 0dbd8ae with 5439ba6. git diff 0dbd8ae 5439ba6 changes only phase2/validity/receipts/panel-s01.json (5 insertions, 5 deletions), leaving all panel-s01 artifact files byte-identical.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "git:reflog",
+        "git:diff:0dbd8ae..5439ba6",
+        "phase2/validity/provenance/provenance-s02/PROVENANCE_ATTESTATION.json"
+      ]
+    },
+    {
+      "id": "prov-s02-03",
+      "claim": "Across all 12 sealed receipts (6 validity s01 at live tree, 3 feasibility s01 at seal commit ec5bcec, 3 feasibility s02 at live tree), 12/12 pass artifact integrity, 11/12 pass full historical provenance, and only panel-s01 classifies as artifact_intact_provenance_gap.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/provenance/provenance-s02/verifier.py",
+        "phase2/b1/receipt_audit.py",
+        "local/phase2/provenance-s02/audit_results.json"
+      ]
+    },
+    {
+      "id": "prov-s02-04",
+      "claim": "In a clean git clone --no-local, panel-s01 still passes artifact integrity (artifact_integrity_pass=true) while base_commit_exists=false and base_commit_reachable_from_ref=false; control run alignment-s01 returns full_pass.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/provenance/provenance-s02/verifier.py",
+        "local/phase2/provenance-s02/clean_clone_check.json"
+      ]
+    },
+    {
+      "id": "prov-s02-05",
+      "claim": "Feasibility s01 runs share phase2/feasibility/{role}/ with s02; live-tree checks correctly flag superseded files as integrity_failure, while verify_receipt_at_commit against ec5bcec confirms 3/3 full_pass.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/provenance/provenance-s02/verifier.py",
+        "phase2/b1/receipt_audit.py"
+      ]
+    },
+    {
+      "id": "prov-s02-06",
+      "claim": "Because all sealed panel-s01 artifact bytes match 5439ba6 and were never altered post-seal, no scientific re-run of panel-s01 is required solely for the amended-away base_commit reference.",
+      "class": "inferred",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/provenance/provenance-s02/PROVENANCE_ATTESTATION.json",
+        "phase2/validity/provenance/provenance-s02/REPORT.md"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "prov-s02-u01",
+      "owner": "coordinator",
+      "blocking": false,
+      "dependency": "panel-s01.json base_commit 0dbd8ae remains unreachable in clean clones under the no-history-rewrite / no-receipt-edit policy; retain PROVENANCE_ATTESTATION.json as the permanent record and avoid git commit --amend after future seals."
+    }
+  ],
+  "tests": {
+    "count": 11,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/validity/provenance/provenance-s02 -v"
+  }
+}

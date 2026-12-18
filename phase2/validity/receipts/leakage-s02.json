@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "run": "leakage-s02",
+  "status": "partial",
+  "utc": "2026-12-18T23:45:35.206598+00:00",
+  "python": "3.12.15",
+  "base_commit": "5f6378dc2582e716846be4a451a468137e6f10b7",
+  "contract": "cb7c008c30ef0a3357a319a58d45c7a4712209f7e7ee4bed9f0c0861ffabbf84",
+  "files": {
+    "__init__.py": "54ade432f8d9e0d2ea4096d65245c0a22739bc1c07cf3fc44bc4c47bacab97d1",
+    "audit.py": "3bb843487036c6c74752fb1958d1ea09f24e0db7f20f7318ce23fdd281b311d2",
+    "findings.json": "a036f8fd4a2f1bd18febaaa97b8f2c127ca9ae048420a2c640753633355927d4",
+    "REPORT.md": "f1c731535ea6cbcf05299924dcbc36e4808cb1ea5d21330235981d8b1d7d0c64",
+    "SUMMARY.md": "3b782d9308962856012ec7a20924e88a70bd33628373daca00acfe310087f4c3",
+    "test_leakage_s02.py": "c8c53a1764f0f297e3e8744d92fc37e582bcce378916ebc2eb9c83e2a19c25dd"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "run": "design-s02",
+  "status": "complete",
+  "question": "How can Option A vs Option B be resolved with enforceable stage gates, and do independent checks of combinatorics, seed 0..4 draws, pairing imbalance, weighting, B19 impact, and n=2 sealed limits confirm or revise design-s01?",
+  "recommendation": "Adopt the enforced 6-stage Option A -> Option B schedule via EXPERIMENT_AMENDMENT_PROPOSAL.md, enumerate all 5 distinct 8-donor sets in Option A to eliminate raw seed 0..4 collisions, keep hierarchical equal_group_donor_sample weighting for PCA/loss and the PLAN.md patient-level PCC endpoint for evaluation, and run all-pairs CV as a pairing-imbalance sensitivity.",
+  "next": "Review EXPERIMENT_AMENDMENT_PROPOSAL.md with the user on December 23, approve the split schedule and B19 rule, and designate the sealed 1+1 pair only after approval.",
+  "findings": [
+    {
+      "id": "six-stage-gate-enforcement",
+      "claim": "EvaluationSchedule enforces all 6 stages (seal 1+1 with user approval, Option A dev on remaining 11 donors, SHA-256 freeze of 8 required fields, single sealed evaluation, Option B sensitivity strictly post-Stage 4, and Stage 6 confirmatory lock blocking Option B pipeline selection unless explicitly downgraded to exploratory_only).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/design/design-s02/design_schedule.py",
+        "phase2/validity/design/design-s02/test_design_s02.py"
+      ]
+    },
+    {
+      "id": "combinatorics-verified",
+      "claim": "Closed-form binomial formulas match brute-force enumeration across all schemes: reserve22 leaves 3/2 (3/0/0, infeasible); Option A leaves 5/4 (60 four-donor, 5 eight-donor, 180 matched pairs, 3 set8 per set4); Option B leaves 6/5 (150 four-donor, 75 eight-donor, 2,700 matched pairs, 18 set8 per set4).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/design/design-s02/design_schedule.py",
+        "local/phase2/design-s02/analysis.json"
+      ]
+    },
+    {
+      "id": "option-a-set8-seed-collisions",
+      "claim": "Under Option A (5/4 fold pool), raw alternating draws with seeds 0..4 give 5/5 unique 4-donor sets in every fold but only 3/5 unique 8-donor sets (2 duplicates) in all 6/6 folds. Option B (6/5 pool) gives 5/5 unique set4 and 5/5 unique set8 in all 7/7 folds.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/design/design-s02/design_schedule.py",
+        "local/phase2/design-s02/analysis.json"
+      ]
+    },
+    {
+      "id": "cyclic-tma-pairing-imbalance",
+      "claim": "Cyclic outer pairing produces 4/6 (66.7%) same-TMA test pairs in Option A placeholder (TMA2 appears 5x vs TMA3 1x) and 3/7 (42.9%) in Option B (TMA2 5x vs others 3x). All-pairs lowers same-TMA fraction to 9/30 (30.0%) and 11/42 (26.2%) and removes ordering dependence.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/design/design-s02/design_schedule.py",
+        "local/phase2/design-s02/analysis.json"
+      ]
+    },
+    {
+      "id": "b19-exclusion-impact",
+      "claim": "Excluding B19 leaves donor counts (7 IPF / 6 Control), split combinatorics, and zero-total tiles (81) unchanged. Under equal_group_donor_sample D17 stays at 7.14% (B20 shifts 3.57% -> 7.14%, single 875-tile sample). Under equal_tile B14 rises 28.1% -> 30.2% and D17 drops 10.2% -> 3.3%.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/design/design-s02/design_schedule.py",
+        "local/phase2/design-s02/analysis.json"
+      ]
+    },
+    {
+      "id": "sealed-pair-and-overlap-limits",
+      "claim": "A 2-donor sealed pair (1 IPF + 1 Control) has only 3 distinct bootstrap means, omits CI, and has minimum two-sided sign-test p=0.50 (descriptive only). Raw cyclic appearance Kish n_eff is 10.29 (Option A) and 12.25 (Option B), restored to 11.0/13.0 by weighting, though overlapping folds still reduce true independent n below donor count.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/design/design-s02/design_schedule.py",
+        "local/phase2/design-s02/analysis.json"
+      ]
+    },
+    {
+      "id": "experiment-amendment-proposed",
+      "claim": "Draft EXPERIMENT_AMENDMENT_PROPOSAL.md resolves conflicts between January 20 EXPERIMENT.md and the 6-stage Option A -> Option B schedule without modifying phase2/EXPERIMENT.md.",
+      "class": "proposed",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/design/design-s02/EXPERIMENT_AMENDMENT_PROPOSAL.md",
+        "phase2/EXPERIMENT.md"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "split-schedule-approval",
+      "owner": "user",
+      "blocking": true,
+      "dependency": "Approve the 6-stage Option A -> Option B schedule (or Option B-only / reserve11) and EXPERIMENT_AMENDMENT_PROPOSAL.md."
+    },
+    {
+      "id": "sealed-pair-designation",
+      "owner": "user",
+      "blocking": true,
+      "dependency": "Designate actual sealed 1 IPF + 1 Control donors only after schedule approval."
+    },
+    {
+      "id": "b19-protocol-decision",
+      "owner": "user",
+      "blocking": true,
+      "dependency": "Decide between retaining B19 under protocol v2 or excluding B19."
+    },
+    {
+      "id": "atlas-independence",
+      "owner": "authors",
+      "blocking": false,
+      "dependency": "GSE136831 vs GSE250346 donor independence remains unknown."
+    }
+  ],
+  "tests": {
+    "count": 10,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/validity/design/design-s02 -v"
+  }
+}

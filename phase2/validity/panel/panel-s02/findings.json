@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "run": "panel-s02",
+  "status": "partial",
+  "question": "Does candidate protocol v2 reproduce all 20 locally available B1 samples from raw inputs identically to v1 (and v1 + zero VPREB3 column for B19)?",
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "Independent inventory confirms 20/24 B1 samples (including 15/15 primary IPF and Control samples) have complete local raw transcripts and registered H&E inputs; 4 Other-ILD samples (B06, B12, B23, B24) lack local raw files.",
+      "class": "measured",
+      "sources": ["local/phase2/panel-s02/inventory.json"],
+      "confidence": "high"
+    },
+    {
+      "id": "F2",
+      "claim": "All 20 locally available samples pass serial raw protocol v2 reconstruction and bit-for-bit comparison against sealed v1 outputs (19 exact_v1, 1 v1_plus_zero_VPREB3 on B19; 0 failures, 0 unexpected raw targets, 0 missing raw targets).",
+      "class": "measured",
+      "sources": ["local/phase2/panel-s02/all24_summary.json", "local/phase2/panel-s02/comparisons.json", "local/phase2/panel-s02/existing_s01_verification.json"],
+      "confidence": "high"
+    },
+    {
+      "id": "F3",
+      "claim": "All 20 verified reconstructions match ordered gene identities (locked 343-gene SHA-256 ae3a7df66c839af3b06ee65908c801b5676c29a3fd8dd44944f908dbf165f158), row IDs, tile coordinates, image features X, RNA counts Y, per-tile totals, conservation, and registration peaks.",
+      "class": "measured",
+      "sources": ["local/phase2/panel-s02/all24_summary.json"],
+      "confidence": "high"
+    },
+    {
+      "id": "F4",
+      "claim": "Four Other-ILD samples (B06, B12, B23 missing both files; B24 missing transcripts) remain explicitly unresolved without substituting cached v1 conservation for raw v2 reconstruction.",
+      "class": "measured",
+      "sources": ["local/phase2/panel-s02/all24_summary.json"],
+      "confidence": "high"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U1",
+      "dependency": "Local raw files unavailable for 4 descriptive Other-ILD samples (B06, B12, B23, B24); requires downloading 7 public GEO files and running verify_panel_s02.py rebuild-remaining.",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "U2",
+      "dependency": "User decision required to adopt candidate protocol v2 (retaining B19 with zero VPREB3 column) vs excluding B19.",
+      "owner": "user",
+      "blocking": true
+    }
+  ],
+  "tests": {
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/validity/panel/panel-s02 -p \"test_*.py\"",
+    "count": 11,
+    "failures": 0
+  },
+  "recommendation": "Candidate protocol v2 is verified on 20/24 samples (15/15 primary IPF+Control); present to user for December 23 decision and keep the 4 Other-ILD samples unresolved until raw files are fetched.",
+  "next": "Seal panel-s02 receipt and integrate into phase2/validity/REPORT_S02.md and DECISION_S02.md."
+}

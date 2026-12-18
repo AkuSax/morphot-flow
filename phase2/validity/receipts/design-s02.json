@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "run": "design-s02",
+  "status": "complete",
+  "utc": "2026-12-18T23:45:35.555402+00:00",
+  "python": "3.12.15",
+  "base_commit": "5f6378dc2582e716846be4a451a468137e6f10b7",
+  "contract": "cb7c008c30ef0a3357a319a58d45c7a4712209f7e7ee4bed9f0c0861ffabbf84",
+  "files": {
+    "__init__.py": "568d072c21daa953d3db2724f50255d91aa62f66b0bc4510d1dd64651c12da07",
+    "design_schedule.py": "ae271d33bae73f2a4e6efdff12accf93696e0417f52fa4e9b265d64f0a1fd3b2",
+    "EXPERIMENT_AMENDMENT_PROPOSAL.md": "307d0492620323b89e1e1d60ea9759fd50b9343184f3539aa42ef6b0032669e9",
+    "findings.json": "d5dc0702f740353cc5494bc643b8366540b0478ee67dae11d937cb6c74903939",
+    "REPORT.md": "bda7f5c45a5a5d8fc2c41be47b6367d4c9bccbd9e84ae64b7a0d8e680bf2299a",
+    "SUMMARY.md": "5eb5f4a7d9caef506535d077b56de82df25d8f545de579e39a8ce6632390a64e",
+    "test_design_s02.py": "210b58a5d22854b55da2d4d800acbfccb25851090f3a4491d1185867915e18be"
+  }
+}

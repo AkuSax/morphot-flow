@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "run": "leakage-s02",
+  "status": "partial",
+  "question": "Do existing Phase 2 production interfaces prevent evaluation, sealed-donor, unselected-donor, ordering, duplicate-sample, atlas-identity, and panel-order leakage, and which required pipeline interfaces are still missing?",
+  "findings": [
+    {
+      "id": "L-01",
+      "claim": "Existing production primitives (make_batch, design.draw, design.score, models.fit_predict, benchmark.predict, b1.splits.assemble) are invariant to evaluation RNA, sealed RNA, unselected training RNA, evaluation ordering, and gene ordering under deterministic synthetic perturbation tests.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/data/__init__.py",
+        "phase2/design/__init__.py",
+        "phase2/models/__init__.py",
+        "phase2/integration/benchmark.py",
+        "phase2/b1/splits.py",
+        "phase2/validity/leakage/leakage-s02/test_leakage_s02.py"
+      ]
+    },
+    {
+      "id": "L-02",
+      "claim": "Eleven pipeline components specified in EXPERIMENT.md or required for end-to-end leakage enforcement do not exist in production code: 10k normalization, rank-16 paired/atlas PCA, atlas 100-cell mixtures/gene-shuffle control, feature selection, loss weighting, inner-CV tuning, early stopping, cosine retrieval, cumulative exposure ledger, canonical ID normalization, and explicit sealed-donor guards.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/EXPERIMENT.md",
+        "phase2/integration/benchmark.py",
+        "phase2/models/__init__.py",
+        "phase2/validity/leakage/leakage-s02/audit.py"
+      ]
+    },
+    {
+      "id": "L-03",
+      "claim": "Production linkage.audit uses exact string matching only, so case/punctuation donor aliases (e.g., Donor-01 vs donor_01) report overlapping_donors=0 even though normalized alias checking detects a collision.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/integration/linkage.py",
+        "phase2/validity/leakage/leakage-s02/test_leakage_s02.py"
+      ]
+    },
+    {
+      "id": "L-04",
+      "claim": "When linkage metadata is absent, linkage.audit returns overlapping_donors=None; computational checks can detect identifier collisions but cannot prove biological donor independence between spatial and atlas cohorts.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/integration/linkage.py",
+        "phase2/validity/leakage/leakage-s02/audit.py"
+      ]
+    },
+    {
+      "id": "L-05",
+      "claim": "In the synthetic integration harness, ExposureLedger blocks a 5th paired donor across preprocessing, feature_selection, fitting, tuning, and early_stopping, blocks sealed donors, and separates within-run exposure (4 donors) from development-wide exposure (union across 5 distinct draws > 4).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/leakage/leakage-s02/audit.py",
+        "phase2/validity/leakage/leakage-s02/test_leakage_s02.py"
+      ]
+    },
+    {
+      "id": "L-06",
+      "claim": "Distinct sample IDs mapped to the same donor remain on the same split side in b1.splits.assemble, while duplicate row_id is rejected by make_batch and cross-patient sample ownership is rejected by design.score; duplicate tissue samples with distinct IDs are still averaged independently within a patient.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/b1/splits.py",
+        "phase2/data/__init__.py",
+        "phase2/design/__init__.py",
+        "phase2/validity/leakage/leakage-s02/test_leakage_s02.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U-01",
+      "owner": "coordinator",
+      "blocking": true,
+      "dependency": "Missing production implementations of 10k normalization, rank-16 paired/atlas PCA, atlas mixtures, gene-permutation control, tuning, early stopping, loss weighting, and feature selection."
+    },
+    {
+      "id": "U-02",
+      "owner": "coordinator",
+      "blocking": true,
+      "dependency": "Canonical identifier normalization and alias-collision checks are missing from linkage.audit and data.make_batch."
+    },
+    {
+      "id": "U-03",
+      "owner": "authors",
+      "blocking": true,
+      "dependency": "Biological donor independence between spatial and atlas cohorts cannot be established computationally and remains undocumented."
+    },
+    {
+      "id": "U-04",
+      "owner": "coordinator",
+      "blocking": false,
+      "dependency": "Explicit sealed-donor guard and cumulative exposure ledger are not yet enforced in production design.draw, benchmark.predict, or b1.splits.assemble."
+    }
+  ],
+  "verification_matrix": [
+    {
+      "id": "L-PROD-01",
+      "component": "phase2.data.make_batch",
+      "status": "production_verified"
+    },
+    {
+      "id": "L-PROD-02",
+      "component": "phase2.design.draw",
+      "status": "production_verified"
+    },
+    {
+      "id": "L-PROD-03",
+      "component": "phase2.design.score",
+      "status": "production_verified"
+    },
+    {
+      "id": "L-PROD-04",
+      "component": "phase2.models.fit_predict",
+      "status": "production_verified"
+    },
+    {
+      "id": "L-PROD-05",
+      "component": "phase2.integration.benchmark.predict",
+      "status": "production_verified"
+    },
+    {
+      "id": "L-PROD-06",
+      "component": "phase2.b1.splits.assemble",
+      "status": "production_verified"
+    },
+    {
+      "id": "L-PROD-07",
+      "component": "phase2.integration.linkage.audit",
+      "status": "production_verified"
+    },
+    {
+      "id": "L-HARN-01",
+      "component": "harness_normalize_log1p",
+      "status": "harness_verified"
+    },
+    {
+      "id": "L-HARN-02",
+      "component": "harness_fit_pca_basis",
+      "status": "harness_verified"
+    },
+    {
+      "id": "L-HARN-03",
+      "component": "harness_select_features",
+      "status": "harness_verified"
+    },
+    {
+      "id": "L-HARN-04",
+      "component": "harness_weighted_ridge_fit_predict",
+      "status": "harness_verified"
+    },
+    {
+      "id": "L-HARN-05",
+      "component": "ExposureLedger",
+      "status": "harness_verified"
+    },
+    {
+      "id": "L-HARN-06",
+      "component": "check_identity_isolation",
+      "status": "harness_verified"
+    },
+    {
+      "id": "L-MISS-01",
+      "component": "production 10k normalization, atlas PCA, and gene-shuffle control",
+      "status": "missing_interface"
+    },
+    {
+      "id": "L-MISS-02",
+      "component": "production tuning, early stopping, loss weights, and feature selection",
+      "status": "missing_interface"
+    },
+    {
+      "id": "L-MISS-03",
+      "component": "production sealed-donor guard and cumulative exposure ledger",
+      "status": "missing_interface"
+    },
+    {
+      "id": "L-MISS-04",
+      "component": "production canonical ID normalization and biological independence evidence",
+      "status": "missing_interface"
+    }
+  ],
+  "tests": {
+    "count": 12,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/validity/leakage/leakage-s02 -p \"test_*.py\" -v"
+  },
+  "recommendation": "Treat existing Phase 2 primitives as unit-level leakage-isolated on synthetic fixtures, but keep end-to-end leakage status partial until missing EXPERIMENT.md pipeline interfaces, canonical ID collision checks, sealed-donor guards, and exposure ledgers are implemented in production code.",
+  "next": "Implement missing production pipeline interfaces with built-in sealed-donor guards, cumulative exposure accounting, canonical ID normalization, and documented atlas donor independence before real training."
+}

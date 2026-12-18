@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "run": "provenance-s02",
+  "subject_run": "panel-s01",
+  "subject_receipt_path": "phase2/validity/receipts/panel-s01.json",
+  "original_receipt_modified": false,
+  "git_history_rewritten": false,
+  "status": "artifact_intact_provenance_gap",
+  "discrepancy": {
+    "recorded_base_commit": "0dbd8ae20c98c31b8f94dac31aef3d8815471fc9",
+    "common_parent_commit": "3bfc975d3be7e17e4fe074f22bcf2ac97cf5ba00",
+    "replacing_seal_commit": "5439ba6a9d9387327b6dec0bfb73265c1b8f9af2",
+    "is_ancestor_of_5439ba6": false,
+    "is_common_parent_ancestor_of_5439ba6": true,
+    "exists_in_local_object_store": true,
+    "exists_in_clean_no_local_clone": false,
+    "refs_containing_recorded_base_commit": [],
+    "timeline_utc": [
+      {
+        "event": "common_parent_committed",
+        "commit": "3bfc975d3be7e17e4fe074f22bcf2ac97cf5ba00",
+        "utc": "2026-12-18T21:59:02+00:00"
+      },
+      {
+        "event": "initial_panel_s01_sealed_with_stale_hashes",
+        "base_commit": "3bfc975d3be7e17e4fe074f22bcf2ac97cf5ba00",
+        "utc": "2026-12-18T22:09:42.640348+00:00"
+      },
+      {
+        "event": "other_five_s01_receipts_sealed",
+        "base_commit": "3bfc975d3be7e17e4fe074f22bcf2ac97cf5ba00",
+        "utc_range": "2026-12-18T22:09:43.177909+00:00..2026-12-18T22:09:45.230817+00:00"
+      },
+      {
+        "event": "initial_audit_commit_created",
+        "commit": "0dbd8ae20c98c31b8f94dac31aef3d8815471fc9",
+        "utc": "2026-12-18T22:10:42+00:00"
+      },
+      {
+        "event": "panel_s01_resealed_against_0dbd8ae",
+        "base_commit": "0dbd8ae20c98c31b8f94dac31aef3d8815471fc9",
+        "utc": "2026-12-18T22:10:49.589163+00:00"
+      },
+      {
+        "event": "audit_commit_amended_to_5439ba6",
+        "commit": "5439ba6a9d9387327b6dec0bfb73265c1b8f9af2",
+        "author_utc": "2026-12-18T22:10:42+00:00",
+        "commit_utc": "2026-12-18T22:11:02+00:00"
+      }
+    ],
+    "diff_0dbd8ae_vs_5439ba6": {
+      "files_changed": [
+        "phase2/validity/receipts/panel-s01.json"
+      ],
+      "insertions": 5,
+      "deletions": 5,
+      "changed_fields": [
+        "utc",
+        "base_commit",
+        "files.findings.json",
+        "files.REPORT.md",
+        "files.SUMMARY.md"
+      ],
+      "panel_s01_artifact_files_identical_between_0dbd8ae_and_5439ba6": true
+    },
+    "root_cause": "panel-s01 was re-sealed while HEAD pointed at commit 0dbd8ae (7 seconds after it was created) to fix stale hashes for findings.json, REPORT.md, and SUMMARY.md; git commit --amend 13 seconds later replaced 0dbd8ae with 5439ba6, making 0dbd8ae an unreachable local reflog commit while keeping all sealed panel-s01 artifact file bytes identical."
+  },
+  "reproducible_verification": {
+    "artifact_integrity_command": ".\\run.ps1 python -m phase2.validity.handoff verify panel-s01",
+    "full_verifier_note": "Import phase2/validity/provenance/provenance-s02/verifier.py and call verify_receipt('panel-s01', suite='validity') to obtain artifact_integrity_pass=true, historical_provenance_pass=false, classification='artifact_intact_provenance_gap'.",
+    "clean_clone_check": "git clone --no-local . <tmp_dir> reproduces base_commit_exists=false, base_commit_reachable_from_ref=false, artifact_integrity_pass=true.",
+    "preserved_receipt_policy": "Do not edit phase2/validity/receipts/panel-s01.json or rewrite Git history. Retain this supplementary attestation alongside the sealed receipt."
+  },
+  "audit_summary": {
+    "total_receipts_audited": 12,
+    "validity_s01_receipts": 6,
+    "feasibility_receipts": 6,
+    "artifact_integrity_passed": 12,
+    "historical_provenance_passed": 11,
+    "historical_provenance_gaps": [
+      "panel-s01"
+    ],
+    "feasibility_s01_note": "recovery-s01, reconstruction-s01, and reference-s01 share phase2/feasibility/{role}/ with s02 and are verified at seal commit ec5bcec via verify_receipt_at_commit."
+  }
+}

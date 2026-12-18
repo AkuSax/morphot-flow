@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "run": "alignment-s02",
+  "status": "partial",
+  "question": "Are the two reported alignment-s01 review_workflow.py defects reproducible, do coordinate conventions and blinding hold, and does the corrected alignment-s02 scorer satisfy all completion, threshold, and validation requirements?",
+  "recommendation": "Use alignment-s02/review_workflow.py with expected_total_overlays=288 to score human marks; keep priority staging coordinator-side with no batch/slide/sample/offset metadata exposed to the reviewer.",
+  "next": "Complete human review of all 288 untouched blinded overlays (>=10 usable landmarks within 5.0 um per sample) and score the returned CSV with alignment-s02/review_workflow.py.",
+  "findings": [
+    {
+      "id": "def-01",
+      "claim": "Independently reproduced alignment-s01 defect 1: 9 pass, 1 fail, and 2 unreviewed blank rows returned status='fail' (and 2 absent rows miscounted n_expected=10 with status='fail').",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/alignment/alignment-s01/review_workflow.py",
+        "local/phase2/alignment-s02/reproduce_s01.json"
+      ]
+    },
+    {
+      "id": "def-02",
+      "claim": "Independently reproduced alignment-s01 defect 2: 12 expected landmarks with 0 submitted rows returned n_expected=0 and status='fail' instead of pending.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/alignment/alignment-s01/review_workflow.py",
+        "local/phase2/alignment-s02/reproduce_s01.json"
+      ]
+    },
+    {
+      "id": "fix-01",
+      "claim": "Corrected alignment-s02/review_workflow.py derives expected codes from the authoritative key, separates missing from blank rows, distinguishes pending/incomplete/invalid/pass/fail, tracks completion separately from threshold attainment, requires explicit 288-overlay cohort accounting, and rejects invalid inputs; verified across all 1,820 combinations for 12 landmarks.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/alignment/alignment-s02/review_workflow.py",
+        "phase2/validity/alignment/alignment-s02/test_review_workflow.py"
+      ]
+    },
+    {
+      "id": "coord-01",
+      "claim": "Read-only check confirmed 288 unique blank review.csv rows, 288 PNGs, and 288 overlay_key.json entries (24x12) with framing offset within analytical bounds [0.0875, 0.3000) um/axis (measured radial mean 0.2804 um, max 0.4062 um, well below 5.0 um tolerance).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/b1/overlays.py",
+        "local/phase2/b1-s01/vm/overlays/review.csv",
+        "local/phase2/alignment-s02/overlay_check.json"
+      ]
+    },
+    {
+      "id": "blind-01",
+      "claim": "Exposing batch='priority' for the 72 TMA1 overlays reveals special-subset membership and risks expectation bias; build_blinded_queue hides batch labels by default and emits only {'code': c}.",
+      "class": "proposed",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/alignment/alignment-s01/review_workflow.py",
+        "phase2/validity/alignment/alignment-s02/review_workflow.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "u-human-review",
+      "dependency": "Actual human review of all 288 blinded overlays (>=10 usable landmarks within 5.0 um per sample) has not been performed.",
+      "owner": "user",
+      "blocking": true
+    }
+  ],
+  "tests": {
+    "command": ".\\run.ps1 python -W error -m unittest phase2/validity/alignment/alignment-s02/test_review_workflow.py -v",
+    "count": 10,
+    "failures": 0
+  }
+}

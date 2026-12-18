@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "run": "provenance-s02",
+  "status": "complete",
+  "utc": "2026-12-18T23:45:35.900155+00:00",
+  "python": "3.12.15",
+  "base_commit": "5f6378dc2582e716846be4a451a468137e6f10b7",
+  "contract": "cb7c008c30ef0a3357a319a58d45c7a4712209f7e7ee4bed9f0c0861ffabbf84",
+  "files": {
+    "__init__.py": "396d6e0cb87967b0b5f409fcde4b04bb192626a9cd2ea7028e6f0ec676c1a75c",
+    "findings.json": "1feb54d32af808e2f2cfd9855e9f17964444eb5c307fcb51ac801876ab442acf",
+    "PROVENANCE_ATTESTATION.json": "4071017f258246c28e45bd9106c77c347c3b752bc94c04a3457bb3d5325fbc75",
+    "REPORT.md": "da92a78bce384b99a82f591053d577c1ed8f25fa22aff0f970018512917e2285",
+    "SUMMARY.md": "b9af8bb872d4eca91597cb4d35f0b58f5293f4aca3a68e476a8c28e3bb5e32ea",
+    "test_provenance_s02.py": "2740fb4487ed5de51fa7b587fd80e98afb062d6d85d0a551be2b435e0cfedf0c",
+    "verifier.py": "e87934b1970604adb543b6fe38bb8ae5408194b05127f43367e79184b08aae28"
+  }
+}
