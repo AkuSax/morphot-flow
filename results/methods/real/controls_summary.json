@@ -1,0 +1,29 @@
+{
+ "E_comp_shuffle": {
+  "seeds": 5,
+  "mean_over_seeds": 0.00021,
+  "sd_over_seeds": 0.00016,
+  "note": "Permutes E rows within strata of similar composition (PC1 x PC2 quantile bins of C). Rules out spot-level E-RNA alignment within composition strata. Does not rule out E information about composition finer than the strata, or spatially shared patterns inside a stratum."
+ },
+ "E_full_shuffle": {
+  "seeds": 5,
+  "mean_over_seeds": -8e-05,
+  "sd_over_seeds": 1e-05,
+  "note": "Permutes all E rows within a slide. Removes every spot-level link between E and anything else, including composition, so it cannot isolate the part of an E gain that lies beyond C. Does not rule out slide-level effects (E is standardised per slide)."
+ },
+ "E_torus_shift": {
+  "seeds": 1,
+  "mean_over_seeds": 9e-05,
+  "sd_over_seeds": null,
+  "note": "Replaces E by the field sampled at coordinates shifted by half the slide span (toroidal shift, nearest spot). Keeps E's local smoothness and marginal distribution but misplaces it relative to RNA. Does not rule out gains from large-scale patterns that remain correlated after the shift, nor gains from E-composition agreement."
+ },
+ "E_gaussian": {
+  "seeds": 5,
+  "mean_over_seeds": -0.0005,
+  "sd_over_seeds": 0.0002,
+  "note": "Independent Gaussian E with the same width. Rules out gains from extra columns or penalty tuning alone. Does not test whether a real image signal exists."
+ },
+ "none": {
+  "mean": 0.00445
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "0.1": {
+  "TB_minus_C_shifted_E": 0.00175,
+  "per_study_shifted_E": {
+   "BOW_10X_CRC11MM_2023": -0.00378,
+   "BOW_10X_CRC_2020": -0.00117,
+   "BOW_10X_INTESTINE_2022": 0.0002,
+   "BOW_COLONMAP_HEISER2023": 0.00115,
+   "BOW_DEGRADED_MIRZAZADEH2023": 0.00373,
+   "BOW_ILEUM_BERGENSTRAHLE2022": 0.00814,
+   "BOW_TENX152_OLIVEIRA2024": 0.00615,
+   "BOW_ZEN_CMS2023": -0.00044
+  },
+  "TB_minus_C_shifted_composition_as_E": 0.00231,
+  "residual_RNA_lag_corr_mean": 0.0645,
+  "mean_abs_corr_E_with_its_shift": 0.1994
+ },
+ "0.25": {
+  "TB_minus_C_shifted_E": -0.00063,
+  "per_study_shifted_E": {
+   "BOW_10X_CRC11MM_2023": -0.00468,
+   "BOW_10X_CRC_2020": 5e-05,
+   "BOW_10X_INTESTINE_2022": -0.00077,
+   "BOW_COLONMAP_HEISER2023": -0.00248,
+   "BOW_DEGRADED_MIRZAZADEH2023": 0.00223,
+   "BOW_ILEUM_BERGENSTRAHLE2022": 0.0002,
+   "BOW_TENX152_OLIVEIRA2024": 0.0021,
+   "BOW_ZEN_CMS2023": -0.00166
+  },
+  "TB_minus_C_shifted_composition_as_E": -0.00015,
+  "residual_RNA_lag_corr_mean": -0.0019,
+  "mean_abs_corr_E_with_its_shift": 0.0769
+ },
+ "0.5": {
+  "TB_minus_C_shifted_E": 9e-05,
+  "per_study_shifted_E": {
+   "BOW_10X_CRC11MM_2023": -0.00295,
+   "BOW_10X_CRC_2020": -0.00092,
+   "BOW_10X_INTESTINE_2022": -0.00053,
+   "BOW_COLONMAP_HEISER2023": 5e-05,
+   "BOW_DEGRADED_MIRZAZADEH2023": 0.00452,
+   "BOW_ILEUM_BERGENSTRAHLE2022": 0.00364,
+   "BOW_TENX152_OLIVEIRA2024": -0.00015,
+   "BOW_ZEN_CMS2023": -0.00292
+  },
+  "TB_minus_C_shifted_composition_as_E": -0.00387,
+  "residual_RNA_lag_corr_mean": -0.0227,
+  "mean_abs_corr_E_with_its_shift": 0.1778
+ },
+ "interpretation": "If shifted composition also gains, a misplaced copy of composition carries shared large-scale structure, so the shift does not sever spatial dependence."
+}

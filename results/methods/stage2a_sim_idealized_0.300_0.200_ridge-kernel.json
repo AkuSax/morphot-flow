@@ -1,0 +1,525 @@
+{
+ "folds": {
+  "BOW_10X_CRC11MM_2023": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      -0.25
+     ],
+     "inner_score": 0.193953374783046,
+     "arms": {
+      "clean_composition": {
+       "score": 0.3475494441002776,
+       "slides": {
+        "TENX70": 0.3475494441002776
+       },
+       "uE": 0.0
+      }
+     },
+     "baseline_slides": {
+      "TENX70": 0.3252597216300114
+     },
+     "baseline": 0.3252597216300114
+    },
+    "kernel": {
+     "config": [
+      2.0,
+      -3.0
+     ],
+     "inner_score": 0.19482175943366714,
+     "arms": {
+      "clean_composition": {
+       "score": 0.35373086759010586,
+       "slides": {
+        "TENX70": 0.35373086759010586
+       },
+       "uE": 0.0
+      }
+     },
+     "baseline_slides": {
+      "TENX70": 0.3357043929793664
+     },
+     "baseline": 0.3357043929793664
+    }
+   },
+   "primary_family": "kernel"
+  },
+  "BOW_10X_CRC_2020": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      -0.25
+     ],
+     "inner_score": 0.22234199555376982,
+     "arms": {
+      "clean_composition": {
+       "score": 0.1367288902904051,
+       "slides": {
+        "TENX29": 0.1367288902904051
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "TENX29": 0.1305590995562315
+     },
+     "baseline": 0.1305590995562315
+    },
+    "kernel": {
+     "config": [
+      2.0,
+      -3.0
+     ],
+     "inner_score": 0.22580332511682685,
+     "arms": {
+      "clean_composition": {
+       "score": 0.13471348376386436,
+       "slides": {
+        "TENX29": 0.13471348376386436
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "TENX29": 0.12794113683653463
+     },
+     "baseline": 0.12794113683653463
+    }
+   },
+   "primary_family": "kernel"
+  },
+  "BOW_10X_INTESTINE_2022": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      -0.5
+     ],
+     "inner_score": 0.20604670091296726,
+     "arms": {
+      "clean_composition": {
+       "score": 0.2892312043453501,
+       "slides": {
+        "TENX49": 0.2892312043453501
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "TENX49": 0.24587216793051972
+     },
+     "baseline": 0.24587216793051972
+    },
+    "kernel": {
+     "config": [
+      2.0,
+      -3.0
+     ],
+     "inner_score": 0.2077914690287633,
+     "arms": {
+      "clean_composition": {
+       "score": 0.29645459538188895,
+       "slides": {
+        "TENX49": 0.29645459538188895
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "TENX49": 0.25320528048878355
+     },
+     "baseline": 0.25320528048878355
+    }
+   },
+   "primary_family": "kernel"
+  },
+  "BOW_COLONMAP_HEISER2023": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      -0.25
+     ],
+     "inner_score": 0.24972538416362203,
+     "arms": {
+      "clean_composition": {
+       "score": 0.018208071394939865,
+       "slides": {
+        "MISC42": 0.09501975557159743,
+        "MISC52": -0.058603612781717704
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "MISC42": 0.09493144609794686,
+      "MISC52": -0.06796788757878584
+     },
+     "baseline": 0.01348177925958051
+    },
+    "kernel": {
+     "config": [
+      2.0,
+      -3.0
+     ],
+     "inner_score": 0.2518115657546533,
+     "arms": {
+      "clean_composition": {
+       "score": 0.019748531256156592,
+       "slides": {
+        "MISC42": 0.09857642041338295,
+        "MISC52": -0.059079357901069766
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "MISC42": 0.09963052012746339,
+      "MISC52": -0.06821394229066464
+     },
+     "baseline": 0.01570828891839937
+    }
+   },
+   "primary_family": "kernel"
+  },
+  "BOW_DEGRADED_MIRZAZADEH2023": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      -0.25
+     ],
+     "inner_score": 0.20259195273233632,
+     "arms": {
+      "clean_composition": {
+       "score": 0.23390367542992885,
+       "slides": {
+        "MEND91": 0.3423115678305517,
+        "MEND92": 0.12549578302930597
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "MEND91": 0.3366762082015881,
+      "MEND92": 0.11030402871450642
+     },
+     "baseline": 0.22349011845804728
+    },
+    "kernel": {
+     "config": [
+      2.0,
+      -3.0
+     ],
+     "inner_score": 0.20488338055788427,
+     "arms": {
+      "clean_composition": {
+       "score": 0.23669976904315293,
+       "slides": {
+        "MEND91": 0.34512272383014697,
+        "MEND92": 0.12827681425615886
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "MEND91": 0.3395414130846943,
+      "MEND92": 0.1148957210163326
+     },
+     "baseline": 0.22721856705051346
+    }
+   },
+   "primary_family": "kernel"
+  },
+  "BOW_ILEUM_BERGENSTRAHLE2022": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      -0.25
+     ],
+     "inner_score": 0.20752734778216375,
+     "arms": {
+      "clean_composition": {
+       "score": 0.2469465240473164,
+       "slides": {
+        "MEND33": 0.26861486020473563,
+        "MEND36": 0.22527818788989717
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "MEND33": 0.26662590159648225,
+      "MEND36": 0.23914698959923983
+     },
+     "baseline": 0.25288644559786105
+    },
+    "kernel": {
+     "config": [
+      2.0,
+      -3.0
+     ],
+     "inner_score": 0.20910166080652443,
+     "arms": {
+      "clean_composition": {
+       "score": 0.2505212159515214,
+       "slides": {
+        "MEND33": 0.2700516080171981,
+        "MEND36": 0.23099082388584466
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "MEND33": 0.2714377336800428,
+      "MEND36": 0.2472817308828142
+     },
+     "baseline": 0.2593597322814285
+    }
+   },
+   "primary_family": "kernel"
+  },
+  "BOW_TENX152_OLIVEIRA2024": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      -1.0
+     ],
+     "inner_score": 0.20358053616120658,
+     "arms": {
+      "clean_composition": {
+       "score": 0.28091354078672265,
+       "slides": {
+        "TENX152": 0.28091354078672265
+       },
+       "uE": 0.0
+      }
+     },
+     "baseline_slides": {
+      "TENX152": 0.2705707283692361
+     },
+     "baseline": 0.2705707283692361
+    },
+    "kernel": {
+     "config": [
+      2.0,
+      -3.5
+     ],
+     "inner_score": 0.20708889774696418,
+     "arms": {
+      "clean_composition": {
+       "score": 0.2905243502263081,
+       "slides": {
+        "TENX152": 0.2905243502263081
+       },
+       "uE": 0.0
+      }
+     },
+     "baseline_slides": {
+      "TENX152": 0.2826639046956416
+     },
+     "baseline": 0.2826639046956416
+    }
+   },
+   "primary_family": "kernel"
+  },
+  "BOW_ZEN_CMS2023": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      0.0
+     ],
+     "inner_score": 0.20059685219480192,
+     "arms": {
+      "clean_composition": {
+       "score": 0.2658682560225774,
+       "slides": {
+        "ZEN38": 0.248328730468437,
+        "ZEN45": 0.2834077815767178
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "ZEN38": 0.210445796924731,
+      "ZEN45": 0.23007227519799794
+     },
+     "baseline": 0.2202590360613645
+    },
+    "kernel": {
+     "config": [
+      1.0,
+      -2.5
+     ],
+     "inner_score": 0.20361715885103499,
+     "arms": {
+      "clean_composition": {
+       "score": 0.26041793841968414,
+       "slides": {
+        "ZEN38": 0.23722449053523317,
+        "ZEN45": 0.2836113863041351
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "ZEN38": 0.20760238837570666,
+      "ZEN45": 0.23600965238941207
+     },
+     "baseline": 0.22180602038255937
+    }
+   },
+   "primary_family": "kernel"
+  }
+ },
+ "summary": {
+  "clean_composition": {
+   "mean": 0.01490042849993193,
+   "t95": [
+    7.214658085146798e-05,
+    0.029728710419012393
+   ],
+   "n_positive": 7,
+   "n_studies": 8,
+   "loso_min": 0.010850587586621432,
+   "loso_max": 0.01829170633276608,
+   "signflip_p_two_sided": 0.0390625,
+   "per_study": {
+    "BOW_10X_CRC11MM_2023": 0.018026474610739474,
+    "BOW_10X_CRC_2020": 0.006772346927329725,
+    "BOW_10X_INTESTINE_2022": 0.043249314893105406,
+    "BOW_COLONMAP_HEISER2023": 0.004040242337757221,
+    "BOW_DEGRADED_MIRZAZADEH2023": 0.009481201992639458,
+    "BOW_ILEUM_BERGENSTRAHLE2022": -0.008838516329907134,
+    "BOW_TENX152_OLIVEIRA2024": 0.007860445530666504,
+    "BOW_ZEN_CMS2023": 0.038611918037124784
+   },
+   "n": 8,
+   "ucb": 0.026781109185334467,
+   "lcb": 0.0030197478145293916,
+   "ci": [
+    7.214658085146798e-05,
+    0.029728710419012393
+   ]
+  }
+ },
+ "gains": {
+  "clean_composition": {
+   "BOW_10X_CRC11MM_2023": 0.018026474610739474,
+   "BOW_10X_CRC_2020": 0.006772346927329725,
+   "BOW_10X_INTESTINE_2022": 0.043249314893105406,
+   "BOW_COLONMAP_HEISER2023": 0.004040242337757221,
+   "BOW_DEGRADED_MIRZAZADEH2023": 0.009481201992639458,
+   "BOW_ILEUM_BERGENSTRAHLE2022": -0.008838516329907134,
+   "BOW_TENX152_OLIVEIRA2024": 0.007860445530666504,
+   "BOW_ZEN_CMS2023": 0.038611918037124784
+  }
+ },
+ "mode": "idealized",
+ "cache_tag": "idealized:344f9d9d3be67c009fda0e563007c97dc333ec5e45351264b709dac175ebc733",
+ "achieved_reliability": 0.3670103604129053,
+ "achieved_by_checkpoint": {
+  "256-x40": 0.3635119570357383,
+  "SAM-H-x40": 0.368176494871961
+ },
+ "spec": {
+  "MEND33": [
+   "region",
+   [
+    300.0,
+    3.9569778442382812
+   ]
+  ],
+  "MEND36": [
+   "region",
+   [
+    300.0,
+    3.9569778442382812
+   ]
+  ],
+  "MEND91": [
+   "region",
+   [
+    300.0,
+    3.9569778442382812
+   ]
+  ],
+  "MEND92": [
+   "region",
+   [
+    300.0,
+    3.9569778442382812
+   ]
+  ],
+  "TENX29": [
+   "region",
+   [
+    300.0,
+    3.9569778442382812
+   ]
+  ],
+  "TENX49": [
+   "region",
+   [
+    300.0,
+    3.9569778442382812
+   ]
+  ],
+  "TENX70": [
+   "region",
+   [
+    300.0,
+    3.9569778442382812
+   ]
+  ],
+  "ZEN38": [
+   "region",
+   [
+    300.0,
+    3.9569778442382812
+   ]
+  ],
+  "ZEN45": [
+   "region",
+   [
+    300.0,
+    3.9569778442382812
+   ]
+  ],
+  "MISC42": [
+   "region",
+   [
+    300.0,
+    3.9999923706054688
+   ]
+  ],
+  "MISC52": [
+   "region",
+   [
+    300.0,
+    3.9999923706054688
+   ]
+  ],
+  "TENX152": [
+   "region",
+   [
+    300.0,
+    3.9999923706054688
+   ]
+  ]
+ },
+ "targets": {
+  "SAM-H-x40": 0.3,
+  "256-x40": 0.2
+ },
+ "calibration": {
+  "SAM-H-x40": 3.9569778442382812,
+  "256-x40": 3.9999923706054688
+ },
+ "ell_um": 300.0
+}

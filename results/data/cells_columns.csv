@@ -1,0 +1,29 @@
+index,name,definition,source_formula
+0,r35_count_log1p_Neoplastic,log1p of nuclei count of class Neoplastic within 35 um of spot centre,streams/data/cellsdesc.py; zero row when no nuclei within radius
+1,r35_count_log1p_Inflammatory,log1p of nuclei count of class Inflammatory within 35 um of spot centre,streams/data/cellsdesc.py; zero row when no nuclei within radius
+2,r35_count_log1p_Connective,log1p of nuclei count of class Connective within 35 um of spot centre,streams/data/cellsdesc.py; zero row when no nuclei within radius
+3,r35_count_log1p_Epithelial,log1p of nuclei count of class Epithelial within 35 um of spot centre,streams/data/cellsdesc.py; zero row when no nuclei within radius
+4,r35_count_log1p_Dead,log1p of nuclei count of class Dead within 35 um of spot centre,streams/data/cellsdesc.py; zero row when no nuclei within radius
+5,r35_fraction_Neoplastic,nuclei of class Neoplastic divided by all nuclei within 35 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+6,r35_fraction_Inflammatory,nuclei of class Inflammatory divided by all nuclei within 35 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+7,r35_fraction_Connective,nuclei of class Connective divided by all nuclei within 35 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+8,r35_fraction_Epithelial,nuclei of class Epithelial divided by all nuclei within 35 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+9,r35_fraction_Dead,nuclei of class Dead divided by all nuclei within 35 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+10,r35_total_log1p,log1p of all nuclei within 35 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+11,r35_area_mean_um2,mean nuclear area (um^2) within 35 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+12,r35_area_std_um2,SD of nuclear area (um^2) within 35 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+13,r35_circularity_mean,"mean nuclear circularity (4 pi A / P^2, clipped to 1.5) within 35 um",streams/data/cellsdesc.py; zero row when no nuclei within radius
+14,r150_count_log1p_Neoplastic,log1p of nuclei count of class Neoplastic within 150 um of spot centre,streams/data/cellsdesc.py; zero row when no nuclei within radius
+15,r150_count_log1p_Inflammatory,log1p of nuclei count of class Inflammatory within 150 um of spot centre,streams/data/cellsdesc.py; zero row when no nuclei within radius
+16,r150_count_log1p_Connective,log1p of nuclei count of class Connective within 150 um of spot centre,streams/data/cellsdesc.py; zero row when no nuclei within radius
+17,r150_count_log1p_Epithelial,log1p of nuclei count of class Epithelial within 150 um of spot centre,streams/data/cellsdesc.py; zero row when no nuclei within radius
+18,r150_count_log1p_Dead,log1p of nuclei count of class Dead within 150 um of spot centre,streams/data/cellsdesc.py; zero row when no nuclei within radius
+19,r150_fraction_Neoplastic,nuclei of class Neoplastic divided by all nuclei within 150 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+20,r150_fraction_Inflammatory,nuclei of class Inflammatory divided by all nuclei within 150 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+21,r150_fraction_Connective,nuclei of class Connective divided by all nuclei within 150 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+22,r150_fraction_Epithelial,nuclei of class Epithelial divided by all nuclei within 150 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+23,r150_fraction_Dead,nuclei of class Dead divided by all nuclei within 150 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+24,r150_total_log1p,log1p of all nuclei within 150 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+25,r150_area_mean_um2,mean nuclear area (um^2) within 150 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+26,r150_area_std_um2,SD of nuclear area (um^2) within 150 um,streams/data/cellsdesc.py; zero row when no nuclei within radius
+27,r150_circularity_mean,"mean nuclear circularity (4 pi A / P^2, clipped to 1.5) within 150 um",streams/data/cellsdesc.py; zero row when no nuclei within radius

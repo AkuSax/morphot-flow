@@ -1,0 +1,37 @@
+{
+ "lock": "exp003-stage2a-retest-v1",
+ "frozen_utc": "2026-12-17T21:55:32Z",
+ "status": "prepared; not started; downloads and VM await user approval",
+ "gate": {
+  "slide": "TENX152",
+  "squares": "the 40 squares of tiles_TENX152.npz",
+  "f1_min": 0.85,
+  "class_agreement_min": 0.9,
+  "match_um": 6.0,
+  "image_guard_max_mean_grey_difference": 6.0
+ },
+ "models": {
+  "primary": "CellViT-256-x40.pth (Google Drive 1tVYAapUo1Xt8QgCN22Ne1urbbCZkah8q, 179 MB)",
+  "comparison": "CellViT-SAM-H-x40.pth"
+ },
+ "to_record_before_scoring": [
+  "SHA256 of CellViT-256-x40.pth",
+  "SHA256 of every fetched scan range (written to local/stage2a/scan/<slide>/index.json)"
+ ],
+ "first_run_result": "results/STAGE2A_STEP0.md, FAIL, unchanged",
+ "code_commit": "05097e18e3d194a65121042f631b5753069f5ee3",
+ "cellvit_light": "0.0.3",
+ "files": {
+  "docs/STAGE2A_RETEST.md": "98184f624dba48e58a8678dd3c40e8743c0a48a61d7c9d248e29d2593d917cde",
+  "streams/vision/cellvit/retest.py": "65d3ff58061ebd7c79c40b053f948c0847e95837371de4afb7b68da191a55ae3",
+  "streams/vision/cellvit/infer2.py": "00eae173580fd6fe38d193b0ed567740ec9dfc294b8023d9de5997eed8df6850",
+  "streams/vision/cellvit/ceiling.py": "49e91a42f54cdd60cf7f5412a2056bdfc412e39fd0c9408dfab9c9d8d74662b3",
+  "streams/vision/cellvit/step0.py": "11bc1399002db72f2f5a6b9fae912bb19719e6d769945448a0844f44b557e9c8",
+  "streams/vision/tests/test_cellvit_retest.py": "12c69dbf93b744d7809b2e51a02ece85eb55cec1dc08b4f1663f33292fd763c3",
+  "config/lock-exp003-stage2a-step0-v1.json": "a1861ae9a4c06e181b1aa7819dc27e6f87d31c9e594ea9d78487525fa345645a",
+  "local/stage2a/tiles_TENX152.npz": "c90ad96b4248bf741cf256c51a5eb3f9e87f6361ebe7649cf17db8aae499358d",
+  "local/stage2a/tiles_TENX29.npz": "b8360eaa63ec8a8ad0148708d09af588ddab2cfd3c87c03a15dcb7974598f9ad",
+  "local/vision/weights/cellvit/CellViT-SAM-H-x40.pth": "b324c10fddb0f80f5ab03a0459453a4c4848866934daf63435b46749a6b278cf",
+  "local/stage2a/src/cellvit_light/0.0.3/cellvit_light/cell_segmentation/inference/cell_detection.py": "51ed280f247222ffc3c9fa62326c7e49a1fedd741284443a27045102ec746aa5"
+ }
+}

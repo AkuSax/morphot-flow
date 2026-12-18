@@ -1,0 +1,25 @@
+combined C only, grid to 2 0.257 [1.25, 2.0, 2.0, 2.0, 2.0, 2.0, 0.25, 2.0]
+combined C only, grid to 6 0.2568 [1.25, 6.0, 6.0, 6.0, 6.0, 6.0, 0.25, 6.0]
+   fixed u 0 0.256
+   fixed u 1 0.2599
+   fixed u 2 0.2605
+   fixed u 3 0.2606
+   fixed u 4 0.2606
+   fixed u 6 0.2606
+fractions C only, grid to 2 0.2548 [2.0, 1.25, 0.5, 0.5, 2.0, 2.0, 2.0, 0.25]
+fractions C only, grid to 6 0.2548 [6.0, 1.25, 0.5, 0.5, 6.0, 6.0, 6.0, 0.25]
+   fixed u 0 0.2545
+   fixed u 1 0.2546
+   fixed u 2 0.2545
+   fixed u 3 0.2545
+   fixed u 4 0.2545
+   fixed u 6 0.2545
+all28 C only, grid to 2 0.2599 [0.25, 0.25, 0.0, 0.25, 0.75, 1.0, 0.25, 0.25]
+all28 C only, grid to 6 0.2599 [0.25, 0.25, 0.0, 0.25, 0.75, 1.0, 0.25, 0.25]
+   fixed u 0 0.2618
+   fixed u 1 0.26
+   fixed u 2 0.2585
+   fixed u 3 0.2583
+   fixed u 4 0.2583
+   fixed u 6 0.2583
+phikon | combined, wide C grid     C=0.2568 NEST=0.3155 gain=+0.0587 pos=6/8 p=0.1016 LOO[+0.037,+0.073] +0.046 -0.041 +0.021 +0.103 +0.013 +0.136 +0.212 -0.020

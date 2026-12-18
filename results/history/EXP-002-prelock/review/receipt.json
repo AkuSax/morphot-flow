@@ -1,0 +1,25 @@
+{
+  "stream": "review",
+  "status": "complete",
+  "finding": "Independent recomputation reproduces paired deltas, TENX70 fold, and 8 saved runs with 0 hash mismatches. Two-block gain is penalty-fragile (-0.024 to +0.008 across E penalty), rests on TENX152 (E part +0.003 without it), and pilot -0.024 is a penalty effect. Validator accepts row-rolled composition (12/12). Kidney 0.03 rule depends on proxy. Verdict INCONCLUSIVE; no pathology embedding evaluated; novelty unresolved (H&Enium unopened).",
+  "command": "python -m streams.review.recompute ; python -m unittest streams.review.tests.test_review ; python -m unittest streams.methods.tests.test_methods ; python -m unittest discover -s tests -p test_*.py",
+  "limitation": "No replication data, no pathology encoder weights, no lock on this machine; methods stage 2 still finishing (timing and summary absent); measurement-error and CellViT reliability unknown; H&Enium and full STORM text not read.",
+  "next": "Coordinator: decide INCONCLUSIVE; fix validator barcode guard and specimen-weighted sensitivity; approve pathology encoder fetch only after the penalty grid is widened and locked.",
+  "input_revision": "e6aedab4ad21acca53051c189585ef5addeb5c69a87d869cc6f8b943b9b4edb4",
+  "artifacts": {
+    "adversarial_fold.json": "ab129c053fdf07efb0231c1cdfc3f993a59b199620dca364c2adacb95c9c96b1",
+    "adversarial_validator.json": "91505bfae9aecd2fa644acbe0cafded0afcfd0eb36bed0d53d1b66c751bfff04",
+    "alignment_marker_check.json": "f497ed8a294178449163278ced14d79b85e92c83e5e78e62672205b108f0a367",
+    "comparator_boundary_c.json": "59b1748a5c09c72a200cd7ab99c576f0ccd007d4a20fff89137d0878c34b6268",
+    "decomposition_fractions.json": "7793f5401f4dede99b9d8b697166bcd8fe37a0d5e89adab93b24d62f06ba7b41",
+    "deltas_recomputed.json": "7b17cbe4d86fc09615668b5ce2acb42dcd232508ddb8176370cb7053a1b8a8fb",
+    "findings.md": "ccd2112192a5a2e84560f935bb0cf892caf90327d97a6e69aec640f2fe84d2b8",
+    "fold_TENX70_recomputed.json": "2e7016f876876b9337ccbdadefeee8eadc6ffca05d92ca2c4ace300eb9f168f9",
+    "penalty_profile_cat.json": "7edd7a58d24748c981b48800925831edb2f642364571ebf06242e28a35f1901d",
+    "penalty_sweep_tb.json": "d698de770a3c84e8e296954abb63d78bd97b4f14dee05028e1ad7bd8f31837c1",
+    "pilot_penalty_cat.json": "42db43032b99bb418f50ec2a49eaccf9b0be92a532180b3594d8d05c02c4745a",
+    "power_sd_check.json": "9ad9b0362aacfc1279cca4c6a9fd3e798671f6abe436b6c46c69dba80a18c6f4",
+    "rescore_runs.json": "a411e6b0726c195407423313fda86ecb6bdadf2e9ac0804b35da5853b3f04788",
+    "summary.md": "e11ce76a72f84a0ab690fd1a855b913c0621a69d73855ca4ce8561dd9fa58cb0"
+  }
+}

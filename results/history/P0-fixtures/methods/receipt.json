@@ -1,0 +1,18 @@
+{
+  "stream": "methods",
+  "status": "partial",
+  "finding": "Synthetic fixtures only: LOSO evaluator with 25-candidate inner tuning; TB gain +0.205 on signal scenario, about 0 on noisy-function null, spurious gain 0.018-0.135 from composition measurement error; controls and 9 leakage checks reported and passing; 19 methods unit tests pass",
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .\\run.ps1 python -m streams.methods.run_fixtures; .\\run.ps1 python -m unittest streams.methods.tests.test_methods",
+  "limitation": "Synthetic only, not evidence about encoders. Scale at d=1536 and 25000 rows not timed; torus shift and composition-matched shuffle are not null; bootstrap over 7 groups unreliable; real comparator and embeddings not yet supplied",
+  "next": "Supply frozen baseline comparator and real vision embeddings per docs/CONTRACT.md; score locked replication folds only after protocol freeze",
+  "input_revision": "e6aedab4ad21acca53051c189585ef5addeb5c69a87d869cc6f8b943b9b4edb4",
+  "artifacts": {
+    "calibration.csv": "e9c7bfbcbb6c5730a605bc5b3673b4b3859808f974922dbdefeb7cea240e5934",
+    "calibration_summary.csv": "3d3714921470092c163de9c8fa1fa4bbb255edaa7628b2102b6ea2145a82607b",
+    "controls.csv": "a686a2ff00b7da4782a0871520f3338a000054bc7f1e77e8959e1b65cf1aedd8",
+    "controls_summary.csv": "9fbb90f5ae9837561f90c3ece4b107549826fca0e67b0acb42bf16255b776738",
+    "fixture_results.json": "0c87d017499c20cb90b4f5ea2d0cf45dd21bd8c4efaf5bfd635cac476e4d6352",
+    "scores.csv": "0d4c44e5ae6964581ccc8a3bffa153be3920bdd5217d741d61903d6c534b88c7",
+    "summary.md": "e6077d1136920b6d3f5f2decd6d202a44b3fd66070791c736535d0517ec80ad5"
+  }
+}

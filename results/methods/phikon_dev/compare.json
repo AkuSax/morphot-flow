@@ -1,0 +1,448 @@
+{
+ "contrasts": {
+  "phikon_minus_handcrafted": {
+   "combined": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": 0.043775,
+     "BOW_10X_CRC_2020": -0.006343,
+     "BOW_10X_INTESTINE_2022": 0.037402,
+     "BOW_COLONMAP_HEISER2023": 0.068466,
+     "BOW_DEGRADED_MIRZAZADEH2023": 0.02166,
+     "BOW_ILEUM_BERGENSTRAHLE2022": 0.098611,
+     "BOW_TENX152_OLIVEIRA2024": 0.191317,
+     "BOW_ZEN_CMS2023": -0.000593
+    },
+    "mean": 0.056787,
+    "t95": [
+     0.002939,
+     0.110635
+    ],
+    "n_positive": 6,
+    "n_groups": 8,
+    "loso_mean_min": 0.037568,
+    "loso_mean_max": 0.065805,
+    "bootstrap_ci95_descriptive": [
+     0.020415,
+     0.101186
+    ],
+    "signflip_p_two_sided": 0.03125,
+    "signflip_min_p_two_sided": 0.0078125
+   },
+   "fractions": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": 0.03933,
+     "BOW_10X_CRC_2020": -0.007044,
+     "BOW_10X_INTESTINE_2022": 0.02921,
+     "BOW_COLONMAP_HEISER2023": 0.055689,
+     "BOW_DEGRADED_MIRZAZADEH2023": 0.025487,
+     "BOW_ILEUM_BERGENSTRAHLE2022": 0.103991,
+     "BOW_TENX152_OLIVEIRA2024": 0.177226,
+     "BOW_ZEN_CMS2023": 0.013134
+    },
+    "mean": 0.054628,
+    "t95": [
+     0.004944,
+     0.104312
+    ],
+    "n_positive": 7,
+    "n_groups": 8,
+    "loso_mean_min": 0.037114,
+    "loso_mean_max": 0.063438,
+    "bootstrap_ci95_descriptive": [
+     0.021001,
+     0.095663
+    ],
+    "signflip_p_two_sided": 0.015625,
+    "signflip_min_p_two_sided": 0.0078125
+   },
+   "all28": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": 0.01426,
+     "BOW_10X_CRC_2020": -0.005285,
+     "BOW_10X_INTESTINE_2022": 0.042895,
+     "BOW_COLONMAP_HEISER2023": 0.064252,
+     "BOW_DEGRADED_MIRZAZADEH2023": 0.017283,
+     "BOW_ILEUM_BERGENSTRAHLE2022": 0.12809,
+     "BOW_TENX152_OLIVEIRA2024": 0.219488,
+     "BOW_ZEN_CMS2023": 0.015711
+    },
+    "mean": 0.062087,
+    "t95": [
+     -0.001496,
+     0.125669
+    ],
+    "n_positive": 7,
+    "n_groups": 8,
+    "loso_mean_min": 0.039601,
+    "loso_mean_max": 0.071711,
+    "bootstrap_ci95_descriptive": [
+     0.019565,
+     0.115278
+    ],
+    "signflip_p_two_sided": 0.015625,
+    "signflip_min_p_two_sided": 0.0078125
+   }
+  },
+  "phikon_minus_untrained_vitb16": {
+   "combined": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": 0.038112,
+     "BOW_10X_CRC_2020": 0.002633,
+     "BOW_10X_INTESTINE_2022": 0.039456,
+     "BOW_COLONMAP_HEISER2023": 0.075459,
+     "BOW_DEGRADED_MIRZAZADEH2023": 0.02411,
+     "BOW_ILEUM_BERGENSTRAHLE2022": 0.108226,
+     "BOW_TENX152_OLIVEIRA2024": 0.192183,
+     "BOW_ZEN_CMS2023": 0.015885
+    },
+    "mean": 0.062008,
+    "t95": [
+     0.009673,
+     0.114343
+    ],
+    "n_positive": 8,
+    "n_groups": 8,
+    "loso_mean_min": 0.043412,
+    "loso_mean_max": 0.07049,
+    "bootstrap_ci95_descriptive": [
+     0.026678,
+     0.105327
+    ],
+    "signflip_p_two_sided": 0.007812,
+    "signflip_min_p_two_sided": 0.0078125
+   },
+   "fractions": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": 0.044654,
+     "BOW_10X_CRC_2020": 0.004263,
+     "BOW_10X_INTESTINE_2022": 0.025655,
+     "BOW_COLONMAP_HEISER2023": 0.062215,
+     "BOW_DEGRADED_MIRZAZADEH2023": 0.03229,
+     "BOW_ILEUM_BERGENSTRAHLE2022": 0.120235,
+     "BOW_TENX152_OLIVEIRA2024": 0.201703,
+     "BOW_ZEN_CMS2023": 0.024251
+    },
+    "mean": 0.064408,
+    "t95": [
+     0.009564,
+     0.119253
+    ],
+    "n_positive": 8,
+    "n_groups": 8,
+    "loso_mean_min": 0.044795,
+    "loso_mean_max": 0.073,
+    "bootstrap_ci95_descriptive": [
+     0.027906,
+     0.109961
+    ],
+    "signflip_p_two_sided": 0.007812,
+    "signflip_min_p_two_sided": 0.0078125
+   },
+   "all28": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": 0.002045,
+     "BOW_10X_CRC_2020": 0.014576,
+     "BOW_10X_INTESTINE_2022": 0.055027,
+     "BOW_COLONMAP_HEISER2023": 0.065741,
+     "BOW_DEGRADED_MIRZAZADEH2023": 0.020029,
+     "BOW_ILEUM_BERGENSTRAHLE2022": 0.144946,
+     "BOW_TENX152_OLIVEIRA2024": 0.242717,
+     "BOW_ZEN_CMS2023": 0.028586
+    },
+    "mean": 0.071708,
+    "t95": [
+     0.002791,
+     0.140626
+    ],
+    "n_positive": 8,
+    "n_groups": 8,
+    "loso_mean_min": 0.047279,
+    "loso_mean_max": 0.08166,
+    "bootstrap_ci95_descriptive": [
+     0.025782,
+     0.129046
+    ],
+    "signflip_p_two_sided": 0.007812,
+    "signflip_min_p_two_sided": 0.0078125
+   }
+  }
+ },
+ "labels": {
+  "phikon_primary": {
+   "label": "PROMISING",
+   "mean_NEST_minus_C_combined": 0.064024,
+   "checks": {
+    "mean_at_least_0.03": true,
+    "at_least_6_of_8_positive": true,
+    "positive_after_dropping_any_study": true,
+    "positive_for_all_three_C": true,
+    "one_point_0.01_at_three_adjacent_penalties": true,
+    "controls_within_0.01_of_zero": true,
+    "positive_against_both_reference_blocks": true
+   },
+   "reference_diff_means": {
+    "handcrafted": 0.056787,
+    "untrained_vitb16": 0.062008
+   }
+  },
+  "handcrafted_reference": {
+   "label": "NOT SUPPORTED",
+   "mean_NEST_minus_C_combined": 0.007237
+  },
+  "untrained_vitb16_reference": {
+   "label": "NOT SUPPORTED",
+   "mean_NEST_minus_C_combined": 0.002016
+  }
+ },
+ "encoder_NEST_minus_C": {
+  "phikon": {
+   "combined": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": 0.046114,
+     "BOW_10X_CRC_2020": -0.009111,
+     "BOW_10X_INTESTINE_2022": 0.048467,
+     "BOW_COLONMAP_HEISER2023": 0.076824,
+     "BOW_DEGRADED_MIRZAZADEH2023": 0.026138,
+     "BOW_ILEUM_BERGENSTRAHLE2022": 0.106589,
+     "BOW_TENX152_OLIVEIRA2024": 0.21158,
+     "BOW_ZEN_CMS2023": 0.005591
+    },
+    "mean": 0.064024,
+    "t95": [
+     0.005324,
+     0.122724
+    ],
+    "n_positive": 7,
+    "n_groups": 8,
+    "loso_mean_min": 0.042945,
+    "loso_mean_max": 0.074472,
+    "bootstrap_ci95_descriptive": [
+     0.02438,
+     0.112771
+    ],
+    "signflip_p_two_sided": 0.023438,
+    "signflip_min_p_two_sided": 0.0078125
+   },
+   "fractions": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": 0.044654,
+     "BOW_10X_CRC_2020": -0.005293,
+     "BOW_10X_INTESTINE_2022": 0.035337,
+     "BOW_COLONMAP_HEISER2023": 0.065143,
+     "BOW_DEGRADED_MIRZAZADEH2023": 0.03231,
+     "BOW_ILEUM_BERGENSTRAHLE2022": 0.121816,
+     "BOW_TENX152_OLIVEIRA2024": 0.201703,
+     "BOW_ZEN_CMS2023": 0.009389
+    },
+    "mean": 0.063132,
+    "t95": [
+     0.006357,
+     0.119908
+    ],
+    "n_positive": 7,
+    "n_groups": 8,
+    "loso_mean_min": 0.043337,
+    "loso_mean_max": 0.072907,
+    "bootstrap_ci95_descriptive": [
+     0.024673,
+     0.110108
+    ],
+    "signflip_p_two_sided": 0.015625,
+    "signflip_min_p_two_sided": 0.0078125
+   },
+   "all28": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": 0.008397,
+     "BOW_10X_CRC_2020": -0.003843,
+     "BOW_10X_INTESTINE_2022": 0.031138,
+     "BOW_COLONMAP_HEISER2023": 0.075148,
+     "BOW_DEGRADED_MIRZAZADEH2023": 0.020485,
+     "BOW_ILEUM_BERGENSTRAHLE2022": 0.145974,
+     "BOW_TENX152_OLIVEIRA2024": 0.254495,
+     "BOW_ZEN_CMS2023": 0.023172
+    },
+    "mean": 0.069371,
+    "t95": [
+     -0.004894,
+     0.143635
+    ],
+    "n_positive": 7,
+    "n_groups": 8,
+    "loso_mean_min": 0.042924,
+    "loso_mean_max": 0.07983,
+    "bootstrap_ci95_descriptive": [
+     0.019546,
+     0.130914
+    ],
+    "signflip_p_two_sided": 0.015625,
+    "signflip_min_p_two_sided": 0.0078125
+   }
+  },
+  "handcrafted": {
+   "combined": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": 0.002339,
+     "BOW_10X_CRC_2020": -0.002768,
+     "BOW_10X_INTESTINE_2022": 0.011065,
+     "BOW_COLONMAP_HEISER2023": 0.008358,
+     "BOW_DEGRADED_MIRZAZADEH2023": 0.004478,
+     "BOW_ILEUM_BERGENSTRAHLE2022": 0.007978,
+     "BOW_TENX152_OLIVEIRA2024": 0.020263,
+     "BOW_ZEN_CMS2023": 0.006184
+    },
+    "mean": 0.007237,
+    "t95": [
+     0.001594,
+     0.01288
+    ],
+    "n_positive": 7,
+    "n_groups": 8,
+    "loso_mean_min": 0.005376,
+    "loso_mean_max": 0.008666,
+    "bootstrap_ci95_descriptive": [
+     0.003168,
+     0.011753
+    ],
+    "signflip_p_two_sided": 0.023438,
+    "signflip_min_p_two_sided": 0.0078125
+   },
+   "fractions": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": 0.005324,
+     "BOW_10X_CRC_2020": 0.001751,
+     "BOW_10X_INTESTINE_2022": 0.006127,
+     "BOW_COLONMAP_HEISER2023": 0.009454,
+     "BOW_DEGRADED_MIRZAZADEH2023": 0.006823,
+     "BOW_ILEUM_BERGENSTRAHLE2022": 0.017825,
+     "BOW_TENX152_OLIVEIRA2024": 0.024477,
+     "BOW_ZEN_CMS2023": -0.003745
+    },
+    "mean": 0.008505,
+    "t95": [
+     0.001046,
+     0.015963
+    ],
+    "n_positive": 7,
+    "n_groups": 8,
+    "loso_mean_min": 0.006223,
+    "loso_mean_max": 0.010254,
+    "bootstrap_ci95_descriptive": [
+     0.003108,
+     0.014471
+    ],
+    "signflip_p_two_sided": 0.023438,
+    "signflip_min_p_two_sided": 0.0078125
+   },
+   "all28": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": -0.005863,
+     "BOW_10X_CRC_2020": 0.001442,
+     "BOW_10X_INTESTINE_2022": -0.011757,
+     "BOW_COLONMAP_HEISER2023": 0.010896,
+     "BOW_DEGRADED_MIRZAZADEH2023": 0.003202,
+     "BOW_ILEUM_BERGENSTRAHLE2022": 0.017884,
+     "BOW_TENX152_OLIVEIRA2024": 0.035007,
+     "BOW_ZEN_CMS2023": 0.007461
+    },
+    "mean": 0.007284,
+    "t95": [
+     -0.004873,
+     0.019441
+    ],
+    "n_positive": 6,
+    "n_groups": 8,
+    "loso_mean_min": 0.003324,
+    "loso_mean_max": 0.010004,
+    "bootstrap_ci95_descriptive": [
+     -0.001446,
+     0.017063
+    ],
+    "signflip_p_two_sided": 0.195312,
+    "signflip_min_p_two_sided": 0.0078125
+   }
+  },
+  "untrained_vitb16": {
+   "combined": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": 0.008002,
+     "BOW_10X_CRC_2020": -0.011744,
+     "BOW_10X_INTESTINE_2022": 0.009011,
+     "BOW_COLONMAP_HEISER2023": 0.001365,
+     "BOW_DEGRADED_MIRZAZADEH2023": 0.002028,
+     "BOW_ILEUM_BERGENSTRAHLE2022": -0.001637,
+     "BOW_TENX152_OLIVEIRA2024": 0.019397,
+     "BOW_ZEN_CMS2023": -0.010294
+    },
+    "mean": 0.002016,
+    "t95": [
+     -0.006588,
+     0.01062
+    ],
+    "n_positive": 5,
+    "n_groups": 8,
+    "loso_mean_min": -0.000467,
+    "loso_mean_max": 0.003982,
+    "bootstrap_ci95_descriptive": [
+     -0.004416,
+     0.008654
+    ],
+    "signflip_p_two_sided": 0.65625,
+    "signflip_min_p_two_sided": 0.0078125
+   },
+   "fractions": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": 0.0,
+     "BOW_10X_CRC_2020": -0.009556,
+     "BOW_10X_INTESTINE_2022": 0.009682,
+     "BOW_COLONMAP_HEISER2023": 0.002928,
+     "BOW_DEGRADED_MIRZAZADEH2023": 2e-05,
+     "BOW_ILEUM_BERGENSTRAHLE2022": 0.001581,
+     "BOW_TENX152_OLIVEIRA2024": 0.0,
+     "BOW_ZEN_CMS2023": -0.014862
+    },
+    "mean": -0.001276,
+    "t95": [
+     -0.007627,
+     0.005075
+    ],
+    "n_positive": 4,
+    "n_groups": 8,
+    "loso_mean_min": -0.002841,
+    "loso_mean_max": 0.000665,
+    "bootstrap_ci95_descriptive": [
+     -0.006272,
+     0.003214
+    ],
+    "signflip_p_two_sided": 0.75,
+    "signflip_min_p_two_sided": 0.0078125
+   },
+   "all28": {
+    "per_study": {
+     "BOW_10X_CRC11MM_2023": 0.006352,
+     "BOW_10X_CRC_2020": -0.018419,
+     "BOW_10X_INTESTINE_2022": -0.023889,
+     "BOW_COLONMAP_HEISER2023": 0.009407,
+     "BOW_DEGRADED_MIRZAZADEH2023": 0.000456,
+     "BOW_ILEUM_BERGENSTRAHLE2022": 0.001028,
+     "BOW_TENX152_OLIVEIRA2024": 0.011778,
+     "BOW_ZEN_CMS2023": -0.005414
+    },
+    "mean": -0.002338,
+    "t95": [
+     -0.01312,
+     0.008445
+    ],
+    "n_positive": 5,
+    "n_groups": 8,
+    "loso_mean_min": -0.004354,
+    "loso_mean_max": 0.000741,
+    "bootstrap_ci95_descriptive": [
+     -0.01094,
+     0.005528
+    ],
+    "signflip_p_two_sided": 0.617188,
+    "signflip_min_p_two_sided": 0.0078125
+   }
+  }
+ }
+}

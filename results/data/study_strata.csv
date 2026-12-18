@@ -1,0 +1,22 @@
+study_id,organ,role,label,slides,eligible_slides,known_donors,tissue_classes,preservation,panel_classes,spots_total,publication_or_source
+BOW_COLONMAP_HEISER2023,Bowel,development,COLON MAP sporadic CRC Visium,41,41,0,tumour,FFPE,wta_cytassist_or_other,117186,"doi:10.1016/j.cell.2023.11.006 (Heiser 2023 Cell); MISC40 and MISC67 also cite Cell 2021 PII S0092-8674(21)01381-7, not resolved"
+BOW_ZEN_CMS2023,Bowel,development,CRC consensus molecular subtypes (ZEN),14,14,7,healthy;tumour,Fresh Frozen,wta_visium_v1_era,20733,doi:10.1101/2023.01.23.525135 (Valdeolivas 2023 preprint); zenodo 7760264
+BOW_ILEUM_BERGENSTRAHLE2022,Bowel,development,Human ileum Visium,4,4,1,healthy,unknown,wta_visium_v1_era,11914,pmid:34845373 (Bergenstrahle 2022 Nat Biotechnol)
+BOW_DEGRADED_MIRZAZADEH2023,Bowel,development,Degraded fresh frozen (colon),5,5,0,healthy,Fresh Frozen,wta_cytassist_or_other;wta_visium_v1_era,11041,doi:10.1038/s41467-023-36071-5 (Mirzazadeh 2023 Nat Commun); also contains brain samples
+BOW_TENX152_OLIVEIRA2024,Bowel,development,CRC immune profiling CytAssist (TENX152),1,1,1,tumour,FFPE,wta_cytassist_or_other,4096,doi:10.1101/2024.06.04.597233 (Oliveira 2024 preprint)
+BOW_10X_CRC_2020,Bowel,development,10x Human CRC targeted and WTA (same specimen),2,1,0,tumour,Fresh Frozen,targeted;wta_visium_v1_era,6272,10x Genomics dataset pages (no publication); TENX28 and TENX29 share spot count and image size
+BOW_10X_INTESTINE_2022,Bowel,development,10x Human intestine cancer FFPE,1,1,0,tumour,FFPE,wta_cytassist_or_other,2657,10x Genomics dataset page
+BOW_10X_CRC11MM_2023,Bowel,development,10x Human CRC 11 mm FFPE,1,1,0,tumour,FFPE,wta_cytassist_or_other,8962,10x Genomics dataset page
+BOW_10X_POSTXENIUM_2023,Bowel,development,10x Post-Xenium CytAssist colon,4,4,0,tumour,FFPE,wta_cytassist_or_other,25771,10x Genomics dataset pages
+KID_LAKE_ATLAS2023,Kidney,replication,Human kidney spatial atlas (Lake 2023),24,23,22,diseased;healthy,Fresh Frozen;unknown,wta_visium_v1_era,28951,doi:10.1038/s41586-023-05769-3 (Lake 2023 Nature; PMC10356613). NCBI599 is a probable duplicate of NCBI714
+KID_PAPILLA_CANELA2023,Kidney,replication,Kidney papilla stone disease,7,7,0,diseased;healthy,Fresh Frozen,wta_visium_v1_era,9385,doi:10.1038/s41467-023-38975-8 (Canela 2023 Nat Commun)
+KID_PFA_GRACIA2021,Kidney,replication,PFA-fixed kidney and organoid,6,0,0,healthy;organoid,PFA;PFA fixed,wta_visium_v1_era,2714,doi:10.1016/j.xgen.2021.100065 (Gracia Villacampa 2021 Cell Genomics); PMID 36776149
+KID_10X_FFPE_2023,Kidney,replication,10x Human kidney 11 mm FFPE,1,1,0,healthy,FFPE,wta_cytassist_or_other,5936,10x Genomics dataset page
+KID_TLS_MEYLAN2022,Kidney,replication,ccRCC tertiary lymphoid structures,24,24,24,tumour,FFPE;Fresh Frozen,wta_cytassist_or_other;wta_visium_v1_era,74220,doi:10.1016/j.immuni.2022.02.001 (Meylan 2022 Immunity); PMID 35231421
+BR_SPATIALLIBD_MAYNARD2021,Brain,replication,spatialLIBD dorsolateral prefrontal cortex,12,12,0,healthy,Fresh Frozen,wta_visium_v1_era,47681,"doi:10.1038/s41593-020-00787-0 (Maynard 2021 Nat Neurosci); publication reports three donors, sample mapping unverified"
+BR_DEGRADED_MIRZAZADEH2023,Brain,replication,Degraded fresh frozen (brain),6,6,0,tumour,Fresh Frozen,wta_cytassist_or_other;wta_visium_v1_era,9129,doi:10.1038/s41467-023-36071-5 (Mirzazadeh 2023 Nat Commun); shared with bowel development group
+BR_PD_VICARI2024,Brain,replication,PD striatum MALDI and Visium,5,5,0,diseased,Fresh Frozen,wta_cytassist_or_other;wta_visium_v1_era,23353,doi:10.1038/s41587-023-01937-y (Vicari 2024 Nat Biotechnol)
+BR_EPEN_DONSON2022,Brain,replication,PFA ependymoma wound repair,14,14,11,tumour,unknown,wta_visium_v1_era,33214,"doi:10.1093/neuonc/noac079.165 (Donson 2022 Neuro-Oncology abstract, 14 samples)"
+BR_10X_CEREBELLUM_2020,Brain,replication,10x Human cerebellum targeted and WTA (same specimen),2,0,0,healthy,Fresh Frozen,targeted,9984,10x Genomics dataset pages; TENX27 and TENX56 share spot count and image size
+BR_10X_GBM_2020,Brain,replication,10x Human glioblastoma targeted and WTA (same specimen),2,1,0,tumour,Fresh Frozen,targeted;wta_visium_v1_era,6936,10x Genomics dataset pages; TENX30 and TENX31 share spot count and image size
+BR_10X_BRAINCANCER_2023,Brain,replication,10x Human brain cancer 11 mm FFPE,1,1,0,tumour,FFPE,wta_cytassist_or_other,10878,10x Genomics dataset page

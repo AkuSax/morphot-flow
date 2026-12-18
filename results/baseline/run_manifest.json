@@ -1,0 +1,73 @@
+{
+  "run_id": "P0_seed48317",
+  "seed": 48317,
+  "panel_size": 100,
+  "primary_comparator_dev_selected": "all28",
+  "primary_note": "argmax of 8-fold mean, optimistic",
+  "nested_selection_mean": 0.25318174342536964,
+  "means_by_method": {
+    "density": 0.08023382780714858,
+    "fractions": 0.2547567441376733,
+    "counts": 0.2447170307037121,
+    "all28": 0.2588074621557164,
+    "smooth": 0.2510613332729156,
+    "combined": 0.25839137456522504,
+    "rff_fracdens": 0.2529102341470122,
+    "rff_combined": 0.2576779886184506,
+    "fractions_alpha100_fixed": 0.2485309171244752,
+    "nested_selected": 0.25318174342536964
+  },
+  "pilot_seven_group_mean": 0.21862241678801958,
+  "pilot_extra": 0.4102688037409603,
+  "inputs": {
+    "cohort_sha256": "94f31371075a371124b3b138724ac8683b77c4caa5a41efe12671daa91db6584",
+    "plan_sha256": "e6aedab4ad21acca53051c189585ef5addeb5c69a87d869cc6f8b943b9b4edb4",
+    "genes_sha256": "0ef0ddbddafdd413e92a99f4eb268e8f893de0064a0b7cc2691f4fcad272ff78"
+  },
+  "git_head": "5722dedd8b0a9f32caa8f261c713a313795e7258",
+  "runtime_s": 161.9,
+  "slides": [
+    "MEND33",
+    "MEND36",
+    "MEND91",
+    "MEND92",
+    "MISC42",
+    "MISC52",
+    "TENX152",
+    "TENX29",
+    "TENX49",
+    "TENX70",
+    "ZEN38",
+    "ZEN45"
+  ],
+  "groups": {
+    "BOW_ILEUM_BERGENSTRAHLE2022": [
+      "MEND33",
+      "MEND36"
+    ],
+    "BOW_DEGRADED_MIRZAZADEH2023": [
+      "MEND91",
+      "MEND92"
+    ],
+    "BOW_COLONMAP_HEISER2023": [
+      "MISC42",
+      "MISC52"
+    ],
+    "BOW_TENX152_OLIVEIRA2024": [
+      "TENX152"
+    ],
+    "BOW_10X_CRC_2020": [
+      "TENX29"
+    ],
+    "BOW_10X_INTESTINE_2022": [
+      "TENX49"
+    ],
+    "BOW_10X_CRC11MM_2023": [
+      "TENX70"
+    ],
+    "BOW_ZEN_CMS2023": [
+      "ZEN38",
+      "ZEN45"
+    ]
+  }
+}

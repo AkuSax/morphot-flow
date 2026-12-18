@@ -1,0 +1,62 @@
+{
+ "MEND33": {
+  "real": 0.296,
+  "shuffled_mean_of_5": 0.003,
+  "rolled_one_row": -0.01
+ },
+ "MEND36": {
+  "real": 0.304,
+  "shuffled_mean_of_5": 0.003,
+  "rolled_one_row": -0.005
+ },
+ "MEND91": {
+  "real": 0.418,
+  "shuffled_mean_of_5": 0.003,
+  "rolled_one_row": 0.021
+ },
+ "MEND92": {
+  "real": 0.225,
+  "shuffled_mean_of_5": 0.002,
+  "rolled_one_row": -0.005
+ },
+ "MISC42": {
+  "real": 0.212,
+  "shuffled_mean_of_5": 0.006,
+  "rolled_one_row": 0.017
+ },
+ "MISC52": {
+  "real": -0.083,
+  "shuffled_mean_of_5": 0.016,
+  "rolled_one_row": 0.06
+ },
+ "TENX152": {
+  "real": 0.264,
+  "shuffled_mean_of_5": -0.001,
+  "rolled_one_row": -0.008
+ },
+ "TENX29": {
+  "real": 0.106,
+  "shuffled_mean_of_5": 0.005,
+  "rolled_one_row": -0.008
+ },
+ "TENX49": {
+  "real": 0.382,
+  "shuffled_mean_of_5": 0.006,
+  "rolled_one_row": -0.021
+ },
+ "TENX70": {
+  "real": 0.532,
+  "shuffled_mean_of_5": 0.002,
+  "rolled_one_row": 0.006
+ },
+ "ZEN38": {
+  "real": 0.461,
+  "shuffled_mean_of_5": -0.0,
+  "rolled_one_row": 0.004
+ },
+ "ZEN45": {
+  "real": 0.428,
+  "shuffled_mean_of_5": -0.025,
+  "rolled_one_row": -0.018
+ }
+}

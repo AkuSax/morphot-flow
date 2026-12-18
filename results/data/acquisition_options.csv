@@ -1,0 +1,7 @@
+organ,option,slides,groups,st_bytes,patches_bytes,cellvit_parquet_bytes,total_bytes,total_GiB,panel_or_risk,preservation
+Kidney,K1_one_per_eligible_group,NCBI697;NCBI564;INT1;TENX71,4,343330860,1150447824,65457801,1559236485,1.452,wta_cytassist_or_other; wta_visium_v1_era,FFPE; Fresh Frozen
+Kidney,K2_minimum_three_credible_groups,NCBI697;NCBI564;INT1,3,58193749,237431432,18159113,313784294,0.292,wta_visium_v1_era,Fresh Frozen
+Brain,B1_one_per_eligible_group,MISC7;MEND66;NCBI657;NCBI639;TENX31;TENX73,6,709685628,3690018680,98777771,4498482079,4.19,wta_cytassist_or_other; wta_visium_v1_era,FFPE; Fresh Frozen; unknown
+Brain,B2_minimum_four_credible_groups,MISC7;MEND66;NCBI657;NCBI639,4,157097698,1474082312,38282148,1669462158,1.555,wta_cytassist_or_other; wta_visium_v1_era,Fresh Frozen; unknown
+Kidney,F_all_eligible_slides,55 slides,4,3606275492,17745537856,926225500,22278038848,20.748,mixed WTA gene references; see source_map,mixed
+Brain,F_all_eligible_slides,39 slides,6,2785387044,19683243328,877395033,23346025405,21.743,mixed WTA gene references; see source_map,mixed

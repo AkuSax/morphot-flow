@@ -1,0 +1,12 @@
+{
+ "slides": 12,
+ "studies": 8,
+ "spots_total": 27923,
+ "assay_genes": 17000,
+ "training_sets": 36,
+ "union_universe_genes": 199,
+ "panels_equal_full_universe": 36,
+ "panels_checked": 36,
+ "universe_sha256": "68e8513d9598e515a39ebf94a978b230fa8bed029fdba0d6b74e1d0f9d86e41c",
+ "seconds": 46.9
+}

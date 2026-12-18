@@ -1,0 +1,8 @@
+{
+ "correct": 0.4373465331532905,
+ "test_C_rows_shuffled": 0.0002713810298051924,
+ "train_and_test_C_rows_shuffled": -0.0013126570629706832,
+ "test_C_rolled_one_row": 0.0020042068674617323,
+ "E_only_correct": 0.31605953369684625,
+ "E_only_test_E_rolled_one_row": -0.002468912202550529
+}

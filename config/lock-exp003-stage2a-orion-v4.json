@@ -1,0 +1,123 @@
+{
+ "lock": "exp003-stage2a-orion-v4",
+ "frozen_utc": "2026-12-18T04:11:25Z",
+ "status": "approved by the user on 2026-12-17 after three corrections; frozen before any Orion table or tile was fetched",
+ "protocol": "docs/STAGE2A_PROTOCOL.md v4",
+ "patients": [
+  "CRC02",
+  "CRC08",
+  "CRC17",
+  "CRC22",
+  "CRC23",
+  "CRC27",
+  "CRC29",
+  "CRC31",
+  "CRC35",
+  "CRC37",
+  "CRC38",
+  "CRC39"
+ ],
+ "region": {
+  "size_um": 2000.0,
+  "pixel_um": 0.325,
+  "min_density_of_median": 0.7,
+  "seed": 48317,
+  "chosen_from": "cell density in the protein table only"
+ },
+ "tiles": {
+  "model_px": 1024,
+  "stride_model_px": 960,
+  "resize_rounding": "k/32",
+  "step": 25,
+  "source_tile_px": 800,
+  "source_stride_px": 750
+ },
+ "checkpoints": {
+  "256-x40": "ee3986922fc500353db3d7692c566e19e1c694c8f10e47cf49dfd90160fc3b2b",
+  "SAM-H-x40": "b324c10fddb0f80f5ab03a0459453a4c4848866934daf63435b46749a6b278cf"
+ },
+ "registration": {
+  "radius_um": 6.0,
+  "min_matched": 0.7,
+  "min_excess_over_shifted": 0.4,
+  "both_checkpoints_must_pass": true
+ },
+ "classes": {
+  "Epithelial": [
+   "Pan-CK",
+   "E-cadherin"
+  ],
+  "Immune": [
+   "CD45",
+   "CD3e",
+   "CD4",
+   "CD8a",
+   "CD20",
+   "CD68",
+   "CD163"
+  ],
+  "Stromal": [
+   "SMA",
+   "CD31"
+  ],
+  "explicit_groups": [
+   "ambiguous",
+   "none"
+  ],
+  "sensitivities": [
+   "none_is_stromal",
+   "ambiguous_is_epithelial"
+  ],
+  "patient_excluded_if": "a panel is wholly refused or a class is absent",
+  "class_dropped_if_lost_in_more_than": 3
+ },
+ "decision": {
+  "false_gain_ucb_could_explain": 0.054,
+  "false_gain_ucb_unlikely": 0.03,
+  "increment_requires": "lcb > 0 and mean >= 0.02 with the shuffled control within 0.01 of zero",
+  "no_attributable_share_reported": true
+ },
+ "weights": {
+  "SAM-H-x40": 0.75,
+  "256-x40": 0.25,
+  "sensitivities": [
+   [
+    0.625,
+    0.375
+   ],
+   [
+    0.875,
+    0.125
+   ]
+  ],
+  "verified_slides": [
+   "TENX152",
+   "TENX29"
+  ],
+  "inferred_slides": 10
+ },
+ "simulation_modes": [
+  "idealized",
+  "sensitivity",
+  "null"
+ ],
+ "files": {
+  "docs/STAGE2A_PROTOCOL.md": "c8df5dd36b51232a3ad8996a087096b30a2cc16f332b60439c1966624d2b41f9",
+  "streams/vision/orion/reader.py": "5224b48cf33aae15db5fa010036d12508614a51376037a1a9ae6553650bafa2f",
+  "streams/vision/orion/build.py": "439781035f01de15590c4fcc06142eaf2c68f282de03100645d0292f4189ab16",
+  "streams/methods/orion_eval.py": "d141e3d10b600870d88e1e9c9f3ccb18d3af4f383244370850914767ef3af415",
+  "streams/methods/orion_sim.py": "825183de97f59af1f448269cdefe3f07840ab13ff53edbe1fd5ae8e059527373",
+  "streams/vision/orion/tests/test_reader.py": "9f5eeaa5cae6088da8771a46fa4a59174fb6cde7127d4bfde59fd9f9c81f4069",
+  "streams/vision/orion/tests/test_build.py": "9dd2c2a0eee6c9b7763eb0998d36c8b7a5458dee651fc2c0217e5a7756a1970c",
+  "streams/methods/tests/test_orion_eval.py": "3d258eb0b9761df68e11c2435cc0dd32562aaa5e2c2392756e32ff03b4f978eb",
+  "streams/methods/tests/test_orion_sim.py": "39dbd768eb2965455fa34b2a1cb1364674e3eab6c165e568f7dde3db164ada27",
+  "streams/vision/cellvit/infer2.py": "00eae173580fd6fe38d193b0ed567740ec9dfc294b8023d9de5997eed8df6850",
+  "streams/methods/nonlinear_eval.py": "e50536f7d067089167b90ed3eb0ae96ad7c81f40559034b9590af7512ad8b39c",
+  "streams/methods/correlated_noise.py": "caea481378cd45de0143901a47acd5561d3c5f02e7453d9efffa992baed409f9",
+  "local/vision/weights/cellvit/CellViT-256-x40.pth": "ee3986922fc500353db3d7692c566e19e1c694c8f10e47cf49dfd90160fc3b2b",
+  "local/vision/weights/cellvit/CellViT-SAM-H-x40.pth": "b324c10fddb0f80f5ab03a0459453a4c4848866934daf63435b46749a6b278cf",
+  "local/stage2a/tiles2_TENX152.npz": "2c0fecb0deca73c2ace11c6fc6c67d1598d5d88bb13e5a1d951e179fe313be4a",
+  "config/lock-exp003-stage2a-retest-v1.json": "8ee1c64b2cf61d1f8bee25e8aaf220d0575bcca5bfadcbb83a6bf41ec62156ad",
+  "config/lock-exp003-stage1-v1.json": "d39818cd7346771a6089d5491848ceadee013462f1bf815e8718b029a6df5ee4"
+ }
+}

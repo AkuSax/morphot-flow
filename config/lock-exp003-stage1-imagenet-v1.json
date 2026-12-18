@@ -1,0 +1,20 @@
+{
+ "lock": "exp003-stage1-imagenet-v1",
+ "frozen_utc": "2026-12-17T01:44:28Z",
+ "purpose": "Pins the ImageNet extractor before any ImageNet score. Adds to, and does not change, config/lock-exp003-stage1-v1.json.",
+ "approval": "User approved the download on 2026-12-16",
+ "repo": "facebook/dino-vitb16",
+ "revision": "f205d5d8e640a89a2b8ef0369670dfc37cc07fc2",
+ "license": "Apache-2.0",
+ "weights": {
+  "pytorch_model.bin": "a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e",
+  "config.json": "b87c0270b97db085fd82cf114a761fd0f62ae7914fbd407c752a2260646b689c",
+  "preprocessor_config.json": "44298553bf686c8c3d1b128f24fae01f76235f66bda5516f1c6c0c57bba1b47f"
+ },
+ "files": {
+  "streams/vision/imagenet_dino.py": "0ebb5a02ad7708a8d7f85e3e84236231c8d77f8bc9cdda39871931e3d04f2d83",
+  "streams/vision/extract.py": "49e04daed5d930a84cb221e51ffaa5e69b481cabc395e23c08df54658020f5dc",
+  "streams/vision/phikon.py": "b9912071c1daf8e00e4c8091c2ef6530705163b13cc1862a9bb42b88b3fdad66",
+  "config/lock-exp003-stage1-v1.json": "d39818cd7346771a6089d5491848ceadee013462f1bf815e8718b029a6df5ee4"
+ }
+}

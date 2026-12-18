@@ -1,0 +1,32 @@
+{
+  "stream": "vision",
+  "status": "partial",
+  "finding": "Two checkpoints reproduce HEST exactly, one per release; Orion partial reader written and tested on synthetic JPEG-tiled and uncompressed TIFFs",
+  "command": "python -m streams.vision.cellvit.retest compare SLIDE RUN; tests in streams/vision/orion/tests/test_reader.py",
+  "limitation": "One slide per release tested; no Orion image fetched beyond one probe tile",
+  "next": "Final review of docs/STAGE2A_PROTOCOL.md v3",
+  "input_revision": "e6aedab4ad21acca53051c189585ef5addeb5c69a87d869cc6f8b943b9b4edb4",
+  "artifacts": {
+    "benchmark.csv": "57390db5979328c26aa2e42bf5fc4ef058d0f917aef66b7a61c62a04a49bf24e",
+    "cellvit_retest/TENX152_256-x40.json": "207839cd070ab782511a57824d7e7450d69d3d9d2eb601e640088246cb92e936",
+    "cellvit_retest/TENX29_256-x20.json": "98cbd1ba07f70a1a88fe8dfe36bbff58ae4ed61a8ec6256e17097ba80a6e69b5",
+    "cellvit_retest/TENX29_256-x40.json": "d1dfae4c5ab08347ea1f86f4e2f90761baca06763294ac866cae6e72636eee08",
+    "cellvit_retest/TENX29_SAM-H-x20.json": "26e1ed72f7086ff4b5def06a496a016031882b8003382469cdbdedb98decb67a",
+    "cellvit_retest/TENX29_SAM-H-x40.json": "4c76c4e0cb6b7660629e4f5e79e620b0c5cb9a3934f7fac4530f7f257affa58b",
+    "cellvit_step0/TENX152_x20_r0.25.json": "00c6424325e15c411822543ba9a1d80856b55621cbe8d69cea68b797ebb0fa10",
+    "cellvit_step0/TENX152_x20_r0.5.json": "ac0f179961d3542df54c14929b8280f2cb3492cf5327f2a6588c235e9dc09c59",
+    "cellvit_step0/TENX152_x40_r0.25.json": "3a99d045af826742fc188d1e2adfa7b3c0c7c09930f27cbcf690f6e4d3106c1d",
+    "cellvit_step0/TENX152_x40_r0.5.json": "0e9c7c008f9e1e0c177e14c0510dc84cbfbc81e769e848ed3ce58fabd102e917",
+    "cellvit_step0/TENX29_x20_r0.25.json": "e1aafa0dccccf05329a8b95b19149cdd52711c4bfb7454f92c4683820d6e1702",
+    "cellvit_step0/TENX29_x20_r0.5.json": "8d74edffd3e12ff884794fe3b80bcc525a237ed19409d025997eea4c63b659f0",
+    "cellvit_step0/TENX29_x40_r0.25.json": "db1d20cba6b8b497d1b6005738263342e771939f53fed841c0940d487746b385",
+    "cellvit_step0/TENX29_x40_r0.5.json": "f5cbe63602222b5da4a72fc4b18fa9ccc541f9d7b677c8f6d63dcde0d6402ac3",
+    "encoder_inventory.csv": "7e7c01ca81f303ed75fa3310800219b51275842b39a29339dddce3e90ed92729",
+    "encoder_inventory.md": "71d618d50b866cdc1ccb687b328a166a86823c05d08ff195fba8fd3fa9ae02aa",
+    "fixture_run.json": "b39e172bbecc072c5fc52fe9495d431992b963f343d6424e5e884bf39a64c1eb",
+    "gcp_run.md": "1e0f322dc38f699e35b0f4eda2162c7bb9be72cfc0ea4dd874f743aacdec2f97",
+    "patch_audit.csv": "056fed2c0ad0027f751760fb4e642c20755891ef15a79c8990aa45aaca7a3d49",
+    "phikon_runbook.md": "1bf484dc95c1477be0a2ab35d34cbc7bc497c1ce57cd1f484ec5c8b4ea117f8c",
+    "summary.md": "fe77aa09575827001502ac5da6de162f2bc21e375a3453db28cbb9d8b902b957"
+  }
+}

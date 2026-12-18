@@ -1,0 +1,107 @@
+{
+ "encoder": "phikon",
+ "gate_threshold": 0.03,
+ "summary": {
+  "pairs": {
+   "combined": {
+    "full": {
+     "MEND33/MEND36": 0.07055,
+     "MEND91/MEND92": 0.079565,
+     "MISC42/MISC52": -0.089231,
+     "ZEN38/ZEN45": -0.023859
+    },
+    "size_matched": {
+     "MEND33/MEND36": 0.067659,
+     "MEND91/MEND92": 0.080557,
+     "MISC42/MISC52": -0.095082,
+     "ZEN38/ZEN45": -0.011214
+    }
+   },
+   "fractions": {
+    "full": {
+     "MEND33/MEND36": 0.05977,
+     "MEND91/MEND92": 0.082557,
+     "MISC42/MISC52": -0.096195,
+     "ZEN38/ZEN45": -0.025833
+    },
+    "size_matched": {
+     "MEND33/MEND36": 0.059558,
+     "MEND91/MEND92": 0.078567,
+     "MISC42/MISC52": -0.09856,
+     "ZEN38/ZEN45": -0.005702
+    }
+   },
+   "handcrafted": {
+    "full": {
+     "MEND33/MEND36": 0.154683,
+     "MEND91/MEND92": 0.033108,
+     "MISC42/MISC52": -0.064229,
+     "ZEN38/ZEN45": 0.008558
+    },
+    "size_matched": {
+     "MEND33/MEND36": 0.153689,
+     "MEND91/MEND92": 0.047529,
+     "MISC42/MISC52": -0.045191,
+     "ZEN38/ZEN45": 0.041056
+    }
+   },
+   "phikon": {
+    "full": {
+     "MEND33/MEND36": 0.109225,
+     "MEND91/MEND92": 0.060115,
+     "MISC42/MISC52": -0.043961,
+     "ZEN38/ZEN45": 0.01642
+    },
+    "size_matched": {
+     "MEND33/MEND36": 0.14474,
+     "MEND91/MEND92": 0.090445,
+     "MISC42/MISC52": -0.012977,
+     "ZEN38/ZEN45": 0.079385
+    }
+   }
+  },
+  "gate": {
+   "combined": {
+    "full": {
+     "pairs_above_0.03": 2,
+     "passes": false
+    },
+    "size_matched": {
+     "pairs_above_0.03": 2,
+     "passes": false
+    }
+   },
+   "fractions": {
+    "full": {
+     "pairs_above_0.03": 2,
+     "passes": false
+    },
+    "size_matched": {
+     "pairs_above_0.03": 2,
+     "passes": false
+    }
+   },
+   "handcrafted": {
+    "full": {
+     "pairs_above_0.03": 2,
+     "passes": false
+    },
+    "size_matched": {
+     "pairs_above_0.03": 3,
+     "passes": true
+    }
+   },
+   "phikon": {
+    "full": {
+     "pairs_above_0.03": 2,
+     "passes": false
+    },
+    "size_matched": {
+     "pairs_above_0.03": 3,
+     "passes": true
+    }
+   }
+  }
+ },
+ "rows_n": 352
+}

@@ -1,0 +1,25 @@
+{
+ "recorded_utc": "2026-12-17T22:19:32Z",
+ "note": "inputs fixed before any retest inference or scoring",
+ "CellViT-256-x40.pth": "ee3986922fc500353db3d7692c566e19e1c694c8f10e47cf49dfd90160fc3b2b",
+ "scan_ranges": {
+  "TENX152": {
+   "index_sha256": "ae8b3b367821d10399742a9491c3ac2ac4d2b364601c0ea9c54761fe279995b8",
+   "ranges": 113
+  },
+  "TENX29": {
+   "index_sha256": "0fbff21c2ad5d452cf04421aa49da3d5de4b21345d787354a758fb2c8b0d7562",
+   "ranges": 2
+  }
+ },
+ "tiles2": {
+  "TENX152": "2c0fecb0deca73c2ace11c6fc6c67d1598d5d88bb13e5a1d951e179fe313be4a",
+  "TENX29": "b591a6d97c09b58ea58bb9ad159d32b73443661fde7a8deedd204858d8868f07"
+ },
+ "scope_change": "User needed the laptop disconnected within an hour, so only the primary model (CellViT-256-x40) runs now; SAM-H-x40 comparison deferred. The gate decision does not depend on it.",
+ "session_scripts": {
+  "local/stage2a/unico2/session.sh": "ba518f23e0a7878819b6b7717d2c7b377bb5031c83863549f2a60f4d918ab16b",
+  "local/stage2a/unico2/kit/remote.sh": "ebb8be7f3bbbc5426913bbe0c451cb9b834d00df048b5994a3d5e25615840bb3",
+  "local/stage2a/unico2/kit/infer2.py": "00eae173580fd6fe38d193b0ed567740ec9dfc294b8023d9de5997eed8df6850"
+ }
+}

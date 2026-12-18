@@ -1,0 +1,58 @@
+{
+ "code_version": "vision-extract-1",
+ "label": "FIXTURE synthetic check; not evidence about any pathology encoder",
+ "steps": {
+  "barcode_join_exact": true,
+  "cached_rerun": {
+   "computed_chunks": 0,
+   "n_rows": 40,
+   "resumed_chunks": 0,
+   "rows_encoded": 0,
+   "slide_id": "FX",
+   "status": "cached"
+  },
+  "evidence_flag": false,
+  "finite": true,
+  "missing_key_refused": [
+   "FX-999"
+  ],
+  "missing_weights_refused": "weights directory absent",
+  "output_dtype": "float32",
+  "output_shape": [
+   40,
+   16
+  ],
+  "partial_max_2_chunks": {
+   "computed_chunks": 2,
+   "n_chunks": 5,
+   "n_rows": 40,
+   "resumed_chunks": 0,
+   "slide_id": "FX",
+   "status": "partial"
+  },
+  "patch_file_bytes": 130304,
+  "resume_to_complete": {
+   "computed_chunks": 3,
+   "n_chunks": 5,
+   "n_rows": 40,
+   "resumed_chunks": 2,
+   "rows_encoded": 24,
+   "slide_id": "FX",
+   "status": "complete"
+  },
+  "row_digest_sha256": "6659f4e012ba95131ff2e24494fab8a696eeaa51828f182b6c994c61e123aa1b",
+  "stale_folders_kept": [
+   "FX.stale-7e2afd2a-20261216T144825"
+  ],
+  "weight_change_invalidates": {
+   "computed_chunks": 5,
+   "n_chunks": 5,
+   "n_rows": 40,
+   "resumed_chunks": 0,
+   "rows_encoded": 40,
+   "slide_id": "FX",
+   "status": "complete"
+  },
+  "weight_sha256_prefix": "FIXTURE-WEIGHTS-"
+ }
+}

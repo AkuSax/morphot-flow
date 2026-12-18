@@ -1,2 +1,7 @@
 * text=auto eol=lf
 *.ps1 text eol=crlf
+
+# Preserve the original bytes of Phase 1 evidence and code referenced by SHA-256.
+results/** -text
+streams/** -text
+config/lock-exp003-stage2a-retest-v1-addendum.json -text

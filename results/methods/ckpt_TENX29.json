@@ -1,0 +1,51 @@
+{
+ "slide": "TENX29",
+ "runs": [
+  "local/stage2a/runs2/out/TENX29_256-x40",
+  "local/stage2a/runs3/out/TENX29_SAM-H-x40"
+ ],
+ "spots_used": 307,
+ "spots_total": 3134,
+ "radii": [
+  35.0,
+  150.0
+ ],
+ "per_radius": {
+  "35": {
+   "mean_r2": 0.19266345634844775,
+   "per_class": {
+    "Neoplastic": 0.06459455033713475,
+    "Inflammatory": 0.1983211009116812,
+    "Connective": 0.2836029975253363,
+    "Epithelial": 0.2241351766196388
+   }
+  },
+  "150": {
+   "mean_r2": 0.4066724326825366,
+   "per_class": {
+    "Neoplastic": 0.24833871038195957,
+    "Inflammatory": 0.2783236778744735,
+    "Connective": 0.6364967983014275,
+    "Epithelial": 0.4635305441722858
+   }
+  }
+ },
+ "nuclei_a": 5010,
+ "mean_fractions_a": {
+  "Neoplastic": 0.18044638479827213,
+  "Inflammatory": 0.07356653294332925,
+  "Connective": 0.4256261993951207,
+  "Epithelial": 0.26824361901962973
+ },
+ "nuclei_b": 2894,
+ "mean_fractions_b": {
+  "Neoplastic": 0.19958894825387197,
+  "Inflammatory": 0.18646674082341835,
+  "Connective": 0.22829865621739442,
+  "Epithelial": 0.1706619413502664
+ },
+ "labels": [
+  "TENX29_256-x40",
+  "TENX29_SAM-H-x40"
+ ]
+}

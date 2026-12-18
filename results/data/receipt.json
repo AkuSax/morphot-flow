@@ -1,0 +1,22 @@
+{
+  "stream": "data",
+  "status": "partial",
+  "finding": "177 candidates, 166 eligible (B72 K55 Br39); eligible groups B9 K4 Br6; known donors B9 K46 Br11; 12 bowel slides adapted and verified (barcodes, um coordinates, counts, 28 descriptors reproduce pilot); kidney/brain expression not opened",
+  "command": "python -B -m streams.data.citations; python -B -m streams.data.hf_listing; python -B -m streams.data.adapter --force; python -B -m streams.data.cohort; python -B -m streams.data.acquisition; python -B -m unittest streams.data.test_data -v",
+  "limitation": "Identity conflicts MEND48/49/54 vs organoids and NCBI599 vs NCBI714 unverified; spatialLIBD donor mapping and COLON MAP specimen keys unverified; donors from HEST patient column only; HEST gated, nothing downloaded; panel gene IDs not compared across references",
+  "next": "Coordinator authorises identity checks and the smallest kidney/brain batch from results/data/acquisition_options.csv before the lock",
+  "input_revision": "e6aedab4ad21acca53051c189585ef5addeb5c69a87d869cc6f8b943b9b4edb4",
+  "artifacts": {
+    "acquisition_options.csv": "c54ea2a42f75a8bb34045b85ffe9f5fb18c57bec5f5394c66249cb105e7ba09f",
+    "adapter_checks.csv": "8583e5959131614159789a4e589f68b38ca0b18538bf98471f315da9a75b4401",
+    "cells_columns.csv": "0b0da246e6994b0d50b519a4fa2265c391215dbbd942286ab2dd3494a565683a",
+    "citations.csv": "178cb95637341fb3afa7bd889034c6083c6c66e3dd8daad7a055e14eb95539f8",
+    "cohort.csv": "94f31371075a371124b3b138724ac8683b77c4caa5a41efe12671daa91db6584",
+    "ess_by_organ.csv": "90acc61d0de8379e236e712dbb741a5235fc714b568713b718b17da569c57a9d",
+    "exclusion_log.csv": "e775c7cf7a0dd426cf65bbf55f264860b301015d1ccc2b5fa31bb40ac170bef4",
+    "hest_file_sizes.csv": "8729f0dd17737d55f8d7199f00287fee0e45948a2a0fa146e3001a04d3c99242",
+    "source_map.csv": "f9125c932fdcd51639f57af9f6949c013058ae1112f1abc3780070fedaa07257",
+    "study_strata.csv": "258493ebcc549363122ab6d00d7af94f2ce53fcdda03d5eb47482b251db9ce48",
+    "summary.md": "b036a772ccdfba2536d0b7c84439f871f3079c8945eb784b9a167bf6b080ea89"
+  }
+}

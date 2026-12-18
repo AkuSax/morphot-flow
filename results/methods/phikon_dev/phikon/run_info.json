@@ -1,0 +1,30 @@
+{
+ "encoder": "phikon",
+ "lock": "config/lock-phikon-dev-v1.json",
+ "no_lock": false,
+ "universe": {
+  "slides": 12,
+  "studies": 8,
+  "spots_total": 27923,
+  "assay_genes": 17000,
+  "training_sets": 36,
+  "union_universe_genes": 199,
+  "panels_equal_full_universe": 36,
+  "panels_checked": 36,
+  "universe_sha256": "68e8513d9598e515a39ebf94a978b230fa8bed029fdba0d6b74e1d0f9d86e41c",
+  "seconds": 49.3
+ },
+ "evaluation_code_sha256": {
+  "streams/methods/evaluator.py": "b5d5b458852f12fb8347ad072c2395da780ac32b2c546a9390a4a30c51ffa3fc",
+  "streams/methods/controls.py": "02444c07aa9d8c339b16f1e0ac18e4d15e5d3e8fd57ab02d68906a90529efe25",
+  "streams/methods/stats.py": "6a48b73b518a87fb6ef9c9e6b004699f8b0a35224e1299d367d6aadc7694d3c4",
+  "streams/methods/alignment.py": "74a17e32b705d1522d905cfa4de1af8fa39039dcce7aab0dcd55d63cb52543a2",
+  "streams/methods/phikon_eval.py": "c6bfaa31082466f3c86a304db651af9695367ee33a19c1d35cc21b0d74826604",
+  "streams/methods/bowel_data.py": "9b9cfc68e0deb98fb34d58fce8af3fe3f369127411588d197f4e77064af78990",
+  "streams/methods/bowel_stage2.py": "b0715351be644d19e943b63db54fe96d38f93a873da80e19b1a1cb28383f4d1f",
+  "streams/baseline/features.py": "933002ad19ade9e73608521ed9d24b7137e96c0bf2d061090b30dcb3d952d989",
+  "streams/baseline/config.py": "7663065f9dda94c7c6ed87ece752f87280aa632fe05883cb00d5d0c737b5e91a",
+  "streams/baseline/data.py": "b92c36b14bbbb73e021a66c7b3ba200cc0bf7c920eaea078341cc4b49ed77074",
+  "core/eval.py": "5afe1e93ccaf58bc94b6dffb4059bdc2b8b45b89641d46c75d34603bcdaf50ae"
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "slide": "TENX29",
+ "run": [
+  {
+   "arch": "CellViT256",
+   "amp": false,
+   "mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "checkpoint": "CellViT-256-x40.pth",
+   "checkpoint_sha256": "ee3986922fc500353db3d7692c566e19e1c694c8f10e47cf49dfd90160fc3b2b",
+   "tiles": 10,
+   "forward_s": 237.37001299858093,
+   "device": "cpu",
+   "torch": "2.14.1+cpu"
+  },
+  {
+   "arch": "CellViT256",
+   "amp": false,
+   "mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "checkpoint": "CellViT-256-x40.pth",
+   "checkpoint_sha256": "ee3986922fc500353db3d7692c566e19e1c694c8f10e47cf49dfd90160fc3b2b",
+   "tiles": 10,
+   "forward_s": 231.23929142951965,
+   "device": "cpu",
+   "torch": "2.14.1+cpu"
+  },
+  {
+   "arch": "CellViT256",
+   "amp": false,
+   "mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "checkpoint": "CellViT-256-x40.pth",
+   "checkpoint_sha256": "ee3986922fc500353db3d7692c566e19e1c694c8f10e47cf49dfd90160fc3b2b",
+   "tiles": 9,
+   "forward_s": 214.19163370132446,
+   "device": "cpu",
+   "torch": "2.14.1+cpu"
+  },
+  {
+   "arch": "CellViT256",
+   "amp": false,
+   "mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "checkpoint": "CellViT-256-x40.pth",
+   "checkpoint_sha256": "ee3986922fc500353db3d7692c566e19e1c694c8f10e47cf49dfd90160fc3b2b",
+   "tiles": 9,
+   "forward_s": 216.059916973114,
+   "device": "cpu",
+   "torch": "2.14.1+cpu"
+  },
+  {
+   "arch": "CellViT256",
+   "amp": false,
+   "mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "checkpoint": "CellViT-256-x40.pth",
+   "checkpoint_sha256": "ee3986922fc500353db3d7692c566e19e1c694c8f10e47cf49dfd90160fc3b2b",
+   "tiles": 9,
+   "forward_s": 223.05544638633728,
+   "device": "cpu",
+   "torch": "2.14.1+cpu"
+  },
+  {
+   "arch": "CellViT256",
+   "amp": false,
+   "mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "checkpoint": "CellViT-256-x40.pth",
+   "checkpoint_sha256": "ee3986922fc500353db3d7692c566e19e1c694c8f10e47cf49dfd90160fc3b2b",
+   "tiles": 9,
+   "forward_s": 219.92951917648315,
+   "device": "cpu",
+   "torch": "2.14.1+cpu"
+  },
+  {
+   "arch": "CellViT256",
+   "amp": false,
+   "mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "checkpoint": "CellViT-256-x40.pth",
+   "checkpoint_sha256": "ee3986922fc500353db3d7692c566e19e1c694c8f10e47cf49dfd90160fc3b2b",
+   "tiles": 9,
+   "forward_s": 223.89070200920105,
+   "device": "cpu",
+   "torch": "2.14.1+cpu"
+  },
+  {
+   "arch": "CellViT256",
+   "amp": false,
+   "mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "checkpoint": "CellViT-256-x40.pth",
+   "checkpoint_sha256": "ee3986922fc500353db3d7692c566e19e1c694c8f10e47cf49dfd90160fc3b2b",
+   "tiles": 9,
+   "forward_s": 217.606041431427,
+   "device": "cpu",
+   "torch": "2.14.1+cpu"
+  },
+  {
+   "arch": "CellViT256",
+   "amp": false,
+   "mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "checkpoint": "CellViT-256-x40.pth",
+   "checkpoint_sha256": "ee3986922fc500353db3d7692c566e19e1c694c8f10e47cf49dfd90160fc3b2b",
+   "tiles": 9,
+   "forward_s": 216.44926047325134,
+   "device": "cpu",
+   "torch": "2.14.1+cpu"
+  },
+  {
+   "arch": "CellViT256",
+   "amp": false,
+   "mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "checkpoint": "CellViT-256-x40.pth",
+   "checkpoint_sha256": "ee3986922fc500353db3d7692c566e19e1c694c8f10e47cf49dfd90160fc3b2b",
+   "tiles": 9,
+   "forward_s": 231.32059621810913,
+   "device": "cpu",
+   "torch": "2.14.1+cpu"
+  }
+ ],
+ "nuclei_ours": 4381,
+ "nuclei_hest": 2474,
+ "precision": 0.4158867838393061,
+ "recall": 0.7360549717057397,
+ "f1": 0.5314774526369899,
+ "class_agreement": 0.5606809445359693,
+ "kappa": 0.41042847135126737,
+ "median_distance_um": 1.2371552746319525,
+ "classes": [
+  "Neoplastic",
+  "Inflammatory",
+  "Connective",
+  "Dead",
+  "Epithelial"
+ ],
+ "confusion_rows_hest": [
+  [
+   173,
+   20,
+   38,
+   0,
+   305
+  ],
+  [
+   33,
+   125,
+   176,
+   2,
+   27
+  ],
+  [
+   16,
+   9,
+   358,
+   2,
+   42
+  ],
+  [
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   63,
+   25,
+   41,
+   0,
+   365
+  ]
+ ],
+ "gate": {
+  "f1": false,
+  "class_agreement": false
+ },
+ "pass": false
+}

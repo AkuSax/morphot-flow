@@ -1,0 +1,7 @@
+control,seeds,TB_minus_C_mean_over_seeds,sd_over_seeds,seeds_positive,note
+none,5,0.20473,0.00415,5,No perturbation; primary fixture.
+E_comp_shuffle,5,0.03219,0.00559,5,"Permutes E rows within strata of similar composition (PC1 x PC2 quantile bins of C). Rules out spot-level E-RNA alignment within composition strata. Does not rule out E information about composition finer than the strata, or spatially shared patterns inside a stratum."
+E_full_shuffle,5,-7e-05,0.00031,1,"Permutes all E rows within a slide. Removes every spot-level link between E and anything else, including composition, so it cannot isolate the part of an E gain that lies beyond C. Does not rule out slide-level effects (E is standardised per slide)."
+E_torus_shift,5,0.01134,0.00699,5,"Replaces E by the field sampled at coordinates shifted by half the slide span (toroidal shift, nearest spot). Keeps E's local smoothness and marginal distribution but misplaces it relative to RNA. Does not rule out gains from large-scale patterns that remain correlated after the shift, nor gains from E-composition agreement."
+E_gaussian,5,-2e-05,0.00032,2,Independent Gaussian E with the same width. Rules out gains from extra columns or penalty tuning alone. Does not test whether a real image signal exists.
+C_smooth,5,0.19553,0.00481,5,Averages C over 6 nearest spots (self included). Tests whether a wider composition context explains an E gain. Does not rule out E carrying cell-state signal absent from any smoothed composition.

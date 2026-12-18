@@ -1,0 +1,16 @@
+{
+  "stream": "biology",
+  "status": "complete",
+  "finding": "P0 biology: literature (6 sources, no composition-only control), programs.json (kidney candidate HYPOXIA, brain none, bowel WNT exercise) and validator. Measurement-error note: own tipping-point result reproduced; textbook methods; CellViT PanNuke class F1 0.36-0.73; H&Enium not opened, STORM opened (no composition baseline); independent truth options ranked.",
+  "command": "python -B -m unittest streams.biology.test_programs; python -B -m streams.biology.validate_programs results/biology/programs.json",
+  "limitation": "H&Enium unopened (rate limits); Oliveira and HEST post-Xenium same-section status unverified; no colon reliability estimate; gene lists transcribed by summarizing fetch; thresholds provisional.",
+  "next": "Retry H&Enium text; open CoNSeP or Lizard colon accuracy; coordinator lock.",
+  "input_revision": "e6aedab4ad21acca53051c189585ef5addeb5c69a87d869cc6f8b943b9b4edb4",
+  "artifacts": {
+    "downstream_uses.md": "ea5b4a224053cc5b1dbc2b85002c38a258821a6b2860f68b952debba50892321",
+    "literature.md": "06017fc23ba9623e5ab0c1c8bb13c5a1ed9938d64b8fa7c1d7924ddf570d4d91",
+    "measurement_error.md": "b04bdfc90823e87a9b8bd41341eb607f1fdb882a5d3c57ceeea15fec4dbbfaf5",
+    "programs.json": "2906abcf453e276bd29617fbe1425795824f0a454f2412a23e575884059984c1",
+    "summary.md": "00f43053c5d1459842b6b446e9afcbec434720d9ba238488ea3e3542009716a2"
+  }
+}

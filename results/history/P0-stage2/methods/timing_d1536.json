@@ -1,0 +1,23 @@
+{
+ "rows": 27923,
+ "d": 1536,
+ "C_width": 10,
+ "panel": 100,
+ "seed": 1,
+ "validate_and_zscore_seconds": 0.43,
+ "gram_all_studies_seconds": 1.95,
+ "moments_one_outer_fold_seconds": 0.46,
+ "fit_C_one_candidate_seconds": 0.042,
+ "predict_C_test_study_seconds": 0.0,
+ "fit_E_one_candidate_seconds": 0.14,
+ "predict_E_test_study_seconds": 0.005,
+ "fit_CAT_one_candidate_seconds": 0.133,
+ "predict_CAT_test_study_seconds": 0.011,
+ "fit_TB_one_candidate_seconds": 0.126,
+ "predict_TB_test_study_seconds": 0.01,
+ "fit_RES_one_candidate_seconds": 0.19,
+ "predict_RES_test_study_seconds": 0.007,
+ "peak_traced_mb": 598.0,
+ "extrapolated_full_loso_hours_rough": 0.25,
+ "note": "Random numbers; timing only, not evidence about encoders. Single-threaded BLAS."
+}

@@ -1,0 +1,23 @@
+{
+  "stream": "baseline",
+  "status": "complete",
+  "finding": "Pilot reproduced (0.218622, 0.410269). Image-block power proxy (pilot, 7 groups): SD 0.037, 0.03 detectable at about 12 groups, 0.01 not. Primary all28 0.2588 (optimistic, picked in 5 of 8 nested folds); nested 0.2532; fractions 0.2548. Paired gains vs fractions within +-0.004, sign-unstable.",
+  "command": ".\\run.ps1 python -m streams.baseline.run; .\\run.ps1 python -m streams.baseline.power_proxy; .\\run.ps1 python -B -m unittest discover -s tests -p test_baseline_*.py",
+  "limitation": "12 slides in 8 groups; 2 healthy; donors labelled for 5 slides (4 donors); kidney 4 groups cannot resolve 0.03; large penalties at grid top, plateau post hoc; comparator SD proxy only",
+  "next": "Coordinator decision on using nested 0.2532 as composition reference and on the image-block power requirement before Kidney lock",
+  "input_revision": "e6aedab4ad21acca53051c189585ef5addeb5c69a87d869cc6f8b943b9b4edb4",
+  "artifacts": {
+    "alpha_plateau.csv": "4ea412dbf6921608b06e77262488b4b3084029b9e5d3cb9f239309f25b367a5d",
+    "fold_settings.csv": "c79f89276abc9e5345d808812b33af40b567c6fad73529c424abca1852279b4b",
+    "group_scores.csv": "f17e2186579ca1351aad94f6c3017012b76045280fdd3a101869c0afe45a1bb4",
+    "nested_selection.csv": "646dc603f3ef535db1c141a5da1cb0938cff36d896d87b4c256521def0694cf9",
+    "paired_deltas.csv": "a74126776123134a0e1f903789418f4e12d7293dbdc2213344b43bd1f9bb702e",
+    "patch_proxy_delta.csv": "21778f2efc755fce7bf85d2d75d7dec9d72900dd3f1ecc48c149a4a20fc73b39",
+    "pilot_regression.csv": "9a2d0efae2cd22338028e82f72a0fa965a4d4e1cfb96e3404aa0bd33f5d6edfb",
+    "power.csv": "6fa7823e4a91eb0cfb9503803fd7e999e2e578d3c432e02badf7a7b6a5ac825e",
+    "run_manifest.json": "23677f75fd5815b0ca397420aa79c78797d7f5c60610ff7ac1782cc7ad50dc28",
+    "scores.csv": "50855f5c01b3f07fb9755de84263ccfda4cade58c7740a6920198db299d1f524",
+    "sensitivity.csv": "f6b620941f6ea9f6ebeef986f7de499d2b9e0c19e08eaacc81ed0427464d671a",
+    "summary.md": "b4ddc3b0c7b0fad2d1bec6622b47baf630de316856c8b1ef197aa5c5b1b3ae2c"
+  }
+}

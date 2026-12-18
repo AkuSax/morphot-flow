@@ -1,0 +1,29 @@
+{
+ "lock": "exp003-stage2a-step0-v1",
+ "frozen_utc": "2026-12-17T20:18:54Z",
+ "protocol": "docs/STAGE2A_PROTOCOL.md, Step 0",
+ "gate": {
+  "slide": "TENX152",
+  "f1_min": 0.85,
+  "class_agreement_min": 0.9,
+  "match_um": 6.0
+ },
+ "runs": [
+  "x20_r0.5",
+  "x20_r0.25",
+  "x40_r0.5",
+  "x40_r0.25"
+ ],
+ "diagnostic_slide": "TENX29",
+ "code_repo": "github.com/TIO-IKIM/CellViT",
+ "code_commit": "05097e18e3d194a65121042f631b5753069f5ee3",
+ "files": {
+  "streams/vision/cellvit/infer.py": "88637c9022517a01809e419e944d97692e73cf11a31ed98f371531e33dce5c02",
+  "streams/vision/cellvit/step0.py": "11bc1399002db72f2f5a6b9fae912bb19719e6d769945448a0844f44b557e9c8",
+  "streams/vision/tests/test_cellvit_step0.py": "2409f8cbb645a8df78b76a691773e69212a938345061415afb072bddd95af46a",
+  "local/stage2a/tiles_TENX152.npz": "c90ad96b4248bf741cf256c51a5eb3f9e87f6361ebe7649cf17db8aae499358d",
+  "local/stage2a/tiles_TENX29.npz": "b8360eaa63ec8a8ad0148708d09af588ddab2cfd3c87c03a15dcb7974598f9ad",
+  "local/vision/weights/cellvit/CellViT-SAM-H-x20.pth": "5d1bf9c7f2b5651ab630f9d1f96f82516ab3d2ae740116f44880829d5aeaf22c",
+  "local/vision/weights/cellvit/CellViT-SAM-H-x40.pth": "b324c10fddb0f80f5ab03a0459453a4c4848866934daf63435b46749a6b278cf"
+ }
+}

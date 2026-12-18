@@ -1,0 +1,32 @@
+{
+  "stream": "review",
+  "status": "partial",
+  "finding": "Independent review of EXP-002-PHIKON: recomputed H1 contrast from score CSV (+0.0640, 7/8, p 0.0234, LOSO +0.043 to +0.074); independent refit reproduces all 8 frozen folds to 2e-16; fixed-penalty sensitivity shows gain depends on image penalty (+0.002 to +0.069); claim C baseline uses held-out slide RNA; untrained-only control for claim B; controls and handcrafted reference pending",
+  "command": "powershell.exe -NoProfile -File run.ps1 python -m streams.review.phikon_scores_check; ...phikon_fold_check; ...phikon_refit_check; ...phikon_panel_check; ...phikon_marker_check; ...phikon_evidence",
+  "limitation": "Frozen composition-matched and Gaussian controls and handcrafted paired difference are pending and not read; kidney and brain not opened; ImageNet comparator not run; H2 curve reconciliation open; donor IDs blank for 7 of 12 slides",
+  "next": "Finish pending frozen controls and handcrafted comparison, add ImageNet comparator and nonlinear composition baseline, donor-level and penalty-band summary, then decide H1 label before any replication",
+  "input_revision": "e6aedab4ad21acca53051c189585ef5addeb5c69a87d869cc6f8b943b9b4edb4",
+  "artifacts": {
+    "adversarial_fold.json": "ab129c053fdf07efb0231c1cdfc3f993a59b199620dca364c2adacb95c9c96b1",
+    "adversarial_validator.json": "91505bfae9aecd2fa644acbe0cafded0afcfd0eb36bed0d53d1b66c751bfff04",
+    "alignment_marker_check.json": "f497ed8a294178449163278ced14d79b85e92c83e5e78e62672205b108f0a367",
+    "comparator_boundary_c.json": "59b1748a5c09c72a200cd7ab99c576f0ccd007d4a20fff89137d0878c34b6268",
+    "decomposition_fractions.json": "7793f5401f4dede99b9d8b697166bcd8fe37a0d5e89adab93b24d62f06ba7b41",
+    "deltas_recomputed.json": "7b17cbe4d86fc09615668b5ce2acb42dcd232508ddb8176370cb7053a1b8a8fb",
+    "findings.md": "ccd2112192a5a2e84560f935bb0cf892caf90327d97a6e69aec640f2fe84d2b8",
+    "fold_TENX70_recomputed.json": "2e7016f876876b9337ccbdadefeee8eadc6ffca05d92ca2c4ace300eb9f168f9",
+    "penalty_profile_cat.json": "7edd7a58d24748c981b48800925831edb2f642364571ebf06242e28a35f1901d",
+    "penalty_sweep_tb.json": "d698de770a3c84e8e296954abb63d78bd97b4f14dee05028e1ad7bd8f31837c1",
+    "phikon_evidence.json": "a08f5158f354869cc80efc5b3b5b2f60b340c8de89d3a7e6b34ce52a7b3346db",
+    "phikon_findings.md": "0a4306cf8be7760c44b17219af53bcdeb00cb7d90f3d87098c4766256c89ae3d",
+    "phikon_fold_check.json": "9e4f7979258bcf02fe13ab135ee838ee20e798d43fbbfc6a9b089fff1019362f",
+    "phikon_marker_check.json": "00d7184f0989b0316b8fab342d7ce91fe781129256c929f2b50109d30c4f95df",
+    "phikon_panel_check.json": "b7c703f844fd86f5a7d884d266e8da2f0fff8d8df5d350bc7838ebdafbd62bc5",
+    "phikon_refit_check.json": "82b94aabf755ed0a48903b7321653411489b98623beecd1703b31d85dcd7e100",
+    "phikon_scores_check.json": "5832fbaa3d24ef1a484a1339c2410bbf461ab5248f608c9dbca00236bcbdf6cc",
+    "pilot_penalty_cat.json": "42db43032b99bb418f50ec2a49eaccf9b0be92a532180b3594d8d05c02c4745a",
+    "power_sd_check.json": "9ad9b0362aacfc1279cca4c6a9fd3e798671f6abe436b6c46c69dba80a18c6f4",
+    "rescore_runs.json": "a411e6b0726c195407423313fda86ecb6bdadf2e9ac0804b35da5853b3f04788",
+    "summary.md": "2f80e83c73f78db237e16ebfe483090f6691660d96d43ee725a8706cfadf11a9"
+  }
+}

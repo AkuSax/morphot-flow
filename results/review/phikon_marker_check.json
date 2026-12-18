@@ -1,0 +1,294 @@
+{
+  "design": "fixed penalties, no inner tuning, post hoc sensitivity; C52 = combined composition, C62 = combined + 10 RNA marker signatures from the held-out slide itself",
+  "n_union_target_genes": 163,
+  "results": {
+    "C52,uC=-1.0,uE=1.0": {
+      "baseline_mean_equal_study": 0.23005,
+      "gain_mean_equal_study": 0.05457,
+      "n_positive": 7,
+      "signflip_p": 0.01562,
+      "loso_min": 0.03756,
+      "loso_max": 0.06354,
+      "per_study": {
+        "10X_CRC11MM_2023": 0.06315,
+        "10X_CRC_2020": -0.00827,
+        "10X_INTESTINE_2022": 0.0351,
+        "COLONMAP_HEISER2023": 0.05134,
+        "DEGRADED_MIRZAZADEH2023": 0.02248,
+        "ILEUM_BERGENSTRAHLE2022": 0.08019,
+        "TENX152_OLIVEIRA2024": 0.1736,
+        "ZEN_CMS2023": 0.01894
+      }
+    },
+    "C52,uC=-1.0,uE=2.0": {
+      "baseline_mean_equal_study": 0.23005,
+      "gain_mean_equal_study": 0.01597,
+      "n_positive": 7,
+      "signflip_p": 0.01562,
+      "loso_min": 0.01156,
+      "loso_max": 0.01843,
+      "per_study": {
+        "10X_CRC11MM_2023": 0.02002,
+        "10X_CRC_2020": -0.00126,
+        "10X_INTESTINE_2022": 0.01091,
+        "COLONMAP_HEISER2023": 0.01128,
+        "DEGRADED_MIRZAZADEH2023": 0.00763,
+        "ILEUM_BERGENSTRAHLE2022": 0.01905,
+        "TENX152_OLIVEIRA2024": 0.04683,
+        "ZEN_CMS2023": 0.01331
+      }
+    },
+    "C52,uC=0.0,uE=1.0": {
+      "baseline_mean_equal_study": 0.24438,
+      "gain_mean_equal_study": 0.05306,
+      "n_positive": 7,
+      "signflip_p": 0.01562,
+      "loso_min": 0.03667,
+      "loso_max": 0.06242,
+      "per_study": {
+        "10X_CRC11MM_2023": 0.04423,
+        "10X_CRC_2020": -0.01247,
+        "10X_INTESTINE_2022": 0.03637,
+        "COLONMAP_HEISER2023": 0.05852,
+        "DEGRADED_MIRZAZADEH2023": 0.02394,
+        "ILEUM_BERGENSTRAHLE2022": 0.08982,
+        "TENX152_OLIVEIRA2024": 0.16776,
+        "ZEN_CMS2023": 0.01632
+      }
+    },
+    "C52,uC=0.0,uE=2.0": {
+      "baseline_mean_equal_study": 0.24438,
+      "gain_mean_equal_study": 0.018,
+      "n_positive": 7,
+      "signflip_p": 0.01562,
+      "loso_min": 0.01284,
+      "loso_max": 0.02082,
+      "per_study": {
+        "10X_CRC11MM_2023": 0.0167,
+        "10X_CRC_2020": -0.0017,
+        "10X_INTESTINE_2022": 0.01293,
+        "COLONMAP_HEISER2023": 0.01406,
+        "DEGRADED_MIRZAZADEH2023": 0.01031,
+        "ILEUM_BERGENSTRAHLE2022": 0.02285,
+        "TENX152_OLIVEIRA2024": 0.05416,
+        "ZEN_CMS2023": 0.01471
+      }
+    },
+    "C52,uC=1.0,uE=1.0": {
+      "baseline_mean_equal_study": 0.25097,
+      "gain_mean_equal_study": 0.05225,
+      "n_positive": 6,
+      "signflip_p": 0.04688,
+      "loso_min": 0.03549,
+      "loso_max": 0.06301,
+      "per_study": {
+        "10X_CRC11MM_2023": 0.02554,
+        "10X_CRC_2020": -0.02307,
+        "10X_INTESTINE_2022": 0.0404,
+        "COLONMAP_HEISER2023": 0.07598,
+        "DEGRADED_MIRZAZADEH2023": 0.02294,
+        "ILEUM_BERGENSTRAHLE2022": 0.10777,
+        "TENX152_OLIVEIRA2024": 0.16959,
+        "ZEN_CMS2023": -0.00113
+      }
+    },
+    "C52,uC=1.0,uE=2.0": {
+      "baseline_mean_equal_study": 0.25097,
+      "gain_mean_equal_study": 0.03083,
+      "n_positive": 7,
+      "signflip_p": 0.01562,
+      "loso_min": 0.02201,
+      "loso_max": 0.03559,
+      "per_study": {
+        "10X_CRC11MM_2023": 0.02302,
+        "10X_CRC_2020": -0.00253,
+        "10X_INTESTINE_2022": 0.02574,
+        "COLONMAP_HEISER2023": 0.02651,
+        "DEGRADED_MIRZAZADEH2023": 0.02002,
+        "ILEUM_BERGENSTRAHLE2022": 0.03932,
+        "TENX152_OLIVEIRA2024": 0.09257,
+        "ZEN_CMS2023": 0.02196
+      }
+    },
+    "C52,uC=2.0,uE=1.0": {
+      "baseline_mean_equal_study": 0.25253,
+      "gain_mean_equal_study": 0.03936,
+      "n_positive": 6,
+      "signflip_p": 0.16406,
+      "loso_min": 0.02281,
+      "loso_max": 0.05037,
+      "per_study": {
+        "10X_CRC11MM_2023": 0.00357,
+        "10X_CRC_2020": -0.0377,
+        "10X_INTESTINE_2022": 0.02648,
+        "COLONMAP_HEISER2023": 0.08295,
+        "DEGRADED_MIRZAZADEH2023": 0.01298,
+        "ILEUM_BERGENSTRAHLE2022": 0.10437,
+        "TENX152_OLIVEIRA2024": 0.15518,
+        "ZEN_CMS2023": -0.03296
+      }
+    },
+    "C52,uC=2.0,uE=2.0": {
+      "baseline_mean_equal_study": 0.25253,
+      "gain_mean_equal_study": 0.04897,
+      "n_positive": 7,
+      "signflip_p": 0.02344,
+      "loso_min": 0.03433,
+      "loso_max": 0.0581,
+      "per_study": {
+        "10X_CRC11MM_2023": 0.02207,
+        "10X_CRC_2020": -0.01492,
+        "10X_INTESTINE_2022": 0.04807,
+        "COLONMAP_HEISER2023": 0.06178,
+        "DEGRADED_MIRZAZADEH2023": 0.02736,
+        "ILEUM_BERGENSTRAHLE2022": 0.08786,
+        "TENX152_OLIVEIRA2024": 0.15148,
+        "ZEN_CMS2023": 0.00808
+      }
+    },
+    "C62,uC=-1.0,uE=1.0": {
+      "baseline_mean_equal_study": 0.40386,
+      "gain_mean_equal_study": 0.01245,
+      "n_positive": 8,
+      "signflip_p": 0.00781,
+      "loso_min": 0.01077,
+      "loso_max": 0.01405,
+      "per_study": {
+        "10X_CRC11MM_2023": 0.01888,
+        "10X_CRC_2020": 0.0012,
+        "10X_INTESTINE_2022": 0.00968,
+        "COLONMAP_HEISER2023": 0.01376,
+        "DEGRADED_MIRZAZADEH2023": 0.00968,
+        "ILEUM_BERGENSTRAHLE2022": 0.02014,
+        "TENX152_OLIVEIRA2024": 0.02421,
+        "ZEN_CMS2023": 0.00203
+      }
+    },
+    "C62,uC=-1.0,uE=2.0": {
+      "baseline_mean_equal_study": 0.40386,
+      "gain_mean_equal_study": 0.00355,
+      "n_positive": 8,
+      "signflip_p": 0.00781,
+      "loso_min": 0.00321,
+      "loso_max": 0.00388,
+      "per_study": {
+        "10X_CRC11MM_2023": 0.00535,
+        "10X_CRC_2020": 0.00119,
+        "10X_INTESTINE_2022": 0.00301,
+        "COLONMAP_HEISER2023": 0.00377,
+        "DEGRADED_MIRZAZADEH2023": 0.00298,
+        "ILEUM_BERGENSTRAHLE2022": 0.00451,
+        "TENX152_OLIVEIRA2024": 0.00591,
+        "ZEN_CMS2023": 0.00165
+      }
+    },
+    "C62,uC=0.0,uE=1.0": {
+      "baseline_mean_equal_study": 0.38958,
+      "gain_mean_equal_study": 0.01094,
+      "n_positive": 6,
+      "signflip_p": 0.07812,
+      "loso_min": 0.00799,
+      "loso_max": 0.01436,
+      "per_study": {
+        "10X_CRC11MM_2023": 0.01313,
+        "10X_CRC_2020": -0.01298,
+        "10X_INTESTINE_2022": 0.0066,
+        "COLONMAP_HEISER2023": 0.01733,
+        "DEGRADED_MIRZAZADEH2023": 0.00836,
+        "ILEUM_BERGENSTRAHLE2022": 0.02644,
+        "TENX152_OLIVEIRA2024": 0.03165,
+        "ZEN_CMS2023": -0.00296
+      }
+    },
+    "C62,uC=0.0,uE=2.0": {
+      "baseline_mean_equal_study": 0.38958,
+      "gain_mean_equal_study": 0.00491,
+      "n_positive": 7,
+      "signflip_p": 0.01562,
+      "loso_min": 0.00431,
+      "loso_max": 0.00562,
+      "per_study": {
+        "10X_CRC11MM_2023": 0.00598,
+        "10X_CRC_2020": -7e-05,
+        "10X_INTESTINE_2022": 0.00339,
+        "COLONMAP_HEISER2023": 0.00628,
+        "DEGRADED_MIRZAZADEH2023": 0.00456,
+        "ILEUM_BERGENSTRAHLE2022": 0.00753,
+        "TENX152_OLIVEIRA2024": 0.00913,
+        "ZEN_CMS2023": 0.00249
+      }
+    },
+    "C62,uC=1.0,uE=1.0": {
+      "baseline_mean_equal_study": 0.33735,
+      "gain_mean_equal_study": 0.00494,
+      "n_positive": 4,
+      "signflip_p": 0.77344,
+      "loso_min": -0.00252,
+      "loso_max": 0.01438,
+      "per_study": {
+        "10X_CRC11MM_2023": -0.00925,
+        "10X_CRC_2020": -0.0611,
+        "10X_INTESTINE_2022": 0.00354,
+        "COLONMAP_HEISER2023": 0.03052,
+        "DEGRADED_MIRZAZADEH2023": -0.00887,
+        "ILEUM_BERGENSTRAHLE2022": 0.05536,
+        "TENX152_OLIVEIRA2024": 0.05716,
+        "ZEN_CMS2023": -0.02781
+      }
+    },
+    "C62,uC=1.0,uE=2.0": {
+      "baseline_mean_equal_study": 0.33735,
+      "gain_mean_equal_study": 0.01308,
+      "n_positive": 7,
+      "signflip_p": 0.02344,
+      "loso_min": 0.00996,
+      "loso_max": 0.01598,
+      "per_study": {
+        "10X_CRC11MM_2023": 0.0097,
+        "10X_CRC_2020": -0.00721,
+        "10X_INTESTINE_2022": 0.01057,
+        "COLONMAP_HEISER2023": 0.01635,
+        "DEGRADED_MIRZAZADEH2023": 0.00875,
+        "ILEUM_BERGENSTRAHLE2022": 0.02443,
+        "TENX152_OLIVEIRA2024": 0.03493,
+        "ZEN_CMS2023": 0.00715
+      }
+    },
+    "C62,uC=2.0,uE=1.0": {
+      "baseline_mean_equal_study": 0.31409,
+      "gain_mean_equal_study": -0.01602,
+      "n_positive": 3,
+      "signflip_p": 0.46094,
+      "loso_min": -0.02616,
+      "loso_max": -0.00325,
+      "per_study": {
+        "10X_CRC11MM_2023": -0.04268,
+        "10X_CRC_2020": -0.10539,
+        "10X_INTESTINE_2022": -0.02201,
+        "COLONMAP_HEISER2023": 0.03074,
+        "DEGRADED_MIRZAZADEH2023": -0.02434,
+        "ILEUM_BERGENSTRAHLE2022": 0.05468,
+        "TENX152_OLIVEIRA2024": 0.055,
+        "ZEN_CMS2023": -0.07415
+      }
+    },
+    "C62,uC=2.0,uE=2.0": {
+      "baseline_mean_equal_study": 0.31409,
+      "gain_mean_equal_study": 0.01038,
+      "n_positive": 5,
+      "signflip_p": 0.44531,
+      "loso_min": 0.00268,
+      "loso_max": 0.01907,
+      "per_study": {
+        "10X_CRC11MM_2023": -0.00776,
+        "10X_CRC_2020": -0.05042,
+        "10X_INTESTINE_2022": 0.01326,
+        "COLONMAP_HEISER2023": 0.02876,
+        "DEGRADED_MIRZAZADEH2023": 0.00186,
+        "ILEUM_BERGENSTRAHLE2022": 0.05184,
+        "TENX152_OLIVEIRA2024": 0.0643,
+        "ZEN_CMS2023": -0.01877
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+ "slide": "TENX29",
+ "run": {
+  "arch": "CellViTSAM",
+  "backbone": "SAM-H",
+  "amp": false,
+  "mean": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "std": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "nuclei_types": {
+   "Background": 0,
+   "Neoplastic": 1,
+   "Inflammatory": 2,
+   "Connective": 3,
+   "Dead": 4,
+   "Epithelial": 5
+  },
+  "checkpoint": "CellViT-SAM-H-x20.pth",
+  "checkpoint_sha256": "5d1bf9c7f2b5651ab630f9d1f96f82516ab3d2ae740116f44880829d5aeaf22c",
+  "res": 0.5,
+  "windows": 12,
+  "tiles": 12,
+  "forward_s": 578.4317982196808,
+  "windows_per_s": 0.020745747444960758,
+  "load_s": 12.71286416053772,
+  "batch": 1,
+  "device": "cpu",
+  "device_name": "cpu",
+  "torch": "2.14.1+cpu",
+  "peak_gb": null,
+  "amp_used": false,
+  "shards": 4,
+  "note": "forward_s is summed over parallel processes"
+ },
+ "nuclei_ours": 4407,
+ "nuclei_hest": 2474,
+ "precision": 0.41093714545041976,
+ "recall": 0.7312045270816492,
+ "f1": 0.5261678272069531,
+ "class_agreement": 0.4881149806522941,
+ "kappa": 0.3198124213025017,
+ "median_distance_um": 1.1282634884855813,
+ "classes": [
+  "Neoplastic",
+  "Inflammatory",
+  "Connective",
+  "Dead",
+  "Epithelial"
+ ],
+ "confusion_rows_hest": [
+  [
+   320,
+   11,
+   14,
+   0,
+   87
+  ],
+  [
+   186,
+   139,
+   76,
+   0,
+   18
+  ],
+  [
+   150,
+   71,
+   210,
+   0,
+   22
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   243,
+   32,
+   16,
+   0,
+   214
+  ]
+ ],
+ "per_tile_f1": [
+  0.5071402922409745,
+  0.5013331257419769,
+  0.4711696869851731,
+  0.42246287819582456,
+  0.4928,
+  0.6393211176794787,
+  0.3157894736842105,
+  0.36947082120532515,
+  0.38017326795559053,
+  0.6478033051189037,
+  0.48488635476060293,
+  0.5052086879553347
+ ],
+ "gate": {
+  "f1": false,
+  "class_agreement": false
+ },
+ "pass": false
+}

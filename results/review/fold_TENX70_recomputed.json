@@ -1,0 +1,33 @@
+{
+ "panel_sha_matches_manifest": true,
+ "rows_sha_matches": true,
+ "C": {
+  "choice": [
+   2.0
+  ],
+  "saved_sha_matches": true,
+  "max_abs_diff_vs_saved": 7.650588539423464e-11,
+  "pcc_recomputed": 0.4373465331532905,
+  "pcc_scores_fractions_csv": 0.4373465331971845
+ },
+ "E": {
+  "choice": [
+   0.25
+  ],
+  "saved_sha_matches": true,
+  "max_abs_diff_vs_saved": 2.6717397183517733e-09,
+  "pcc_recomputed": 0.31605953369684625,
+  "pcc_scores_fractions_csv": 0.31605953373335455
+ },
+ "TB": {
+  "choice": [
+   -1.0,
+   0.5
+  ],
+  "saved_sha_matches": true,
+  "max_abs_diff_vs_saved": 1.0340022060795206e-08,
+  "pcc_recomputed": 0.4142208016267446,
+  "pcc_scores_fractions_csv": 0.4142208016884299
+ },
+ "test_slide": "TENX70"
+}

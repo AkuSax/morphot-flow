@@ -1,0 +1,561 @@
+{
+ "folds": {
+  "BOW_10X_CRC11MM_2023": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      1.25
+     ],
+     "inner_score": 0.22835782782463282,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.44325595041731797,
+       "slides": {
+        "TENX70": 0.44325595041731797
+       },
+       "uE": 1.0
+      }
+     },
+     "baseline_slides": {
+      "TENX70": 0.43002354347855215
+     },
+     "baseline": 0.43002354347855215
+    },
+    "kernel": {
+     "config": [
+      1.0,
+      -0.5
+     ],
+     "inner_score": 0.23242288912634232,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.4548266140434478,
+       "slides": {
+        "TENX70": 0.4548266140434478
+       },
+       "uE": 2.0
+      }
+     },
+     "baseline_slides": {
+      "TENX70": 0.44618121767380425
+     },
+     "baseline": 0.44618121767380425
+    },
+    "trees": {
+     "config": [
+      8,
+      25
+     ],
+     "inner_score": 0.21578400489318675,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.4508495509407128,
+       "slides": {
+        "TENX70": 0.4508495509407128
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "TENX70": 0.4247026997193543
+     },
+     "baseline": 0.4247026997193543
+    }
+   },
+   "primary_family": "kernel"
+  },
+  "BOW_10X_CRC_2020": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      6.0
+     ],
+     "inner_score": 0.27310296552036806,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.0861100593789873,
+       "slides": {
+        "TENX29": 0.0861100593789873
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "TENX29": 0.1488931802597302
+     },
+     "baseline": 0.1488931802597302
+    },
+    "kernel": {
+     "config": [
+      1.0,
+      2.0
+     ],
+     "inner_score": 0.2790084208769565,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.08621297601560411,
+       "slides": {
+        "TENX29": 0.08621297601560411
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "TENX29": 0.153476359729434
+     },
+     "baseline": 0.153476359729434
+    },
+    "trees": {
+     "config": [
+      8,
+      25
+     ],
+     "inner_score": 0.26431327377529346,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.12389273890077425,
+       "slides": {
+        "TENX29": 0.12389273890077425
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "TENX29": 0.12269586208239561
+     },
+     "baseline": 0.12269586208239561
+    }
+   },
+   "primary_family": "kernel"
+  },
+  "BOW_10X_INTESTINE_2022": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      6.0
+     ],
+     "inner_score": 0.23977269551448388,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.25788724208245295,
+       "slides": {
+        "TENX49": 0.25788724208245295
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "TENX49": 0.35612851619468794
+     },
+     "baseline": 0.35612851619468794
+    },
+    "kernel": {
+     "config": [
+      1.0,
+      2.0
+     ],
+     "inner_score": 0.2458686538617179,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.25809837664680996,
+       "slides": {
+        "TENX49": 0.25809837664680996
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "TENX49": 0.3618921399405695
+     },
+     "baseline": 0.3618921399405695
+    },
+    "trees": {
+     "config": [
+      8,
+      25
+     ],
+     "inner_score": 0.23431148756167497,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.3306413634395735,
+       "slides": {
+        "TENX49": 0.3306413634395735
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "TENX49": 0.3188072630721751
+     },
+     "baseline": 0.3188072630721751
+    }
+   },
+   "primary_family": "kernel"
+  },
+  "BOW_COLONMAP_HEISER2023": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      6.0
+     ],
+     "inner_score": 0.30013928275656493,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.11457599930005,
+       "slides": {
+        "MISC42": 0.12667703485457418,
+        "MISC52": 0.10247496374552582
+       },
+       "uE": 1.0
+      }
+     },
+     "baseline_slides": {
+      "MISC42": 0.09726236522434872,
+      "MISC52": -0.0781242418323211
+     },
+     "baseline": 0.009569061696013813
+    },
+    "kernel": {
+     "config": [
+      1.0,
+      -1.0
+     ],
+     "inner_score": 0.3079463153999883,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.07347083873962486,
+       "slides": {
+        "MISC42": 0.10664495811799331,
+        "MISC52": 0.04029671936125641
+       },
+       "uE": 1.0
+      }
+     },
+     "baseline_slides": {
+      "MISC42": 0.09150315183004429,
+      "MISC52": -0.07015836193980902
+     },
+     "baseline": 0.010672394945117632
+    },
+    "trees": {
+     "config": [
+      8,
+      50
+     ],
+     "inner_score": 0.29946832714845717,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.04458173900649217,
+       "slides": {
+        "MISC42": 0.09426943796881739,
+        "MISC52": -0.005105959955833049
+       },
+       "uE": 1.0
+      }
+     },
+     "baseline_slides": {
+      "MISC42": 0.09341487538687804,
+      "MISC52": -0.040832360959981905
+     },
+     "baseline": 0.026291257213448067
+    }
+   },
+   "primary_family": "kernel"
+  },
+  "BOW_DEGRADED_MIRZAZADEH2023": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      6.0
+     ],
+     "inner_score": 0.25298891197740125,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.2690034017883509,
+       "slides": {
+        "MEND91": 0.3789589249951299,
+        "MEND92": 0.15904787858157196
+       },
+       "uE": 1.0
+      }
+     },
+     "baseline_slides": {
+      "MEND91": 0.3435284589932382,
+      "MEND92": 0.13690767974587068
+     },
+     "baseline": 0.24021806936955442
+    },
+    "kernel": {
+     "config": [
+      1.0,
+      2.0
+     ],
+     "inner_score": 0.2595602867841624,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.25689984980490843,
+       "slides": {
+        "MEND91": 0.3639412421014688,
+        "MEND92": 0.1498584575083481
+       },
+       "uE": 4.0
+      }
+     },
+     "baseline_slides": {
+      "MEND91": 0.3422974226583954,
+      "MEND92": 0.13103030333248683
+     },
+     "baseline": 0.23666386299544112
+    },
+    "trees": {
+     "config": [
+      8,
+      25
+     ],
+     "inner_score": 0.2354095718510417,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.2801261387991401,
+       "slides": {
+        "MEND91": 0.40162566196486016,
+        "MEND92": 0.15862661563342006
+       },
+       "uE": 1.0
+      }
+     },
+     "baseline_slides": {
+      "MEND91": 0.3602580159635316,
+      "MEND92": 0.1420954784928261
+     },
+     "baseline": 0.25117674722817884
+    }
+   },
+   "primary_family": "kernel"
+  },
+  "BOW_ILEUM_BERGENSTRAHLE2022": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      6.0
+     ],
+     "inner_score": 0.2764185159653726,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.21301983855446288,
+       "slides": {
+        "MEND33": 0.2414567176491298,
+        "MEND36": 0.184582959459796
+       },
+       "uE": "inf"
+      }
+     },
+     "baseline_slides": {
+      "MEND33": 0.2414567176491298,
+      "MEND36": 0.184582959459796
+     },
+     "baseline": 0.21301983855446288
+    },
+    "kernel": {
+     "config": [
+      1.0,
+      2.0
+     ],
+     "inner_score": 0.27922723185608517,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.2440721714245816,
+       "slides": {
+        "MEND33": 0.26054086114905806,
+        "MEND36": 0.22760348170010514
+       },
+       "uE": "inf"
+      }
+     },
+     "baseline_slides": {
+      "MEND33": 0.26054086114905806,
+      "MEND36": 0.22760348170010514
+     },
+     "baseline": 0.2440721714245816
+    },
+    "trees": {
+     "config": [
+      8,
+      25
+     ],
+     "inner_score": 0.24646876204184928,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.3181227586746799,
+       "slides": {
+        "MEND33": 0.3089517228847379,
+        "MEND36": 0.3272937944646219
+       },
+       "uE": 1.0
+      }
+     },
+     "baseline_slides": {
+      "MEND33": 0.2913768365920234,
+      "MEND36": 0.2549710205344364
+     },
+     "baseline": 0.27317392856322986
+    }
+   },
+   "primary_family": "kernel"
+  },
+  "BOW_TENX152_OLIVEIRA2024": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      0.25
+     ],
+     "inner_score": 0.23379950045797063,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.4799721902557742,
+       "slides": {
+        "TENX152": 0.4799721902557742
+       },
+       "uE": 1.0
+      }
+     },
+     "baseline_slides": {
+      "TENX152": 0.3560224616665565
+     },
+     "baseline": 0.3560224616665565
+    },
+    "kernel": {
+     "config": [
+      1.0,
+      -1.5
+     ],
+     "inner_score": 0.24020025751233645,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.4959989553620266,
+       "slides": {
+        "TENX152": 0.4959989553620266
+       },
+       "uE": 1.0
+      }
+     },
+     "baseline_slides": {
+      "TENX152": 0.3647009287720205
+     },
+     "baseline": 0.3647009287720205
+    },
+    "trees": {
+     "config": [
+      8,
+      25
+     ],
+     "inner_score": 0.22720228244562027,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.4558021085109042,
+       "slides": {
+        "TENX152": 0.4558021085109042
+       },
+       "uE": 1.0
+      }
+     },
+     "baseline_slides": {
+      "TENX152": 0.33261061991528257
+     },
+     "baseline": 0.33261061991528257
+    }
+   },
+   "primary_family": "kernel"
+  },
+  "BOW_ZEN_CMS2023": {
+   "families": {
+    "ridge": {
+     "config": [
+      "linear",
+      6.0
+     ],
+     "inner_score": 0.23817363163513536,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.2761498866534805,
+       "slides": {
+        "ZEN38": 0.3246618167137697,
+        "ZEN45": 0.22763795659319136
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "ZEN38": 0.2825758016802819,
+      "ZEN45": 0.3183657000776586
+     },
+     "baseline": 0.30047075087897024
+    },
+    "kernel": {
+     "config": [
+      1.0,
+      2.0
+     ],
+     "inner_score": 0.24365433770963404,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.2818295606598735,
+       "slides": {
+        "ZEN38": 0.31840365909645135,
+        "ZEN45": 0.24525546222329575
+       },
+       "uE": 4.0
+      }
+     },
+     "baseline_slides": {
+      "ZEN38": 0.2862033678328466,
+      "ZEN45": 0.3233710019569817
+     },
+     "baseline": 0.3047871848949142
+    },
+    "trees": {
+     "config": [
+      8,
+      25
+     ],
+     "inner_score": 0.2301247810454316,
+     "arms": {
+      "imagenet_dino_vitb16": {
+       "score": 0.3225657386276678,
+       "slides": {
+        "ZEN38": 0.33834095189025143,
+        "ZEN45": 0.3067905253650842
+       },
+       "uE": 0.5
+      }
+     },
+     "baseline_slides": {
+      "ZEN38": 0.28048609558473464,
+      "ZEN45": 0.30598606320386845
+     },
+     "baseline": 0.2932360793943015
+    }
+   },
+   "primary_family": "kernel"
+  }
+ },
+ "universe": {
+  "slides": 12,
+  "studies": 8,
+  "spots_total": 27923,
+  "assay_genes": 17000,
+  "training_sets": 36,
+  "union_universe_genes": 199,
+  "panels_equal_full_universe": 36,
+  "panels_checked": 36,
+  "universe_sha256": "68e8513d9598e515a39ebf94a978b230fa8bed029fdba0d6b74e1d0f9d86e41c",
+  "seconds": 34.7
+ },
+ "lock_sha256": "d39818cd7346771a6089d5491848ceadee013462f1bf815e8718b029a6df5ee4"
+}

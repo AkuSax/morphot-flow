@@ -1,0 +1,17 @@
+control,seed,NEST_minus_C_mean,n_positive,n_groups
+E_comp_shuffle,1,0.00053,7,8
+E_comp_shuffle,2,5.5e-05,5,8
+E_comp_shuffle,3,0.000326,6,8
+E_comp_shuffle,4,0.000726,6,8
+E_comp_shuffle,5,0.000329,6,8
+E_full_shuffle,1,-8e-06,1,8
+E_full_shuffle,2,-2e-06,0,8
+E_full_shuffle,3,6.7e-05,5,8
+E_full_shuffle,4,-6.4e-05,0,8
+E_full_shuffle,5,-3e-06,0,8
+E_gaussian,1,2.3e-05,6,8
+E_gaussian,2,-2.7e-05,1,8
+E_gaussian,3,0.0,0,8
+E_gaussian,4,2e-06,4,8
+E_gaussian,5,0.0,2,8
+E_torus_shift,1,-4.1e-05,2,8

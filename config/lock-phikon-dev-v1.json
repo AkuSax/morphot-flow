@@ -1,0 +1,142 @@
+{
+ "lock": "phikon-dev-v1",
+ "status": "development, exploratory. Not a replication lock.",
+ "frozen_utc": "2026-12-16T15:34:42+00:00",
+ "git_base": "5722dedd8b0a9f32caa8f261c713a313795e7258",
+ "plan_sha256": "e6aedab4ad21acca53051c189585ef5addeb5c69a87d869cc6f8b943b9b4edb4",
+ "protocol": {
+  "docs/PHIKON_DEV.md": "f260ab26f5d76d5c7703d22307a36da372f337e3e0ebcfef85163042e7904021",
+  "docs/PROTOCOL.md": "d072903e2be8d7db127bfa9a5bd29a1aec0711618992c4f8eb34557839e46eec"
+ },
+ "cohort": {
+  "results/data/cohort.csv": "94f31371075a371124b3b138724ac8683b77c4caa5a41efe12671daa91db6584"
+ },
+ "slides": [
+  "MEND33",
+  "MEND36",
+  "MEND91",
+  "MEND92",
+  "MISC42",
+  "MISC52",
+  "TENX152",
+  "TENX29",
+  "TENX49",
+  "TENX70",
+  "ZEN38",
+  "ZEN45"
+ ],
+ "encoders": {
+  "phikon": {
+   "repo": "owkin/phikon",
+   "revision": "057cc0295895c2df3dd7681a89680da6015cbefe",
+   "weights_sha256": "d01642bfeb683c6b039622eca273e0a8e4208065a4595b63edba178c1c4cfa68",
+   "token": "cls",
+   "dim": 768
+  },
+  "untrained_vitb16": {
+   "config": "same as phikon",
+   "init_seed": 48317
+  },
+  "handcrafted": {
+   "dim": 42
+  }
+ },
+ "primary": {
+  "contrast": "NEST minus C",
+  "C": "combined",
+  "test": "exact two-sided sign-flip over eight studies, alpha 0.05",
+  "seed": 48317
+ },
+ "size_labels": {
+  "PROMISING": 0.03,
+  "WEAK": 0.01
+ },
+ "patch_bundle_sha256": "f6613a6c258252c559e266b52b2cdc58b0e7da97add870e4170db0f4aa6bd024",
+ "known_before_lock": [
+  "all composition-only scores",
+  "handcrafted NEST minus combined +0.0072, 7 of 8, p 0.023",
+  "no pathology or untrained embedding of any study slide existed"
+ ],
+ "code": {
+  "streams/vision/__init__.py": "4057133051869fec4a350acb8dd6361be9f71ab300599150b045d7c254930437",
+  "streams/vision/extract.py": "49e04daed5d930a84cb221e51ffaa5e69b481cabc395e23c08df54658020f5dc",
+  "streams/vision/phikon.py": "b9912071c1daf8e00e4c8091c2ef6530705163b13cc1862a9bb42b88b3fdad66",
+  "streams/vision/untrained.py": "1f6ca4438756c99bf777aab8ea414e54fdda780f38ed54424d5bc4abf65b9da9",
+  "streams/vision/run_slides.py": "5af2c450cd6a57ccc1beee2cc47114e4f9b05ff25ca09e18536504b83b27e120"
+ },
+ "evaluation_code": {
+  "streams/methods/evaluator.py": "b5d5b458852f12fb8347ad072c2395da780ac32b2c546a9390a4a30c51ffa3fc",
+  "streams/methods/controls.py": "02444c07aa9d8c339b16f1e0ac18e4d15e5d3e8fd57ab02d68906a90529efe25",
+  "streams/methods/stats.py": "6a48b73b518a87fb6ef9c9e6b004699f8b0a35224e1299d367d6aadc7694d3c4",
+  "streams/methods/alignment.py": "74a17e32b705d1522d905cfa4de1af8fa39039dcce7aab0dcd55d63cb52543a2",
+  "streams/methods/phikon_eval.py": "c6bfaa31082466f3c86a304db651af9695367ee33a19c1d35cc21b0d74826604",
+  "streams/methods/bowel_data.py": "9b9cfc68e0deb98fb34d58fce8af3fe3f369127411588d197f4e77064af78990",
+  "streams/methods/bowel_stage2.py": "b0715351be644d19e943b63db54fe96d38f93a873da80e19b1a1cb28383f4d1f",
+  "streams/baseline/features.py": "933002ad19ade9e73608521ed9d24b7137e96c0bf2d061090b30dcb3d952d989",
+  "streams/baseline/config.py": "7663065f9dda94c7c6ed87ece752f87280aa632fe05883cb00d5d0c737b5e91a",
+  "streams/baseline/data.py": "b92c36b14bbbb73e021a66c7b3ba200cc0bf7c920eaea078341cc4b49ed77074",
+  "core/eval.py": "5afe1e93ccaf58bc94b6dffb4059bdc2b8b45b89641d46c75d34603bcdaf50ae"
+ },
+ "inputs": {
+  "local/data/MEND33/spot_ids.npy": "e35f657c333bd0eb81489336a73ccc265fc034fe1614b8d1f37c9cb27fb3ce76",
+  "local/data/MEND33/xy_um.npy": "5647a15ee51c2009cc4ee7bc19228359ed2a97b1131c80ea8a50d057c7be0a9d",
+  "local/data/MEND33/genes.npy": "0ef0ddbddafdd413e92a99f4eb268e8f893de0064a0b7cc2691f4fcad272ff78",
+  "local/data/MEND33/cells.npy": "448e9e061741bcc6dff65f9eed81c9bc270205b0a3af59ca250b68ea5eb91e9b",
+  "local/data/MEND33/counts.npz": "734a04aec4eb8b8a05036c9c78432d8f96926f4a5e115c44e37597aba83cb2fb",
+  "local/data/MEND36/spot_ids.npy": "f4544dd0dda667c5b0e1fa502dc53827208a6238035ecbbaceaec353454b556a",
+  "local/data/MEND36/xy_um.npy": "0f50fa5999cee1fbf9454bae693317771e6728bb3d4df2e691887126ff8f4c7a",
+  "local/data/MEND36/genes.npy": "0ef0ddbddafdd413e92a99f4eb268e8f893de0064a0b7cc2691f4fcad272ff78",
+  "local/data/MEND36/cells.npy": "8a4cbd9110173c0d4546bdf32c95a1a138b75f411303dbe6e0004a0aa0158b43",
+  "local/data/MEND36/counts.npz": "eb4a1b01ed8e34b22d50ec0e7e8e63d5d9d20cff862e6a898afd0d1a3f1378d0",
+  "local/data/MEND91/spot_ids.npy": "52ee1eabcd41a12ce121b352620b3237b577fabdfdf856bc934024eb38f9d927",
+  "local/data/MEND91/xy_um.npy": "97370ed3b0693c5e94a038f4e37121a7264bfcc0edee706fbeb961b71faab0ec",
+  "local/data/MEND91/genes.npy": "0ef0ddbddafdd413e92a99f4eb268e8f893de0064a0b7cc2691f4fcad272ff78",
+  "local/data/MEND91/cells.npy": "a92679efd62c41c3e723085090e3c3ee1041c52794f85e6e938ee2945a24e952",
+  "local/data/MEND91/counts.npz": "03c25c9f7fd94890762747b3370dbe629e2e3ada0bb6e0abfa72b1758e140e8e",
+  "local/data/MEND92/spot_ids.npy": "83d937c66baed32834a28b248d005ccfd0883efa72bd552541bb59fb97d627aa",
+  "local/data/MEND92/xy_um.npy": "f30050ad350878f6f5c0db655e4e4367ba3e0714abb2053fd8b6bb1ac2dfa7b5",
+  "local/data/MEND92/genes.npy": "0ef0ddbddafdd413e92a99f4eb268e8f893de0064a0b7cc2691f4fcad272ff78",
+  "local/data/MEND92/cells.npy": "800c8d8fc1adbd82755c75f922c82e72764da4476ee2e28702f5ad1f2c745849",
+  "local/data/MEND92/counts.npz": "1e1290f5aca47aa1a7d14fe10fcc723901cf37976972ca9183f20afe3a20ae48",
+  "local/data/MISC42/spot_ids.npy": "fd2a35b06e4f0e41c752198207643a6d9bb1ca67086fda0d872757f6f0777c99",
+  "local/data/MISC42/xy_um.npy": "307970d9dd70d0ae6d87a5f74cc0750f4bbc71a8dd7b8e8980371de287233b4b",
+  "local/data/MISC42/genes.npy": "0ef0ddbddafdd413e92a99f4eb268e8f893de0064a0b7cc2691f4fcad272ff78",
+  "local/data/MISC42/cells.npy": "53556c7da1d64ffae79c7a1dc708722da52bf461dd5b9672fdb79b892e5fd84e",
+  "local/data/MISC42/counts.npz": "ec1c847075c50a9c611c0eb4431b73bfc45c5fffc4a8d49f8a46e4697b72f5fd",
+  "local/data/MISC52/spot_ids.npy": "517c44255f3ef709ac4e032b0c89c0d62bc66bb0c46f386c7d9d8735d0e719b2",
+  "local/data/MISC52/xy_um.npy": "d7d053fb19204a5656fb23b2491561d95ed22515f9d9788af82a43d77806c518",
+  "local/data/MISC52/genes.npy": "0ef0ddbddafdd413e92a99f4eb268e8f893de0064a0b7cc2691f4fcad272ff78",
+  "local/data/MISC52/cells.npy": "8e3866c0e6641bb3ef2813db6ea2e5b44b835c8909ac0c37b9583d518c939c4c",
+  "local/data/MISC52/counts.npz": "775f4391d5686e8eda760e782d912cb289e0f872618ffbc03026de1d7acdfa80",
+  "local/data/TENX152/spot_ids.npy": "c3acd74d55924f044f9978d8668b5239d130fe40c1efe89192a8e43c3b9e9700",
+  "local/data/TENX152/xy_um.npy": "ade7c8d6d94c676952d3e14863a126ea9f84b84747a20b20279ce063498624f8",
+  "local/data/TENX152/genes.npy": "0ef0ddbddafdd413e92a99f4eb268e8f893de0064a0b7cc2691f4fcad272ff78",
+  "local/data/TENX152/cells.npy": "e242bd1f15536f1f44ea10b11297b39cffae73c52d4bdb1e4b02dbcab3b33e03",
+  "local/data/TENX152/counts.npz": "cb0cd5261fee220385fefc52fdc5337f803d122ebfab0dab2ae9ce2b29fdc453",
+  "local/data/TENX29/spot_ids.npy": "49f362add86f9981a8584d230b01250214c8a284e514b22f05229400c146cb87",
+  "local/data/TENX29/xy_um.npy": "dd4eccce566f9fc6146bbb35abf0049fcfd77149f133dccf2f81f93d29bcb549",
+  "local/data/TENX29/genes.npy": "0ef0ddbddafdd413e92a99f4eb268e8f893de0064a0b7cc2691f4fcad272ff78",
+  "local/data/TENX29/cells.npy": "7e016816d3c19c4a7909c2f243bed12a7df345be620f4ef3e610b79fd7ddd2e4",
+  "local/data/TENX29/counts.npz": "157d1bb4f2eb9f4c25bd347cdf1c5003c6a244ca4a15e3fc76c8e815eab3675d",
+  "local/data/TENX49/spot_ids.npy": "f1ffa6a6ee7133513227940dc8b3f488e34aaaf1c3b68bd6417c90c0fa12278f",
+  "local/data/TENX49/xy_um.npy": "116e688a8365958d6a7e8ce5c59a99351b79eff83f5589ff22ea59de0d25de5f",
+  "local/data/TENX49/genes.npy": "0ef0ddbddafdd413e92a99f4eb268e8f893de0064a0b7cc2691f4fcad272ff78",
+  "local/data/TENX49/cells.npy": "79e9625c9ee7d41891513380fcf9a50ebd42abf55c576b5523e8a4d75360642e",
+  "local/data/TENX49/counts.npz": "dd38d5d75497cb679d67cfecf467bb4c055fbaa7eb4f68968e516c4627ff3a95",
+  "local/data/TENX70/spot_ids.npy": "aa972218abc7c391285237a169ea159f684ff99e9d80fc686f836ce9ed726dcc",
+  "local/data/TENX70/xy_um.npy": "84f741d209bc60a87a521db652e1b4d33c7d9c0cfdf158bdefd907c55718c237",
+  "local/data/TENX70/genes.npy": "0ef0ddbddafdd413e92a99f4eb268e8f893de0064a0b7cc2691f4fcad272ff78",
+  "local/data/TENX70/cells.npy": "af5767aa78f50098591e002905c9c8c5350a1cc8219c3fcda437854b4c7bddd5",
+  "local/data/TENX70/counts.npz": "e0c6298b7436d655993d13e5a01a787b4ea0ee81cff5c28bfa3a60adbb648c33",
+  "local/data/ZEN38/spot_ids.npy": "06ad68eed2b43e90430e3d6b4ec5fcc3944250a8beb21bd367e394ce03f28257",
+  "local/data/ZEN38/xy_um.npy": "eefd62fa6b5d37b4d78b9f54e4bcab06e514e6c46b9bf204f4f42d198cceca0f",
+  "local/data/ZEN38/genes.npy": "0ef0ddbddafdd413e92a99f4eb268e8f893de0064a0b7cc2691f4fcad272ff78",
+  "local/data/ZEN38/cells.npy": "ed918ef68dfd1d8b5fd836581ffe256526d59e4f3d7ba5328679acd0054abe2d",
+  "local/data/ZEN38/counts.npz": "3d21e7c2572121b20e41da4c3e2ab8a0339b61c05276be164ac749813bdbfa91",
+  "local/data/ZEN45/spot_ids.npy": "730e31f2c9ec2442f230dfb3470a14acd26e7d58d13fba7f4b45c78ab75df83a",
+  "local/data/ZEN45/xy_um.npy": "cceb310a727d97883b36e2ca00242826d8454033717ac15ae03741df77b7ffc1",
+  "local/data/ZEN45/genes.npy": "0ef0ddbddafdd413e92a99f4eb268e8f893de0064a0b7cc2691f4fcad272ff78",
+  "local/data/ZEN45/cells.npy": "2a4461d4ba6c3d6363ec8cbfeaf46320e948100a315cae8171e01ab9e01d40a6",
+  "local/data/ZEN45/counts.npz": "e18717ff8132232da996637d61a48555321116e3bdac9d01dc161dcfcea67093"
+ }
+}

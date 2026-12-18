@@ -1,0 +1,80 @@
+{
+  "held_slide": "TENX152",
+  "n_slides_local": 12,
+  "train_split_matches_manifest": true,
+  "panel_sha_matches_manifest": true,
+  "panel_first10": [
+    "IGKC",
+    "TPM2",
+    "IGHA1",
+    "TAGLN",
+    "MYL9",
+    "DES",
+    "IGHG1",
+    "MUC2",
+    "FLNA",
+    "JCHAIN"
+  ],
+  "rows_sha_matches_manifest": true,
+  "embedding_missing": {
+    "MEND33": 0,
+    "MEND36": 0,
+    "MEND91": 0,
+    "MEND92": 0,
+    "MISC42": 0,
+    "MISC52": 0,
+    "TENX152": 0,
+    "TENX29": 0,
+    "TENX49": 0,
+    "TENX70": 0,
+    "ZEN38": 0,
+    "ZEN45": 0
+  },
+  "saved_shapes": {
+    "C": [
+      4096,
+      100
+    ],
+    "NEST": [
+      4096,
+      100
+    ]
+  },
+  "csv_pcc": {
+    "C": 0.3560224615428104,
+    "NEST": 0.5676028655523795
+  },
+  "saved_pcc_recomputed": {
+    "C": 0.356022,
+    "NEST": 0.567603
+  },
+  "refit_vs_saved": {
+    "C_max_rel_diff": 7.801693725631656e-15,
+    "NEST_max_rel_diff": 7.09353615990062e-15,
+    "C_refit_pcc": 0.356022,
+    "NEST_refit_pcc": 0.567603
+  },
+  "adversarial_mismatch_pcc": {
+    "aligned": 0.5676,
+    "row_roll_by_1": -0.00532,
+    "row_permutation": -0.00776,
+    "gene_order_reversed": 0.00267
+  },
+  "TENX152_penalty_sensitivity": {
+    "uC=0.25": {
+      "C_pcc": 0.35602,
+      "NEST_pcc_ue1.0": 0.5676,
+      "gain_ue1.0": 0.21158
+    },
+    "uC=1.0": {
+      "C_pcc": 0.37233,
+      "NEST_pcc_ue1.0": 0.59611,
+      "gain_ue1.0": 0.22378
+    },
+    "uC=2.0": {
+      "C_pcc": 0.37999,
+      "NEST_pcc_ue1.0": 0.5949,
+      "gain_ue1.0": 0.21491
+    }
+  }
+}

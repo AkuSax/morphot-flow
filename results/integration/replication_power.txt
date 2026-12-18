@@ -1,0 +1,27 @@
+Bowel BOW_10X_CRC11MM_2023 dev study slides 1 spots 8962 missing_n 0
+Bowel BOW_10X_CRC_2020 dev study slides 1 spots 3134 missing_n 0
+Bowel BOW_10X_INTESTINE_2022 dev study slides 1 spots 2657 missing_n 0
+Bowel BOW_10X_POSTXENIUM_2023 unopened study slides 4 spots 25771 missing_n 0
+Bowel BOW_COLONMAP_HEISER2023 dev study slides 41 spots 117186 missing_n 0
+Bowel BOW_DEGRADED_MIRZAZADEH2023 dev study slides 5 spots 11041 missing_n 0
+Bowel BOW_ILEUM_BERGENSTRAHLE2022 dev study slides 4 spots 11914 missing_n 0
+Bowel BOW_TENX152_OLIVEIRA2024 dev study slides 1 spots 4096 missing_n 0
+Bowel BOW_ZEN_CMS2023 dev study slides 14 spots 20733 missing_n 0
+Brain BR_10X_BRAINCANCER_2023 unopened study slides 1 spots 10878 missing_n 0
+Brain BR_10X_GBM_2020 unopened study slides 1 spots 3468 missing_n 0
+Brain BR_DEGRADED_MIRZAZADEH2023 unopened study slides 6 spots 9129 missing_n 0
+Brain BR_EPEN_DONSON2022 unopened study slides 14 spots 33214 missing_n 0
+Brain BR_PD_VICARI2024 unopened study slides 5 spots 23353 missing_n 0
+Brain BR_SPATIALLIBD_MAYNARD2021 unopened study slides 12 spots 47681 missing_n 0
+Kidney KID_10X_FFPE_2023 unopened study slides 1 spots 5936 missing_n 0
+Kidney KID_LAKE_ATLAS2023 unopened study slides 23 spots 25944 missing_n 0
+Kidney KID_PAPILLA_CANELA2023 unopened study slides 7 spots 9385 missing_n 0
+Kidney KID_TLS_MEYLAN2022 unopened study slides 24 spots 74220 missing_n 0
+dev mean 0.064 sd 0.0702
+studies 4 min p 0.125 mu0.03/sd0.03: 0.00 mu0.03/sd0.07: 0.00 mu0.064/sd0.07: 0.00 resampled dev deltas: 0.00
+studies 5 min p 0.0625 mu0.03/sd0.03: 0.00 mu0.03/sd0.07: 0.00 mu0.064/sd0.07: 0.00 resampled dev deltas: 0.00
+studies 6 min p 0.03125 mu0.03/sd0.03: 0.36 mu0.03/sd0.07: 0.08 mu0.064/sd0.07: 0.30 resampled dev deltas: 0.44
+studies 8 min p 0.0078125 mu0.03/sd0.03: 0.67 mu0.03/sd0.07: 0.17 mu0.064/sd0.07: 0.58 resampled dev deltas: 0.81
+studies 9 min p 0.00390625 mu0.03/sd0.03: 0.73 mu0.03/sd0.07: 0.19 mu0.064/sd0.07: 0.66 resampled dev deltas: 0.93
+studies 10 min p 0.001953125 mu0.03/sd0.03: 0.80 mu0.03/sd0.07: 0.22 mu0.064/sd0.07: 0.72 resampled dev deltas: 0.95
+studies 12 min p 0.00048828125 mu0.03/sd0.03: 0.88 mu0.03/sd0.07: 0.26 mu0.064/sd0.07: 0.82 resampled dev deltas: 0.99

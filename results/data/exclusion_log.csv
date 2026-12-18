@@ -1,0 +1,54 @@
+slide_id,organ,study_id,action,rule_id,detail
+MEND33,Bowel,BOW_ILEUM_BERGENSTRAHLE2022,flag,F1_pilot_exploratory,"Examined in pilot; remains exploratory per protocol, still eligible for the development analysis"
+MEND36,Bowel,BOW_ILEUM_BERGENSTRAHLE2022,flag,F1_pilot_exploratory,"Examined in pilot; remains exploratory per protocol, still eligible for the development analysis"
+MEND91,Bowel,BOW_DEGRADED_MIRZAZADEH2023,flag,F1_pilot_exploratory,"Examined in pilot; remains exploratory per protocol, still eligible for the development analysis"
+MEND91,Bowel,BOW_DEGRADED_MIRZAZADEH2023,flag,F2_cross_organ_publication,Same publication (Mirzazadeh 2023) supplies bowel development and brain replication slides; not independent across organs
+MEND92,Bowel,BOW_DEGRADED_MIRZAZADEH2023,flag,F1_pilot_exploratory,"Examined in pilot; remains exploratory per protocol, still eligible for the development analysis"
+MEND92,Bowel,BOW_DEGRADED_MIRZAZADEH2023,flag,F2_cross_organ_publication,Same publication (Mirzazadeh 2023) supplies bowel development and brain replication slides; not independent across organs
+MEND93,Bowel,BOW_DEGRADED_MIRZAZADEH2023,flag,F2_cross_organ_publication,Same publication (Mirzazadeh 2023) supplies bowel development and brain replication slides; not independent across organs
+MEND95,Bowel,BOW_DEGRADED_MIRZAZADEH2023,flag,F2_cross_organ_publication,Same publication (Mirzazadeh 2023) supplies bowel development and brain replication slides; not independent across organs
+MEND96,Bowel,BOW_DEGRADED_MIRZAZADEH2023,flag,F2_cross_organ_publication,Same publication (Mirzazadeh 2023) supplies bowel development and brain replication slides; not independent across organs
+MISC42,Bowel,BOW_COLONMAP_HEISER2023,flag,F1_pilot_exploratory,"Examined in pilot; remains exploratory per protocol, still eligible for the development analysis"
+MISC52,Bowel,BOW_COLONMAP_HEISER2023,flag,F1_pilot_exploratory,"Examined in pilot; remains exploratory per protocol, still eligible for the development analysis"
+MISC52,Bowel,BOW_COLONMAP_HEISER2023,flag,F5_spot_count_sensitivity,215 spots under tissue
+TENX152,Bowel,BOW_TENX152_OLIVEIRA2024,flag,F1_pilot_exploratory,"Examined in pilot; remains exploratory per protocol, still eligible for the development analysis"
+TENX152,Bowel,BOW_TENX152_OLIVEIRA2024,flag,F3_technology_title_conflict,"Title and link describe Visium HD, but HEST says Visium and local spot spacing is about 100 um (Visium grid, see adapter_checks.csv); spot-level treatment kept"
+TENX28,Bowel,BOW_10X_CRC_2020,excluded,R4_targeted_panel,"Targeted panel (1142, 1253 or 1186 genes), not whole transcriptome; would collapse the shared assay intersection"
+TENX29,Bowel,BOW_10X_CRC_2020,flag,F1_pilot_exploratory,"Examined in pilot; remains exploratory per protocol, still eligible for the development analysis"
+TENX49,Bowel,BOW_10X_INTESTINE_2022,flag,F1_pilot_exploratory,"Examined in pilot; remains exploratory per protocol, still eligible for the development analysis"
+TENX70,Bowel,BOW_10X_CRC11MM_2023,flag,F1_pilot_exploratory,"Examined in pilot; remains exploratory per protocol, still eligible for the development analysis"
+ZEN38,Bowel,BOW_ZEN_CMS2023,flag,F1_pilot_exploratory,"Examined in pilot; remains exploratory per protocol, still eligible for the development analysis"
+ZEN38,Bowel,BOW_ZEN_CMS2023,flag,F5_spot_count_sensitivity,387 spots under tissue
+ZEN45,Bowel,BOW_ZEN_CMS2023,flag,F1_pilot_exploratory,"Examined in pilot; remains exploratory per protocol, still eligible for the development analysis"
+ZEN45,Bowel,BOW_ZEN_CMS2023,flag,F5_spot_count_sensitivity,328 spots under tissue
+MEND63,Brain,BR_DEGRADED_MIRZAZADEH2023,flag,F2_cross_organ_publication,Same publication (Mirzazadeh 2023) supplies bowel development and brain replication slides; not independent across organs
+MEND64,Brain,BR_DEGRADED_MIRZAZADEH2023,flag,F2_cross_organ_publication,Same publication (Mirzazadeh 2023) supplies bowel development and brain replication slides; not independent across organs
+MEND65,Brain,BR_DEGRADED_MIRZAZADEH2023,flag,F2_cross_organ_publication,Same publication (Mirzazadeh 2023) supplies bowel development and brain replication slides; not independent across organs
+MEND66,Brain,BR_DEGRADED_MIRZAZADEH2023,flag,F2_cross_organ_publication,Same publication (Mirzazadeh 2023) supplies bowel development and brain replication slides; not independent across organs
+MEND67,Brain,BR_DEGRADED_MIRZAZADEH2023,flag,F2_cross_organ_publication,Same publication (Mirzazadeh 2023) supplies bowel development and brain replication slides; not independent across organs
+MEND68,Brain,BR_DEGRADED_MIRZAZADEH2023,flag,F2_cross_organ_publication,Same publication (Mirzazadeh 2023) supplies bowel development and brain replication slides; not independent across organs
+TENX27,Brain,BR_10X_CEREBELLUM_2020,excluded,R5_panel_metadata_conflict,"Title says whole transcriptome but nb_genes is 1186, identical to targeted TENX56; unresolved"
+TENX30,Brain,BR_10X_GBM_2020,excluded,R4_targeted_panel,"Targeted panel (1142, 1253 or 1186 genes), not whole transcriptome; would collapse the shared assay intersection"
+TENX56,Brain,BR_10X_CEREBELLUM_2020,excluded,R4_targeted_panel,"Targeted panel (1142, 1253 or 1186 genes), not whole transcriptome; would collapse the shared assay intersection"
+MEND48,Kidney,KID_PFA_GRACIA2021,excluded,R2_identity_conflict,"Identical spot count, image size and pixel size to organoid arrays NCBI539, NCBI540 and NCBI538 respectively; identity unverified"
+MEND48,Kidney,KID_PFA_GRACIA2021,flag,F5_spot_count_sensitivity,475 spots under tissue
+MEND49,Kidney,KID_PFA_GRACIA2021,excluded,R2_identity_conflict,"Identical spot count, image size and pixel size to organoid arrays NCBI539, NCBI540 and NCBI538 respectively; identity unverified"
+MEND49,Kidney,KID_PFA_GRACIA2021,flag,F5_spot_count_sensitivity,413 spots under tissue
+MEND54,Kidney,KID_PFA_GRACIA2021,excluded,R2_identity_conflict,"Identical spot count, image size and pixel size to organoid arrays NCBI539, NCBI540 and NCBI538 respectively; identity unverified"
+MEND54,Kidney,KID_PFA_GRACIA2021,flag,F5_spot_count_sensitivity,469 spots under tissue
+NCBI538,Kidney,KID_PFA_GRACIA2021,excluded,R1_organoid,HEST disease_state Treated and subseries kidney_organoid: not primary human tissue
+NCBI538,Kidney,KID_PFA_GRACIA2021,flag,F4_shared_publication_kidney_organoid,Organoid arrays in the same publication as the excluded human PFA arrays
+NCBI538,Kidney,KID_PFA_GRACIA2021,flag,F5_spot_count_sensitivity,469 spots under tissue
+NCBI539,Kidney,KID_PFA_GRACIA2021,excluded,R1_organoid,HEST disease_state Treated and subseries kidney_organoid: not primary human tissue
+NCBI539,Kidney,KID_PFA_GRACIA2021,flag,F4_shared_publication_kidney_organoid,Organoid arrays in the same publication as the excluded human PFA arrays
+NCBI539,Kidney,KID_PFA_GRACIA2021,flag,F5_spot_count_sensitivity,475 spots under tissue
+NCBI540,Kidney,KID_PFA_GRACIA2021,excluded,R1_organoid,HEST disease_state Treated and subseries kidney_organoid: not primary human tissue
+NCBI540,Kidney,KID_PFA_GRACIA2021,flag,F4_shared_publication_kidney_organoid,Organoid arrays in the same publication as the excluded human PFA arrays
+NCBI540,Kidney,KID_PFA_GRACIA2021,flag,F5_spot_count_sensitivity,413 spots under tissue
+NCBI564,Kidney,KID_PAPILLA_CANELA2023,flag,F5_spot_count_sensitivity,262 spots under tissue
+NCBI599,Kidney,KID_LAKE_ATLAS2023,excluded,R3_probable_duplicate,"Identical spot count (3007), gene count (33538), image size (10470x11293) and pixel size to NCBI714; kept in group, excluded to avoid double counting"
+NCBI692,Kidney,KID_LAKE_ATLAS2023,flag,F5_spot_count_sensitivity,370 spots under tissue
+NCBI697,Kidney,KID_LAKE_ATLAS2023,flag,F5_spot_count_sensitivity,317 spots under tissue
+NCBI698,Kidney,KID_LAKE_ATLAS2023,flag,F5_spot_count_sensitivity,407 spots under tissue
+NCBI702,Kidney,KID_LAKE_ATLAS2023,flag,F5_spot_count_sensitivity,461 spots under tissue
+NCBI703,Kidney,KID_LAKE_ATLAS2023,flag,F5_spot_count_sensitivity,453 spots under tissue

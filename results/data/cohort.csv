@@ -1,0 +1,178 @@
+slide_id,organ,study_id,donor_id,identity_status,role,eligible,reason,n_spots
+MEND33,Bowel,BOW_ILEUM_BERGENSTRAHLE2022,BOW_ILEUM_BERGENSTRAHLE2022:Patient 1,source_patient_label,development,1,eligible;flag:F1_pilot_exploratory;n_spots_source:local_barcodes,3271
+MEND34,Bowel,BOW_ILEUM_BERGENSTRAHLE2022,BOW_ILEUM_BERGENSTRAHLE2022:Patient 1,source_patient_label,development,1,eligible;n_spots_source:manifest,3294
+MEND35,Bowel,BOW_ILEUM_BERGENSTRAHLE2022,BOW_ILEUM_BERGENSTRAHLE2022:Patient 1,source_patient_label,development,1,eligible;n_spots_source:manifest,3320
+MEND36,Bowel,BOW_ILEUM_BERGENSTRAHLE2022,BOW_ILEUM_BERGENSTRAHLE2022:Patient 1,source_patient_label,development,1,eligible;flag:F1_pilot_exploratory;n_spots_source:local_barcodes,2029
+MEND91,Bowel,BOW_DEGRADED_MIRZAZADEH2023,,unknown,development,1,eligible;flag:F1_pilot_exploratory;flag:F2_cross_organ_publication;flag:F7_metadata_patient_missing_donor;n_spots_source:local_barcodes,1137
+MEND92,Bowel,BOW_DEGRADED_MIRZAZADEH2023,,unknown,development,1,eligible;flag:F1_pilot_exploratory;flag:F2_cross_organ_publication;flag:F7_metadata_patient_missing_donor;n_spots_source:local_barcodes,1064
+MEND93,Bowel,BOW_DEGRADED_MIRZAZADEH2023,,unknown,development,1,eligible;flag:F2_cross_organ_publication;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3742
+MEND95,Bowel,BOW_DEGRADED_MIRZAZADEH2023,,unknown,development,1,eligible;flag:F2_cross_organ_publication;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,1738
+MEND96,Bowel,BOW_DEGRADED_MIRZAZADEH2023,,unknown,development,1,eligible;flag:F2_cross_organ_publication;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3360
+MISC33,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3385
+MISC34,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3731
+MISC35,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3578
+MISC36,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3502
+MISC37,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3636
+MISC38,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,1727
+MISC39,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4078
+MISC40,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4116
+MISC41,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3708
+MISC42,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F1_pilot_exploratory;flag:F7_metadata_patient_missing_donor;n_spots_source:local_barcodes,643
+MISC43,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,1186
+MISC44,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,932
+MISC45,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4118
+MISC46,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4511
+MISC47,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4818
+MISC48,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3577
+MISC49,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4624
+MISC50,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4297
+MISC51,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3076
+MISC52,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F1_pilot_exploratory;flag:F5_spot_count_sensitivity;flag:F7_metadata_patient_missing_donor;n_spots_source:local_barcodes,215
+MISC53,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,818
+MISC54,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,668
+MISC55,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,863
+MISC56,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3395
+MISC57,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,989
+MISC58,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,1165
+MISC59,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,1312
+MISC60,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,1014
+MISC61,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,2047
+MISC62,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4132
+MISC63,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3467
+MISC64,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,2533
+MISC65,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3261
+MISC66,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3970
+MISC67,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,2551
+MISC68,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,2708
+MISC69,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3634
+MISC70,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3934
+MISC71,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,2997
+MISC72,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4369
+MISC73,Bowel,BOW_COLONMAP_HEISER2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3901
+TENX152,Bowel,BOW_TENX152_OLIVEIRA2024,BOW_TENX152_OLIVEIRA2024:Patient 2,source_patient_label,development,1,eligible;flag:F1_pilot_exploratory;flag:F3_technology_title_conflict;flag:F6_single_slide_group;n_spots_source:local_barcodes,4096
+TENX28,Bowel,BOW_10X_CRC_2020,,unknown,development,0,excluded:R4_targeted_panel;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3138
+TENX29,Bowel,BOW_10X_CRC_2020,,unknown,development,1,eligible;flag:F1_pilot_exploratory;flag:F7_metadata_patient_missing_donor;n_spots_source:local_barcodes,3134
+TENX49,Bowel,BOW_10X_INTESTINE_2022,,unknown,development,1,eligible;flag:F1_pilot_exploratory;flag:F6_single_slide_group;flag:F7_metadata_patient_missing_donor;n_spots_source:local_barcodes,2657
+TENX70,Bowel,BOW_10X_CRC11MM_2023,,unknown,development,1,eligible;flag:F1_pilot_exploratory;flag:F6_single_slide_group;flag:F7_metadata_patient_missing_donor;n_spots_source:local_barcodes,8962
+TENX89,Bowel,BOW_10X_POSTXENIUM_2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,6414
+TENX90,Bowel,BOW_10X_POSTXENIUM_2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,6487
+TENX91,Bowel,BOW_10X_POSTXENIUM_2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,6352
+TENX92,Bowel,BOW_10X_POSTXENIUM_2023,,unknown,development,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,6518
+ZEN36,Bowel,BOW_ZEN_CMS2023,BOW_ZEN_CMS2023:Patient 7,source_patient_label,development,1,eligible;n_spots_source:manifest,1691
+ZEN37,Bowel,BOW_ZEN_CMS2023,BOW_ZEN_CMS2023:Patient 6,source_patient_label,development,1,eligible;n_spots_source:manifest,1656
+ZEN38,Bowel,BOW_ZEN_CMS2023,BOW_ZEN_CMS2023:Patient 5,source_patient_label,development,1,eligible;flag:F1_pilot_exploratory;flag:F5_spot_count_sensitivity;n_spots_source:local_barcodes,387
+ZEN39,Bowel,BOW_ZEN_CMS2023,BOW_ZEN_CMS2023:Patient 4,source_patient_label,development,1,eligible;n_spots_source:manifest,1219
+ZEN40,Bowel,BOW_ZEN_CMS2023,BOW_ZEN_CMS2023:Patient 7,source_patient_label,development,1,eligible;n_spots_source:manifest,2128
+ZEN41,Bowel,BOW_ZEN_CMS2023,BOW_ZEN_CMS2023:Patient 6,source_patient_label,development,1,eligible;n_spots_source:manifest,1685
+ZEN42,Bowel,BOW_ZEN_CMS2023,BOW_ZEN_CMS2023:Patient 5,source_patient_label,development,1,eligible;n_spots_source:manifest,1192
+ZEN43,Bowel,BOW_ZEN_CMS2023,BOW_ZEN_CMS2023:Patient 4,source_patient_label,development,1,eligible;n_spots_source:manifest,691
+ZEN44,Bowel,BOW_ZEN_CMS2023,BOW_ZEN_CMS2023:Patient 3,source_patient_label,development,1,eligible;n_spots_source:manifest,1048
+ZEN45,Bowel,BOW_ZEN_CMS2023,BOW_ZEN_CMS2023:Patient 3,source_patient_label,development,1,eligible;flag:F1_pilot_exploratory;flag:F5_spot_count_sensitivity;n_spots_source:local_barcodes,328
+ZEN46,Bowel,BOW_ZEN_CMS2023,BOW_ZEN_CMS2023:Patient 2,source_patient_label,development,1,eligible;n_spots_source:manifest,1803
+ZEN47,Bowel,BOW_ZEN_CMS2023,BOW_ZEN_CMS2023:Patient 2,source_patient_label,development,1,eligible;n_spots_source:manifest,2317
+ZEN48,Bowel,BOW_ZEN_CMS2023,BOW_ZEN_CMS2023:Patient 1,source_patient_label,development,1,eligible;n_spots_source:manifest,2385
+ZEN49,Bowel,BOW_ZEN_CMS2023,BOW_ZEN_CMS2023:Patient 1,source_patient_label,development,1,eligible;n_spots_source:manifest,2203
+MEND63,Brain,BR_DEGRADED_MIRZAZADEH2023,,unknown,replication,1,eligible;flag:F2_cross_organ_publication;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,1433
+MEND64,Brain,BR_DEGRADED_MIRZAZADEH2023,,unknown,replication,1,eligible;flag:F2_cross_organ_publication;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,1943
+MEND65,Brain,BR_DEGRADED_MIRZAZADEH2023,,unknown,replication,1,eligible;flag:F2_cross_organ_publication;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,1323
+MEND66,Brain,BR_DEGRADED_MIRZAZADEH2023,,unknown,replication,1,eligible;flag:F2_cross_organ_publication;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,1238
+MEND67,Brain,BR_DEGRADED_MIRZAZADEH2023,,unknown,replication,1,eligible;flag:F2_cross_organ_publication;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,1702
+MEND68,Brain,BR_DEGRADED_MIRZAZADEH2023,,unknown,replication,1,eligible;flag:F2_cross_organ_publication;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,1490
+MISC1,Brain,BR_SPATIALLIBD_MAYNARD2021,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3460
+MISC10,Brain,BR_SPATIALLIBD_MAYNARD2021,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4789
+MISC11,Brain,BR_SPATIALLIBD_MAYNARD2021,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4384
+MISC12,Brain,BR_SPATIALLIBD_MAYNARD2021,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4226
+MISC2,Brain,BR_SPATIALLIBD_MAYNARD2021,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3592
+MISC3,Brain,BR_SPATIALLIBD_MAYNARD2021,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3673
+MISC4,Brain,BR_SPATIALLIBD_MAYNARD2021,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3639
+MISC5,Brain,BR_SPATIALLIBD_MAYNARD2021,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4015
+MISC6,Brain,BR_SPATIALLIBD_MAYNARD2021,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4110
+MISC7,Brain,BR_SPATIALLIBD_MAYNARD2021,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3498
+MISC8,Brain,BR_SPATIALLIBD_MAYNARD2021,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3661
+MISC9,Brain,BR_SPATIALLIBD_MAYNARD2021,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4634
+NCBI628,Brain,BR_EPEN_DONSON2022,BR_EPEN_DONSON2022:Patient 928,source_patient_label,replication,1,eligible;n_spots_source:manifest,1262
+NCBI629,Brain,BR_EPEN_DONSON2022,BR_EPEN_DONSON2022:Patient 1513,source_patient_label,replication,1,eligible;n_spots_source:manifest,3620
+NCBI630,Brain,BR_EPEN_DONSON2022,BR_EPEN_DONSON2022:Patient 1239,source_patient_label,replication,1,eligible;n_spots_source:manifest,2961
+NCBI631,Brain,BR_EPEN_DONSON2022,BR_EPEN_DONSON2022:Patient 928,source_patient_label,replication,1,eligible;n_spots_source:manifest,2051
+NCBI632,Brain,BR_EPEN_DONSON2022,BR_EPEN_DONSON2022:Patient 1269,source_patient_label,replication,1,eligible;n_spots_source:manifest,2743
+NCBI633,Brain,BR_EPEN_DONSON2022,BR_EPEN_DONSON2022:Patient 1101,source_patient_label,replication,1,eligible;n_spots_source:manifest,3153
+NCBI634,Brain,BR_EPEN_DONSON2022,BR_EPEN_DONSON2022:Patient 848,source_patient_label,replication,1,eligible;n_spots_source:manifest,1842
+NCBI635,Brain,BR_EPEN_DONSON2022,BR_EPEN_DONSON2022:Patient 821,source_patient_label,replication,1,eligible;n_spots_source:manifest,3027
+NCBI636,Brain,BR_EPEN_DONSON2022,BR_EPEN_DONSON2022:Patient 723,source_patient_label,replication,1,eligible;n_spots_source:manifest,1616
+NCBI637,Brain,BR_EPEN_DONSON2022,BR_EPEN_DONSON2022:Patient 459,source_patient_label,replication,1,eligible;n_spots_source:manifest,2705
+NCBI638,Brain,BR_EPEN_DONSON2022,BR_EPEN_DONSON2022:Patient 812,source_patient_label,replication,1,eligible;n_spots_source:manifest,3060
+NCBI639,Brain,BR_EPEN_DONSON2022,BR_EPEN_DONSON2022:Patient 727,source_patient_label,replication,1,eligible;n_spots_source:manifest,979
+NCBI640,Brain,BR_EPEN_DONSON2022,BR_EPEN_DONSON2022:Patient 723,source_patient_label,replication,1,eligible;n_spots_source:manifest,1959
+NCBI641,Brain,BR_EPEN_DONSON2022,BR_EPEN_DONSON2022:Patient 459,source_patient_label,replication,1,eligible;n_spots_source:manifest,2236
+NCBI653,Brain,BR_PD_VICARI2024,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4633
+NCBI654,Brain,BR_PD_VICARI2024,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4868
+NCBI655,Brain,BR_PD_VICARI2024,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4984
+NCBI656,Brain,BR_PD_VICARI2024,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4968
+NCBI657,Brain,BR_PD_VICARI2024,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3900
+TENX27,Brain,BR_10X_CEREBELLUM_2020,,unknown,replication,0,excluded:R5_panel_metadata_conflict;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4992
+TENX30,Brain,BR_10X_GBM_2020,,unknown,replication,0,excluded:R4_targeted_panel;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3468
+TENX31,Brain,BR_10X_GBM_2020,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3468
+TENX56,Brain,BR_10X_CEREBELLUM_2020,,unknown,replication,0,excluded:R4_targeted_panel;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,4992
+TENX73,Brain,BR_10X_BRAINCANCER_2023,,unknown,replication,1,eligible;flag:F6_single_slide_group;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,10878
+INT1,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 24,source_patient_label,replication,1,eligible;n_spots_source:manifest,1084
+INT10,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 15,source_patient_label,replication,1,eligible;n_spots_source:manifest,1983
+INT11,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 14,source_patient_label,replication,1,eligible;n_spots_source:manifest,1439
+INT12,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 13,source_patient_label,replication,1,eligible;n_spots_source:manifest,1451
+INT13,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 12,source_patient_label,replication,1,eligible;n_spots_source:manifest,4359
+INT14,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 11,source_patient_label,replication,1,eligible;n_spots_source:manifest,4562
+INT15,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 10,source_patient_label,replication,1,eligible;n_spots_source:manifest,4940
+INT16,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 9,source_patient_label,replication,1,eligible;n_spots_source:manifest,3206
+INT17,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 8,source_patient_label,replication,1,eligible;n_spots_source:manifest,3585
+INT18,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 7,source_patient_label,replication,1,eligible;n_spots_source:manifest,4915
+INT19,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 6,source_patient_label,replication,1,eligible;n_spots_source:manifest,4948
+INT2,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 23,source_patient_label,replication,1,eligible;n_spots_source:manifest,2580
+INT20,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 5,source_patient_label,replication,1,eligible;n_spots_source:manifest,4860
+INT21,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 4,source_patient_label,replication,1,eligible;n_spots_source:manifest,4975
+INT22,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 3,source_patient_label,replication,1,eligible;n_spots_source:manifest,3829
+INT23,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 2,source_patient_label,replication,1,eligible;n_spots_source:manifest,4755
+INT24,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 1,source_patient_label,replication,1,eligible;n_spots_source:manifest,4510
+INT3,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 22,source_patient_label,replication,1,eligible;n_spots_source:manifest,2007
+INT4,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 21,source_patient_label,replication,1,eligible;n_spots_source:manifest,1349
+INT5,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 20,source_patient_label,replication,1,eligible;n_spots_source:manifest,1186
+INT6,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 19,source_patient_label,replication,1,eligible;n_spots_source:manifest,1678
+INT7,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 18,source_patient_label,replication,1,eligible;n_spots_source:manifest,2374
+INT8,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 17,source_patient_label,replication,1,eligible;n_spots_source:manifest,1949
+INT9,Kidney,KID_TLS_MEYLAN2022,KID_TLS_MEYLAN2022:Patient 16,source_patient_label,replication,1,eligible;n_spots_source:manifest,1696
+MEND48,Kidney,KID_PFA_GRACIA2021,,unknown,replication,0,excluded:R2_identity_conflict;flag:F5_spot_count_sensitivity;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,475
+MEND49,Kidney,KID_PFA_GRACIA2021,,unknown,replication,0,excluded:R2_identity_conflict;flag:F5_spot_count_sensitivity;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,413
+MEND54,Kidney,KID_PFA_GRACIA2021,,unknown,replication,0,excluded:R2_identity_conflict;flag:F5_spot_count_sensitivity;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,469
+NCBI538,Kidney,KID_PFA_GRACIA2021,,unknown,replication,0,excluded:R1_organoid;flag:F4_shared_publication_kidney_organoid;flag:F5_spot_count_sensitivity;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,469
+NCBI539,Kidney,KID_PFA_GRACIA2021,,unknown,replication,0,excluded:R1_organoid;flag:F4_shared_publication_kidney_organoid;flag:F5_spot_count_sensitivity;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,475
+NCBI540,Kidney,KID_PFA_GRACIA2021,,unknown,replication,0,excluded:R1_organoid;flag:F4_shared_publication_kidney_organoid;flag:F5_spot_count_sensitivity;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,413
+NCBI562,Kidney,KID_PAPILLA_CANELA2023,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,2468
+NCBI563,Kidney,KID_PAPILLA_CANELA2023,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,1376
+NCBI564,Kidney,KID_PAPILLA_CANELA2023,,unknown,replication,1,eligible;flag:F5_spot_count_sensitivity;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,262
+NCBI565,Kidney,KID_PAPILLA_CANELA2023,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,1085
+NCBI566,Kidney,KID_PAPILLA_CANELA2023,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,939
+NCBI567,Kidney,KID_PAPILLA_CANELA2023,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,817
+NCBI568,Kidney,KID_PAPILLA_CANELA2023,,unknown,replication,1,eligible;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,2438
+NCBI599,Kidney,KID_LAKE_ATLAS2023,,unknown,replication,0,excluded:R3_probable_duplicate;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,3007
+NCBI692,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 22,source_patient_label,replication,1,eligible;flag:F5_spot_count_sensitivity;n_spots_source:manifest,370
+NCBI693,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 21,source_patient_label,replication,1,eligible;n_spots_source:manifest,507
+NCBI694,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 20,source_patient_label,replication,1,eligible;n_spots_source:manifest,640
+NCBI695,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 19,source_patient_label,replication,1,eligible;n_spots_source:manifest,673
+NCBI696,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 18,source_patient_label,replication,1,eligible;n_spots_source:manifest,645
+NCBI697,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 17,source_patient_label,replication,1,eligible;flag:F5_spot_count_sensitivity;n_spots_source:manifest,317
+NCBI698,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 16,source_patient_label,replication,1,eligible;flag:F5_spot_count_sensitivity;n_spots_source:manifest,407
+NCBI699,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 15,source_patient_label,replication,1,eligible;n_spots_source:manifest,787
+NCBI700,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 14,source_patient_label,replication,1,eligible;n_spots_source:manifest,601
+NCBI701,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 13,source_patient_label,replication,1,eligible;n_spots_source:manifest,904
+NCBI702,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 13,source_patient_label,replication,1,eligible;flag:F5_spot_count_sensitivity;n_spots_source:manifest,461
+NCBI703,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 12,source_patient_label,replication,1,eligible;flag:F5_spot_count_sensitivity;n_spots_source:manifest,453
+NCBI704,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 11,source_patient_label,replication,1,eligible;n_spots_source:manifest,534
+NCBI705,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 10,source_patient_label,replication,1,eligible;n_spots_source:manifest,560
+NCBI706,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 9,source_patient_label,replication,1,eligible;n_spots_source:manifest,673
+NCBI707,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 8,source_patient_label,replication,1,eligible;n_spots_source:manifest,673
+NCBI708,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 7,source_patient_label,replication,1,eligible;n_spots_source:manifest,1322
+NCBI709,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 6,source_patient_label,replication,1,eligible;n_spots_source:manifest,1034
+NCBI710,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 5,source_patient_label,replication,1,eligible;n_spots_source:manifest,956
+NCBI711,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 4,source_patient_label,replication,1,eligible;n_spots_source:manifest,2627
+NCBI712,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 3,source_patient_label,replication,1,eligible;n_spots_source:manifest,4166
+NCBI713,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 2,source_patient_label,replication,1,eligible;n_spots_source:manifest,3627
+NCBI714,Kidney,KID_LAKE_ATLAS2023,KID_LAKE_ATLAS2023:Patient 1,source_patient_label,replication,1,eligible;n_spots_source:manifest,3007
+TENX71,Kidney,KID_10X_FFPE_2023,,unknown,replication,1,eligible;flag:F6_single_slide_group;flag:F7_metadata_patient_missing_donor;n_spots_source:manifest,5936

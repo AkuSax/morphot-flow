@@ -1,0 +1,17 @@
+{
+  "stream": "biology",
+  "status": "complete",
+  "finding": "Reviewed ten studies. HINGE uses masked diffusion. No reviewed paper establishes a flow gain beyond composition on held-out studies.",
+  "command": "Read results/biology/ot_flow_review.md for queries, primary sources, PDF digest and table extraction. Run .\\run.ps1 check biology",
+  "limitation": "Targeted literature review. Published metrics use different splits and panels.",
+  "next": "Complete the Orion composition check before testing conditional RNA distributions.",
+  "input_revision": "e6aedab4ad21acca53051c189585ef5addeb5c69a87d869cc6f8b943b9b4edb4",
+  "artifacts": {
+    "downstream_uses.md": "ea5b4a224053cc5b1dbc2b85002c38a258821a6b2860f68b952debba50892321",
+    "literature.md": "06017fc23ba9623e5ab0c1c8bb13c5a1ed9938d64b8fa7c1d7924ddf570d4d91",
+    "measurement_error.md": "b04bdfc90823e87a9b8bd41341eb607f1fdb882a5d3c57ceeea15fec4dbbfaf5",
+    "ot_flow_review.md": "04b23f9173d6950c34c4bf6c6f2e25adc950029c6054ccaa355bb9adc3f67934",
+    "programs.json": "2906abcf453e276bd29617fbe1425795824f0a454f2412a23e575884059984c1",
+    "summary.md": "6fa2f1d1c5c0195d9eaaed0c0c135dc7f33b3bf2de5d3b528ac77e027fc373e4"
+  }
+}
