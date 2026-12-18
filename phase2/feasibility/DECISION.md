@@ -21,7 +21,7 @@ Keep **path A, CAMEO-Lung, as a cross-check and fallback**. Do not pursue path C
 |---|---|---|
 | Feature identity | B has a documented name set and documented corrected labels. A's order is unresolved, and A may carry 35 pre-correction labels | documented / inferred |
 | Patients | A's 19 patients are exactly B1's 19 donors. B can only add donors | measured |
-| Alignment | B passed the preregistered test on 5 of 5 samples across TMA1–4, with exact replay and peak offsets ≤ 2 µm. A cannot be checked without data | measured |
+| Alignment | B passed the preregistered test on 5 of 5 samples across TMA1–4, with grid peaks ≤ 2 µm per axis (≤ 2.83 µm radial) and exact replay on the one replayed sample. A cannot be checked without data | measured |
 | Reproducibility | B uses public, ungated, checksummed inputs. A is gated and lacks an extraction record | measured / documented |
 | Reference and independence | Equal: same panel, same donors, independence unknown | measured |
 | Cost | A is cheaper if its order is verified. B costs 2–4 days and an encoder decision | inferred |
@@ -60,3 +60,15 @@ sample. It needs one user download and seconds of compute. A `verified` result s
 feature identity and its label version together. In parallel, and without user action
 beyond the approved downloads, run the B1 build with placeholder features on all 24
 documented samples. Use the same preregistered criteria. Fit no models.
+
+## Addendum, December 18: provisional B1 build
+
+Evidence is in [b1/REPORT.md](../b1/REPORT.md). It changes no recommendation above.
+
+- B1 ran on all 24 documented samples. 23 pass every automated criterion. The exception is a panel
+  failure with one fully QV-filtered gene, and the donor keeps a passing sample. Replay is exact.
+- The "pilot registration fails on more than one TMA" trigger did not fire. TMA1 shows small
+  consistent offsets, one at the 4 µm per-axis limit. Manual landmarks are needed before relying on TMA1.
+- Decisions now needed: (1) primary dataset; (2) split scheme. Nested donor CV is proposed in
+  [SPLITS.md](../b1/SPLITS.md) and gives up a sealed cohort. (3) Encoder: only Midnight-12k is
+  usable without a new license, with input scale unverified. (4) Protocol v2 panel rule.

@@ -40,7 +40,7 @@ Each item below was rerun or recomputed by the coordinator, not taken from a wor
 | CAMEO cohort identity | All 19 CAMEO Table 3 patients equal the 19 LungMAP-documented donors of GSE250346. Per-donor sample counts agree for 18 of 19 | measured |
 | CAMEO diagnoses (LungMAP donor labels) | IPF 7, control 6, other ILD 6. Patches: IPF 25,242, control 13,001, other 33,066 (sum 71,309) | measured |
 | Published CAMEO split | All 7 IPF patients are in training. Validation has 1 control and 1 ILD. Test has 1 control and 1 IPAF | measured |
-| Single-sample replay | Independent rerun into a separate directory reproduced the Y, row_id and X hashes | measured |
+| Single-sample replay | Independent rerun of the reconstruction-s02 sample only, into a separate directory, reproduced the Y, row_id and X hashes. The four coordinator pilots ran once and were not replayed | measured |
 | Registration overlay | Transcripts sit over nuclei and tissue and avoid airspace in the central crop | measured (visual, qualitative) |
 | Patch definition | CAMEO has 808 patches for the test sample. Our 54.4 µm lattice keeps 341 tiles that are ≥ 50% tissue. The niche definitions differ | measured |
 | Matcher fuzz | 300 random permutations or corruptions gave 0 false `verified` results. 200 random lattices matched a brute-force half-open aggregation | measured |
@@ -121,10 +121,14 @@ checksummed. The first row is reconstruction-s02.
 | 2 | IPF (more affected) | 0, 0 | 0.2, −0.1 | 0.338 / 0.338 / 0.150 | 100.00% | 0.0% | 1,715 of 4,224 | 90% | 106 | 1.11 |
 | 3 | Control | 0, 0 | 0.7, −0.4 | 0.580 / 0.580 / 0.235 | 100.00% | 0.0% | 2,773 of 11,300 | 85% | 383 | 2.73 |
 
-- **All automated criteria passed on 5 of 5 samples.** This covers panel identity,
+- **All automated criteria passed on 5 of 5 samples.** Only the first row was replayed. This covers panel identity,
   coverage, registration peak within ±4 µm, exact count conservation and `make_batch`.
-- **Offsets.** Every peak lies within 2 µm of zero. Interpolated sub-grid offsets are at
-  most 2.7 µm, under 5% of a 54.4 µm tile.
+- **Offsets (corrected December 18, b1-s01).** The criterion is per axis: |dx| ≤ 4 µm and
+  |dy| ≤ 4 µm, peak off the grid edge. It is unchanged. Grid peaks are (0, 0) µm on four samples
+  and (2, 2) µm on the TMA1 control, a radial distance of 2.83 µm. Per axis, every grid peak is
+  within 2 µm. Interpolated sub-grid offsets are at most 1.96 µm per axis and 2.63 µm radially,
+  under 5% of a 54.4 µm tile. The earlier text said every peak lay within 2 µm of zero, which
+  holds per axis only.
 - **Limits.** The registration check uses only a density correlation at 4 µm bins with a
   2 µm grid. It cannot detect local warp errors smaller than a bin. No manual landmarks
   were placed.
@@ -158,7 +162,7 @@ yield, embedding takes about 4–13 CPU-hours (inferred).
 |---|---|---|---|
 | Verified feature identity | Unresolved. Needs an author list or `record_check` on a gated shard. Risk of pre-correction labels (inferred) | Named set documented. Corrected labels documented for current files. We set and hash the order | Not assessed |
 | Patients (IPF / control with H&E) | 19 (7 / 6), measured | 19 documented (7 / 6). Up to 35 (11 / 8) with inferred links | Not assessed |
-| Image alignment | Inherited and uncheckable without data. Patch definition and encoder checkpoint undocumented | Passed on 5 of 5 samples across TMA1–4, with offsets ≤ 2 µm and exact replay. TMA5 untested | Not assessed |
+| Image alignment | Inherited and uncheckable without data. Patch definition and encoder checkpoint undocumented | Passed on 5 of 5 samples across TMA1–4. Grid peaks ≤ 2 µm per axis (≤ 2.83 µm radial). Replay exact on the one replayed sample. TMA5 untested | Not assessed |
 | Reference compatibility | Same panel: 336 exact, 1 alias, 6 absent | Same | Not assessed |
 | Participant independence | Unknown, the same donors as B | Unknown | Not assessed |
 | Reproducibility | Pinned but gated. Extraction record missing | Public, ungated, checksummed inputs, our deterministic pipeline | Not assessed |

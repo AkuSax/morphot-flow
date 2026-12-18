@@ -1,7 +1,7 @@
 # MorphOT Phase 2 · December 18, 2026
 
-**The offline niche benchmark passes. Dataset feasibility is assessed. Real experiments have not started.**
-No real training or cloud spending occurred.
+**The offline niche benchmark passes. Dataset feasibility is assessed. A provisional B1 dataset is built. Real experiments have not started.**
+No model was trained. One CPU VM ran for 41 minutes for B1 (estimated cost about $1.7). It is stopped.
 No evidence establishes atlas benefit.
 
 ## Accepted work
@@ -30,7 +30,7 @@ Measured:
 - The 19 CAMEO patients are the 19 LungMAP-documented donors of GSE250346:
   7 IPF, 6 control and 6 other ILD.
 - The preregistered GSE250346 reconstruction passed on 5 of 5 samples across TMA1–4.
-  Registration peaks were within 2 µm, and replay was exact.
+  Grid peaks were within 2 µm per axis (2.83 µm radial at most). Replay was exact on the one replayed sample.
 - GSE136831 shares 336 of the 343 panel genes. 54 of them fall below 1% detection.
   Random atlas mixtures are 68–77% myeloid.
 
@@ -41,6 +41,23 @@ Documented:
 Inferred:
 
 - CAMEO-Lung may carry the pre-correction gene labels.
+
+## Provisional B1 build (b1-s01)
+
+See the [B1 report](b1/REPORT.md), the [split draft](b1/SPLITS.md) and the [coded evidence](runs/b1-s01/evidence.json).
+
+- All six feasibility receipts verify against their sealing commits (ec5bcec, e0b91f1).
+  The coordinator report is corrected on peak distance and replay scope.
+- Mapping reconciles to 24 samples, 19 donors: 7 IPF, 6 control and 6 other ILD.
+- 23 of 24 samples pass every automated criterion. One IPF sample has 342 of 343 genes, because
+  VPREB3 is fully removed by QV filtering. Its donor's other sample passes.
+  Protocol v2, which takes columns from the locked panel, is proposed and not adopted.
+- One TMA1 sample peaks at (2, 4) µm, at the 4 µm per-axis limit. Three of six TMA1 samples have nonzero peaks.
+- Replay matched on 24 of 24 samples (VM), 15 of 15 across machines and 5 of 5 cached pilots.
+- There are 288 blinded landmark overlays. Manual review is pending and not waived.
+- CAMEO is blocked: no existing access. Midnight-12k (MIT) is the only ungated permissive encoder.
+  Its input scale is unverified. It ran 2.07 tiles/s on 80 vCPUs.
+- All 174 Phase 2 tests pass with warnings as errors.
 
 ## Recommendation for December 23
 
@@ -58,15 +75,17 @@ The user decides. Conditions and triggers are listed in [DECISION.md](feasibilit
 4. Donor independence from GSE136831 is unknown. Do not use GSE135893.
 5. Donor links for 21 samples and the TMA5 H&E origins are unpublished.
 
+6. B1 panel rule (protocol v2) and the manual landmark review. TMA1 is first.
+
 ## Next commands
 
 With one CAMEO shard saved locally:
 `.\run.ps1 python -m phase2.feasibility.recovery.record_check <shard.arrow> local/phase2/downloads/gse250346 auto all`.
 Adopt the order only if it returns `verified`.
 
-For B1 checks, use
-`.\run.ps1 python -m phase2.feasibility.reconstruction.single_sample run …`
-per sample, with the inputs shown in the feasibility report.
+B1 rebuild: `python -m phase2.b1.fetch manifest|get`, `python -m phase2.b1.build run OUT run1`, then
+`replay` and `regress`. Overlays come from `python -m phase2.b1.overlays OUT`. The
+review sheet is `local/phase2/b1-s01/vm/overlays/review.csv`.
 
 [MICCAI 2027](https://miccai.org/2026/12/01/call-for-papers-for-miccai-2027/) abstract and reviewer registration deadline is February 11.
 The paper deadline is February 25.

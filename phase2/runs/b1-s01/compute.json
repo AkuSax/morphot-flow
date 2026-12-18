@@ -1,0 +1,263 @@
+{
+ "timings": {
+  "measured": {
+   "vm": {
+    "machine": "n2d-highcpu-80 (80 vCPU, 78 GB RAM, 40 GB disk), us-central1-c",
+    "initial_state": "TERMINATED",
+    "other_jobs": 0,
+    "start_api_s": 13,
+    "ssh_ready_s": 49,
+    "env_setup_s": 43,
+    "code_transfer_and_tests_s": 91,
+    "first_fetch_bytes": 16008639609,
+    "first_fetch_s": 170,
+    "fetch_complete_s_after_job_start": 658,
+    "fetch_note": "first fetch aborted on a HEAD response without Content-Length; fixed, resumed; 0 curl retries logged",
+    "both_passes_done_s_after_job_start": 1465,
+    "replay_compare": "seconds",
+    "results_pull": {
+     "bytes": 36817438,
+     "s": 6
+    },
+    "overlays_s": 366,
+    "overlays_pull": {
+     "bytes": 26296032,
+     "s": 4
+    },
+    "torch_install_and_weights_s": 85,
+    "weights_download_s": 30,
+    "vm_running_min": 41.2,
+    "start_utc": "2026-12-18T20:55:57Z",
+    "stop_utc": "2026-12-18T21:37:09Z",
+    "end_state": "TERMINATED",
+    "sum_single_sample_wall_s_run1": 8481,
+    "max_single_sample_wall_s": 800.1,
+    "max_peak_gb": 3.32
+   },
+   "local": {
+    "machine": "16 logical CPUs, 15.6 GB RAM, 82 GB free disk",
+    "ncbi_download_MBps": 3.7,
+    "ncbi_streams": 4,
+    "hf_download_MBps": "0.5-1.05",
+    "pass1_samples_completed": 15,
+    "pass1_sum_wall_s": 4062,
+    "vm_sum_wall_s_same_samples": 4780,
+    "max_concurrent_jobs": 3,
+    "local_verification_s": "about 60"
+   },
+   "bytes": {
+    "public_inputs_on_vm": 18605431989,
+    "public_inputs_local_before_stop": "31 of 48 files",
+    "weights_on_vm": 4546005432,
+    "uploaded_to_vm": "code tar 184,320 B plus three patched modules (< 40 kB); pseudonymous donor map; public panel and URLs",
+    "downloaded_from_vm": 63115270
+   }
+  },
+  "estimated": {
+   "local_end_to_end_h": "2.0-2.5 (16.0 GB at 3.7 MB/s = 72 min, overlapped with two passes of about 48 min each at 3 concurrent jobs)",
+   "vm_end_to_end_without_fetch_bug_min": "about 30",
+   "vm_cost_usd": "about 1.7 (0.69 h at an assumed n2d-highcpu-80 on-demand list price near 2.4 USD/h; not checked against billing)",
+   "midnight_full_cpu_h": 7.6,
+   "midnight_full_a100_min": "under 15 (assumption from model FLOPs, not measured)",
+   "embedding_storage_fp16_MB": 348
+  }
+ },
+ "encoders": [
+  {
+   "repo": "MahmoodLab/UNI",
+   "revision": "b55a5ec6cade1a39edfe6534189a9b8ca7a022f0",
+   "gated": "auto",
+   "weight_license": [
+    "cc-by-nc-nd-4.0"
+   ],
+   "checkpoint": "pytorch_model.bin",
+   "bytes": 1213527781,
+   "lfs_sha256": "56ef09b44a25dc5c7eedc55551b3d47bcd17659a7a33837cf9abc9ec4e2ffb40"
+  },
+  {
+   "repo": "MahmoodLab/UNI2-h",
+   "revision": "d517a8dd47902dd7c308b3c36f63bce47e7b9a43",
+   "gated": "auto",
+   "weight_license": [
+    "cc-by-nc-nd-4.0"
+   ],
+   "checkpoint": "pytorch_model.bin",
+   "bytes": 2725669217,
+   "lfs_sha256": "6e077eda234bebc595868d918d3458d9dd32a050199b0ff04443b2f46a0a3b1e"
+  },
+  {
+   "repo": "MahmoodLab/CONCH",
+   "revision": "f9ca9f877171a28ade80228fb195ac5d79003357",
+   "gated": "auto",
+   "weight_license": [
+    "cc-by-nc-nd-4.0"
+   ],
+   "checkpoint": "pytorch_model.bin",
+   "bytes": 802235437,
+   "lfs_sha256": "40a9644b9ba0e83a74576e0a5e5f7313599fa9c9cdaf3c20f8a3e271b0e9ae7c"
+  },
+  {
+   "repo": "paige-ai/Virchow2",
+   "revision": "3158645804b69e3f3bc4439d4116edddf0840a72",
+   "gated": "auto",
+   "weight_license": [
+    "cc-by-nc-nd-4.0"
+   ],
+   "checkpoint": "model.safetensors",
+   "bytes": 2525001112,
+   "lfs_sha256": "8d6cea947eb2418c3b0dff48cfb9b238e47744ab0dfca21b2b0637b140769b4b"
+  },
+  {
+   "repo": "prov-gigapath/prov-gigapath",
+   "revision": "64f9e26c15019f2d4f6d9113c6822f88bb16b01b",
+   "gated": "auto",
+   "weight_license": [
+    "apache-2.0"
+   ],
+   "checkpoint": "pytorch_model.bin",
+   "bytes": 4540023137,
+   "lfs_sha256": "877947214318afa9e011754b74bbc3894a1f480a253afc7bc8045b8321dedd63"
+  },
+  {
+   "repo": "bioptimus/H-optimus-0",
+   "revision": "c0891d98f28e4c6554bae192a6ddd71751e0c03b",
+   "gated": "auto",
+   "weight_license": [
+    "apache-2.0"
+   ],
+   "checkpoint": "pytorch_model.bin",
+   "bytes": 4539305018,
+   "lfs_sha256": "bf47b8467403079798661601b6ab06533be789da48d3f8b510aaefe2fbc55cd3"
+  },
+  {
+   "repo": "bioptimus/H-optimus-1",
+   "revision": "73eae5560d9850d978f7289a1585a91a90dd7cf1",
+   "gated": "manual",
+   "weight_license": [
+    "cc-by-nc-nd-4.0"
+   ],
+   "checkpoint": "model.safetensors",
+   "bytes": 4539151464,
+   "lfs_sha256": "c4f1e5b457ddf00679626053b0bf2899be6a19c3a04ad191c87ad1cdfd1abfe1"
+  },
+  {
+   "repo": "bioptimus/H0-mini",
+   "revision": "0a469f8b4cdadc5252c5c4537993ba4309beb59c",
+   "gated": "manual",
+   "weight_license": [
+    "cc-by-nc-nd-4.0"
+   ],
+   "checkpoint": "model.safetensors",
+   "bytes": 342974184,
+   "lfs_sha256": "5e4de45a6527a8160f7c21fe3105c987757efe30ce581e1f2cf5809476069ade"
+  },
+  {
+   "repo": "owkin/phikon",
+   "revision": "057cc0295895c2df3dd7681a89680da6015cbefe",
+   "gated": false,
+   "weight_license": [
+    "other"
+   ],
+   "checkpoint": "model.safetensors",
+   "bytes": 345579424,
+   "lfs_sha256": "d01642bfeb683c6b039622eca273e0a8e4208065a4595b63edba178c1c4cfa68"
+  },
+  {
+   "repo": "owkin/phikon-v2",
+   "revision": "2ae989a9c40cffaa27f0a6cb29cc94d1d6f9a5fd",
+   "gated": false,
+   "weight_license": [
+    "other"
+   ],
+   "checkpoint": "model.safetensors",
+   "bytes": 1213455560,
+   "lfs_sha256": "261ae680fa699b3b951597fd57aa19c02ef735805acb104b93af69b36d928569"
+  },
+  {
+   "repo": "histai/hibou-b",
+   "revision": "7fdc8cce365ebfd9e7e60ee6ee9a8d4d59388f3c",
+   "gated": "auto",
+   "weight_license": [
+    "apache-2.0"
+   ],
+   "checkpoint": "model.safetensors",
+   "bytes": 342988656,
+   "lfs_sha256": "2121db3cac83bc9abf13a458a37b0740e2ce725609ff8d4b8e6b6c56c30c3ab6"
+  },
+  {
+   "repo": "histai/hibou-L",
+   "revision": "31a3b9fee16554c8552cb643d311733bce8faf7c",
+   "gated": "auto",
+   "weight_license": [
+    "apache-2.0"
+   ],
+   "checkpoint": "model.safetensors",
+   "bytes": 1214686200,
+   "lfs_sha256": "a63d1699448143ceccf2b7e1c4bf35b995c51f86ef8a6efb471af2eee210b79c"
+  },
+  {
+   "repo": "kaiko-ai/midnight",
+   "revision": "adc6b15679c981cce6f9b018bbad09d16eeeda9f",
+   "gated": false,
+   "weight_license": [
+    "mit"
+   ],
+   "checkpoint": "model.safetensors",
+   "bytes": 4546005432,
+   "lfs_sha256": "52c14f20386ca17c2af8a7bf32c31c352668a8fbf6aefc88d86be6eaa0c72ca1"
+  },
+  {
+   "repo": "1aurent/swin_tiny_patch4_window7_224.CTransPath",
+   "revision": "61bba4fa42592fb75c322bf0cef3506d898b25e4",
+   "gated": false,
+   "weight_license": [
+    "gpl-3.0"
+   ],
+   "checkpoint": "model.safetensors",
+   "bytes": 111214752,
+   "lfs_sha256": "158e29683f19cfb0018d040b95610802b640db60d38b00b25ea7db674cd141e4"
+  }
+ ],
+ "bench": [
+  {
+   "checkpoint_sha256": "52c14f20386ca17c2af8a7bf32c31c352668a8fbf6aefc88d86be6eaa0c72ca1",
+   "params": 1136480768,
+   "n_tiles": 128,
+   "batch": 32,
+   "threads": 80,
+   "tile_px_in": 256,
+   "tile_px_model": 224,
+   "um_per_px_model": 0.24285714285714285,
+   "embed_dim": 3072,
+   "finite": true,
+   "read_s": 1.73,
+   "load_s": 0.93,
+   "infer_s": 61.97,
+   "tiles_per_s": 2.066,
+   "device": "cpu",
+   "torch": "2.14.1+cpu",
+   "cpu": "x86_64",
+   "bytes_per_tile_fp16": 6144
+  },
+  {
+   "checkpoint_sha256": "52c14f20386ca17c2af8a7bf32c31c352668a8fbf6aefc88d86be6eaa0c72ca1",
+   "params": 1136480768,
+   "n_tiles": 128,
+   "batch": 32,
+   "threads": 40,
+   "tile_px_in": 256,
+   "tile_px_model": 224,
+   "um_per_px_model": 0.24285714285714285,
+   "embed_dim": 3072,
+   "finite": true,
+   "read_s": 1.73,
+   "load_s": 0.88,
+   "infer_s": 82.76,
+   "tiles_per_s": 1.547,
+   "device": "cpu",
+   "torch": "2.14.1+cpu",
+   "cpu": "x86_64",
+   "bytes_per_tile_fp16": 6144
+  }
+ ]
+}
