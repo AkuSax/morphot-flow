@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "run": "reconstruction-s01",
+  "status": "complete",
+  "utc": "2026-12-18T17:19:13.016036+00:00",
+  "python": "3.12.15",
+  "base_commit": "9ebb56c47a0b207ee9c35e93ba7f506211f16c80",
+  "contract": "949c738a38a3b589a61738ca1699bf701fa20df37639e759e75ddfe370e823cb",
+  "files": {
+    "__init__.py": "202095ad49c9b9e335caff73c2d4013ad3c01ca69512d5650de8fd00b520aeb8",
+    "findings.json": "3deeb63fc0e7d1942dadef906028589d4dac5a34979be95d6eab3e1a33fd3b3f",
+    "REPORT.md": "80c349e7ab9bdb04fda39b727422934cf1e8a90693d83f2fdffff94709e2bc4e",
+    "SUMMARY.md": "4a1137cc50f83a6f1e42314714acb2dbff749935dbfeb522e0a3405337bff686",
+    "test_reconstruction.py": "c71c73975063229f5d1f824aec03f0b1573972cff3ed1b4df1a16deff8ad7c90"
+  }
+}

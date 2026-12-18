@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "run": "recovery-s01",
+  "status": "partial",
+  "utc": "2026-12-18T17:19:12.768810+00:00",
+  "python": "3.12.15",
+  "base_commit": "9ebb56c47a0b207ee9c35e93ba7f506211f16c80",
+  "contract": "949c738a38a3b589a61738ca1699bf701fa20df37639e759e75ddfe370e823cb",
+  "files": {
+    "__init__.py": "5e7977e663b08702368220a6fa321567e410f14fb9244dce7cd94bb1b7d14228",
+    "findings.json": "7466e93a81d53035caa3581604489959d2bafed5e19c36d9281585cbd5f7d5ce",
+    "REPORT.md": "e164eb33a7cb99a5a124702232c173d0f18f6544508805e0c703d1b791aa02f1",
+    "SUMMARY.md": "930e12d76518b3a7cee8a2d8ba98097f2c9bac21d1315e86d5ef8e3231272f6f",
+    "test_recovery.py": "b212ebbd722cd8a4ad9ac49e430f5376c0454cdd8110587213cc456abf6bc6ee"
+  }
+}
