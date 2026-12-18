@@ -1,4 +1,6 @@
-# Handoff · 2026-12-17, Stage 1 complete, Stage 2a at the Orion decision
+# Phase 1 archive · use phase2/STATE.md for active work
+
+This record describes the pre-commit state. The phase1-feasibility-audit tag preserves it.
 
 **Verdict: TARGETED** (results/VERDICT.md, results/STAGE1.md). H1 TARGETED, H2 INCONCLUSIVE, H3 STOP for now. Development evidence only.
 

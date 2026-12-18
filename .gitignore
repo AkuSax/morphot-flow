@@ -22,3 +22,9 @@ __pycache__/
 .claude/settings.local.json
 .claude/worktrees/
 .DS_Store
+*.arrow
+*.safetensors.index.json
+*.ckpt
+*.onnx
+mlruns/
+wandb/

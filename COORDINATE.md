@@ -1,4 +1,6 @@
-# Coordinator runbook
+# Phase 1 coordinator runbook only
+
+Use START.md for Phase 2. Do not dispatch the feasibility worker for the lung benchmark.
 
 You own integration, design decisions and any user communication. Read STATE.md, docs/PROTOCOL.md and docs/CONTRACT.md once. Use the project feasibility-worker agent configured for Haiku. If unavailable, use general-purpose subagents with model haiku explicitly selected. Disclose any model or concurrency limitation. Never silently switch workers to a more expensive model. Do not launch nested coordinators.
 

@@ -1,4 +1,10 @@
-# MorphOT feasibility
+# MorphOT Phase 2
+
+The active task is the partially paired lung benchmark. Coordinators start at START.md. Workers read phase2/CONTRACT.md and only their assigned phase2/briefs/<role>.md. Use the existing environment from the repository root. Keep data and credentials private. No new license acceptance, cloud spend, uploads, full downloads or real training in the scaffolding task. Never open Phase 1 replication outcomes. Only the coordinator owns shared files, Git and integration. Preserve unrelated work.
+
+## Phase 1 only
+
+The remaining instructions apply only when the user explicitly requests the archived feasibility workflow. They do not apply to Phase 2.
 
 Question — Do frozen pathology embeddings add transferable within-slide RNA information beyond image-derived cell composition? OT and flows are optional hypotheses.
 

@@ -1,4 +1,8 @@
-# MorphOT feasibility lab
+# MorphOT
+
+Start Phase 2 with [the coordinator prompt](START.md). See [current state](phase2/STATE.md), [interfaces](phase2/CONTRACT.md) and [audit](phase2/AUDIT.md). Run `.\run.ps1 python -m tools.suite phase2` and `.\run.ps1 python -m tools.handoff status`. The legacy commands below cover Phase 1 only. Use the tag `phase1-feasibility-audit` for the original workflow.
+
+## Archived Phase 1 feasibility lab
 
 Can a frozen pathology encoder improve cross-study spatial RNA prediction beyond a model using just five predicted nuclear class fractions at two scales?
 
@@ -19,7 +23,7 @@ MORPH_HEST contains HEST_v1_3_0.csv and gatekeeper_option_a/{st,patches,cellvit_
 
 ## Agent workflow
 
-Start Claude Code here and give it the short launch prompt in START.md. COORDINATE.md contains the full dispatch procedure. Six roles share one project. The configured project subagent uses Haiku. STATE.md is the short resumption point. docs/PROTOCOL.md specifies draft analysis decisions. docs/CONTRACT.md describes file handoffs. Read only the brief needed for your stream.
+The Phase 1 tag contains the original START.md and COORDINATE.md. Its six roles use docs/PROTOCOL.md and docs/CONTRACT.md.
 
 ## Scope
 
