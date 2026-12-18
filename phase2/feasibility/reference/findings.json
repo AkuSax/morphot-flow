@@ -1,33 +1,279 @@
 {
   "version": 1,
-  "run": "reference-s01",
-  "status": "partial",
-  "question": "Is GSE136831 (IPF Cell Atlas) a suitable independent reference for the paired lung benchmark built on the Vannan et al. Xenium cohort (GSE250346, 343 genes)?",
+  "run": "reference-s02",
+  "status": "complete",
+  "question": "Is GSE136831 a suitable independent reference for the Vannan Xenium benchmark, and how well are the panel genes detected in its count matrix and in donor-balanced 100-cell mixtures?",
   "findings": [
-    {"id": "F1", "claim": "GSE136831 cell metadata (9 fields, 312,928 cells) is complete with no missing values; barcode file order equals metadata order; every barcode prefix equals Library_Identity; 107 libraries, none spanning two subjects; 78 subjects (32 IPF, 28 Control, 18 COPD) with no conflicting disease labels. Script local/phase2/reference-s01/scripts/measure.py -> measured.json.", "class": "measured", "sources": ["https://ftp.ncbi.nlm.nih.gov/geo/series/GSE136nnn/GSE136831/suppl/"], "confidence": "high"},
-    {"id": "F2", "claim": "Atlas features: 45,947 unique unversioned Ensembl IDs (GRCh38, Ensembl release 91); the second column has 30,503 HGNC symbols (1:1 biomaRt Oct-2018) and 15,444 Ensembl fallbacks; no duplicates or case-fold collisions.", "class": "measured", "sources": ["https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136831"], "confidence": "high"},
-    {"id": "F3", "claim": "Using Vannan 2025 Supplementary Table 8 as an unordered 343-gene panel (sorted-list sha256 cedde95c7bf2f615b62b086f35c3bd7ed251a80cc98dcc45f369893e51f8c4a9), 336 genes match atlas symbols exactly (also reproduced by phase2.integration.linkage.audit); with HGNC 2025-10-07 aliases one more matches (CCN2 to CTGF, normalized); MS4A7 is ambiguous; CD68, FKBP11, MS4A7, PDGFRA, SAA2 and SOX2 are absent from the atlas by symbol and by HGNC Ensembl ID. All 334 genes found by both symbol and Ensembl routes map to the same atlas row.", "class": "measured", "sources": ["https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-025-02080-x/MediaObjects/41588_2025_2080_MOESM5_ESM.xlsx", "https://storage.googleapis.com/public-download-files/hgnc/archive/archive/quarterly/tsv/hgnc_complete_set_2025-10-07.txt"], "confidence": "high"},
-    {"id": "F4", "claim": "The spatial panel is 246 genes from an early 10x lung base panel plus 97 custom genes curated from Habermann et al. 2020 data; the base panel is named PD_277 in the paper but PD_336 in GEO; 35 gene labels were swapped in pre-publication releases and later corrected.", "class": "documented", "sources": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC11906353/", "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE250346", "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_RDS_README.txt"], "confidence": "high"},
-    {"id": "F5", "claim": "Spatial cohort PF lungs came from transplant explants at VUMC or Norton Thoracic Institute and controls from lungs declined for organ donation; 35 donors (9 control, 26 PF of which 12 IPF).", "class": "documented", "sources": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC11906353/"], "confidence": "high"},
-    {"id": "F6", "claim": "The atlas profiled 32 IPF, 18 COPD and 28 control donor lungs from disease explants and unused donor lungs; 11 control lungs were also in an earlier dataset (Raredon et al. 2019).", "class": "documented", "sources": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7439502/"], "confidence": "high"},
-    {"id": "F7", "claim": "Atlas explants were collected and dissociated by Brigham and Women's Hospital investigators using the BWH lung explant biobank protocol, with processing at Yale; this differs from the spatial study's institutions, so disease-explant donor overlap is unlikely, but control-lung sources are not established.", "class": "inferred", "sources": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7439502/", "https://pubmed.ncbi.nlm.nih.gov/31699836/"], "confidence": "medium"},
-    {"id": "F8", "claim": "Donor independence between GSE136831 and the spatial cohort is unknown: no crosswalk exists; participant_overlap returns 'unknown' for 35 spatial and 78 atlas donors (0 identical labels). This is neither no_observed_overlap nor independence_documented.", "class": "measured", "sources": ["local/phase2/reference-s01/overlap_report.json"], "confidence": "high"},
-    {"id": "F9", "claim": "GSE135893 (same group as the spatial study; sources Vanderbilt 20, NTI 7, DNA 3 samples) has 3 sample names identical to spatial donor IDs with matching diagnoses, so it probably shares donors with the spatial cohort; it has no labels identical to GSE136831.", "class": "measured", "sources": ["https://ftp.ncbi.nlm.nih.gov/geo/series/GSE135nnn/GSE135893/suppl/GSE135893_IPF_metadata.csv.gz"], "confidence": "medium"},
-    {"id": "F10", "claim": "Lineage composition differs strongly: atlas myeloid 68% (IPF) and 77% (Control), stromal 1-4%, endothelial 2-3%; spatial myeloid 20-26%, stromal 21-29%, endothelial 14-27% (spatial lineage map of 47 published types by the worker).", "class": "measured", "sources": ["local/phase2/reference-s01/measured.json"], "confidence": "medium"},
-    {"id": "F11", "claim": "Atlas counts are 10x 3-prime v2 UMIs from intron- and exon-spanning reads in dissociated whole cells (cells required >12% intronic reads); the spatial data are in-situ probe counts on 343 targets in FFPE sections. Median atlas nUMI per cell is 5,525 (IPF), 4,532 (Control), 3,490 (COPD).", "class": "documented", "sources": ["https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136831", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906353/"], "confidence": "high"},
-    {"id": "F12", "claim": "All 32 IPF and 28 Control atlas donors have at least 100 non-multiplet cells, so donor-balanced 100-cell mixtures are feasible; the atlas cannot reduce the precision limit set by 4 paired training patients.", "class": "inferred", "sources": ["local/phase2/reference-s01/measured.json"], "confidence": "medium"},
-    {"id": "F13", "claim": "CAMEO-Lung dataset_info.json is gated for unauthenticated requests, and Adams supplementary Table S1 was blocked by a bot challenge or 403 on PMC, Europe PMC and Science; neither was bypassed.", "class": "measured", "sources": ["https://huggingface.co/datasets/theislab/CAMEO-Lung/blob/5cfbe431d628efa1086b680627bea5b9913530c8/README.md", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7439502/"], "confidence": "high"},
-    {"id": "F14", "claim": "Use atlas IPF and Control donors only, exclude COPD and multiplet cells, restrict to the 336 exact panel genes (CCN2 only with approval), and pre-register a lineage-stratified mixture sensitivity analysis.", "class": "proposed", "sources": [], "confidence": "medium"}
+    {
+      "id": "F1",
+      "claim": "GSE136831 cell metadata (9 fields, 312,928 cells) is complete with no missing values; barcode file order equals metadata order; every barcode prefix equals Library_Identity; 107 libraries, none spanning two subjects; 78 subjects (32 IPF, 28 Control, 18 COPD) with no conflicting disease labels. Script local/phase2/reference-s01/scripts/measure.py -> measured.json.",
+      "class": "measured",
+      "sources": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE136nnn/GSE136831/suppl/"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F2",
+      "claim": "Atlas features: 45,947 unique unversioned Ensembl IDs (GRCh38, Ensembl release 91); the second column has 30,503 HGNC symbols (1:1 biomaRt Oct-2018) and 15,444 Ensembl fallbacks; no duplicates or case-fold collisions.",
+      "class": "measured",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136831"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F3",
+      "claim": "Using Vannan 2025 Supplementary Table 8 as an unordered 343-gene panel (sorted-list sha256 cedde95c7bf2f615b62b086f35c3bd7ed251a80cc98dcc45f369893e51f8c4a9), 336 genes match atlas symbols exactly (also reproduced by phase2.integration.linkage.audit); with HGNC 2025-10-07 aliases one more matches (CCN2 to CTGF, normalized); MS4A7 is ambiguous; CD68, FKBP11, MS4A7, PDGFRA, SAA2 and SOX2 are absent from the atlas by symbol and by HGNC Ensembl ID. All 334 genes found by both symbol and Ensembl routes map to the same atlas row.",
+      "class": "measured",
+      "sources": [
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-025-02080-x/MediaObjects/41588_2025_2080_MOESM5_ESM.xlsx",
+        "https://storage.googleapis.com/public-download-files/hgnc/archive/archive/quarterly/tsv/hgnc_complete_set_2025-10-07.txt"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F4",
+      "claim": "The spatial panel is 246 genes from an early 10x lung base panel plus 97 custom genes curated from Habermann et al. 2020 data; the base panel is named PD_277 in the paper but PD_336 in GEO; 35 gene labels were swapped in pre-publication releases and later corrected.",
+      "class": "documented",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906353/",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE250346",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_RDS_README.txt"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F5",
+      "claim": "Spatial cohort PF lungs came from transplant explants at VUMC or Norton Thoracic Institute and controls from lungs declined for organ donation; 35 donors (9 control, 26 PF of which 12 IPF).",
+      "class": "documented",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906353/"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F6",
+      "claim": "The atlas profiled 32 IPF, 18 COPD and 28 control donor lungs from disease explants and unused donor lungs; 11 control lungs were also in an earlier dataset (Raredon et al. 2019).",
+      "class": "documented",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7439502/"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F7",
+      "claim": "Atlas explants were collected and dissociated by Brigham and Women's Hospital investigators using the BWH lung explant biobank protocol, with processing at Yale; this differs from the spatial study's institutions, so disease-explant donor overlap is unlikely, but control-lung sources are not established.",
+      "class": "inferred",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7439502/",
+        "https://pubmed.ncbi.nlm.nih.gov/31699836/"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "F8",
+      "claim": "Donor independence between GSE136831 and the spatial cohort is unknown: no crosswalk exists; participant_overlap returns 'unknown' for 35 spatial and 78 atlas donors (0 identical labels). This is neither no_observed_overlap nor independence_documented.",
+      "class": "measured",
+      "sources": [
+        "local/phase2/reference-s01/overlap_report.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F9",
+      "claim": "GSE135893 (same group as the spatial study; sources Vanderbilt 20, NTI 7, DNA 3 samples) has 3 sample names identical to spatial donor IDs with matching diagnoses, so it probably shares donors with the spatial cohort; it has no labels identical to GSE136831.",
+      "class": "measured",
+      "sources": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE135nnn/GSE135893/suppl/GSE135893_IPF_metadata.csv.gz"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "F10",
+      "claim": "Lineage composition differs strongly: atlas myeloid 68% (IPF) and 77% (Control), stromal 1-4%, endothelial 2-3%; spatial myeloid 20-26%, stromal 21-29%, endothelial 14-27% (spatial lineage map of 47 published types by the worker).",
+      "class": "measured",
+      "sources": [
+        "local/phase2/reference-s01/measured.json"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "F11",
+      "claim": "Atlas counts are 10x 3-prime v2 UMIs from intron- and exon-spanning reads in dissociated whole cells (cells required >12% intronic reads); the spatial data are in-situ probe counts on 343 targets in FFPE sections. Median atlas nUMI per cell is 5,525 (IPF), 4,532 (Control), 3,490 (COPD).",
+      "class": "documented",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136831",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906353/"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F12",
+      "claim": "All 32 IPF and 28 Control atlas donors have at least 100 non-multiplet cells, so donor-balanced 100-cell mixtures are feasible; the atlas cannot reduce the precision limit set by 4 paired training patients. (s02 confirmed: minimum non-multiplet cells per donor 953 IPF, 165 Control.)",
+      "class": "inferred",
+      "sources": [
+        "local/phase2/reference-s01/measured.json"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "F13",
+      "claim": "CAMEO-Lung dataset_info.json is gated for unauthenticated requests, and Adams supplementary Table S1 was blocked by a bot challenge or 403 on PMC, Europe PMC and Science; neither was bypassed.",
+      "class": "measured",
+      "sources": [
+        "https://huggingface.co/datasets/theislab/CAMEO-Lung/blob/5cfbe431d628efa1086b680627bea5b9913530c8/README.md",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7439502/"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F14",
+      "claim": "Use atlas IPF and Control donors only, exclude COPD and multiplet cells, restrict to the 336 exact panel genes (CCN2 only with approval), and pre-register a lineage-stratified mixture sensitivity analysis.",
+      "class": "proposed",
+      "sources": [],
+      "confidence": "medium"
+    },
+    {
+      "id": "F15",
+      "claim": "GSE136831_RawCounts_Sparse.mtx.gz (2,150,633,813 B) matches its SHA256SUMS entry (266133a9...5850b); header 'coordinate integer general', 45,947 x 312,928, 692,789,348 entries, all nonzero integers; orientation genes x cells. Per-cell column sums equal metadata nUMI and per-cell entry counts equal nGene for 312,928/312,928 cells; 578 genes have no entries. Streaming took 311 s, peak working set 689 MB (analysis 938 MB). python -B -m phase2.feasibility.reference.panel_detection all -> local/phase2/reference-s02/ and phase2/feasibility/reference/s02_aggregate.json",
+      "class": "measured",
+      "sources": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE136nnn/GSE136831/suppl/",
+        "local/phase2/reference-s02/stream_info.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F16",
+      "claim": "Excluding 5,278 multiplets, detection across the 336 exact panel genes has median 5.7% (IQR 1.7-24.1%) in IPF (144,404 cells, 32 donors) and 4.5% (0.96-20.3%) in Control (95,303 cells, 28 donors); 28 and 27 genes exceed 50%; median mean UMI per cell 0.132 and 0.089. COPD (median 3.8%) is reported separately and excluded from conclusions. Per-gene values and donor-detection quantiles are in s02_panel_detection.csv.",
+      "class": "measured",
+      "sources": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE136nnn/GSE136831/suppl/",
+        "phase2/feasibility/reference/s02_panel_detection.csv"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F17",
+      "claim": "Between-donor spread of detection: median per-gene donor IQR 0.034 (IPF) and 0.028 (Control); median donor max/min detection ratio 7.8 and 10.0 among genes detected in every donor; 29 (IPF) and 82 (Control) genes are undetected in at least one donor.",
+      "class": "measured",
+      "sources": [
+        "phase2/feasibility/reference/s02_aggregate.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F18",
+      "claim": "CTGF (CCN2 alias candidate, normalized match, tracked separately) is detected in 7.6% of IPF and 2.6% of Control cells (mean UMI 0.40 and 0.11).",
+      "class": "measured",
+      "sources": [
+        "phase2/feasibility/reference/s02_panel_detection.csv"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F19",
+      "claim": "The 336 panel genes take a pooled 3.82% (IPF) and 3.69% (Control) of total UMI; per-cell median 3.48% and 3.18%; by lineage pooled shares range from 2.4% (lymphoid) to 4.4% (IPF stromal) and 6.7% (Control epithelial, pooled; per-cell median 2.5%).",
+      "class": "measured",
+      "sources": [
+        "phase2/feasibility/reference/s02_aggregate.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F20",
+      "claim": "54 of 336 genes are detected in fewer than 1% of cells in both IPF and Control (listed in REPORT section 9.4 and s02_aggregate.json); they carry little signal for the shuffled-gene control.",
+      "class": "measured",
+      "sources": [
+        "phase2/feasibility/reference/s02_aggregate.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F21",
+      "claim": "Random donor-balanced 100-cell mixtures (10 per donor per seed, seeds 0-4, multiplets excluded, 336 genes) have no zero totals; pooled median panel totals 27,954 (IPF, IQR 23,998-31,703) and 19,922 (Control, IQR 15,855-24,866); median 61 and 84.5 zero-count genes per mixture; lineage mix 68.5% (IPF) and 77.3% (Control) myeloid.",
+      "class": "measured",
+      "sources": [
+        "phase2/feasibility/reference/s02_aggregate.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F22",
+      "claim": "Lineage-stratified mixtures matching s01 spatial fractions (IPF uses all-PF Disease fractions) have no zero totals (medians 22,960 IPF, 19,826 Control) but need replacement for 7 of 32 IPF donors and 15 of 26 usable Control donors; 2 Control donors lack a required lineage and are skipped; stromal is the most common shortfall.",
+      "class": "measured",
+      "sources": [
+        "phase2/feasibility/reference/s02_aggregate.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F23",
+      "claim": "Because the matrix keeps 578 all-zero genes, the absence of CD68, PDGFRA, SOX2, FKBP11, MS4A7 and SAA2 is unlikely to reflect dropping zero-count genes; stratified Control mixtures are less diverse than their count suggests because of cell reuse.",
+      "class": "inferred",
+      "sources": [
+        "phase2/feasibility/reference/s02_aggregate.json"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "F24",
+      "claim": "Report the shuffled-gene control over all 336 genes and with the 54 low-detection genes held fixed; keep lineage-stratified mixtures as a sensitivity analysis with cell reuse reported; the 10-mixtures-per-donor setting is an assumption for the coordinator to fix.",
+      "class": "proposed",
+      "sources": [],
+      "confidence": "medium"
+    }
   ],
   "unresolved": [
-    {"id": "U1", "dependency": "Donor crosswalk or documented cohort disjointness between GSE136831 and the Vannan cohort, including control-lung procurement sources and Adams Table S1", "owner": "authors", "blocking": true},
-    {"id": "U2", "dependency": "Ordered 343-gene release axis with checksum; the set used here is unordered", "owner": "coordinator", "blocking": true},
-    {"id": "U3", "dependency": "Decision on the CCN2/CTGF alias match versus the 336-gene exact panel", "owner": "coordinator", "blocking": false},
-    {"id": "U4", "dependency": "Panel-gene detection and dropout in the atlas, which needs the 2.15 GB count matrix (out of scope)", "owner": "user", "blocking": false},
-    {"id": "U5", "dependency": "Why CD68, PDGFRA, SOX2, FKBP11, MS4A7 and SAA2 are absent from the GEO gene table", "owner": "authors", "blocking": false},
-    {"id": "U6", "dependency": "Base panel identifier conflict (PD_277 in the paper vs PD_336 in GEO)", "owner": "authors", "blocking": false}
+    {
+      "id": "U1",
+      "dependency": "Donor crosswalk or documented cohort disjointness between GSE136831 and the Vannan cohort, including control-lung procurement sources and Adams Table S1",
+      "owner": "authors",
+      "blocking": true
+    },
+    {
+      "id": "U2",
+      "dependency": "Ordered 343-gene release axis with checksum; the set used here is unordered",
+      "owner": "coordinator",
+      "blocking": true
+    },
+    {
+      "id": "U3",
+      "dependency": "Decision on the CCN2/CTGF alias match versus the 336-gene exact panel",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "U5",
+      "dependency": "Why CD68, PDGFRA, SOX2, FKBP11, MS4A7 and SAA2 are absent from the GEO gene table; s02 found 578 all-zero genes retained, so zero-count dropping is unlikely",
+      "owner": "authors",
+      "blocking": false
+    },
+    {
+      "id": "U6",
+      "dependency": "Base panel identifier conflict (PD_277 in the paper vs PD_336 in GEO)",
+      "owner": "authors",
+      "blocking": false
+    },
+    {
+      "id": "U7",
+      "dependency": "Mixture settings not fixed by EXPERIMENT.md: mixtures per donor (10 assumed), IPF stratification target (all-PF vs IPF-only spatial fractions), handling of Control donors lacking a lineage",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "U8",
+      "dependency": "Whether the shuffled-gene control also holds the 54 low-detection genes fixed",
+      "owner": "coordinator",
+      "blocking": false
+    }
   ],
-  "tests": {"command": ".\\run.ps1 python -m unittest discover -s phase2/feasibility/reference -t . -p \"test_*.py\"", "count": 22, "failures": 0},
-  "recommendation": "Conditionally suitable: use GSE136831 IPF and Control donors on the 336 exact shared genes for development, record independence as unknown, and obtain a crosswalk or documented disjointness before confirmation.",
-  "next": "Coordinator verifies the ordered panel and decides on the CCN2 alias; user or authors supply cohort-source records; pre-register composition-aware mixtures."
+  "tests": {
+    "command": ".\\run.ps1 python -m unittest discover -s phase2/feasibility/reference -t . -p \"test_*.py\"",
+    "count": 33,
+    "failures": 0
+  },
+  "recommendation": "Conditionally suitable: use GSE136831 IPF and Control donors (multiplets excluded) on the 336 exact genes; panel detection supports dense 100-cell mixtures with no zero totals; track the 54 near-silent genes in the negative control, keep lineage-stratified mixtures as a sensitivity analysis, and record independence as unknown until a crosswalk exists.",
+  "next": "Coordinator fixes mixture settings (U7) and the negative-control gene handling (U8), decides the CCN2 alias (U3); user or authors supply cohort-source records (U1)."
 }

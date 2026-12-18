@@ -1,7 +1,10 @@
-# reconstruction-s01 · GSE250346 reconstruction feasibility
+# reconstruction-s02 · GSE250346 reconstruction feasibility and single-sample test
 
-Run date 2026-12-18. Scratch evidence: `local/phase2/reconstruction-s01/` (index with
-sha256 in `evidence_index.json`). This report contains no real sample, donor or
+Runs reconstruction-s01 (feasibility) and reconstruction-s02 (single-sample test), both
+2026-12-18. Scratch evidence: `local/phase2/reconstruction-s01/` and
+`local/phase2/reconstruction-s02/` (each indexed with sha256 in `evidence_index.json`).
+The s01 content is kept below; s02 adds E14–E16, the section "Single-sample test results",
+the new script and tests, and a revised recommendation. This report contains no real sample, donor or
 GEO sample accession identifiers. Those stay in scratch only. Evidence class tags are
 written as [measured], [documented], [inferred], [assumption] and [proposed].
 
@@ -27,6 +30,9 @@ theislab/CAMEO-Lung?
 | E10 | Per-sample Xenium bundle (first 1 MiB range) | GEO per-sample `*_output-XETG*.tar.gz` | measured | The tar root is a Xenium Ranger run directory (`XENIUM_RANGER_CS/EXPAND_NUCLEI`, `INSITU_COUNTER_CS`). `cells.csv.gz` and `experiment.xenium` are not reachable without the full download. |
 | E11 | HTTP HEAD on key files | GEO FTP over HTTPS | measured (`head_checks.txt`) | HTTP 200 with no credentials, and `Accept-Ranges: bytes`. Seurat RDS is 1,014,335,925 B, TMA5 bundle 47,808,535,828 B, annotations tar 28,290,702 B. |
 | E12 | Zenodo records | https://doi.org/10.5281/zenodo.14538392 | documented | A code snapshot only (468 KB zip). The second cited DOI (10.5281/zenodo.11562577) is rapids_singlecell, not data. |
+| E14 | Coordinator downloads of the smallest documented sample (s02) | `local/phase2/downloads/gse250346/` with `SHA256SUMS` | measured (`sha256sum -c`; `single_sample.py` step 1) | Both files (transcripts 73.0 MB, H&E 106.4 MB) match the recorded sha256. |
+| E15 | `single_sample.py` runs (s02) | `local/phase2/reconstruction-s02/run1/`, `run2/`, `compare.json`, `run0_padding_in_hmap/` | measured | Results of the preregistered protocol. See "Single-sample test results". |
+| E16 | Visual overlay of nuclear transcripts on a 120 µm H&E crop (s02) | `local/phase2/reconstruction-s02/overlay_center.png` (`overlay.py`) | measured (image); reading it is inferred | Nuclear transcripts fall on haematoxylin-stained nuclei and not in airspaces. |
 | E13 | CAMEO-Lung card as summarised in `phase2/data/README.md` | https://huggingface.co/datasets/theislab/CAMEO-Lung/blob/5cfbe431d628efa1086b680627bea5b9913530c8/README.md | documented (via repo doc) | UNI, 1,024 features. spot_gexp is [1,343]. 71,309 patches from 23 samples and 19 patients. The card does not establish the encoder checkpoint or the preprocessing. |
 
 ## Assessment
@@ -81,7 +87,7 @@ Restricting to IPF and control donors with H&E:
 - **Documented 24 samples (7 IPF, 6 control).** Reserving 2+2 final and 2+2 development leaves 3 IPF and 2 control. That allows only 3 distinct balanced 4-patient draws, short of the 5 required [measured counts; inferred split arithmetic].
 - **All with H&E (11 IPF, 8 control; 21 donors on inferred links).** The pool after the same reservation is 7 IPF and 4 control. That allows 126 balanced draws but only one control set for an 8-patient arm [inferred].
 
-### Smallest single-sample reconstruction test [proposed]
+### Smallest single-sample reconstruction test [proposed in s01; preregistered and run in s02]
 
 **Inputs:**
 - The smallest documented sample: its `transcripts.csv.gz` (73.0 MB) and `registered_HE.tiff.gz` (106.4 MB). Downloading them exceeds this milestone's 25 MB limit and needs coordinator approval.
@@ -105,6 +111,39 @@ Restricting to IPF and control donors with H&E:
 - Batch: `make_batch` succeeds.
 - Reproducibility: the two runs give identical sha256 for Y and row_id.
 - A failure at any step stops reconstruction for that TMA.
+
+### Single-sample test results
+
+Run in s02 on the smallest documented sample (a 3 mm control core on TMA2; donor among the
+19 LungMAP-documented donors). The script was run as
+`python -m phase2.feasibility.reconstruction.single_sample run --transcripts … --he … --sha256sums … --panel <s01 Table 8 set> --donor-map <s01 LungMAP link> --sample … --out local/phase2/reconstruction-s02/run{1,2}`,
+then `… compare run1 run2`. All values are [measured] unless tagged otherwise.
+
+| Criterion | Measured value | Result |
+|---|---|---|
+| Panel | 343 unique names after filtering; 0 missing from and 0 extra to Table 8; sorted sha256 `ae3a7df6…f158` (same as s01) | pass |
+| Coverage | 1,518,008 / 1,518,008 filtered transcripts (100.00%) inside the H&E extent of 3,038.96 × 2,651.36 µm (14301 × 12477 px at 0.2125 µm/px, origin 0,0) | pass (≥ 99%) |
+| Registration peak | Peak at dx = 0, dy = 0 µm; Pearson r = 0.567 at the peak versus a grid median of 0.179. The ±2 µm neighbours give r = 0.50–0.55. Grid −40…+40 µm in 2 µm steps (41 × 41), 4 µm bins, 617,749 nuclear transcripts, 372,047 of 503,880 bins valid | pass (within ±4 µm; not on grid edge) |
+| Landmark cross-check (≥ 10 manual nuclei at 5 µm) | **Not run as written**: no human annotator in this run. See the surrogate below | not run |
+| Counts | 919,778 in patches + 598,230 unassigned = 1,518,008 filtered transcripts, exactly | pass |
+| Batch | `check_samples` passed; `make_batch` returned X [341, 6] float32 and Y [341, 343] | pass |
+| Reproducibility | Two separate processes gave identical sha256: Y `f63144ff…e899`, row_id `a493b1c3…5e0e` (X `ce3a8c0e…0036` also identical) | pass |
+
+Other measurements:
+
+- **Inputs.** Both input files match `SHA256SUMS` [measured, E14].
+- **Transcript filter.** There were 1,807,166 raw transcripts. 288,217 had qv < 20. 8,679 were controls (7,738 of them also qv < 20). 1,518,008 remained. The file holds 541 feature names: 343 genes and 198 controls of three kinds (NegControlCodeword, NegControlProbe, UnassignedCodeword). No Blank or Deprecated names occur.
+- **Registration offset.** On the 2 µm grid the estimated offset is (0, 0) µm. A parabolic fit through the ±2 µm neighbours, used as a diagnostic only, gives (+0.43, +0.50) µm. The peak is sharp: r falls from 0.567 to 0.32–0.38 at ±6 µm on either axis.
+- **Warp padding.** The registered H&E contains near-black warp padding (all channels < 10) on 46,690,312 pixels (26.2% of the image, a band along the top). 2.79% of filtered transcripts fall in 4 µm bins that are mostly padding. Padding therefore lies inside the extent, so the coverage criterion does not detect it [inferred].
+- **Patches.** The 256 px lattice (54.4 µm) from pixel (0, 0) has 2,640 full tiles. 1,979 contain any tissue, 567 are ≥ 25% tissue and **341 are ≥ 50% tissue** (kept). Kept patches hold 60.6% of filtered transcripts, with a median of 2,729 transcripts per patch and no empty patches. Tissue rule (image only): summed RGB optical density > 0.15, excluding padding.
+- **Resources.** Wall time was 79.8 s and 81.0 s for the two runs. Peak working set was 725.5 MB in both, below the 4 GB limit. The TIFF was streamed from gzip in 256-row bands, and transcripts were read in 500,000-row chunks.
+- **X content.** X is placeholder image features only: per-tile RGB mean and std (6 values). No encoder and no RNA-derived input were used.
+
+Deviations and caveats:
+
+1. **Padding excluded from the haematoxylin map (implementation choice, not a criterion change).** The first execution (`run0_padding_in_hmap`) treated black padding as haematoxylin. Correlations were then negative over the whole grid (peak r = −0.106, also at (0, 0), median −0.121) because padding carries high optical density and no transcripts. The final runs give padding pixels zero stain. They correlate only over bins that are at least half non-padding. Both executions put the peak at (0, 0). The pass criteria were unchanged.
+2. **Landmark cross-check.** Manual landmarks need a person, so the cross-check was not run as written. As an automated surrogate, the run selected 60 isolated nuclei: ≥ 20 nuclear transcripts, ≥ 15 µm from the next nucleus and ≥ 20 µm from the edge. Each was matched to the nearest haematoxylin blob within 8 µm in the H&E. Residuals: median 2.82 µm, RMSE 3.73 µm, max 7.94 µm. 48 of 60 were ≤ 5 µm, so `check_alignment` (which requires all residuals ≤ tol) fails on the full set. The surrogate is weak: its residuals are capped by the 8 µm search radius, and blob centroids are noisy on clustered nuclei. It neither confirms nor refutes the registration [inferred]. A visual overlay supports alignment (E16) [inferred]. The wording "≥ 10 landmarks pass" is ambiguous between "≥ 10 points, all within tol" and "≥ 10 points within tol"; the first reading is what `check_alignment` implements.
+3. **Patch yield is far below the s01 estimate.** s01 assumed ~2,400 patches per 3 mm round core; this core yields 341 at the ≥ 50% tissue rule (12.9% of full tiles). Alveolar control lung is sparse. IPF cores are denser, so the rule probably costs them less [inferred]. Scaling 341 per control core suggests that the 24-sample subset may yield roughly 10–25k patches rather than 110–130k [inferred, low confidence].
 
 ### Resource estimates
 
@@ -137,6 +176,26 @@ Restricting to IPF and control donors with H&E:
 - `patch_row_ids(sample, patch_origin_px, patch_size_px)`: image provenance only.
 - `to_rows(sample, row_ids, embeddings, counts)`.
 
+`single_sample.py` (s02) is a runnable script with `run` and `compare` subcommands. Input paths are arguments and outputs go to a scratch directory. It provides:
+- a minimal TIFF header parser (classic TIFF, either byte order, uncompressed chunky 8-bit RGB) and a gzip row-band streamer;
+- haematoxylin by Ruifrok–Johnston colour deconvolution;
+- an image-only tissue mask that excludes padding;
+- a one-pass accumulator for the 4 µm haematoxylin map, tile tissue fraction and RGB moments;
+- a shift-grid Pearson cross-correlation with a validity mask;
+- transcript streaming and filtering;
+- the landmark surrogate;
+- sha256 helpers.
+
+`test_single_sample.py` adds 10 synthetic tests. They cover:
+- TIFF parse and stream round trips in both byte orders and with 1 or 4 strips, and rejection of compressed or truncated input;
+- stain ordering and padding exclusion;
+- the accumulator against direct computation;
+- recovery of a known (6, −4) µm shift with and without a validity mask;
+- the parabolic vertex;
+- landmark isolation and nucleus centroids;
+- hash parsing;
+- an end-to-end synthetic run that passes all criteria twice with identical hashes and stops on a hash mismatch.
+
 `test_reconstruction.py` has 16 tests on synthetic fixtures. They cover:
 - known transforms and inverses recover points;
 - a 12 µm misregistration fails at 5 µm;
@@ -149,11 +208,13 @@ Restricting to IPF and control donors with H&E:
 - missing, duplicate and conflicting samples are rejected;
 - a round trip through the real `phase2.data.make_batch`.
 
-Command: `python -B -W error -m unittest discover -s phase2/feasibility/reconstruction -t . -p "test_*.py"` → 16 tests, 0 failures, about 0.2 s [measured].
+Command: `python -B -W error -m unittest discover -s phase2/feasibility/reconstruction -t . -p "test_*.py"` → 26 tests, 0 failures, about 2 s [measured, s02].
 
 ## Unresolved dependencies
 
-1. Approval to download 0.18 GB, which exceeds the 25 MB limit, for the single-sample test. After that, 18.6–30.3 GB for the full set (coordinator/user, blocking).
+1. ~~Approval for the 0.18 GB single-sample download~~ (done in s02). Approval to download 18.6 GB for the 24 documented samples, or 30.3 GB for all 42 with H&E (coordinator/user, blocking).
+1a. The manual landmark cross-check: a person places ≥ 10 nucleus landmark pairs on this sample. The crop-rendering script and an example overlay are in s02 scratch (user, blocking only if the coordinator requires the cross-check before scaling).
+1b. Confirming the patch rule. The ≥ 50% tissue rule keeps 341 of 2,640 tiles in a control core. Whether to keep 50% or lower it is a design decision for the experiment, not for this test (coordinator, not blocking).
 2. An explicit sample→donor table for the 21 samples outside LungMAP. The authors or the Seurat RDS `patient` column could supply it, but the RDS column is itself derived from names (authors, blocking for the TMA5 cohort).
 3. Per-sample H&E origins for TMA5 crops, and the landmark files or warp fields for all samples (authors, blocking for TMA5 only; can be estimated [proposed]).
 4. The encoder checkpoint and licence. UNI is gated and no licence has been accepted (user, blocking for real embeddings).
@@ -162,7 +223,15 @@ Command: `python -B -W error -m unittest discover -s phase2/feasibility/reconstr
 
 ## Recommendation
 
-Make GSE250346 the **primary** source for the decision experiment, conditional on the single-sample test passing. Keep CAMEO-Lung as a cross-check and quick fallback.
+**Revised after s02.** The single-sample test passed every automated criterion on the smallest documented sample: the panel equals Table 8, coverage is 100%, the registration peak is at (0, 0) µm with r = 0.567, counts are conserved exactly, `make_batch` succeeds, and the two runs give identical hashes. The run used under 0.75 GB RAM and about 80 s. The origin-(0, 0), 0.2125 µm/px hypothesis for TMA1–4 is supported for this sample [measured]. Only the manual landmark cross-check is outstanding.
+
+Keep GSE250346 as the **primary** source and CAMEO-Lung as a cross-check and quick fallback. Next:
+1. Have a person place ≥ 10 manual landmarks on this sample. Or the coordinator explicitly accepts the correlation peak plus the overlay in its place.
+2. Seek approval for the 18.6 GB documented 24-sample subset. Run `single_sample.py` per sample with the same criteria, and stop any TMA that fails.
+3. Record the warp-padding fraction per sample.
+4. Re-estimate patch counts. At the ≥ 50% tissue rule, rows per donor may be about an order of magnitude below the s01 estimate. That weakens per-patient statistics in the split arithmetic below.
+
+Earlier (s01) wording, kept for the record: make GSE250346 the primary source for the decision experiment, conditional on the single-sample test passing. Keep CAMEO-Lung as a cross-check and quick fallback.
 
 Reconstruction fixes what CAMEO-Lung leaves open:
 - panel order;

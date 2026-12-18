@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "run": "reference-s02",
+  "status": "complete",
+  "utc": "2026-12-18T17:57:25.662259+00:00",
+  "python": "3.12.15",
+  "base_commit": "ec5bcec527e474739c7aeeb513edc078e4d4b5d4",
+  "contract": "949c738a38a3b589a61738ca1699bf701fa20df37639e759e75ddfe370e823cb",
+  "files": {
+    "__init__.py": "555c5ec8d045a56f6828668828273f691357d17e3c7602e8d2794a8dcbbe6b70",
+    "findings.json": "f77869e72b417c535ebe4b75b296cbea4f156f859b29af3075ae2b8149f085ce",
+    "panel_detection.py": "848e3613eb56d872bdbfd92d8de4b02cadcda0ca9ff97d4a64725c4482de34ac",
+    "REPORT.md": "a04d288488520c67613174a43508473cc5f30bc9ce92c0740e22e0497d8c8608",
+    "s02_aggregate.json": "ee922bc38b01da6d35d951bc412c1b3b5aa3417f2761051ea29d86c32755346d",
+    "s02_panel_detection.csv": "183fd351313db9c188b2d6aa8770ce0a616b116fe69b9287ac899652a6c24481",
+    "SUMMARY.md": "9c81d2513e1be8e8b73d32951d85d11cba353a010921306c4ac95bd16e5a25fe",
+    "test_panel_detection.py": "e2145723a4632ab3583f89ca4d33ad41295d59ce5b53a5d64912cf2ed4e2f29e",
+    "test_reference.py": "27f2d54651624e98bda430eec65c2e890e89d2d8a047196d7e2a549af4b4f692"
+  }
+}

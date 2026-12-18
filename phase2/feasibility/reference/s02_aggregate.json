@@ -1,0 +1,1383 @@
+{
+ "run": "reference-s02",
+ "evidence_class": "measured",
+ "script": "python -B -m phase2.feasibility.reference.panel_detection all",
+ "scratch": "local/phase2/reference-s02/",
+ "panel": {
+  "exact": 336,
+  "ctgf_tracked": true,
+  "source_panel": 343,
+  "missing": [
+   "CCN2",
+   "CD68",
+   "FKBP11",
+   "MS4A7",
+   "PDGFRA",
+   "SAA2",
+   "SOX2"
+  ],
+  "mapping_status_exact": "verified"
+ },
+ "matrix": {
+  "header": {
+   "banner": "%%MatrixMarket matrix coordinate integer general",
+   "object": "matrix",
+   "format": "coordinate",
+   "field": "integer",
+   "symmetry": "general",
+   "rows": 45947,
+   "cols": 312928,
+   "nnz": 692789348,
+   "header_lines": 2,
+   "comment_lines": 0
+  },
+  "orientation": "genes_x_cells",
+  "gene_rows": 45947,
+  "barcodes": 312928,
+  "metadata_rows": 312928,
+  "barcodes_equal_metadata": true,
+  "entries": 692789348,
+  "nonzero_entries": 692789348,
+  "noninteger_values": 0,
+  "cell_total_equals_nUMI": 312928,
+  "cell_total_abs_diff": {
+   "n": 312928,
+   "min": 0.0,
+   "q25": 0.0,
+   "median": 0.0,
+   "q75": 0.0,
+   "max": 0.0
+  },
+  "cell_nnz_equals_nGene": 312928,
+  "cell_nnz_abs_diff": {
+   "n": 312928,
+   "min": 0.0,
+   "q25": 0.0,
+   "median": 0.0,
+   "q75": 0.0,
+   "max": 0.0
+  },
+  "cells_with_zero_total": 0,
+  "genes_with_no_entries": 578,
+  "panel_duplicate_coordinates": 0,
+  "sha256": "266133a964b5c45bf02394acaaff4ea4eb66096ec5a051d92f93dd2747b5850b",
+  "sha256_matches_SHA256SUMS": true,
+  "stream_seconds": 310.7,
+  "peak_working_set_mb": 688.7,
+  "analysis_peak_working_set_mb": 938.2,
+  "kept_entries": 14691962
+ },
+ "exclusions": {
+  "multiplet_cells": 5278
+ },
+ "detection_summary": {
+  "IPF": {
+   "cells": 144404,
+   "donors": 32,
+   "cells_per_donor": {
+    "n": 32,
+    "min": 953.0,
+    "q25": 3204.25,
+    "median": 4482.5,
+    "q75": 5469.25,
+    "max": 11806.0
+   },
+   "donor_iqr_across_genes": {
+    "n": 336,
+    "min": 0.000187643,
+    "q25": 0.011438,
+    "median": 0.0340252,
+    "q75": 0.0732935,
+    "max": 0.399546
+   },
+   "donor_max_over_min_detected": {
+    "n": 307,
+    "min": 1.36699,
+    "q25": 2.92842,
+    "median": 7.77776,
+    "q75": 17.5914,
+    "max": 317.026
+   },
+   "genes_absent_in_some_donor": 29,
+   "detection": {
+    "n": 336,
+    "min": 0.0001108,
+    "q25": 0.0174753,
+    "median": 0.056799,
+    "q75": 0.240959,
+    "max": 0.843488
+   },
+   "mean_umi": {
+    "n": 336,
+    "min": 0.0001939,
+    "q25": 0.0343619,
+    "median": 0.132427,
+    "q75": 0.561224,
+    "max": 22.879
+   },
+   "genes_below_1pct": 57,
+   "genes_below_10pct": 210,
+   "genes_above_50pct": 28
+  },
+  "Control": {
+   "cells": 95303,
+   "donors": 28,
+   "cells_per_donor": {
+    "n": 28,
+    "min": 165.0,
+    "q25": 1076.0,
+    "median": 2215.5,
+    "q75": 4505.75,
+    "max": 10661.0
+   },
+   "donor_iqr_across_genes": {
+    "n": 336,
+    "min": 2.50025e-05,
+    "q25": 0.00736423,
+    "median": 0.0278486,
+    "q75": 0.090652,
+    "max": 0.271944
+   },
+   "donor_max_over_min_detected": {
+    "n": 254,
+    "min": 1.82112,
+    "q25": 5.18143,
+    "median": 10.0377,
+    "q75": 34.0597,
+    "max": 754.143
+   },
+   "genes_absent_in_some_donor": 82,
+   "detection": {
+    "n": 336,
+    "min": 0.0001469,
+    "q25": 0.00961932,
+    "median": 0.0445579,
+    "q75": 0.203199,
+    "max": 0.809586
+   },
+   "mean_umi": {
+    "n": 336,
+    "min": 0.000209857,
+    "q25": 0.0193724,
+    "median": 0.0887275,
+    "q75": 0.437444,
+    "max": 18.2055
+   },
+   "genes_below_1pct": 87,
+   "genes_below_10pct": 221,
+   "genes_above_50pct": 27
+  },
+  "COPD": {
+   "cells": 67943,
+   "donors": 18,
+   "cells_per_donor": {
+    "n": 18,
+    "min": 59.0,
+    "q25": 2612.0,
+    "median": 3454.0,
+    "q75": 4710.25,
+    "max": 8443.0
+   },
+   "donor_iqr_across_genes": {
+    "n": 336,
+    "min": 0.0,
+    "q25": 0.00870885,
+    "median": 0.0289413,
+    "q75": 0.0948025,
+    "max": 0.286709
+   },
+   "donor_max_over_min_detected": {
+    "n": 251,
+    "min": 1.59524,
+    "q25": 4.00082,
+    "median": 7.25513,
+    "q75": 14.8718,
+    "max": 220.806
+   },
+   "genes_absent_in_some_donor": 85,
+   "detection": {
+    "n": 336,
+    "min": 7.35911e-05,
+    "q25": 0.00998999,
+    "median": 0.0381423,
+    "q75": 0.171843,
+    "max": 0.738855
+   },
+   "mean_umi": {
+    "n": 336,
+    "min": 7.35911e-05,
+    "q25": 0.0184235,
+    "median": 0.0801775,
+    "q75": 0.342957,
+    "max": 19.3675
+   },
+   "genes_below_1pct": 85,
+   "genes_below_10pct": 223,
+   "genes_above_50pct": 17
+  }
+ },
+ "ctgf": {
+  "IPF_detection": 0.0759189,
+  "IPF_mean_umi": 0.40253,
+  "IPF_donor_det_min": 0.0194892,
+  "IPF_donor_det_q25": 0.045703,
+  "IPF_donor_det_median": 0.0672533,
+  "IPF_donor_det_q75": 0.10565,
+  "IPF_donor_det_max": 0.285155,
+  "Control_detection": 0.0259278,
+  "Control_mean_umi": 0.108423,
+  "Control_donor_det_min": 0.0,
+  "Control_donor_det_q25": 0.0124035,
+  "Control_donor_det_median": 0.0196961,
+  "Control_donor_det_q75": 0.0292257,
+  "Control_donor_det_max": 0.163636,
+  "COPD_detection": 0.0313057,
+  "COPD_mean_umi": 0.123824,
+  "COPD_donor_det_min": 0.00698804,
+  "COPD_donor_det_q25": 0.0254056,
+  "COPD_donor_det_median": 0.0437572,
+  "COPD_donor_det_q75": 0.0531406,
+  "COPD_donor_det_max": 0.305085
+ },
+ "low_detection_both_groups": {
+  "threshold": 0.01,
+  "n": 54,
+  "genes": [
+   "AKR1B10",
+   "APLN",
+   "APLNR",
+   "ASCL1",
+   "BMP4",
+   "BPIFA1",
+   "CA4",
+   "CALCA",
+   "CD19",
+   "CD1A",
+   "CD27",
+   "CEACAM5",
+   "CGA",
+   "CHAC1",
+   "CHGB",
+   "CPA3",
+   "CXCR5",
+   "DIRAS3",
+   "DMBT1",
+   "ELANE",
+   "FASLG",
+   "FGF10",
+   "FOXI1",
+   "FOXP3",
+   "GLP1R",
+   "GZMK",
+   "IGLL1",
+   "IL11",
+   "IL37",
+   "KIT",
+   "KRT14",
+   "KRT6A",
+   "LGR5",
+   "LILRA4",
+   "LTF",
+   "LY6D",
+   "MAL",
+   "MMP10",
+   "MMP12",
+   "MUC5AC",
+   "NKX2-1",
+   "NOX4",
+   "PAEP",
+   "PDCD1",
+   "PI16",
+   "S100A7",
+   "SCG2",
+   "TBXA2R",
+   "TCL1A",
+   "TERT",
+   "TNFRSF17",
+   "WNT2",
+   "WNT3A",
+   "WT1"
+  ]
+ },
+ "panel_share": {
+  "IPF": {
+   "all": {
+    "cells": 144404,
+    "zero_total_cells": 0,
+    "pooled_share": 0.0382479,
+    "share": {
+     "n": 144404,
+     "min": 0.00167364,
+     "q25": 0.025309,
+     "median": 0.0348082,
+     "q75": 0.0434211,
+     "max": 0.462618
+    }
+   },
+   "by_lineage": {
+    "Endothelial": {
+     "cells": 4112,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0270385,
+     "share": {
+      "n": 4112,
+      "min": 0.00705102,
+      "q25": 0.0215549,
+      "median": 0.0257081,
+      "q75": 0.031207,
+      "max": 0.120641
+     }
+    },
+    "Epithelial": {
+     "cells": 13223,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0321518,
+     "share": {
+      "n": 13223,
+      "min": 0.00167364,
+      "q25": 0.0102785,
+      "median": 0.0134339,
+      "q75": 0.0211176,
+      "max": 0.462618
+     }
+    },
+    "Lymphoid": {
+     "cells": 21225,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0243787,
+     "share": {
+      "n": 21225,
+      "min": 0.00392157,
+      "q25": 0.0186088,
+      "median": 0.0235426,
+      "q75": 0.0293746,
+      "max": 0.113929
+     }
+    },
+    "Myeloid": {
+     "cells": 100381,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0403697,
+     "share": {
+      "n": 100381,
+      "min": 0.00547445,
+      "q25": 0.0317987,
+      "median": 0.038435,
+      "q75": 0.0457128,
+      "max": 0.228951
+     }
+    },
+    "Stromal": {
+     "cells": 5463,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0442399,
+     "share": {
+      "n": 5463,
+      "min": 0.00543478,
+      "q25": 0.0256191,
+      "median": 0.0366739,
+      "q75": 0.0487118,
+      "max": 0.217181
+     }
+    }
+   }
+  },
+  "Control": {
+   "all": {
+    "cells": 95303,
+    "zero_total_cells": 0,
+    "pooled_share": 0.0369281,
+    "share": {
+     "n": 95303,
+     "min": 0.00194363,
+     "q25": 0.0245825,
+     "median": 0.0317634,
+     "q75": 0.0389311,
+     "max": 0.600812
+    }
+   },
+   "by_lineage": {
+    "Endothelial": {
+     "cells": 2184,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0311942,
+     "share": {
+      "n": 2184,
+      "min": 0.00666984,
+      "q25": 0.0225043,
+      "median": 0.0287163,
+      "q75": 0.0365664,
+      "max": 0.113577
+     }
+    },
+    "Epithelial": {
+     "cells": 4807,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0667757,
+     "share": {
+      "n": 4807,
+      "min": 0.00194363,
+      "q25": 0.0147892,
+      "median": 0.0247754,
+      "q75": 0.0927068,
+      "max": 0.600812
+     }
+    },
+    "Lymphoid": {
+     "cells": 13403,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0244763,
+     "share": {
+      "n": 13403,
+      "min": 0.00453074,
+      "q25": 0.0189447,
+      "median": 0.0232975,
+      "q75": 0.0284054,
+      "max": 0.0974867
+     }
+    },
+    "Myeloid": {
+     "cells": 73765,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0355782,
+     "share": {
+      "n": 73765,
+      "min": 0.00451637,
+      "q25": 0.0271783,
+      "median": 0.0334534,
+      "q75": 0.0398927,
+      "max": 0.22629
+     }
+    },
+    "Stromal": {
+     "cells": 1144,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0348051,
+     "share": {
+      "n": 1144,
+      "min": 0.0074813,
+      "q25": 0.0255233,
+      "median": 0.0320924,
+      "q75": 0.039531,
+      "max": 0.0820252
+     }
+    }
+   }
+  },
+  "COPD": {
+   "all": {
+    "cells": 67943,
+    "zero_total_cells": 0,
+    "pooled_share": 0.032369,
+    "share": {
+     "n": 67943,
+     "min": 0.00240529,
+     "q25": 0.0211282,
+     "median": 0.0284683,
+     "q75": 0.0362627,
+     "max": 0.631415
+    }
+   },
+   "by_lineage": {
+    "Endothelial": {
+     "cells": 1147,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0284777,
+     "share": {
+      "n": 1147,
+      "min": 0.00860047,
+      "q25": 0.0223957,
+      "median": 0.0273175,
+      "q75": 0.0332762,
+      "max": 0.0936508
+     }
+    },
+    "Epithelial": {
+     "cells": 3154,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0426431,
+     "share": {
+      "n": 3154,
+      "min": 0.00240529,
+      "q25": 0.0120181,
+      "median": 0.0179705,
+      "q75": 0.0290844,
+      "max": 0.631415
+     }
+    },
+    "Lymphoid": {
+     "cells": 20915,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0227586,
+     "share": {
+      "n": 20915,
+      "min": 0.00255537,
+      "q25": 0.0169049,
+      "median": 0.0210489,
+      "q75": 0.025974,
+      "max": 0.130343
+     }
+    },
+    "Myeloid": {
+     "cells": 41792,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0336663,
+     "share": {
+      "n": 41792,
+      "min": 0.00407056,
+      "q25": 0.0266197,
+      "median": 0.0327702,
+      "q75": 0.0391711,
+      "max": 0.152239
+     }
+    },
+    "Stromal": {
+     "cells": 935,
+     "zero_total_cells": 0,
+     "pooled_share": 0.0379722,
+     "share": {
+      "n": 935,
+      "min": 0.00520382,
+      "q25": 0.0242103,
+      "median": 0.0320495,
+      "q75": 0.0416923,
+      "max": 0.104308
+     }
+    }
+   }
+  }
+ },
+ "mixtures": {
+  "random": {
+   "IPF": {
+    "donors": 32,
+    "per_donor": 10,
+    "size": 100,
+    "quota": null,
+    "pooled_total": {
+     "n": 1600,
+     "min": 11728.0,
+     "q25": 23998.0,
+     "median": 27954.0,
+     "q75": 31702.8,
+     "max": 100150.0
+    },
+    "pooled_zero_total": 0,
+    "seeds": [
+     {
+      "seed": 0,
+      "donors_used": 32,
+      "donors_skipped": 0,
+      "mixtures": 320,
+      "total": {
+       "n": 320,
+       "min": 13147.0,
+       "q25": 24279.0,
+       "median": 28300.5,
+       "q75": 31688.8,
+       "max": 80289.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 320,
+       "min": 32.0,
+       "q25": 50.0,
+       "median": 60.0,
+       "q75": 74.0,
+       "max": 105.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.0315625,
+       "Epithelial": 0.0985,
+       "Lymphoid": 0.147125,
+       "Multiplet": 0.0,
+       "Myeloid": 0.683875,
+       "Stromal": 0.0389375
+      },
+      "replaced_mixtures": 0,
+      "short_strata": {},
+      "ctgf_zero_mixtures": 3
+     },
+     {
+      "seed": 1,
+      "donors_used": 32,
+      "donors_skipped": 0,
+      "mixtures": 320,
+      "total": {
+       "n": 320,
+       "min": 13703.0,
+       "q25": 23844.0,
+       "median": 27296.0,
+       "q75": 31692.8,
+       "max": 100150.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 320,
+       "min": 32.0,
+       "q25": 51.0,
+       "median": 62.0,
+       "q75": 74.0,
+       "max": 122.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.0328125,
+       "Epithelial": 0.0934062,
+       "Lymphoid": 0.147594,
+       "Multiplet": 0.0,
+       "Myeloid": 0.685844,
+       "Stromal": 0.0403437
+      },
+      "replaced_mixtures": 0,
+      "short_strata": {},
+      "ctgf_zero_mixtures": 3
+     },
+     {
+      "seed": 2,
+      "donors_used": 32,
+      "donors_skipped": 0,
+      "mixtures": 320,
+      "total": {
+       "n": 320,
+       "min": 11728.0,
+       "q25": 23906.8,
+       "median": 28041.5,
+       "q75": 31961.5,
+       "max": 56065.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 320,
+       "min": 33.0,
+       "q25": 52.0,
+       "median": 61.0,
+       "q75": 73.25,
+       "max": 108.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.0341875,
+       "Epithelial": 0.0944375,
+       "Lymphoid": 0.147625,
+       "Multiplet": 0.0,
+       "Myeloid": 0.683531,
+       "Stromal": 0.0402188
+      },
+      "replaced_mixtures": 0,
+      "short_strata": {},
+      "ctgf_zero_mixtures": 2
+     },
+     {
+      "seed": 3,
+      "donors_used": 32,
+      "donors_skipped": 0,
+      "mixtures": 320,
+      "total": {
+       "n": 320,
+       "min": 14049.0,
+       "q25": 23874.2,
+       "median": 27863.0,
+       "q75": 31531.5,
+       "max": 88220.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 320,
+       "min": 24.0,
+       "q25": 50.75,
+       "median": 61.0,
+       "q75": 74.0,
+       "max": 105.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.0322813,
+       "Epithelial": 0.0946875,
+       "Lymphoid": 0.148969,
+       "Multiplet": 0.0,
+       "Myeloid": 0.684312,
+       "Stromal": 0.03975
+      },
+      "replaced_mixtures": 0,
+      "short_strata": {},
+      "ctgf_zero_mixtures": 0
+     },
+     {
+      "seed": 4,
+      "donors_used": 32,
+      "donors_skipped": 0,
+      "mixtures": 320,
+      "total": {
+       "n": 320,
+       "min": 13050.0,
+       "q25": 24240.0,
+       "median": 27904.5,
+       "q75": 31695.8,
+       "max": 61978.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 320,
+       "min": 23.0,
+       "q25": 51.0,
+       "median": 62.0,
+       "q75": 74.25,
+       "max": 102.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.0324688,
+       "Epithelial": 0.0965312,
+       "Lymphoid": 0.144562,
+       "Multiplet": 0.0,
+       "Myeloid": 0.687563,
+       "Stromal": 0.038875
+      },
+      "replaced_mixtures": 0,
+      "short_strata": {},
+      "ctgf_zero_mixtures": 4
+     }
+    ]
+   },
+   "Control": {
+    "donors": 28,
+    "per_donor": 10,
+    "size": 100,
+    "quota": null,
+    "pooled_total": {
+     "n": 1400,
+     "min": 6225.0,
+     "q25": 15855.2,
+     "median": 19921.5,
+     "q75": 24866.0,
+     "max": 63329.0
+    },
+    "pooled_zero_total": 0,
+    "seeds": [
+     {
+      "seed": 0,
+      "donors_used": 28,
+      "donors_skipped": 0,
+      "mixtures": 280,
+      "total": {
+       "n": 280,
+       "min": 6839.0,
+       "q25": 15525.8,
+       "median": 19573.5,
+       "q75": 24760.8,
+       "max": 53199.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 280,
+       "min": 50.0,
+       "q25": 73.0,
+       "median": 85.0,
+       "q75": 97.0,
+       "max": 147.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.02825,
+       "Epithelial": 0.0572143,
+       "Lymphoid": 0.129643,
+       "Multiplet": 0.0,
+       "Myeloid": 0.772143,
+       "Stromal": 0.01275
+      },
+      "replaced_mixtures": 0,
+      "short_strata": {},
+      "ctgf_zero_mixtures": 61
+     },
+     {
+      "seed": 1,
+      "donors_used": 28,
+      "donors_skipped": 0,
+      "mixtures": 280,
+      "total": {
+       "n": 280,
+       "min": 7221.0,
+       "q25": 16069.8,
+       "median": 19713.5,
+       "q75": 24882.2,
+       "max": 63329.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 280,
+       "min": 48.0,
+       "q25": 73.0,
+       "median": 83.5,
+       "q75": 95.25,
+       "max": 146.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.0274286,
+       "Epithelial": 0.0587143,
+       "Lymphoid": 0.129893,
+       "Multiplet": 0.0,
+       "Myeloid": 0.771429,
+       "Stromal": 0.0125357
+      },
+      "replaced_mixtures": 0,
+      "short_strata": {},
+      "ctgf_zero_mixtures": 54
+     },
+     {
+      "seed": 2,
+      "donors_used": 28,
+      "donors_skipped": 0,
+      "mixtures": 280,
+      "total": {
+       "n": 280,
+       "min": 6261.0,
+       "q25": 15983.8,
+       "median": 20147.0,
+       "q75": 24973.5,
+       "max": 50765.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 280,
+       "min": 51.0,
+       "q25": 74.0,
+       "median": 84.5,
+       "q75": 96.25,
+       "max": 148.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.0267143,
+       "Epithelial": 0.0583214,
+       "Lymphoid": 0.128429,
+       "Multiplet": 0.0,
+       "Myeloid": 0.773964,
+       "Stromal": 0.0125714
+      },
+      "replaced_mixtures": 0,
+      "short_strata": {},
+      "ctgf_zero_mixtures": 64
+     },
+     {
+      "seed": 3,
+      "donors_used": 28,
+      "donors_skipped": 0,
+      "mixtures": 280,
+      "total": {
+       "n": 280,
+       "min": 6225.0,
+       "q25": 16092.5,
+       "median": 19721.0,
+       "q75": 24819.0,
+       "max": 52352.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 280,
+       "min": 49.0,
+       "q25": 72.0,
+       "median": 85.0,
+       "q75": 98.0,
+       "max": 156.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.0281429,
+       "Epithelial": 0.0568214,
+       "Lymphoid": 0.127929,
+       "Multiplet": 0.0,
+       "Myeloid": 0.774464,
+       "Stromal": 0.0126429
+      },
+      "replaced_mixtures": 0,
+      "short_strata": {},
+      "ctgf_zero_mixtures": 58
+     },
+     {
+      "seed": 4,
+      "donors_used": 28,
+      "donors_skipped": 0,
+      "mixtures": 280,
+      "total": {
+       "n": 280,
+       "min": 6543.0,
+       "q25": 15817.5,
+       "median": 20137.0,
+       "q75": 25011.2,
+       "max": 49128.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 280,
+       "min": 50.0,
+       "q25": 72.75,
+       "median": 84.0,
+       "q75": 97.0,
+       "max": 149.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.0279286,
+       "Epithelial": 0.0560714,
+       "Lymphoid": 0.130964,
+       "Multiplet": 0.0,
+       "Myeloid": 0.772714,
+       "Stromal": 0.0123214
+      },
+      "replaced_mixtures": 0,
+      "short_strata": {},
+      "ctgf_zero_mixtures": 67
+     }
+    ]
+   }
+  },
+  "lineage_stratified": {
+   "IPF": {
+    "donors": 32,
+    "per_donor": 10,
+    "size": 100,
+    "quota": {
+     "Endothelial": 14,
+     "Epithelial": 17,
+     "Lymphoid": 20,
+     "Myeloid": 20,
+     "Stromal": 29
+    },
+    "pooled_total": {
+     "n": 1600,
+     "min": 9312.0,
+     "q25": 18468.5,
+     "median": 22960.0,
+     "q75": 28258.8,
+     "max": 91523.0
+    },
+    "pooled_zero_total": 0,
+    "seeds": [
+     {
+      "seed": 0,
+      "donors_used": 32,
+      "donors_skipped": 0,
+      "mixtures": 320,
+      "total": {
+       "n": 320,
+       "min": 10524.0,
+       "q25": 18468.5,
+       "median": 23022.5,
+       "q75": 28367.0,
+       "max": 70768.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 320,
+       "min": 27.0,
+       "q25": 39.0,
+       "median": 44.0,
+       "q75": 51.25,
+       "max": 79.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.14,
+       "Epithelial": 0.17,
+       "Lymphoid": 0.2,
+       "Multiplet": 0.0,
+       "Myeloid": 0.2,
+       "Stromal": 0.29
+      },
+      "replaced_mixtures": 70,
+      "short_strata": {
+       "Endothelial": 3,
+       "Epithelial": 0,
+       "Lymphoid": 1,
+       "Myeloid": 0,
+       "Stromal": 7
+      },
+      "ctgf_zero_mixtures": 0
+     },
+     {
+      "seed": 1,
+      "donors_used": 32,
+      "donors_skipped": 0,
+      "mixtures": 320,
+      "total": {
+       "n": 320,
+       "min": 10280.0,
+       "q25": 18602.2,
+       "median": 22967.5,
+       "q75": 28196.0,
+       "max": 88745.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 320,
+       "min": 22.0,
+       "q25": 39.0,
+       "median": 44.0,
+       "q75": 52.0,
+       "max": 80.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.14,
+       "Epithelial": 0.17,
+       "Lymphoid": 0.2,
+       "Multiplet": 0.0,
+       "Myeloid": 0.2,
+       "Stromal": 0.29
+      },
+      "replaced_mixtures": 70,
+      "short_strata": {
+       "Endothelial": 3,
+       "Epithelial": 0,
+       "Lymphoid": 1,
+       "Myeloid": 0,
+       "Stromal": 7
+      },
+      "ctgf_zero_mixtures": 0
+     },
+     {
+      "seed": 2,
+      "donors_used": 32,
+      "donors_skipped": 0,
+      "mixtures": 320,
+      "total": {
+       "n": 320,
+       "min": 9986.0,
+       "q25": 18503.0,
+       "median": 23039.0,
+       "q75": 28526.2,
+       "max": 67065.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 320,
+       "min": 26.0,
+       "q25": 38.0,
+       "median": 44.5,
+       "q75": 51.0,
+       "max": 81.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.14,
+       "Epithelial": 0.17,
+       "Lymphoid": 0.2,
+       "Multiplet": 0.0,
+       "Myeloid": 0.2,
+       "Stromal": 0.29
+      },
+      "replaced_mixtures": 70,
+      "short_strata": {
+       "Endothelial": 3,
+       "Epithelial": 0,
+       "Lymphoid": 1,
+       "Myeloid": 0,
+       "Stromal": 7
+      },
+      "ctgf_zero_mixtures": 0
+     },
+     {
+      "seed": 3,
+      "donors_used": 32,
+      "donors_skipped": 0,
+      "mixtures": 320,
+      "total": {
+       "n": 320,
+       "min": 9312.0,
+       "q25": 18348.8,
+       "median": 23105.0,
+       "q75": 28145.2,
+       "max": 70367.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 320,
+       "min": 26.0,
+       "q25": 39.0,
+       "median": 44.0,
+       "q75": 51.0,
+       "max": 77.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.14,
+       "Epithelial": 0.17,
+       "Lymphoid": 0.2,
+       "Multiplet": 0.0,
+       "Myeloid": 0.2,
+       "Stromal": 0.29
+      },
+      "replaced_mixtures": 70,
+      "short_strata": {
+       "Endothelial": 3,
+       "Epithelial": 0,
+       "Lymphoid": 1,
+       "Myeloid": 0,
+       "Stromal": 7
+      },
+      "ctgf_zero_mixtures": 0
+     },
+     {
+      "seed": 4,
+      "donors_used": 32,
+      "donors_skipped": 0,
+      "mixtures": 320,
+      "total": {
+       "n": 320,
+       "min": 10922.0,
+       "q25": 18403.2,
+       "median": 22624.5,
+       "q75": 28233.2,
+       "max": 91523.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 320,
+       "min": 25.0,
+       "q25": 39.0,
+       "median": 45.0,
+       "q75": 52.0,
+       "max": 80.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.14,
+       "Epithelial": 0.17,
+       "Lymphoid": 0.2,
+       "Multiplet": 0.0,
+       "Myeloid": 0.2,
+       "Stromal": 0.29
+      },
+      "replaced_mixtures": 70,
+      "short_strata": {
+       "Endothelial": 3,
+       "Epithelial": 0,
+       "Lymphoid": 1,
+       "Myeloid": 0,
+       "Stromal": 7
+      },
+      "ctgf_zero_mixtures": 0
+     }
+    ]
+   },
+   "Control": {
+    "donors": 28,
+    "per_donor": 10,
+    "size": 100,
+    "quota": {
+     "Endothelial": 27,
+     "Epithelial": 21,
+     "Lymphoid": 6,
+     "Myeloid": 25,
+     "Stromal": 21
+    },
+    "pooled_total": {
+     "n": 1300,
+     "min": 6348.0,
+     "q25": 14933.5,
+     "median": 19825.5,
+     "q75": 26148.2,
+     "max": 65512.0
+    },
+    "pooled_zero_total": 0,
+    "seeds": [
+     {
+      "seed": 0,
+      "donors_used": 26,
+      "donors_skipped": 2,
+      "mixtures": 260,
+      "total": {
+       "n": 260,
+       "min": 7168.0,
+       "q25": 15221.8,
+       "median": 19332.5,
+       "q75": 25854.8,
+       "max": 58374.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 260,
+       "min": 35.0,
+       "q25": 53.0,
+       "median": 63.0,
+       "q75": 74.25,
+       "max": 104.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.27,
+       "Epithelial": 0.21,
+       "Lymphoid": 0.06,
+       "Multiplet": 0.0,
+       "Myeloid": 0.25,
+       "Stromal": 0.21
+      },
+      "replaced_mixtures": 150,
+      "short_strata": {
+       "Endothelial": 7,
+       "Epithelial": 6,
+       "Lymphoid": 0,
+       "Myeloid": 0,
+       "Stromal": 13
+      },
+      "ctgf_zero_mixtures": 0
+     },
+     {
+      "seed": 1,
+      "donors_used": 26,
+      "donors_skipped": 2,
+      "mixtures": 260,
+      "total": {
+       "n": 260,
+       "min": 6726.0,
+       "q25": 14880.5,
+       "median": 20006.5,
+       "q75": 26039.8,
+       "max": 56456.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 260,
+       "min": 39.0,
+       "q25": 53.0,
+       "median": 63.5,
+       "q75": 73.0,
+       "max": 108.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.27,
+       "Epithelial": 0.21,
+       "Lymphoid": 0.06,
+       "Multiplet": 0.0,
+       "Myeloid": 0.25,
+       "Stromal": 0.21
+      },
+      "replaced_mixtures": 150,
+      "short_strata": {
+       "Endothelial": 7,
+       "Epithelial": 6,
+       "Lymphoid": 0,
+       "Myeloid": 0,
+       "Stromal": 13
+      },
+      "ctgf_zero_mixtures": 0
+     },
+     {
+      "seed": 2,
+      "donors_used": 26,
+      "donors_skipped": 2,
+      "mixtures": 260,
+      "total": {
+       "n": 260,
+       "min": 6608.0,
+       "q25": 14934.0,
+       "median": 19882.0,
+       "q75": 26607.5,
+       "max": 65512.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 260,
+       "min": 34.0,
+       "q25": 53.0,
+       "median": 63.0,
+       "q75": 75.0,
+       "max": 112.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.27,
+       "Epithelial": 0.21,
+       "Lymphoid": 0.06,
+       "Multiplet": 0.0,
+       "Myeloid": 0.25,
+       "Stromal": 0.21
+      },
+      "replaced_mixtures": 150,
+      "short_strata": {
+       "Endothelial": 7,
+       "Epithelial": 6,
+       "Lymphoid": 0,
+       "Myeloid": 0,
+       "Stromal": 13
+      },
+      "ctgf_zero_mixtures": 0
+     },
+     {
+      "seed": 3,
+      "donors_used": 26,
+      "donors_skipped": 2,
+      "mixtures": 260,
+      "total": {
+       "n": 260,
+       "min": 6755.0,
+       "q25": 14631.8,
+       "median": 19616.0,
+       "q75": 26015.8,
+       "max": 58193.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 260,
+       "min": 38.0,
+       "q25": 51.75,
+       "median": 64.0,
+       "q75": 73.0,
+       "max": 101.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.27,
+       "Epithelial": 0.21,
+       "Lymphoid": 0.06,
+       "Multiplet": 0.0,
+       "Myeloid": 0.25,
+       "Stromal": 0.21
+      },
+      "replaced_mixtures": 150,
+      "short_strata": {
+       "Endothelial": 7,
+       "Epithelial": 6,
+       "Lymphoid": 0,
+       "Myeloid": 0,
+       "Stromal": 13
+      },
+      "ctgf_zero_mixtures": 0
+     },
+     {
+      "seed": 4,
+      "donors_used": 26,
+      "donors_skipped": 2,
+      "mixtures": 260,
+      "total": {
+       "n": 260,
+       "min": 6348.0,
+       "q25": 15046.5,
+       "median": 20224.0,
+       "q75": 26364.8,
+       "max": 61607.0
+      },
+      "zero_total": 0,
+      "zero_genes": {
+       "n": 260,
+       "min": 34.0,
+       "q25": 53.0,
+       "median": 62.0,
+       "q75": 73.0,
+       "max": 104.0
+      },
+      "lineage_mean": {
+       "Endothelial": 0.27,
+       "Epithelial": 0.21,
+       "Lymphoid": 0.06,
+       "Multiplet": 0.0,
+       "Myeloid": 0.25,
+       "Stromal": 0.21
+      },
+      "replaced_mixtures": 150,
+      "short_strata": {
+       "Endothelial": 7,
+       "Epithelial": 6,
+       "Lymphoid": 0,
+       "Myeloid": 0,
+       "Stromal": 13
+      },
+      "ctgf_zero_mixtures": 0
+     }
+    ]
+   }
+  }
+ },
+ "mixture_notes": {
+  "per_donor": "assumption: 10 mixtures per donor per seed",
+  "sampling": "without replacement within donor; stratified variant uses replacement only for strata with fewer cells than the quota",
+  "quota_rule": "largest remainder, ties by lineage name",
+  "target_fractions": "spatial lineage fractions from reference-s01 (Disease for IPF, Control for Control)",
+  "genes": "336 exact panel genes; CTGF tracked separately"
+ }
+}

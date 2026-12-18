@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "run": "reconstruction-s02",
+  "status": "partial",
+  "utc": "2026-12-18T17:57:25.345637+00:00",
+  "python": "3.12.15",
+  "base_commit": "ec5bcec527e474739c7aeeb513edc078e4d4b5d4",
+  "contract": "949c738a38a3b589a61738ca1699bf701fa20df37639e759e75ddfe370e823cb",
+  "files": {
+    "__init__.py": "202095ad49c9b9e335caff73c2d4013ad3c01ca69512d5650de8fd00b520aeb8",
+    "findings.json": "5f1f5d18d4e481ccc6212e9a64d410f8f192bc0f27734cef71a57b4d560c4246",
+    "REPORT.md": "e8a4b61e0748011a4b4cb8eb4d8cf351c9b092a810308f8fbba0dae54a2a2089",
+    "single_sample.py": "f85d70ab7f7ef1aca3c1b3887672f08239592779cf83474c9e0ef3bbe6d50635",
+    "SUMMARY.md": "e9dbbbfd28f68113d1f2e60d06bfc0fb32e37c57101faad8e5d9bc3ebeb5d16a",
+    "test_reconstruction.py": "c71c73975063229f5d1f824aec03f0b1573972cff3ed1b4df1a16deff8ad7c90",
+    "test_single_sample.py": "5ccae08cc2f202bf58a8e56882cc33891d0ad1e695c3e04d547f2869d3059840"
+  }
+}

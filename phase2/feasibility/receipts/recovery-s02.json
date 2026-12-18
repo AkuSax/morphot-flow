@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "run": "recovery-s02",
+  "status": "partial",
+  "utc": "2026-12-18T17:57:25.106112+00:00",
+  "python": "3.12.15",
+  "base_commit": "ec5bcec527e474739c7aeeb513edc078e4d4b5d4",
+  "contract": "949c738a38a3b589a61738ca1699bf701fa20df37639e759e75ddfe370e823cb",
+  "files": {
+    "__init__.py": "3c5e25bcb5018f023a25171331f5bb85f3670826564eb709250de3a673895b05",
+    "findings.json": "b4f48f083b2421d2770a9ec96e25f6baa4500d987dffd751a28d19f6355d6430",
+    "power.py": "eec69c7b8c3111e692ae1b935f15f6d7b5ca6965f4172f6c57f7d1aad21c64df",
+    "record_check.py": "e559036205b88022818cd5bedc12ff9a3ceef1f1b943298e975cf47539e578d1",
+    "REPORT.md": "c23767baa0c208be02b9cdedfda19447824031b647c0f6faa5a2e471014db5d3",
+    "source.py": "2d8641d8faac1ea202ac98887b604e7d21f51e3ea884715a49ea6ca4553de7d9",
+    "SUMMARY.md": "9b68efc05a55505c4e57151c890d5be793da0b9c5b3e83cf5f9f67cb86b9a401",
+    "test_record_check.py": "ba6e5a554db32400a796b9d09f0402068faebb4d36b27eceac67bb206bc29dd1",
+    "test_recovery.py": "b212ebbd722cd8a4ad9ac49e430f5376c0454cdd8110587213cc456abf6bc6ee"
+  }
+}

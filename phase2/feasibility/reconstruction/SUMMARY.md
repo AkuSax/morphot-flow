@@ -1,17 +1,21 @@
-# reconstruction-s01 summary
+# reconstruction-s02 summary
 
-**Status:** complete. This covers feasibility only; no data has been reconstructed yet.
+**Status:** partial. All automated pass criteria pass. The manual landmark cross-check was not run as written, because it needs a person.
 
-**Headline:** GSE250346 can be reconstructed into a benchmark we control.
-- **Files.** Every sample has its own public transcripts file (45/45). 42 have a registered H&E image at 0.2125 µm/px, on the same section as the Xenium run [measured].
-- **Panel.** The 343 gene names are published as a set, with no stable order. The 2025 files carry corrected gene labels [documented].
-- **Donors.** LungMAP documents sample→donor links for 24 samples (19 donors). The other 21 links are inferred, giving 35 donors [measured/inferred].
-- **Registration.** The warp is a thin-plate spline without published landmarks [documented]. TMA5 images need unpublished per-sample origins [inferred].
+**Headline:** The preregistered single-sample test, run on the smallest documented control core, passed [measured]:
+- **Panel:** 343/343 names equal Table 8.
+- **Coverage:** 100.00% inside the H&E extent.
+- **Registration:** peak at (0, 0) µm on a ±40 µm, 2 µm grid, with r = 0.567 against a median of 0.179.
+- **Counts:** conserved exactly (919,778 + 598,230 = 1,518,008).
+- **Batch:** `make_batch` succeeded.
+- **Reproducibility:** two runs gave identical Y and row_id hashes.
 
-**Tests:** 16 synthetic unittest cases, 0 failures, including a `phase2.data.make_batch` round trip.
+Each run took about 80 s with a 0.73 GB peak. Only 341 of 2,640 tiles are ≥ 50% tissue. 26% of the image is warp padding, which had to be excluded from the haematoxylin map.
 
-**Main blocker:** downloads over 25 MB need approval. The smallest test sample needs 0.18 GB, the documented subset 18.6 GB.
+**Tests:** 26 synthetic tests, 0 failures.
 
-**Recommendation:** GSE250346 as primary if the single-sample test passes, CAMEO-Lung as fallback. Start with the documented 24-sample subset, which supports only 3 distinct balanced training draws.
+**Main blocker:** the 18.6 GB documented-subset download needs approval. The manual landmarks are pending.
 
-**Next action:** the coordinator approves the 0.18 GB download, then the worker runs the single-sample reconstruction test in scratch.
+**Recommendation:** keep GSE250346 as primary and CAMEO-Lung as fallback. Expect far fewer patches than estimated in s01.
+
+**Next action:** a person places ≥ 10 landmarks, or the coordinator waives them. Then approve the 24-sample download.

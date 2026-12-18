@@ -1,33 +1,268 @@
 {
   "version": 1,
-  "run": "reconstruction-s01",
-  "status": "complete",
-  "question": "Can GSE250346 (Vannan et al., Nat Genet 2025, Xenium lung) support a reproducible image-to-expression benchmark, as primary source or as fallback to theislab/CAMEO-Lung?",
+  "run": "reconstruction-s02",
+  "status": "partial",
+  "question": "Can GSE250346 (Vannan et al., Nat Genet 2025, Xenium lung) support a reproducible image-to-expression benchmark as primary source or fallback to theislab/CAMEO-Lung, and does the preregistered single-sample reconstruction test pass?",
   "findings": [
-    {"id": "F1", "claim": "GEO lists 45 samples. Per-sample transcripts.csv.gz exist for 45 samples (14.1 GB combined). Registered H&E exists for 42 (16.6 GB), and three TMA5 samples lack H&E. Per-sample Xenium bundles exist for 25 TMA1-4 samples, plus one 3-sample series bundle and a 47.8 GB TMA5 bundle. All files return HTTP 200 without credentials and support byte ranges. Measured with analyze_filelist.py, parse_soft.py and curl HEAD; outputs are local/phase2/reconstruction-s01/per_gsm_sizes.json and head_checks.txt.", "class": "measured", "sources": ["https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/filelist.txt", "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/soft/GSE250346_family.soft.gz"], "confidence": "high"},
-    {"id": "F2", "claim": "The 343 panel gene names are published as an unordered set in Supplementary Table 8. They pass check_features with 343 unique names, no case-fold collisions and no control names; sorted sha256 ae3a7df6...f158. No source publishes a stable order.", "class": "measured", "sources": ["https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-025-02080-x/MediaObjects/41588_2025_2080_MOESM5_ESM.xlsx", "local/phase2/reconstruction-s01/real_metadata_checks.json"], "confidence": "high"},
-    {"id": "F3", "claim": "The GEO README documents a 35-gene codeword label swap that was corrected before publication. The 2025 files carry corrected labels; copies derived from pre-publication files are mislabelled.", "class": "documented", "sources": ["https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_RDS_README.txt"], "confidence": "high"},
-    {"id": "F4", "claim": "GEO sample records have no donor field. Supplementary Table 1 lists 35 donors without a sample column. LungMAP documents GEO-sample-to-donor links for 24 TMA1-4 samples from 19 donors, and these donor IDs equal Supplementary Table 1 in 24 of 24 rows.", "class": "measured", "sources": ["https://www.lungmap.net/dataset/?experiment_id=LMEX0000004411", "https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-025-02080-x/MediaObjects/41588_2025_2080_MOESM5_ESM.xlsx"], "confidence": "high"},
-    {"id": "F5", "claim": "The remaining 21 sample-to-donor links can only be inferred. A prefix match agrees with demographics, diagnosis, TMA and pairing category for 45 of 45 samples, giving 35 donors (IPF 12, control 9). The authors' code also derives patient from sample names. Mapping status is inferred for these 21 links.", "class": "inferred", "sources": ["https://github.com/Banovich-Lab/Spatial_PF/blob/99da8d1954e0c2680f0b87a672ac5eda9f438178/preprocessing_and_celltype_annotation.R"], "confidence": "medium"},
-    {"id": "F6", "claim": "H&E was stained on the same section after the Xenium run and registered to DAPI with a BigWarp thin-plate spline using about 200 landmarks. The landmark files and warp fields are not published.", "class": "documented", "sources": ["https://doi.org/10.1038/s41588-025-02080-x"], "confidence": "high"},
-    {"id": "F7", "claim": "Registered H&E files are uncompressed single-strip ImageJ RGB TIFFs at 4.705882 px/um (0.2125 um/px) with no origin tags. Three header range probes measured sizes from 14301x12477 to 28462x33048 px.", "class": "measured", "sources": ["local/phase2/reconstruction-s01/he_header_tags_testsample.json"], "confidence": "high"},
-    {"id": "F8", "claim": "TMA1-4 transcripts use a per-sample frame near zero, so H&E pixel (0,0) probably equals um (0,0). TMA5 transcripts use slide-level coordinates, so the cropped H&E needs an unpublished per-sample origin.", "class": "inferred", "sources": ["local/phase2/reconstruction-s01/tx_head_tma14.json", "local/phase2/reconstruction-s01/tx_head_tma5.json"], "confidence": "medium"},
-    {"id": "F9", "claim": "The smallest documented sample is a 3 mm control core needing 73.0 MB of transcripts and 106.4 MB of H&E. The documented 24-sample subset needs 18.6 GB; all 42 samples with H&E need 30.3 GB.", "class": "measured", "sources": ["local/phase2/reconstruction-s01/per_gsm_sizes.json"], "confidence": "high"},
-    {"id": "F10", "claim": "The documented subset (7 IPF and 6 control donors) allows only 3 distinct balanced 4-patient training draws after reserving 2+2 final and 2+2 development donors. Adding inferred links (11 IPF and 8 control donors with H&E) allows 126 draws but only one 4-control set.", "class": "inferred", "sources": ["phase2/EXPERIMENT.md"], "confidence": "medium"},
-    {"id": "F11", "claim": "CAMEO-Lung's 23 samples and 19 patients probably correspond to the LungMAP-documented TMA1-4 subset of 24 samples and 19 donors.", "class": "inferred", "sources": ["https://huggingface.co/datasets/theislab/CAMEO-Lung/blob/5cfbe431d628efa1086b680627bea5b9913530c8/README.md"], "confidence": "low"},
-    {"id": "F12", "claim": "A single-sample reconstruction test plus a 24-sample run fit in 16 GB RAM by streaming row bands and transcript chunks. All patches need about 10-35 CPU-hours for a ViT-L encoder, or under 15 minutes on one 8 GB GPU.", "class": "assumption", "sources": [], "confidence": "low"},
-    {"id": "F13", "claim": "The offline utilities apply affine transforms, check alignment, assign patches by a half-open lattice rule, aggregate cells and transcripts, check features and samples, and build rows. They pass 16 synthetic tests, including a round trip through phase2.data.make_batch.", "class": "measured", "sources": ["phase2/feasibility/reconstruction/test_reconstruction.py"], "confidence": "high"},
-    {"id": "F14", "claim": "Run the proposed single-sample test on the smallest documented sample. Pass requires a 343-name panel equal to Table 8, at least 99% of transcripts inside the H&E extent, a registration correlation peak within 4 um of zero shift, exact count conservation, make_batch success and identical hashes across two runs.", "class": "proposed", "sources": [], "confidence": "medium"}
+    {
+      "id": "F1",
+      "claim": "GEO lists 45 samples. Per-sample transcripts.csv.gz exist for 45 samples (14.1 GB combined). Registered H&E exists for 42 (16.6 GB), and three TMA5 samples lack H&E. Per-sample Xenium bundles exist for 25 TMA1-4 samples, plus one 3-sample series bundle and a 47.8 GB TMA5 bundle. All files return HTTP 200 without credentials and support byte ranges. Measured with analyze_filelist.py, parse_soft.py and curl HEAD; outputs are local/phase2/reconstruction-s01/per_gsm_sizes.json and head_checks.txt.",
+      "class": "measured",
+      "sources": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/filelist.txt",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/soft/GSE250346_family.soft.gz"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F2",
+      "claim": "The 343 panel gene names are published as an unordered set in Supplementary Table 8. They pass check_features with 343 unique names, no case-fold collisions and no control names; sorted sha256 ae3a7df6...f158. No source publishes a stable order.",
+      "class": "measured",
+      "sources": [
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-025-02080-x/MediaObjects/41588_2025_2080_MOESM5_ESM.xlsx",
+        "local/phase2/reconstruction-s01/real_metadata_checks.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F3",
+      "claim": "The GEO README documents a 35-gene codeword label swap that was corrected before publication. The 2025 files carry corrected labels; copies derived from pre-publication files are mislabelled.",
+      "class": "documented",
+      "sources": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_RDS_README.txt"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F4",
+      "claim": "GEO sample records have no donor field. Supplementary Table 1 lists 35 donors without a sample column. LungMAP documents GEO-sample-to-donor links for 24 TMA1-4 samples from 19 donors, and these donor IDs equal Supplementary Table 1 in 24 of 24 rows.",
+      "class": "measured",
+      "sources": [
+        "https://www.lungmap.net/dataset/?experiment_id=LMEX0000004411",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-025-02080-x/MediaObjects/41588_2025_2080_MOESM5_ESM.xlsx"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F5",
+      "claim": "The remaining 21 sample-to-donor links can only be inferred. A prefix match agrees with demographics, diagnosis, TMA and pairing category for 45 of 45 samples, giving 35 donors (IPF 12, control 9). The authors' code also derives patient from sample names. Mapping status is inferred for these 21 links.",
+      "class": "inferred",
+      "sources": [
+        "https://github.com/Banovich-Lab/Spatial_PF/blob/99da8d1954e0c2680f0b87a672ac5eda9f438178/preprocessing_and_celltype_annotation.R"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "F6",
+      "claim": "H&E was stained on the same section after the Xenium run and registered to DAPI with a BigWarp thin-plate spline using about 200 landmarks. The landmark files and warp fields are not published.",
+      "class": "documented",
+      "sources": [
+        "https://doi.org/10.1038/s41588-025-02080-x"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F7",
+      "claim": "Registered H&E files are uncompressed single-strip ImageJ RGB TIFFs at 4.705882 px/um (0.2125 um/px) with no origin tags. Three header range probes measured sizes from 14301x12477 to 28462x33048 px.",
+      "class": "measured",
+      "sources": [
+        "local/phase2/reconstruction-s01/he_header_tags_testsample.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F8",
+      "claim": "TMA1-4 transcripts use a per-sample frame near zero, so H&E pixel (0,0) probably equals um (0,0). TMA5 transcripts use slide-level coordinates, so the cropped H&E needs an unpublished per-sample origin.",
+      "class": "inferred",
+      "sources": [
+        "local/phase2/reconstruction-s01/tx_head_tma14.json",
+        "local/phase2/reconstruction-s01/tx_head_tma5.json"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "F9",
+      "claim": "The smallest documented sample is a 3 mm control core needing 73.0 MB of transcripts and 106.4 MB of H&E. The documented 24-sample subset needs 18.6 GB; all 42 samples with H&E need 30.3 GB.",
+      "class": "measured",
+      "sources": [
+        "local/phase2/reconstruction-s01/per_gsm_sizes.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F10",
+      "claim": "The documented subset (7 IPF and 6 control donors) allows only 3 distinct balanced 4-patient training draws after reserving 2+2 final and 2+2 development donors. Adding inferred links (11 IPF and 8 control donors with H&E) allows 126 draws but only one 4-control set.",
+      "class": "inferred",
+      "sources": [
+        "phase2/EXPERIMENT.md"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "F11",
+      "claim": "CAMEO-Lung's 23 samples and 19 patients probably correspond to the LungMAP-documented TMA1-4 subset of 24 samples and 19 donors.",
+      "class": "inferred",
+      "sources": [
+        "https://huggingface.co/datasets/theislab/CAMEO-Lung/blob/5cfbe431d628efa1086b680627bea5b9913530c8/README.md"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "F12",
+      "claim": "A single-sample reconstruction test plus a 24-sample run fit in 16 GB RAM by streaming row bands and transcript chunks. All patches need about 10-35 CPU-hours for a ViT-L encoder, or under 15 minutes on one 8 GB GPU.",
+      "class": "assumption",
+      "sources": [],
+      "confidence": "low"
+    },
+    {
+      "id": "F13",
+      "claim": "The offline utilities apply affine transforms, check alignment, assign patches by a half-open lattice rule, aggregate cells and transcripts, check features and samples, and build rows. They pass 16 synthetic tests, including a round trip through phase2.data.make_batch. (s01 count; s02 adds 10 tests for single_sample.py, 26 in total.)",
+      "class": "measured",
+      "sources": [
+        "phase2/feasibility/reconstruction/test_reconstruction.py"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F14",
+      "claim": "Run the proposed single-sample test on the smallest documented sample. Pass requires a 343-name panel equal to Table 8, at least 99% of transcripts inside the H&E extent, a registration correlation peak within 4 um of zero shift, exact count conservation, make_batch success and identical hashes across two runs. Executed in s02; see F15-F22.",
+      "class": "proposed",
+      "sources": [],
+      "confidence": "medium"
+    },
+    {
+      "id": "F15",
+      "claim": "Both coordinator downloads of the smallest documented sample match SHA256SUMS. After qv >= 20 and removal of NegControl/Unassigned/Blank features, 1,518,008 of 1,807,166 transcripts remain. The filtered panel has 343 unique names equal to Supplementary Table 8 (0 missing, 0 extra; sorted sha256 ae3a7df6...f158). Panel criterion: pass.",
+      "class": "measured",
+      "sources": [
+        "local/phase2/reconstruction-s02/run1/result.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F16",
+      "claim": "All 1,518,008 filtered transcripts (100.00%) lie inside the H&E extent (14301 x 12477 px at 0.2125 um/px, origin 0,0). Coverage criterion: pass. However, 26.2% of image pixels are near-black warp padding, and 2.79% of transcripts fall in 4 um bins that are mostly padding.",
+      "class": "measured",
+      "sources": [
+        "local/phase2/reconstruction-s02/run1/result.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F17",
+      "claim": "Cross-correlating 617,749 nuclear transcripts with the haematoxylin optical density map (4 um bins, padding excluded) over a -40..40 um grid in 2 um steps peaks at dx = 0, dy = 0 um. Peak r = 0.567, grid median 0.179, 0.32-0.38 at +-6 um. A parabolic sub-step diagnostic gives (+0.43, +0.50) um. Registration-peak criterion: pass. A first execution that treated padding as stain also peaked at (0,0) but with negative r (-0.106).",
+      "class": "measured",
+      "sources": [
+        "local/phase2/reconstruction-s02/run1/corr.npy",
+        "local/phase2/reconstruction-s02/run0_padding_in_hmap/result.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F18",
+      "claim": "The manual landmark cross-check (>= 10 nuclei at 5 um) was not run as written because no human annotator was available. An automated surrogate matched 60 isolated transcript-derived nuclei to haematoxylin blobs within 8 um: median residual 2.82 um, RMSE 3.73 um, max 7.94 um, 48/60 within 5 um, so check_alignment fails on the full set. The surrogate is capped by its search radius and is not a substitute.",
+      "class": "measured",
+      "sources": [
+        "local/phase2/reconstruction-s02/run1/result.json",
+        "local/phase2/reconstruction-s02/run1/landmarks.npy"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "F19",
+      "claim": "Visual overlay of nuclear transcripts on a 120 um H&E crop shows transcripts on haematoxylin-stained nuclei and not in airspaces, consistent with zero offset.",
+      "class": "inferred",
+      "sources": [
+        "local/phase2/reconstruction-s02/overlay_center.png"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "F20",
+      "claim": "Patch counts sum to 919,778 in patches plus 598,230 unassigned, which equals the 1,518,008 filtered transcripts exactly. check_samples and make_batch succeed (X [341,6] RGB mean/std placeholder, Y [341,343]). Two separate runs give identical sha256 for Y (f63144ff...), row_id (a493b1c3...) and X. Counts, batch and reproducibility criteria: pass.",
+      "class": "measured",
+      "sources": [
+        "local/phase2/reconstruction-s02/compare.json",
+        "local/phase2/reconstruction-s02/run1/result.json",
+        "local/phase2/reconstruction-s02/run2/result.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F21",
+      "claim": "Of 2,640 full 256 px (54.4 um) tiles, 1,979 contain any tissue, 567 are >= 25% tissue and 341 are >= 50% tissue (kept, 60.6% of transcripts, median 2,729 per patch). Each run took 79.8-81.0 s wall time with a peak working set of 725.5 MB.",
+      "class": "measured",
+      "sources": [
+        "local/phase2/reconstruction-s02/run1/result.json",
+        "local/phase2/reconstruction-s02/run1/tile_tissue_fraction.npy"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F22",
+      "claim": "At the >= 50% tissue rule, the 24-sample documented subset may yield roughly 10-25k patches rather than the 110-130k estimated in s01. Denser IPF cores probably lose fewer tiles than this sparse control core.",
+      "class": "inferred",
+      "sources": [
+        "local/phase2/reconstruction-s02/run1/result.json"
+      ],
+      "confidence": "low"
+    }
   ],
   "unresolved": [
-    {"id": "U1", "dependency": "Approval to download files over 25 MB: 0.18 GB for the single-sample test, then 18.6-30.3 GB.", "owner": "coordinator", "blocking": true},
-    {"id": "U2", "dependency": "An explicit sample-to-donor table for the 21 samples not listed by LungMAP.", "owner": "authors", "blocking": true},
-    {"id": "U3", "dependency": "Per-sample H&E origins for TMA5 crops and the BigWarp landmark or warp files.", "owner": "authors", "blocking": false},
-    {"id": "U4", "dependency": "Choice of a frozen image encoder and its licence (UNI is gated; no licence accepted).", "owner": "user", "blocking": true},
-    {"id": "U5", "dependency": "Whether CAMEO-Lung used corrected gene labels and whether it matches the LungMAP subset.", "owner": "coordinator", "blocking": false},
-    {"id": "U6", "dependency": "Donor independence from the GSE136831 atlas (reference-s01).", "owner": "coordinator", "blocking": false}
+    {
+      "id": "U1",
+      "dependency": "Approval to download 18.6 GB (24 documented samples) or 30.3 GB (all 42 with H&E). The 0.18 GB single-sample download was approved and done in s02.",
+      "owner": "coordinator",
+      "blocking": true
+    },
+    {
+      "id": "U7",
+      "dependency": "Manual landmark cross-check: a person places >= 10 nucleus landmark pairs on the test sample, or the coordinator explicitly waives it in favour of the correlation peak and overlay.",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "U8",
+      "dependency": "Patch inclusion rule (>= 50% tissue keeps 13% of tiles in a control core); confirm or revise for the experiment design.",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "U2",
+      "dependency": "An explicit sample-to-donor table for the 21 samples not listed by LungMAP.",
+      "owner": "authors",
+      "blocking": true
+    },
+    {
+      "id": "U3",
+      "dependency": "Per-sample H&E origins for TMA5 crops and the BigWarp landmark or warp files.",
+      "owner": "authors",
+      "blocking": false
+    },
+    {
+      "id": "U4",
+      "dependency": "Choice of a frozen image encoder and its licence (UNI is gated; no licence accepted).",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "U5",
+      "dependency": "Whether CAMEO-Lung used corrected gene labels and whether it matches the LungMAP subset.",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "U6",
+      "dependency": "Donor independence from the GSE136831 atlas (reference-s01).",
+      "owner": "coordinator",
+      "blocking": false
+    }
   ],
-  "tests": {"command": ".\\run.ps1 python -m unittest discover -s phase2/feasibility/reconstruction -t . -p \"test_*.py\"", "count": 16, "failures": 0},
-  "recommendation": "Make GSE250346 the primary source, conditional on the single-sample test passing, and keep CAMEO-Lung as a cross-check and quick fallback. Start with the documented 24-sample, 19-donor TMA1-4 subset. Add TMA5 and the inferred links only after a donor table and H&E origins are validated.",
-  "next": "Coordinator approves the 0.18 GB download of the smallest documented sample. The worker then runs the single-sample reconstruction test in scratch."
+  "tests": {
+    "command": ".\\run.ps1 python -m unittest discover -s phase2/feasibility/reconstruction -t . -p \"test_*.py\"",
+    "count": 26,
+    "failures": 0
+  },
+  "recommendation": "Keep GSE250346 as the primary source and CAMEO-Lung as cross-check and fallback. The single-sample test passed all automated criteria: panel, 100% coverage, registration peak at (0,0) um, exact counts, make_batch and identical hashes, at under 0.75 GB RAM and about 80 s. Scale to the documented 24-sample TMA1-4 subset after the manual landmark cross-check, applying the same criteria per sample and recording padding fraction. Expect far fewer >= 50%-tissue patches than estimated in s01.",
+  "next": "A person places >= 10 manual landmarks on the test sample (or the coordinator waives this). The coordinator then approves the 18.6 GB documented-subset download, and the worker runs single_sample.py per sample."
 }

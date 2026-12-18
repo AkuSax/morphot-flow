@@ -9,6 +9,10 @@ Public functions:
 - ``checksum(names)``: SHA-256 of an ordered name list (newline-joined UTF-8).
 - ``row_signatures(counts)``: column-order-invariant SHA-256 key per row, used to
   align records before ``match_columns`` when the column order is unknown.
+- ``read_transcripts(path)``: per-cell counts under definitions D1-D3 from a GEO
+  ``transcripts.csv.gz`` (``source.py``). Cell ids in the result are private.
+- ``run_record_check(shard, transcripts, sample, definition, out)``: the record-level
+  check (``record_check.py``; also a CLI). Returns the aggregate report dict.
 
 Status vocabulary follows phase2/feasibility/CONTRACT.md. These functions never
 return ``documented``: that status needs a primary source, which code cannot
@@ -19,7 +23,8 @@ import re
 
 import numpy as np
 
-__all__ = ["compare_names", "match_columns", "checksum", "row_signatures", "RULES"]
+__all__ = ["compare_names", "match_columns", "checksum", "row_signatures", "RULES",
+           "read_transcripts", "run_record_check"]
 
 RULES = ("ensembl_version", "case_fold", "alias")
 _ENSEMBL = re.compile(r"^(ENS[A-Z]*[GTP][0-9]{6,})\.[0-9]+$")
@@ -280,3 +285,15 @@ def row_signatures(counts):
     """
     matrix = _counts(counts, "counts")
     return [hashlib.sha256(np.sort(row).astype("<i8").tobytes()).hexdigest() for row in matrix]
+
+
+def read_transcripts(path, chunksize=1_000_000):
+    """Lazy wrapper for ``source.read_transcripts`` (keeps pandas out of package import)."""
+    from phase2.feasibility.recovery.source import read_transcripts as _read
+    return _read(path, chunksize)
+
+
+def run_record_check(shard, transcripts, sample, definition, out):
+    """Lazy wrapper for ``record_check.run``. Writes aggregate JSON to ``out``; returns it."""
+    from phase2.feasibility.recovery.record_check import run as _run
+    return _run(shard, transcripts, sample, definition, out)[0]

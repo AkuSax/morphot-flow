@@ -11,7 +11,11 @@ import re
 from phase2.integration.linkage import donor_ids
 
 __all__ = ["normalize_ids", "intersect_features", "participant_overlap",
-           "missing_metadata", "donor_groups"]
+           "missing_metadata", "donor_groups",
+           # reference-s02: streaming panel detection (see panel_detection.py)
+           "mtx_header", "mtx_orientation", "stream_mtx", "parse_sha256sums", "sha256_file",
+           "group_detection", "panel_share", "low_detection", "allocate_quota",
+           "sample_mixtures", "mixture_summary"]
 
 KINDS = ("ensembl", "symbol")
 RULES = ("exact", "ensembl_version", "casefold", "alias")
@@ -338,3 +342,8 @@ def donor_groups(donors, groups):
                 donors_per_group=dict(sorted(per_group.items())),
                 records_per_group=dict(sorted(records.items())),
                 conflicting_donors=sum(len(v) > 1 for v in seen.values()))
+
+
+from .panel_detection import (allocate_quota, group_detection, low_detection,  # noqa: E402
+                              mixture_summary, mtx_header, mtx_orientation, panel_share,
+                              parse_sha256sums, sample_mixtures, sha256_file, stream_mtx)

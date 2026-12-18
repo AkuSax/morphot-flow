@@ -1,4 +1,9 @@
-# recovery-s01 · Feature mapping recovery
+# recovery-s02 · Feature mapping recovery: record-level power and a turnkey runner
+
+recovery-s02 extends recovery-s01 (sealed in commit ec5bcec). The s01 text is kept below.
+New in s02: evidence E17–E20, the Assessment section "Record-level power on public data",
+`source.py`, `record_check.py` and `power.py`, 13 more tests, and an updated U3 and
+recommendation.
 
 ## Question
 
@@ -9,6 +14,12 @@ Can we recover the verified order of the 343 `spot_gexp` columns in
 `unresolved`. Two routes remain: a `documented` list from the authors, or a
 `verified` exact record-level check that needs gated release rows. This run
 implements and tests the utilities for that check.
+
+**s02 answer (measured on public data, simulated release):** the source side has enough power.
+In one public GEO sample, every one of the 343 columns is nonzero and no two columns tie
+under any of D1–D3. A self-permutation test recovers the full order under every definition.
+A simulated release built from this sample reaches `verified` through the one-command runner.
+The real release shard is still the only missing input (U3).
 
 ## Evidence inventory
 
@@ -32,6 +43,10 @@ outputs are in `local/phase2/recovery-s01/` (ignored by Git).
 | E13 | Nature Genetics methods | https://pmc.ncbi.nlm.nih.gov/articles/PMC11906353/ (Methods) | documented | 343 genes = 246 from an early Xenium human lung base panel (PD_277) + 97 custom genes. QV < 20 removed. Nuclei kept with ≥ 12 transcripts, ≥ 10 genes and area 6–80 µm². Analysis versions xenium-1.1.0.2 (TMA1–4) and 2.0.0.10 (TMA5). Code: Banovich-Lab/Spatial_PF. |
 | E14 | Source study code @ `99da8d1` | https://github.com/Banovich-Lab/Spatial_PF/blob/99da8d1954e0c2680f0b87a672ac5eda9f438178/preprocessing_and_celltype_annotation.R#L187-L190 | documented | Nucleus counts are built by `table()`/`pivot_wider` on transcripts with `overlaps_nucleus == 1`. That subset is drawn from unfiltered transcripts: the qv filter on line 187 goes to a different object. Sample names in the code use the pre-publication scheme. |
 | E15 | GEO file list | https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/filelist.txt | measured (`filelist.txt`) | Each sample has `transcripts.csv.gz` and a full Xenium output `.tar.gz` (which contains `cell_feature_matrix`). All are over 25 MB and none was fetched. The current names use the post-publication scheme. |
+| E17 | Public GEO per-sample `transcripts.csv.gz` for one sample (name withheld). Coordinator-approved download in `local/phase2/downloads/gse250346/` | https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/ | measured (SHA-256 equals the `SHA256SUMS` entry, recomputed by `record_check`) | 1,807,166 transcripts and 541 features: 343 panel features plus 198 controls (137 UnassignedCodeword, 41 NegControlCodeword, 20 NegControlProbe). 60,200 transcripts are unassigned, 288,217 have qv < 20 and 749,169 overlap a nucleus. The file has no cell-centroid column. |
+| E18 | Source-side power run | `python -m phase2.feasibility.recovery.power local/phase2/downloads/gse250346` → `local/phase2/recovery-s02/power.json` | measured (seed 0; 12 s; peak working set 338 MB) | The tables in "Record-level power on public data". |
+| E19 | Simulated release, end to end | `local/phase2/recovery-s02/simulate_shard.py` → `simulated_shard.arrow`, `sim_check/` | measured (simulation; the centroid jitter is an assumption) | D2 counts with columns permuted (seed 5) and centroids floor(proxy + N(0, 1.5 µm)) + (1000, −700). 126 niches of ≤ 200 cells, each cell in 2 niches, as an IPC stream with FixedSizeList columns. The CLI (`auto all`) returns `verified` for D2 with 8,280 pairs and the true order checksum. D1 gets 0 pairs and D3 21 pairs (`inferred`). 4.2 s, peak 351 MB. |
+| E20 | Supplementary Table 8 digests in sibling reports | `phase2/feasibility/reconstruction/REPORT.md` (Answers 2), `phase2/feasibility/reference/REPORT.md` (Panel used); table at https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-025-02080-x/MediaObjects/41588_2025_2080_MOESM5_ESM.xlsx | measured here (comparison); the digests were measured by those workers | The sorted 343-name set of E17 hashes to `ae3a7df6…f158` without a trailing newline and to `cedde95c…c4a9` with one. Both equal the committed Table 8 digests. |
 | E16 | 10x pre-designed panels | https://www.10xgenomics.com/support/software/xenium-panel-designer/latest/analysis/pre-designed-panels/pre-designed-xenium-v1 | documented (search summary only, page not opened; low confidence) | The current Xenium Human Lung panel has 289 genes, which does not match 343. The early PD_277 version is not public. |
 
 ## Assessment
@@ -96,6 +111,128 @@ truncated centroids (E4). The column order can therefore be verified without aut
 - Control probes are present or absent.
 - Duplicate or all-zero columns.
 
+### Record-level power on public data
+
+Inputs: one public GEO sample (E17). Its donor is in the published CAMEO training split
+(the coordinator measured this; it is not re-measured here). Command:
+`python -m phase2.feasibility.recovery.power local/phase2/downloads/gse250346` (E18, seed 0).
+Every number in this section is **measured** unless it is labelled otherwise. Controls are
+removed in every definition.
+
+| Quantity | D1 cell, qv ≥ 20 | D2 nucleus, any qv | D3 nucleus, qv ≥ 20 |
+|---|---|---|---|
+| Cells with ≥ 1 count | 12,575 | 12,554 | 12,543 |
+| Transcripts counted | 1,466,631 | 745,120 | 617,749 |
+| Median counts per cell | 103 | 52 | 43 |
+| Panel features present | 343 | 343 | 343 |
+| Unique by truncated centroid (proxy, see caveat 1) | 1.000 | 1.000 | 1.000 |
+| Unique by `row_signatures` | 0.946 | 0.690 | 0.612 |
+| Unique by both | 1.000 | 1.000 | 1.000 |
+| Self-permutation `match_columns`, full sample | `verified`, 343/343, order correct | same | same |
+| Tied / all-zero columns, full sample | 0 / 0 | 0 / 0 | 0 / 0 |
+| Cells needed for no ties among nonzero columns (20/20 subsamples) | 2,000 | 1,000 | 1,000 |
+| Cells needed for all 343 columns matched (20/20 subsamples) | 5,000 | 2,000 | 12,543 (5,000 gives 341–343) |
+| Swapped genes (of 35) nonzero / uniquely matched | 35 / 35 | 35 / 35 | 35 / 35 |
+
+The name-set checksum (sorted, v1.1 convention) is
+`ae3a7df66c839af3b06ee65908c801b5676c29a3fd8dd44944f908dbf165f158` for every definition.
+
+**Subsample curve.** Each cell gives the median columns matched / the maximum number of tied
+nonzero columns / the median number of all-zero columns. There are 20 random subsamples per
+size, and columns are permuted with a fixed seed and matched against the unpermuted subsample.
+
+| Cells | D1 | D2 | D3 |
+|---|---|---|---|
+| 100 | 291.5 / 18 / 39.5 | 280.5 / 19 / 47.5 | 262 / 26 / 62.5 |
+| 200 | 321.5 / 8 / 19 | 316.5 / 10 / 20.5 | 304 / 12 / 33 |
+| 500 | 336 / 2 / 7 | 338 / 2 / 5 | 330 / 2 / 12.5 |
+| 1,000 | 340 / 2 / 3 | 343 / 0 / 1 | 338 / 0 / 5 |
+| 2,000 | 343 / 0 / 1 | 343 / 0 / 0 | 341 / 0 / 2 |
+| 5,000 | 343 / 0 / 0 | 343 / 0 / 0 | 343 / 0 / 0 |
+
+Above about 1,000 cells, the remaining failures are genes with no counts in the subsample,
+not ties. The bottleneck is the number of **paired** cells, not the panel.
+
+**Pairing on a simulated release.** The release is built from the same sample: columns
+permuted, centroids = floor(proxy + Gaussian jitter) + a frame offset, then
+`record_check.check_one`. The jitter stands in for the unknown gap between the segmentation
+centroid and the proxy (**assumption**). The value is the paired fraction of release cells,
+then the status. Every `verified` run recovered the true order and the offset.
+
+| Scenario | D1 | D2 | D3 |
+|---|---|---|---|
+| Exact centroid, tolerance 0 | 0.946 `verified` | 0.690 `verified` | 0.612 `verified` |
+| Jitter σ 1.5 µm, tolerance 3 | 0.905 `verified` | 0.659 `verified` | 0.586 `verified` |
+| Jitter σ 3 µm, tolerance 3 | 0.543 `verified` | 0.396 `verified` | 0.350 `verified` |
+| Jitter σ 3 µm, tolerance 3, `--loose` | 0.573 `verified` | 0.575 `verified` | 0.572 `unresolved` (317 matched) |
+
+In the loose D3 run, nearby cells with the same low-count signature formed false pairs.
+These false pairs left columns unmatched, so the check failed safe rather than returning a
+wrong order. The default (strict) mode only pairs a source cell whose signature is unique
+in the sample. Under strict pairing, all 12 runs were verified.
+
+**Supplementary Table 8 and the decoding version.**
+- *Set equality (measured, E20).* The 343 panel names in this file equal the Table 8 set:
+  both sibling digests match.
+- *What set equality cannot show (documented, E12).* The 35 swapped names permute among
+  themselves, so set equality says nothing about the label version.
+- *Label-version content check (inferred, medium confidence).* Correlations use log1p
+  counts per cell against summed CD68, MARCO and FABP4 (myeloid markers outside the swap set).
+  MRC1 correlates with these markers at r = 0.64, 0.58 and 0.54 under D1, D2 and D3. The
+  column named ACTA2 gives r = 0.07, 0.05 and 0.03. Under pre-correction labels, the column
+  named ACTA2 would hold the MRC1 signal (README example). So this file carries the corrected
+  labels.
+- *Gap in that check.* The panel has no smooth-muscle marker (MYH11, DES, CNN1 and TAGLN
+  are absent), so the ACTA2 side is not tested.
+- *Swapped genes are recoverable (measured).* All 35 swapped genes are nonzero and uniquely
+  matched here, so content matching can tell the two label versions apart.
+
+**Caveats.**
+1. `transcripts.csv.gz` has no cell centroid (measured). The centroid uniqueness above uses
+   the truncated mean transcript location. Real segmentation centroids were not measured.
+   Ties in them are expected to be equally rare, because cells are several µm apart
+   (inferred). `--cells` accepts a Xenium `cells.csv.gz`, which is inside the per-sample
+   `.tar.gz` and was not fetched.
+2. The number of cells the release keeps for this sample is unknown. If fewer than about
+   1,000–5,000 cells pair (depending on the definition), some columns stay unmatched. The
+   result is then `inferred`, not wrong (inferred).
+3. If the release counts match none of D1–D3 exactly, pairing finds few or no cells and the
+   status is `unresolved`. In E19, the wrong definitions gave 0 and 21 pairs and never
+   reached `verified` (measured on the simulation).
+4. If the release was built from pre-correction data, its per-codeword counts are the same
+   and only the labels differ (documented, E12: the decoding file mapped codewords to the
+   wrong genes). Content matching against this corrected file then still yields the true
+   identities (inferred).
+
+### Turnkey runner (recovery-s02)
+
+`record_check.py` is a CLI. It streams the transcripts, and it memory-maps the Arrow shard
+in IPC stream or file format, reading only the five card columns. It then:
+
+1. checks `spot_gexp == gexp[mask].sum(0)` per niche;
+2. deduplicates release cells by (centroid, signature);
+3. estimates the frame offset from signature-unique pairs;
+4. pairs cells under the strict rule;
+5. runs `match_columns`.
+
+`auto` tries every `name` in the shard, so the user does not need the release sample name.
+The output is aggregate JSON only:
+- status;
+- counts (paired, matched, ambiguous, unmatched, zero columns, swapped genes matched);
+- the offset;
+- SHA-256 of the shard and transcripts files;
+- the recovered-order checksum.
+
+The sample appears only as a 12-character hash. `--write-order` also writes the ordered
+public gene names to scratch, and only when the result is `verified`. Once the user has a
+shard:
+
+```powershell
+.\run.ps1 python -m phase2.feasibility.recovery.record_check <shard.arrow> local/phase2/downloads/gse250346 auto all
+```
+
+The result goes to `local/phase2/recovery-s02/record_check/record_check_auto_all.json`.
+
 ## Utilities and tests
 
 `phase2/feasibility/recovery/__init__.py`:
@@ -111,9 +248,19 @@ truncated centroids (E4). The column order can therefore be verified without aut
   negative, boolean, non-2-D or row-mismatched raises `ValueError`.
 - `checksum(names)` → SHA-256 of `"\n".join(names)` in UTF-8, with no trailing newline.
 - `row_signatures(counts)` → per-row key that does not depend on column order, used for step 4.
+- `read_transcripts(path)` (s02, `source.py`) → per-cell counts under D1–D3, sorted panel
+  names, a proxy centroid and aggregate statistics. Cell ids stay in memory only.
+- `run_record_check(shard, transcripts, sample, definition, out)` (s02, `record_check.py`)
+  → the aggregate report. The module is also the CLI described above. `estimate_offset` and
+  `pair_records` are its pairing steps.
+- `power.py` (s02) → the source-side measurements (`self_match`, `curve`, `table8_equal`,
+  a simulated release).
 
 Tests: `.\run.ps1 python -m unittest discover -s phase2/feasibility/recovery -t . -p "test_*.py"`.
-**24 tests, 0 failures, under 1 s** (also clean with `-W error`). They cover:
+**37 tests, 0 failures, about 1 s** (also clean with `-W error`). That is 24 from s01 in
+`test_recovery.py` and 13 from s02 in `test_record_check.py`. The s02 tests use a synthetic
+gzip transcripts table and synthetic Arrow shards in stream and file format, with padded
+niches and two sample names. The s01 tests cover:
 - identity and permutation recovery
 - missing and extra names and columns
 - duplicate names on either side
@@ -129,13 +276,29 @@ Tests: `.\run.ps1 python -m unittest discover -s phase2/feasibility/recovery -t 
 - checksum digest and order sensitivity
 - row-signature invariance
 
+The s02 tests cover:
+- D1–D3 counts and the proxy centroid
+- `verified` with the true order checksum
+- no sample or cell names in the printed or written output
+- `auto` with `all`, and directory input
+- wrong definitions are never verified
+- IPC file format and `--write-order`
+- an absent sample
+- tied columns giving `inferred` with no checksum
+- a missing column being rejected
+- strict versus loose pairing, two candidates in the box
+- offset estimation
+- `self_match` zero and tie reporting
+- the curve and the Table 8 comparison
+- the package wrapper
+
 ## Unresolved dependencies
 
 | ID | Dependency | Owner | Blocking |
 |---|---|---|---|
 | U1 | Ordered 343-feature list for revision `5cfbe43`, with its decoding version (pre- or post-August 2024 correction) and SHA-256 | authors | yes |
 | U2 | Extraction record: count definition (cell or nucleus, qv filter), source files and version, coordinate frame, 200-cell cap | authors | no (it narrows D1–D3) |
-| U3 | One gated release shard (the user has browser access) and approval to fetch one public GEO per-sample `transcripts.csv.gz` (over 25 MB) for the record-level check | user | yes, for `verified` |
+| U3 | One gated release shard that contains the E17 sample, downloaded by the user through the browser. The GEO transcripts are already local (s02). Which of the 52 shards holds this sample is unknown: `auto` reports paired cells per release name (hashed), so a shard without the sample shows 0 pairs. | user | yes, for `verified` |
 | U4 | Whether to send the draft below. Workers may not post. | coordinator | no |
 | U5 | Release sample manifest: release sample name → current GEO sample → donor | authors | no for the column order; yes for splits |
 
@@ -176,3 +339,12 @@ decoding version, or (b) the record-level check returns `verified`. Prefer to ha
 because the decoding-version hazard means a documented list alone could carry stale
 labels. The fastest route under our control is U3: one shard and one GEO sample, then
 `match_columns`.
+
+**s02 update.** The source side is ready and has power (measured): 343/343 columns are
+separable in this sample under D1–D3. About 1,000–5,000 paired cells are enough. The runner
+verifies a simulated release in seconds with under 0.4 GB of memory. When the user supplies a
+shard, run the single command in "Turnkey runner" and adopt the order only if the status is
+`verified`. Record its `order_checksum`, `best_definition`, offset and file hashes. If the
+status is `inferred` or `unresolved`, try another shard, or add `--cells` with the Xenium
+`cells.csv.gz` (it needs approval for a > 25 MB download). Keep the column identity
+`unresolved` until then.

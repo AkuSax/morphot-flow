@@ -1,19 +1,22 @@
-# reference-s01 summary
+# reference-s02 summary
 
-**Status:** partial. GSE136831 is conditionally suitable as the atlas reference. Donor independence is `unknown` because no crosswalk exists.
+**Status:** complete for the s02 brief, panel detection in GSE136831. Donor independence is still `unknown` (U1).
 
-**Headline:**
-- The atlas metadata is complete (measured): 312,928 cells, 78 subjects (32 IPF, 28 Control, 18 COPD), 107 libraries.
-- Panel overlap (measured), using Supplementary Table 8 as an unordered set:
-  - 336 of 343 genes match exactly.
-  - CCN2 ↔ CTGF matches through a versioned HGNC alias.
-  - CD68, PDGFRA, SOX2, FKBP11, MS4A7 and SAA2 are absent from the atlas.
-- The diseased tissue comes from different institutions: Brigham and Women's/Yale for the atlas (inferred), VUMC/Norton for the spatial cohort (documented). Overlap is unlikely, but disjointness is undocumented.
-- The atlas is about 70% myeloid cells; the spatial data is 20–26% (measured).
-- GSE135893 probably shares donors with the spatial cohort (inferred).
+**Headline (measured):**
+- The matrix SHA-256 matches SHA256SUMS. The file is 45,947 genes × 312,928 cells with 692.8M entries.
+- Column sums equal the metadata nUMI, and stored entries equal nGene, for all 312,928 cells.
+- Streaming took 311 s with a 689 MB peak.
+- Detection across the 336 exact genes, after excluding multiplets:
+  - IPF median 5.7% of cells. Control median 4.5%.
+  - 54 genes are below 1% in both groups.
+  - The panel takes about 3.7% of each cell's UMIs.
+- Random donor-balanced 100-cell mixtures (seeds 0–4) have no zero totals. Median panel totals are 27,954 (IPF) and 19,922 (Control). They are 68–77% myeloid.
+- The lineage-stratified variant needs replacement:
+  - IPF: 7 of 32 donors.
+  - Control: 15 of 26 donors, and 2 more donors were skipped.
 
-**Tests:** 22 passed, 0 failed.
+**Tests:** 33 passed, 0 failed.
 
-**Main blocker:** no donor crosswalk or statement on cohort disjointness. Adams Table S1 could not be retrieved.
+**Main blocker:** no donor crosswalk (U1).
 
-**Next action:** the coordinator verifies the ordered panel and decides on the alias. The user or the authors supply cohort-source records.
+**Next action:** the coordinator sets the mixture count per donor and the stratification target (U7). The coordinator also decides how the shuffled-gene control treats the 54 low-detection genes (U8).
