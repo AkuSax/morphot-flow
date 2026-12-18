@@ -1,0 +1,39 @@
+{
+  "commands": [
+    ".\\run.ps1 python -m unittest discover -s phase2/data -p \"test_*.py\"",
+    ".\\run.ps1 python -m phase2.data.probe"
+  ],
+  "versions": {"python":"3.12.15", "numpy":"2.5.4", "requests":"2.34.2", "huggingface_hub":"1.33.0"},
+  "tests_passed": 12,
+  "manifest": {
+    "revision": "5cfbe431d628efa1086b680627bea5b9913530c8",
+    "gated": true,
+    "arrow_files": 52,
+    "schema_listed": true,
+    "state_listed": true
+  },
+  "card": {
+    "uni_1024": true,
+    "counts_1x343": true,
+    "sample_field": true,
+    "patient_field": false,
+    "row_id_field": false,
+    "gene_names_field": false
+  },
+  "schema_http": 401,
+  "series": {
+    "updated": "Dec 05 2022",
+    "listed": [
+      "GSE136831_AllCells.Samples.CellType.MetadataTable.txt.gz",
+      "GSE136831_AllCells.GeneIDs.txt.gz",
+      "GSE136831_AllCells.cellBarcodes.txt.gz",
+      "GSE136831_RawCounts_Sparse.mtx.gz"
+    ]
+  },
+  "metadata_header": {
+    "Subject_Identity": true,
+    "Disease_Identity": true,
+    "CellBarcode_Identity": true,
+    "Library_Identity": true
+  }
+}

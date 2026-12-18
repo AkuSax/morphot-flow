@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "run": "data-s01",
+  "status": "partial",
+  "command": ".\\run.ps1 python -m unittest discover -s phase2/data -p \"test_*.py\"",
+  "finding": "All 12 synthetic tests passed. The pinned card identifies UNI. The atlas header includes donor and disease fields.",
+  "limit": "The schema request returned HTTP 401. The panel order, patient map, label compatibility and donor independence remain unverified.",
+  "next": "Obtain the release sample manifest, ordered panel and extraction record through existing authorized access.",
+  "utc": "2026-12-18T16:28:33.207766+00:00",
+  "python": "3.12.15",
+  "base_commit": "272defbaee267c9251e2f3e8a51be9a9c1ca3c7b",
+  "sources": {
+    "phase2/CONTRACT.md": "9786d642c213950b5e99bdc36a9ab7bf2547cc92d9663d8d4b40c869aca550e9",
+    "phase2/briefs/data.md": "8b1fbf7b13c259c1b3f21b7ab8f99f19fffbf6b31d46b7083d73ee14d78fc746",
+    "phase2/data/__init__.py": "8828dfa2969476e9be3ee9e8c9e7f85cba04ef7fe5980ec8078c3d428985c284",
+    "phase2/data/probe.py": "9e9007a5f16bb1c6b7af832fcb99cf461caed45c4c36c37ebbbe49e328851d82",
+    "phase2/data/test_batch.py": "6522098afaa048bf686d245c3fdd13c693dbebebac0562725048f5c03f94c422",
+    "phase2/data/test_probe.py": "89326b61e919e335c01a0d45907f1533290154ae276da353c2f091d10b680e92"
+  },
+  "artifacts": {
+    "evidence.json": "5d86be6bd9c4f3558af8d1a34aa362904a3ad6dd2e42185990aaafa3266c187d",
+    "summary.md": "9587eaaa7b0757bf3e20432e206b221f49c0412717f5f2f40bf3b42aac7328af"
+  }
+}

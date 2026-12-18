@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "run": "design-s01",
+  "status": "complete",
+  "command": ".\\run.ps1 python -m unittest discover -s phase2/design -p \"test_*.py\"",
+  "finding": "All 14 synthetic tests passed for nested patient draws and patient scores.",
+  "limit": "Synthetic tests cannot establish atlas benefit or external performance.",
+  "next": "Integrate draw and score into the synthetic benchmark. Freeze the proposed comparison before real evaluation.",
+  "utc": "2026-12-18T16:27:10.889267+00:00",
+  "python": "3.12.15",
+  "base_commit": "272defbaee267c9251e2f3e8a51be9a9c1ca3c7b",
+  "sources": {
+    "phase2/CONTRACT.md": "9786d642c213950b5e99bdc36a9ab7bf2547cc92d9663d8d4b40c869aca550e9",
+    "phase2/briefs/design.md": "38f2c3be16ade8702576e6ace56ac6cc362658e157114ed60c4fbc000b36c0cb",
+    "phase2/design/__init__.py": "b6e514763461fee6908bc316687f67e3f5838f8333940d55f24c3ab1acaeea8c",
+    "phase2/design/test_design.py": "e8814e2a594d7e644dd917b3f07251a5252da01655574c4e875f290007f0a6be"
+  },
+  "artifacts": {
+    "summary.md": "42c9c3d9594da2042dba0b58085f1fe9870c2ead2a7dfac4a803ff58a1ae5d17"
+  }
+}

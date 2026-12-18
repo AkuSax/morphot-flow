@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "run": "models-s01",
+  "status": "complete",
+  "command": ".\\run.ps1 python -m unittest discover -s phase2/models -p \"test_*.py\"",
+  "finding": "All 10 synthetic model tests passed for mean, ridge and CPU MLP.",
+  "limit": "The fixtures do not measure biological performance. All three methods need paired training rows.",
+  "next": "Test the three baselines with the integrated synthetic benchmark.",
+  "utc": "2026-12-18T16:25:57.396179+00:00",
+  "python": "3.12.15",
+  "base_commit": "272defbaee267c9251e2f3e8a51be9a9c1ca3c7b",
+  "sources": {
+    "phase2/CONTRACT.md": "9786d642c213950b5e99bdc36a9ab7bf2547cc92d9663d8d4b40c869aca550e9",
+    "phase2/briefs/models.md": "19d1d55e4169d5927b6921d86c9426f6038614eda99a2db40828203e57e8d426",
+    "phase2/models/__init__.py": "15e0134ec7c036333a9e029dbef0b7caa80ec3449a229fca979bf45ab3377f14",
+    "phase2/models/test_models.py": "025d97c4b79724a09f2c57e5b987bfee97c4d8852f8a5deae44e6d6da61e479a"
+  },
+  "artifacts": {
+    "summary.md": "98efe0dbdc175f4b0db6cb3f5ded569d30625d81a30889b571fd381f253c78ff"
+  }
+}
