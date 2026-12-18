@@ -17,13 +17,18 @@ No evidence establishes atlas benefit.
 
 ## Next steps
 
-The user reports NYU access. The CAMEO-Lung schema request returned HTTP 401.
-The public card lists UNI features and 343 gene counts.
-GSE136831 lists donor and disease fields.
-Verify authorized access, the encoder record, patient mapping, ordered genes, gene overlap, diagnoses and donor independence.
-Use the [data checklist](data/README.md).
-Next command with an authorized session is `.\run.ps1 python -m phase2.data.probe`.
-Keep raw data and split membership local.
+Chrome confirmed [release access](https://huggingface.co/datasets/theislab/CAMEO-Lung/tree/5cfbe431d628efa1086b680627bea5b9913530c8).
+The earlier Python probe returned HTTP 401.
+The release state lists 52 Arrow shards. The schema lists 71,309 rows in one train split.
+It gives no patient field or ordered gene list.
+[Table 3](https://arxiv.org/pdf/2611.30601v2) maps 23 samples to 19 patients.
+Its patch totals match. Its train, validation and test groups contain 15, 2 and 2 patients.
+Check each release sample name and patch count against the local candidate in
+`local/phase2/metadata-review-s01/paper-lung-candidate.json` before use.
+Obtain the [343-gene column order](https://huggingface.co/datasets/theislab/CAMEO-Lung/discussions/8).
+Verify the encoder, GSE136831 overlap, diagnoses and donor independence.
+See the [data checklist](data/README.md).
+Next command with authorized Python access is `.\run.ps1 python -m phase2.data.probe`.
 
 For the January 20 decision, [compare atlas assistance](EXPERIMENT.md) on matched four-patient draws.
 Count paired validation labels. Keep final patients separate.
