@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "run": "external-s01",
+  "status": "partial",
+  "question": "Which public human lung cohorts with paired histology and spatial RNA (prioritizing IPF and healthy controls) can serve as independent external validation for the MorphOT Phase 2 benchmark?",
+  "recommendation": "Keep GSE250346 B1 approval decoupled from external validation. Prioritize S-BSST1410/E-MTAB-14121 (Visium fresh-frozen, 4 IPF + 4 healthy controls, ungated processed CC0 data) for the smallest decisive test, with GSE248082 second and GSE285246 pending metadata verification.",
+  "next": "After the December 23 B1 dataset decision, download 1 HC and 1 IPF Space Ranger folder from S-BSST1410/E-MTAB-14121 to measure pixel scale, spot-to-H&E alignment, and exact 343-gene panel overlap.",
+  "findings": [
+    {
+      "id": "EXT-01",
+      "claim": "S-BSST1410 / E-MTAB-14121 (Franzén & Olsson Lindvall et al., Nature Genetics 2024) provides 10x Visium fresh-frozen human lung data from 4 healthy controls and 4 IPF donors (25 sections from 16 blocks) with full-resolution H&E JPGs and ungated processed Space Ranger outputs (raw FASTQ restricted under Swedish law); donor independence from GSE250346 remains unknown.",
+      "class": "documented",
+      "confidence": "high",
+      "sources": [
+        "https://www.ebi.ac.uk/biostudies/studies/S-BSST1410",
+        "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-14121",
+        "https://doi.org/10.6019/S-BSST1410"
+      ]
+    },
+    {
+      "id": "EXT-02",
+      "claim": "GSE248082 (Yang et al., European Respiratory Journal 2025, Rutgers) provides 10x Visium / CytAssist human lung data with 9 IPF-labeled and 5 normal-labeled GEO samples focused on tertiary lymphoid structures; unique donor counts, full-resolution WSI availability, and donor independence from GSE250346 remain unknown.",
+      "class": "documented",
+      "confidence": "medium",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE248082"
+      ]
+    },
+    {
+      "id": "EXT-03",
+      "claim": "GSE285246 reports integrated spatial (Visium) and scRNA-seq profiling of human IPF fibroblastic foci and dense fibrosis; matched healthy control Visium presence, unique donor counts, and image resolution remain unknown pending GEO series matrix inspection.",
+      "class": "documented",
+      "confidence": "medium",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE285246"
+      ]
+    },
+    {
+      "id": "EXT-04",
+      "claim": "CAMEO-Lung and GSE276934 (SuperSeries GSE276945) share the same cohort as GSE250346 and are excluded as independent external validation (same-cohort cross-checks only); additional GSE250346 donors (TMA5 or inferred links) are cohort expansion only.",
+      "class": "documented",
+      "confidence": "high",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE276934",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE276945",
+        "phase2/feasibility/REPORT.md"
+      ]
+    },
+    {
+      "id": "EXT-05",
+      "claim": "Negative search result as of 2026-12-18: no independent open public human lung IPF+control Xenium or CosMx paired H&E+RNA cohort was verified outside GSE250346/GSE276934; mouse companions (GSE267904, GSE234198, GSE325253) and scRNA-only atlases (GSE135893, GSE136831) are excluded.",
+      "class": "inferred",
+      "confidence": "medium",
+      "sources": [
+        "phase2/validity/external/external-s01/REPORT.md"
+      ]
+    },
+    {
+      "id": "EXT-06",
+      "claim": "External validation search is decoupled from GSE250346 B1 approval; B19 having zero retained VPREB3 transcripts post-QV does not trigger dataset replacement.",
+      "class": "proposed",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/CONTRACT.md",
+        "phase2/b1/REPORT.md"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "EXT-U1",
+      "dependency": "Download 1 HC and 1 IPF Space Ranger folder from S-BSST1410/E-MTAB-14121 to verify um/px pixel scale, spot-to-H&E overlay, and exact 343-gene panel overlap.",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "EXT-U2",
+      "dependency": "Inspect GSE248082 GEO sample metadata for unique donor counts, full-resolution H&E image availability, and TLS ROI bias.",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "EXT-U3",
+      "dependency": "Inspect GSE285246 GEO series matrix header to verify healthy control Visium presence, donor counts, and image files.",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "EXT-U4",
+      "dependency": "Primary donor-independence statement or crosswalk from cohort authors before upgrading independence from unknown to independence_documented.",
+      "owner": "authors",
+      "blocking": false
+    }
+  ],
+  "tests": {
+    "count": 12,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/validity/external/external-s01 -p \"test_*.py\" -v"
+  }
+}

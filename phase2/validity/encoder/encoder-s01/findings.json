@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "run": "encoder-s01",
+  "status": "partial",
+  "question": "Which frozen pathology encoder is legally and physically valid for GSE250346 B1 (256 px at 0.2125 um/px, 56,707 kept tiles), how do resize vs crop transforms align with RNA footprints, and what are measured extraction costs?",
+  "recommendation": "Provisionally retain Midnight-12k (kaiko-ai/midnight, MIT, ungated, rev adc6b156) with pure 256->224 resize (no crop) and (0.5, 0.5, 0.5) normalization to preserve the exact 54.4 um RNA footprint at 0.2429 um/px; defer full extraction until user selection and cross-TMA real-weight health checks on GPU.",
+  "next": "User confirms Midnight-12k (or approves an alternative license) and authorizes a GPU verification run covering all four TMAs, reproducibility, collapse checks, and image-only scale sensitivity before full B1 extraction.",
+  "findings": [
+    {
+      "id": "midnight-license-ungated",
+      "claim": "Midnight-12k (kaiko-ai/midnight, rev adc6b156) is the only immediately usable ungated checkpoint with a permissive MIT weight license and Apache-2.0 transformers code; Phikon-v2 is Owkin non-commercial, UNI2-h is gated CC-BY-NC-ND-4.0, and the CTransPath port is GPL-3.0.",
+      "class": "documented",
+      "confidence": "high",
+      "sources": [
+        "https://huggingface.co/kaiko-ai/midnight",
+        "https://huggingface.co/owkin/phikon-v2",
+        "https://huggingface.co/MahmoodLab/UNI2-h",
+        "local/phase2/b1-s01/encoders/hf_meta.json"
+      ]
+    },
+    {
+      "id": "midnight-documented-multiscale",
+      "claim": "The Midnight paper (arXiv:2504.05186) explicitly documents multi-scale WSI pre-training on 256x256 tiles sampled at 2, 1, 0.5, and 0.25 um/px, revising b1-s01's model-card-only 'unverified scale' note without inferring scale from input dimensions.",
+      "class": "documented",
+      "confidence": "medium",
+      "sources": [
+        "https://arxiv.org/abs/2504.05186",
+        "https://huggingface.co/kaiko-ai/midnight"
+      ]
+    },
+    {
+      "id": "b1-fov-resize-vs-crop",
+      "claim": "Native B1 tiles cover 54.4 x 54.4 um (256 px * 0.2125 um/px). Pure resize to 224 px preserves 100% of the RNA footprint at 0.2429 um/px (-2.86% vs Midnight's 0.25 um/px scale), whereas center-cropping to 224 px discards 23.44% of tile area (47.6 um FOV) and breaks image-RNA footprint alignment.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/b1/encoder_bench.py",
+        "phase2/validity/encoder/encoder-s01/encoder_audit.py"
+      ]
+    },
+    {
+      "id": "local-checkpoint-partial",
+      "claim": "The local Midnight-12k model.safetensors file is partial at 259,911,680 of 4,546,005,432 bytes (5.72%), blocking local real-weight inference without downloading ~4.3 GB.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/b1-s01/encoders/midnight/model.safetensors",
+        "local/phase2/b1-s01/encoders/hf_meta.json"
+      ]
+    },
+    {
+      "id": "vm-cpu-throughput-and-storage",
+      "claim": "VM CPU fp32 benchmarks on 128 tiles (batch 32) measured 1.547 tiles/s (40 threads) and 2.066 tiles/s (80 threads), finite outputs, 3,072 dims. Extrapolated full B1 (56,707 tiles) takes ~7.62 CPU-hours (80 threads) and 348.4 MB in fp16 (6,144 bytes/tile); GPU runtime (<15 A100-min) is an unmeasured assumption.",
+      "class": "inferred",
+      "confidence": "medium",
+      "sources": [
+        "local/phase2/b1-s01/vm/encoders/bench_t40.json",
+        "local/phase2/b1-s01/vm/encoders/bench_t80.json",
+        "phase2/b1/REPORT.md"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "local-weights-incomplete",
+      "owner": "coordinator",
+      "blocking": true,
+      "dependency": "Local Midnight-12k safetensors is 5.72% complete; full weight verification requires a VM/GPU environment."
+    },
+    {
+      "id": "user-encoder-selection",
+      "owner": "user",
+      "blocking": true,
+      "dependency": "Final encoder choice and license decision (MIT Midnight-12k vs non-commercial Phikon-v2 or gated UNI2-h) before full extraction."
+    },
+    {
+      "id": "cross-tma-real-weight-checks",
+      "owner": "worker",
+      "blocking": true,
+      "dependency": "Two-pass reproducibility, collapse/padding checks, and throughput across all 4 TMAs have not yet been executed on real weights."
+    },
+    {
+      "id": "midnight-12k-variant-scale-table",
+      "owner": "authors",
+      "blocking": false,
+      "dependency": "Confirm Midnight-12k specifically uses the same 2/1/0.5/0.25 um/px sampling as Midnight-92k."
+    }
+  ],
+  "tests": {
+    "count": 16,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/validity/encoder/encoder-s01 -p \"test_*.py\""
+  }
+}

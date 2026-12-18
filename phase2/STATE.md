@@ -87,5 +87,13 @@ B1 rebuild: `python -m phase2.b1.fetch manifest|get`, `python -m phase2.b1.build
 `replay` and `regress`. Overlays come from `python -m phase2.b1.overlays OUT`. The
 review sheet is `local/phase2/b1-s01/vm/overlays/review.csv`.
 
+## Validity audit (December 18, 2026)
+
+See the [validity report](validity/REPORT.md), [decision](validity/DECISION.md), and [evidence index](validity/EVIDENCE_INDEX.md).
+All six validity receipts (`panel-s01`, `design-s01`, `provenance-s01`, `alignment-s01`, `encoder-s01`, `external-s01`) are sealed and verified. All 271 Phase 2 tests pass with `-W error`. Cloud spend: $0.00 (all 17 GCP instances remain TERMINATED).
+
+- **B1 provisional approval:** `GSE250346 B1` can proceed provisionally, pending user decisions on protocol v2 vs `B19` exclusion, Option A (recommended) vs Option B split + `EXPERIMENT.md` amendment, `Midnight-12k` (`arXiv:2504.05186` `2/1/0.5/0.25 µm/px`) vs gated encoder, and blinded manual review of the 288 overlays (72 TMA1 first).
+- **Independence & external:** `GSE136831` vs `GSE250346` independence remains `unknown`; `S-BSST1410`/`E-MTAB-14121` is the top external Visium candidate (decoupled from B1 approval).
+
 [MICCAI 2027](https://miccai.org/2026/12/01/call-for-papers-for-miccai-2027/) abstract and reviewer registration deadline is February 11.
 The paper deadline is February 25.

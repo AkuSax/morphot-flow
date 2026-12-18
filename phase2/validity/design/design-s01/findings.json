@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "run": "design-s01",
+  "status": "complete",
+  "question": "Can the documented GSE250346 B1 cohort (7 IPF, 6 control primary donors) validly support donor-disjoint matched 4-vs-8 evaluation without evaluation-RNA leakage, and which split and weighting scheme should be recommended?",
+  "recommendation": "Adopt Option A (1+1 sealed final pair + 6-fold cyclic outer donor-pair CV on remaining 6/5, no inner dev pair, 5 distinct matched draws per fold, seeds 0..4) with hierarchical equal_group_donor_sample weighting for PCA and loss, preserving the original patient-level evaluation endpoint. Run Option B (all 13 donors), all-pairs CV, and equal_tile weighting as sensitivity analyses.",
+  "next": "Record user decision on Option A vs Option B vs reserve11, amend EXPERIMENT.md accordingly, resolve B19 protocol v2 vs exclusion, and designate sealed donors only after design approval.",
+  "findings": [
+    {
+      "id": "manifest-counts",
+      "claim": "Primary documented B1 cohort (excluding other ILD, inferred links, and TMA5) contains exactly 7 IPF donors (8 samples, 21,928 kept tiles, 60 zero-total) and 6 control donors (7 samples, 6,589 kept tiles, 21 zero-total), totaling 13 donors, 15 samples, and 28,517 kept tiles with zero cross-group or multi-TMA donors.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/runs/b1-s01/evidence.json",
+        "local/phase2/design-s01/analysis.json"
+      ]
+    },
+    {
+      "id": "splits-comparison",
+      "claim": "Original 2+2 reservation leaves a 3/2 pool (3 four-donor sets, 0 eight-donor sets, infeasible). Option A (1+1 sealed + outer CV on 6/5, no inner dev pair) yields a 5/4 pool with 60 four-donor sets, 5 eight-donor sets, and 180 matched 4-subset-of-8 pairs per fold (6 cyclic folds or 30 all-pairs). Option B (outer CV on all 13, no inner dev pair) yields a 6/5 pool with 150 four-donor sets, 75 eight-donor sets, and 2,700 matched pairs per fold (7 cyclic folds or 42 all-pairs).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/design/design-s01/design_audit.py",
+        "phase2/b1/splits.py"
+      ]
+    },
+    {
+      "id": "b14-weighting-imbalance",
+      "claim": "Under equal_tile weighting, B14 (D11, IPF, 8,005 tiles, TMA3) takes 28.1% of primary cohort weight while B09 (D06, Control, 167 tiles, TMA2) takes 0.6% (47.9x ratio). Hierarchical equal_group_donor_sample weighting caps sample ratio at 2.3x, donor ratio at 1.2x, and is strictly invariant to duplicating all tiles of a sample.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/design/design-s01/design_audit.py",
+        "local/phase2/design-s01/analysis.json"
+      ]
+    },
+    {
+      "id": "tma3-size-confounding",
+      "claim": "Both groups' largest donors reside on TMA3 (B14 with 8,005 tiles; B13 with 2,773 tiles), so equal-tile weighting couples sample weight to TMA3 slide identity.",
+      "class": "inferred",
+      "confidence": "medium",
+      "sources": [
+        "phase2/runs/b1-s01/evidence.json"
+      ]
+    },
+    {
+      "id": "experiment-amendment-required",
+      "claim": "Both Option A and Option B require amending EXPERIMENT.md (Option A shrinks final reservation from 2+2 to 1+1 and replaces fixed dev with outer CV; Option B removes the sealed cohort entirely).",
+      "class": "proposed",
+      "confidence": "high",
+      "sources": [
+        "phase2/EXPERIMENT.md",
+        "phase2/validity/design/design-s01/REPORT.md"
+      ]
+    },
+    {
+      "id": "overlap-bootstrap-limit",
+      "claim": "Paired donor bootstrap (10,000 resamples, seed 0) over CV donors does not account for overlapping training folds, cyclic donor repetition, or draw selection, and n=11 or n=13 limits precision.",
+      "class": "assumption",
+      "confidence": "high",
+      "sources": [
+        "phase2/design/PLAN.md",
+        "phase2/validity/design/design-s01/REPORT.md"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "split-choice",
+      "owner": "user",
+      "blocking": true,
+      "dependency": "Choose Option A vs Option B vs reserve11 and approve EXPERIMENT.md amendment before fitting."
+    },
+    {
+      "id": "sealed-donors",
+      "owner": "user",
+      "blocking": true,
+      "dependency": "Designate actual sealed 1+1 donor pair only after selecting Option A."
+    },
+    {
+      "id": "b19-panel-decision",
+      "owner": "user",
+      "blocking": true,
+      "dependency": "Adopt protocol v2 (zero column for VPREB3) or exclude B19 before modeling."
+    },
+    {
+      "id": "atlas-independence",
+      "owner": "authors",
+      "blocking": false,
+      "dependency": "GSE136831 vs GSE250346 donor independence remains unknown."
+    }
+  ],
+  "tests": {
+    "count": 8,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/validity/design/design-s01 -v"
+  }
+}

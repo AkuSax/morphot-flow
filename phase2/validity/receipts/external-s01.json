@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "run": "external-s01",
+  "status": "partial",
+  "utc": "2026-12-18T22:09:45.230817+00:00",
+  "python": "3.12.15",
+  "base_commit": "3bfc975d3be7e17e4fe074f22bcf2ac97cf5ba00",
+  "contract": "72d451977879af2081c099017957468553853bf238efb8bc2dfe8ba7a496af4b",
+  "files": {
+    "__init__.py": "fd607ac1e41f3e590066f6843e22e06cba08deb0e88f5645df3c9085d41c92ce",
+    "candidates.py": "7ec1e92089b2a7e67789895de8edc7c259000a41bec941105a2356413a8db00d",
+    "findings.json": "f62fa508e6c1beb2a4262cfce7e19cfaf1b7bb0677b5e97c441a6799f1708282",
+    "REPORT.md": "3e50c8e48dbc4e5fd5fc7b40b05f5748b8cd60165cd258779a13b0a07ecff0ec",
+    "SUMMARY.md": "76e98449122933ffa6ab453f80d11f7ef2e7071edd3a1975a532bbb090b00396",
+    "test_candidates.py": "cc53d2b0f68dbd2b13202fe76fabac965302940df5849512bfb1ee831a3e2f75"
+  }
+}

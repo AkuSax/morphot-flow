@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "run": "alignment-s01",
+  "status": "partial",
+  "utc": "2026-12-18T22:09:44.271780+00:00",
+  "python": "3.12.15",
+  "base_commit": "3bfc975d3be7e17e4fe074f22bcf2ac97cf5ba00",
+  "contract": "72d451977879af2081c099017957468553853bf238efb8bc2dfe8ba7a496af4b",
+  "files": {
+    "__init__.py": "25d2e730fdd88000c312af3745e7184cc95b92bc721f8f10fd9eb337917f6f85",
+    "findings.json": "c8c0c677c93901f26afcbcbbfd4d69dcd3c2045e2095c6bd230a24c2c090ee29",
+    "REPORT.md": "b7dac105de7ffff48eff81646504b43bfc5b39931418225f9aa67ac13b6497a4",
+    "review_workflow.py": "4fafafab51230589b9dcc6fa1a81f2f7f046290b7d13b590dbc47fda95225b4e",
+    "shift_analysis.py": "8bbf75b52bc72383204f8c36c561fe8a8ea50e776883f152ff57f0df7deb7d29",
+    "slide_audit.py": "062d9a46cc409d2c34ef71bd4d81213754158df4c383e5ab9f377f73c77ab886",
+    "SUMMARY.md": "0783660022442d2a933a9ce13f5f413ebde86af49f16c04bfbf24c0d6fe18d6c",
+    "test_alignment.py": "737886e7c74ad3706902776aad3f5ef2fd07368457fb7f7bfa055f0238ee07bb",
+    "test_alignment_audit.py": "e4e84f1082b366608cb78837344e54450c46e122a7a383d6b18864d4c2961d20"
+  }
+}

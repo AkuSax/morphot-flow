@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "run": "provenance-s01",
+  "status": "partial",
+  "question": "Can GSE136831 validly serve as an independent single-cell reference for the GSE250346 B1 benchmark, how do the 343-gene panel, VPREB3, and 54 low-detection genes enter the atlas arm, and what sensitivity controls and permissible claims apply if donor independence stays unknown?",
+  "findings": [
+    {
+      "id": "P1",
+      "claim": "GSE136831 (Adams et al. Sci Adv 2020, PMID 32832599; GEO submitted 2019-09-04, public 2020-05-12, updated 2022-12-05) profiles 78 subjects (32 IPF, 28 Control, 18 COPD) across 107 libraries with no multi-subject library and 312,928 cells (5,278 multiplets excluded). It shares 11 control lungs with Raredon et al. 2019. Disease explants came from Brigham and Women's Hospital / Yale.",
+      "class": "documented",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136831",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7439502/"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "claim": "GSE250346 (Vannan et al. Nat Genet 2025, PMID 39901013; GEO submitted 2023-12-15, public 2024-06-04, updated 2026-02-24) profiles 45 FFPE TMA samples from 35 donors (9 Control, 26 PF including 12 IPF). PF explants came from VUMC / Norton Thoracic Institute and controls from declined donor lungs.",
+      "class": "documented",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE250346",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906353/"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "P3",
+      "claim": "Donor independence between GSE136831 and GSE250346 remains unknown: 0 identical labels exist across 35 spatial and 78 atlas donors, no donor crosswalk is published, and Adams et al. Table S1 remains inaccessible due to bot challenge/403 (prior run). Web search on 2026-12-18 found no newly published crosswalk. Different institutions alone never establish independence, and no_observed_overlap never implies independence_documented.",
+      "class": "measured",
+      "sources": [
+        "local/phase2/reference-s01/overlap_report.json",
+        "local/phase2/provenance-s01/verify_output.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "P4",
+      "claim": "GSE135893 (Habermann et al. Sci Adv 2020, PMID 32832598; updated 2025-02-21) has 30 samples (20 Vanderbilt, 7 NTI, 3 DNA), 3 sample labels identical to GSE250346 donor IDs with matching diagnoses (1 cHP, 1 IPF, 1 NSIP), and 0 identical labels with GSE136831. It remains excluded as an independent reference.",
+      "class": "measured",
+      "sources": [
+        "local/phase2/reference-s01/gse135893_summary.json",
+        "local/phase2/reference-s01/gse135893_self.txt"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "P5",
+      "claim": "The two SHA-256 digests reported for the sorted 343-gene panel are identical sets differing only by trailing LF: without trailing newline ae3a7df66c839af3b06ee65908c801b5676c29a3fd8dd44944f908dbf165f158 (CONTRACT) and with trailing newline cedde95c7bf2f615b62b086f35c3bd7ed251a80cc98dcc45f369893e51f8c4a9 (reference-s02).",
+      "class": "measured",
+      "sources": [
+        "local/phase2/provenance-s01/verify_output.json",
+        "phase2/validity/CONTRACT.md"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "P6",
+      "claim": "Against GSE136831_AllCells.GeneIDs.txt.gz (45,947 rows), the 343-gene panel yields exactly 336 exact symbol matches, 1 alias candidate (CCN2 -> CTGF; CTGF present, CCN2 absent, tracked separately), and 6 absent genes (CD68, FKBP11, MS4A7, PDGFRA, SAA2, SOX2). MS4A7 remains unresolved due to HGNC alias ambiguity with MS4A4A.",
+      "class": "measured",
+      "sources": [
+        "local/phase2/provenance-s01/verify_output.json",
+        "phase2/feasibility/reference/s02_panel_detection.csv"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "P7",
+      "claim": "VPREB3 (ENSG00000128218) is in the 336 exact genes and enters the atlas arm: non-multiplet detection is 1.24% in IPF (mean UMI 0.0224; donor range 0.048%-5.85%) and 0.41% in Control (mean UMI 0.0062; donor range 0%-3.30%). It is not in the 54 genes below 1% in both groups (below_1pct_IPF_and_Control=False), though it is below 1% in Control alone. In seed-0 mixtures it is nonzero in 177/320 random IPF, 83/280 random Control, 208/320 stratified IPF, and 58/260 stratified Control mixtures. Under candidate protocol v2, B19 carries a zero column for VPREB3 (82 raw transcripts all QV<20 per CONTRACT prior knowledge), so VPREB3 enters both arms if B19 is retained.",
+      "class": "measured",
+      "sources": [
+        "phase2/feasibility/reference/s02_panel_detection.csv",
+        "local/phase2/provenance-s01/verify_deep.json",
+        "phase2/validity/CONTRACT.md"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "P8",
+      "claim": "The denominator for the 54 low-detection genes (<1% in both IPF and Control) is non-multiplet cells only, evaluated separately per group: 144,404 IPF cells (32 donors) and 95,303 Control cells (28 donors). Excluded: 5,278 Multiplet cells and 67,943 COPD cells (18 donors). Counts match s02 exactly: 57/336 below 1% in IPF, 87/336 in Control, and 54/336 in both.",
+      "class": "measured",
+      "sources": [
+        "local/phase2/provenance-s01/verify_deep.json",
+        "phase2/feasibility/reference/s02_panel_detection.csv"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "P9",
+      "claim": "Random 100-cell within-donor mixtures (10 per donor per seed, seeds 0-4, multiplets excluded) match the donor-balanced mean myeloid fractions: IPF 68.5% (donor mean 68.4%, range 34.3%-86.4%; pooled cells 69.5%) and Control 77.3% (donor mean 77.2%, range 18.2%-97.7%; pooled cells 77.4%). These sampling units (dissociated 10x 3' v2 whole cells with >12% intronic reads) are not directly comparable to spatial FFPE Xenium cells/nuclei (20% Disease / 26% Control myeloid under worker-inferred 47-type-to-5-lineage mapping).",
+      "class": "measured",
+      "sources": [
+        "local/phase2/provenance-s01/verify_deep.json",
+        "phase2/feasibility/reference/s02_aggregate.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "P10",
+      "claim": "Lineage-stratified mixtures (IPF quota My20/Ly20/Ep17/En14/St29; Control quota My25/Ly6/Ep21/En27/St21) show substantial reuse in Control: 2/28 Control donors lack a required lineage and are skipped, and 15/26 usable donors (150/260 mixtures/seed) require replacement (Stromal 13, Endothelial 7, Epithelial 6). IPF requires replacement in 7/32 donors (70/320 mixtures/seed; Stromal 7, Endothelial 3, Lymphoid 1). Stratification must remain a sensitivity analysis reported with cell reuse and skipped donors.",
+      "class": "measured",
+      "sources": [
+        "local/phase2/provenance-s01/verify_deep.json",
+        "phase2/feasibility/reference/s02_aggregate.json"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "P11",
+      "claim": "Specify two paired shuffled-gene controls on identical mixture membership, normalization, and seeds 0-4: (a) full 336-gene permutation, and (b) restricted permutation holding the 54 genes <1% in both IPF and Control fixed and permuting the remaining 282 genes.",
+      "class": "proposed",
+      "sources": [],
+      "confidence": "high"
+    },
+    {
+      "id": "P12",
+      "claim": "While donor independence stays unknown, paired-only feasibility (GSE250346 B1), atlas panel descriptives, and exploratory atlas comparisons explicitly labeled independence=unknown remain permissible. Independent external reference claims and confirmatory donor-disjoint atlas claims are not permissible until primary records document disjoint cohorts.",
+      "class": "proposed",
+      "sources": [],
+      "confidence": "high"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U1",
+      "dependency": "Primary donor crosswalk or documented cohort disjointness statement between GSE136831 and GSE250346, including control-lung procurement records and Adams et al. Table S1",
+      "owner": "authors",
+      "blocking": true
+    },
+    {
+      "id": "U2",
+      "dependency": "Coordinator decision on whether CCN2/CTGF alias joins the 336 exact genes (making 337)",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "U3",
+      "dependency": "Coordinator confirmation of mixture settings (mixtures per donor, IPF-only vs all-PF spatial lineage quota, skipped Control donor policy) and dual shuffled-gene control (all 336 vs 282 movable genes)",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "U4",
+      "dependency": "Coordinator confirmation on whether VPREB3 remains in the primary endpoint for B19 under protocol v2",
+      "owner": "coordinator",
+      "blocking": false
+    }
+  ],
+  "tests": {
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/validity/provenance/provenance-s01 -t . -p \"test_*.py\"",
+    "count": 12,
+    "failures": 0
+  },
+  "recommendation": "Keep GSE136831 donor independence as unknown and GSE135893 excluded. Treat paired-only GSE250346 B1 feasibility separately from atlas validity. For any exploratory atlas run, use the 336 exact genes (tracking CCN2/CTGF separately and documenting VPREB3 presence in both arms), report lineage-stratified mixtures strictly as a sensitivity analysis with cell-reuse counts, and run both full-336 and 54-fixed shuffled-gene controls.",
+  "next": "Coordinator records the December 23 decision with independence=unknown, confirms CCN2/CTGF, VPREB3/B19, and dual shuffled-gene control policies, and requests U1 cohort-source records from authors if confirmatory atlas claims are desired."
+}

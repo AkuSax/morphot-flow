@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "run": "panel-s01",
+  "status": "partial",
+  "question": "Is B19's 342-gene post-QV output caused solely by all 82 raw VPREB3 transcripts having QV < 20, and does candidate protocol v2 exactly reproduce passing samples and match v1 + zero column for B19?",
+  "findings": [
+    {
+      "id": "b19-recount",
+      "claim": "Independent stdlib CSV recount of B19 raw transcripts confirms 8,319,180 raw rows, 34,565 controls, 1,617,944 low-QV rows, 33,309 control+low-QV rows, 6,699,980 kept rows, all 343 locked panel genes present pre-QV with no unexpected non-control targets, and VPREB3 (sorted index 332) having 82 raw records with QV in [3.6867657, 18.445515] and 0 surviving at QV >= 20.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/panel-s01/b19_independent_recount.json"
+      ]
+    },
+    {
+      "id": "b19-b20-donor-link",
+      "claim": "Private verification confirms B19 and B20 map to the same documented donor.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/panel-s01/donor_link_check_private.json"
+      ]
+    },
+    {
+      "id": "b19-v2-exact-reconstruction",
+      "claim": "Candidate protocol v2 rebuild of B19 (204.68s) passes pre-QV verification with measured_zero_retained={VPREB3: 82}, locked panel SHA-256 ae3a7df66c839af3b06ee65908c801b5676c29a3fd8dd44944f908dbf165f158, shape [2042, 343], exact equality to v1 + zero column at index 332 across all 342 v1 columns, exact X, exact 2,042 row_ids, exact tile totals, and exact registration peak.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/panel-s01/b19_v2_vs_v1.json",
+        "phase2/validity/panel/panel-s01/protocol_v2.py"
+      ]
+    },
+    {
+      "id": "passing-controls-v2-exact",
+      "claim": "Candidate protocol v2 rebuilds of passing samples B08 ([341, 343], 115.5s) and B20 ([875, 343], 159.42s) pass pre-QV verification with empty measured_zero_retained and match cached v1 outputs identically across Y, X, row_ids, and tile totals.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/panel-s01/passing_controls_v2_vs_v1.json"
+      ]
+    },
+    {
+      "id": "all24-v1-audit",
+      "claim": "All 24 cached vm/run1 vs vm/run2 outputs are replay-identical, conserve transcript counts, pass batch construction, map to 19 unique donors, and sum to exactly 56,707 tiles (138 zero-total tiles across 10 samples; B19 has 0 zero-total tiles). 23 of 24 match the locked 343-gene SHA-256; only B19 fails (342 genes).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/panel-s01/v1_all24_audit.json"
+      ]
+    },
+    {
+      "id": "vpreb3-sparsity-and-336-overlap",
+      "claim": "VPREB3 is ultra-sparse across all 23 passing samples (2 to 75 retained counts; B09 has 2/167 tiles, B20 has 3/875 tiles) and IS included in the 336-gene exact-name overlap with GSE136831 (7 misses: CCN2, CD68, FKBP11, MS4A7, PDGFRA, SAA2, SOX2).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/b1-s01/vm/run1",
+        "local/phase2/reference-s01/GSE136831_AllCells.GeneIDs.txt.gz"
+      ]
+    },
+    {
+      "id": "local-input-coverage",
+      "claim": "20 of 24 samples have both raw transcripts and registered H&E locally (8.48 GB transcripts, 7.82 GB H&E). 4 samples lack raw inputs locally: B06, B12, B23 (both) and B24 (transcripts only).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/b1-s01/inputs"
+      ]
+    },
+    {
+      "id": "eligibility-comparison",
+      "claim": "Retaining B19 under candidate protocol v2 preserves 24 samples, 19 donors, and 56,707 tiles; excluding B19 leaves 23 samples, 19 donors (donor retained via B20), and 54,665 tiles (-2,042 tiles, -3.60% cohort, -70.0% of that donor's 2,917 tiles).",
+      "class": "inferred",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/panel-s01/v1_all24_audit.json"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "missing-4-raw-inputs",
+      "dependency": "Raw transcript files for B06, B12, B23, B24 (and H&E for B06, B12, B23) are not present locally; full pre-QV verification requires fetching them from public GEO.",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "remaining-17-raw-rebuilds",
+      "dependency": "17 of 20 locally available samples were not raw-rebuilt under candidate protocol v2 in this audit pass (post-QV cached v1 outputs already match all 343 genes, but pre-QV unexpected non-control target absence is not yet measured for them).",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "protocol-v2-user-decision",
+      "dependency": "User decision required to adopt candidate protocol v2 (retaining B19 with flagged zero-retained VPREB3) vs excluding B19.",
+      "owner": "user",
+      "blocking": true
+    }
+  ],
+  "tests": {
+    "count": 16,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/validity/panel/panel-s01 -p \"test_*.py\" -v"
+  },
+  "recommendation": "Adopt candidate protocol v2 (locked 343-gene panel, pre-QV raw target verification, explicit measured_zero_retained flag, no silent zero-fill) pending user approval and full 24-sample raw v2 verification.",
+  "next": "Record user decision on protocol v2 vs B19 exclusion; if adopted, fetch the 4 missing raw inputs and run protocol_v2.run_v2 across the remaining 21 samples."
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "run": "panel-s01",
+  "status": "partial",
+  "utc": "2026-12-18T22:10:49.589163+00:00",
+  "python": "3.12.15",
+  "base_commit": "0dbd8ae20c98c31b8f94dac31aef3d8815471fc9",
+  "contract": "72d451977879af2081c099017957468553853bf238efb8bc2dfe8ba7a496af4b",
+  "files": {
+    "__init__.py": "2e86fb199549030985d2411396f0dbf57875799d70e58c5026f0f9020db4fe58",
+    "findings.json": "edae322e5766e99ce797ea41dbef6d7b77ad73398b5d6b00f627ba3f1c05afa9",
+    "protocol_v2.py": "1105db97a1ae950cca86baf283ab2f7e8cf2b8557b0349a3097c1a1ae6652aa8",
+    "REPORT.md": "5fce952251c3ff5228aa23ccaf819ca53e4e596692ed1c85fd3563130f21601b",
+    "SUMMARY.md": "5feb54c389ffbfdfd59e7968205b0073ce480e000d0866947fd91f0bcb3ac7b1",
+    "test_panel.py": "0926bbf9d45ac3df829f5975db06fdd154b891953a37d43925dae0a6e04f0f1f"
+  }
+}

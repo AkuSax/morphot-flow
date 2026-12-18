@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "run": "alignment-s01",
+  "status": "partial",
+  "question": "Do GSE250346 B1 registration peaks, blinded landmark overlays, and slide/donor structure support provisional alignment validity, and which checks remain pending?",
+  "recommendation": "Provisional hold pending human review of 288 blinded overlays (TMA1 first). Retain original registration as primary; automated checks show 0 mismatches across 24 samples, 3 nonzero peaks confined to TMA1, and moderate slide/diagnosis imbalance (Cramer's V ~0.25).",
+  "next": "Complete blinded manual landmark review prioritizing the 72 TMA1 overlays, then run transcript-level shift sensitivity and (after encoder selection) the donor-disjoint slide probe.",
+  "findings": [
+    {
+      "id": "ov-01",
+      "claim": "All 288 blinded overlay PNGs (880x440 px) match review.csv (288 unique codes) and overlay_key.json (24 samples x 12), with 0 real or pseudonymous IDs in review.csv; all 24 samples remain pending human marks.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/b1-s01/vm/overlays/",
+        "local/phase2/alignment-s01/audit_results.json"
+      ]
+    },
+    {
+      "id": "ov-02",
+      "claim": "Integer pixel rounding in overlays.window_px vs continuous (c - half) plotting in overlays.render produces a deterministic framing offset of dx in [0.0882, 0.3000] um and dy in [0.0881, 0.2999] um (radial mean 0.2804 um, max 0.4062 um) across the 288 overlay centres.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/b1/overlays.py",
+        "phase2/validity/alignment/alignment-s01/review_workflow.py",
+        "local/phase2/alignment-s01/audit_results.json"
+      ]
+    },
+    {
+      "id": "reg-01",
+      "claim": "Independent re-summarization of all 24 corr.npy grids reproduces result.json with 0 mismatches; 24/24 pass |dx|, |dy| <= 4 um with no grid-edge peaks. Exactly 3 samples have nonzero peaks, all on TMA1: B01 (2,2), B05 (2,2; smallest 3x3 margin 0.0047), and B06 (2,4; radial 4.472 um, at the per-axis limit).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/b1-s01/vm/run1/",
+        "local/phase2/alignment-s01/audit_results.json"
+      ]
+    },
+    {
+      "id": "reg-02",
+      "claim": "Only TMA2 samples have transcripts on image padding (B08 2.79%, B10 2.38%, B12 7.53%); TMA1, TMA3, and TMA4 are 0.00%.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/b1-s01/vm/run1/",
+        "local/phase2/alignment-s01/audit_results.json"
+      ]
+    },
+    {
+      "id": "loso-01",
+      "claim": "All 5 multi-sample donors lie completely on a single slide (2 on TMA1, 3 on TMA4), so LOSO removes 0 cross-slide samples. Holding out TMA1, TMA3, or TMA4 remains feasible for 4-vs-8 matched draws (max 5/arm), whereas holding out TMA2 leaves only 3 Control donors (infeasible).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/runs/b1-s01/evidence.json",
+        "local/phase2/alignment-s01/audit_results.json"
+      ]
+    },
+    {
+      "id": "slide-01",
+      "claim": "Slide x diagnosis imbalance is moderate, not complete confounding: Cramer's V = 0.253 (samples, n=24) and 0.249 (donors, n=19) across all 3 groups; 0.275 (samples, n=15) and 0.247 (donors, n=13) for IPF vs Control.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/runs/b1-s01/evidence.json",
+        "local/phase2/alignment-s01/audit_results.json"
+      ]
+    },
+    {
+      "id": "probe-01",
+      "claim": "Real-feature donor-disjoint slide prediction probe and transcript-level +/-2/+/-4 um shift sweep are pending; utilities are implemented and verified on synthetic fixtures.",
+      "class": "assumption",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/alignment/alignment-s01/slide_audit.py",
+        "phase2/validity/alignment/alignment-s01/shift_analysis.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "u-manual-landmarks",
+      "dependency": "Human review of 288 blinded overlays (>=10 usable landmarks within 5 um per sample, TMA1 first).",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "u-encoder-probe",
+      "dependency": "User encoder selection and frozen feature extraction required before running donor_disjoint_slide_probe on real data.",
+      "owner": "user",
+      "blocking": false
+    },
+    {
+      "id": "u-real-shift-sweep",
+      "dependency": "Real-data transcript-level +/-2 and +/-4 um shift sensitivity sweep across the 24 samples.",
+      "owner": "worker",
+      "blocking": false
+    }
+  ],
+  "tests": {
+    "command": ".\\run.ps1 python -W error -m unittest phase2/validity/alignment/alignment-s01/test_alignment_audit.py -v",
+    "count": 13,
+    "failures": 0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "run": "encoder-s01",
+  "status": "partial",
+  "utc": "2026-12-18T22:09:44.772435+00:00",
+  "python": "3.12.15",
+  "base_commit": "3bfc975d3be7e17e4fe074f22bcf2ac97cf5ba00",
+  "contract": "72d451977879af2081c099017957468553853bf238efb8bc2dfe8ba7a496af4b",
+  "files": {
+    "__init__.py": "d62ba46b603b403aed98b46200f1d82d15bcf102c31eb01cd4122ab9bfaf78f8",
+    "encoder_audit.py": "94f58e6aee4d375780cbfa93d97d296233033d674811d9f6770ca3ae26ca4384",
+    "findings.json": "6b79f3116bf3e84a7ec0b664ae0c3faeaa5ba4c90d9260e985e21b086a53cb15",
+    "REPORT.md": "45f5db1c19df1df3c9e424d07565c9529ecce216881c1f8e20e5a7c4bbd9e917",
+    "SUMMARY.md": "c90b9d3409bfcdfcd4bf8afb86eb02d79c202ad0326636882299b480b08d2bff",
+    "test_encoder_audit.py": "964dc74ecf6f008253bdc8fbf22dd2c83e465b878d2b5dceb2dc018e1dbc829a"
+  }
+}
