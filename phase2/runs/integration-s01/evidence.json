@@ -1,0 +1,29 @@
+{
+  "config_sha256": "3a56cb347679417013a1126ae5ea7f64c4d8baea1c9e495f55f593dda8b883af",
+  "source": {
+    "clean": true,
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "revision": "15fb2f14841d9b987363759f76d9af62d6264580"
+  },
+  "packages": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "python": "3.12.15",
+  "panel_sha256": "a3b8094db9ae2b329f9dc1d392d283021500d2e55839834a9c0fa2d2498a2568",
+  "split_sha256": "37e62352cc1f006c1ece5848ebeb8d8b8d06aa145a1901927960e8c51b6695b2",
+  "tests": 50,
+  "fits": 84,
+  "artifacts": 89,
+  "metrics_sha256": "ba83da57c168a76a70f591c5f130867e5cc3da3439f84ac8642a326dc0bb7cb2",
+  "inventory_sha256": "6747b22d2793d0883cfddf20ea96fe2029b3ef93a940d09cbae93031d6a77c6f",
+  "commands": [
+    ".\\run.ps1 python -W error -m tools.suite phase2",
+    ".\\run.ps1 python -W error -m phase2.integration exp-smoke --seed 42 --draws 5",
+    ".\\run.ps1 python -m phase2.integration exp-smoke --verify",
+    ".\\run.ps1 python -W error -m phase2.integration exp-replay --seed 42 --draws 5",
+    ".\\run.ps1 python -m phase2.integration exp-replay --verify"
+  ]
+}

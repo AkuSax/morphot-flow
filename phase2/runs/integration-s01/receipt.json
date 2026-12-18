@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "run": "integration-s01",
+  "status": "complete",
+  "command": ".\\run.ps1 python -W error -m tools.suite phase2",
+  "finding": "All 50 tests passed. Two clean-checkout synthetic runs matched on 84 fits and 89 artifact hashes.",
+  "limit": "Synthetic checks cannot measure atlas benefit. The real schema and donor linkage remain unresolved.",
+  "next": "Verify the authorized manifest, panel, encoder and donor crosswalk before the four-patient study.",
+  "utc": "2026-12-18T16:31:36.638850+00:00",
+  "python": "3.12.15",
+  "base_commit": "15fb2f14841d9b987363759f76d9af62d6264580",
+  "sources": {
+    "phase2/CONTRACT.md": "9786d642c213950b5e99bdc36a9ab7bf2547cc92d9663d8d4b40c869aca550e9",
+    "phase2/briefs/integration.md": "54c21ff71cd485f1d674fcdb7990d7b3c92bae852e6b4d4dff05a57524a0efe7",
+    "phase2/integration/__init__.py": "96fd63e78554fe817b98f0b7191a3e1e82b8699d91b3ede12e38ce21f19e0ed1",
+    "phase2/integration/__main__.py": "ed6f1845b40c3159d56262c01cc36d07daac241334332282d696e43769f28efb",
+    "phase2/integration/benchmark.py": "4e556682f2fdf664b3e5abe6ba82a0dae0f739d12b2d5696a6c63ddc0a51dbb5",
+    "phase2/integration/linkage.py": "db1b02b7a47057861e3c9741e5ee523356135296bd45cf6160160b95824d9ac3",
+    "phase2/integration/records.py": "d11bb87376b160c7c1eb159417200e7ea0fb0325b4541f5ccd06aed358b9ce8e",
+    "phase2/integration/test_integration.py": "83e5fa3cb41f58a63fda5d03cd02b93d97a6daf413ee4ec639e9dcb7163e6d13",
+    "phase2/integration/test_linkage.py": "c1060fdf77556fb5bb384e34cc3053f67b4c589922490222fcd7093779d76c7d"
+  },
+  "artifacts": {
+    "evidence.json": "78e5c9268fbea2ef7c317c56a1e979a9637f37dca1702d03e432ca95a202fa87",
+    "summary.md": "0cb0855132b568a2e8e33952c48ce0368e461e72c02a5ce91d43fc65276ad6aa"
+  }
+}
