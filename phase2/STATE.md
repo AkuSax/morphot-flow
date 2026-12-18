@@ -95,5 +95,16 @@ All six validity receipts (`panel-s01`, `design-s01`, `provenance-s01`, `alignme
 - **B1 provisional approval:** `GSE250346 B1` can proceed provisionally, pending user decisions on protocol v2 vs `B19` exclusion, Option A (recommended) vs Option B split + `EXPERIMENT.md` amendment, `Midnight-12k` (`arXiv:2504.05186` `2/1/0.5/0.25 µm/px`) vs gated encoder, and blinded manual review of the 288 overlays (72 TMA1 first).
 - **Independence & external:** `GSE136831` vs `GSE250346` independence remains `unknown`; `S-BSST1410`/`E-MTAB-14121` is the top external Visium candidate (decoupled from B1 approval).
 
+## Validity corrective audit (`s02`, December 18, 2026)
+
+See the [corrective report](validity/REPORT_S02.md) and [revised decision](validity/DECISION_S02.md).
+All six `s02` receipts (`panel-s02`, `alignment-s02`, `leakage-s02`, `design-s02`, `provenance-s02`, `challenge-s02`) are sealed against reachable commit `5f6378d` and verified alongside all 6 feasibility and 6 `s01` validity receipts (`18/18` artifact-intact; `panel-s01` historical `base_commit` gap attested in `provenance-s02/PROVENANCE_ATTESTATION.json`). All **337 Phase 2 tests** pass with `-W error`. Cloud spend: **$0.00** (all 17 GCP instances remain TERMINATED).
+
+- **Raw v2 reconstruction (`panel-s02`):** `20/24` locally available samples (**15/15 primary IPF + Control** + `5/9` Other ILD; `48,947` tiles) passed exact bit-for-bit raw protocol v2 verification (`19` `exact_v1`, `B19` `v1_plus_zero_VPREB3`); `4` Other-ILD samples (`B06`, `B12`, `B23`, `B24`) remain explicitly unresolved due to absent local raw files.
+- **Decisions:**
+  - **A. Provisional dataset selection (Dec 23):** **CONDITIONAL GO** (pending user choices on protocol v2 vs `B19` exclusion, Option A vs B + `EXPERIMENT.md` amendment, and `GSE136831` `independence=unknown` scope).
+  - **B. Frozen-feature extraction:** **NO-GO** (pending encoder choice, human review of `288` blinded overlays via `alignment-s02/review_workflow.py`, and authorized GPU benchmark).
+  - **C. Outcome modelling & interpretation (Jan 20):** **NO-GO** (pending Decisions A & B, missing production `EXPERIMENT.md` interfaces/controls from `leakage-s02` and `challenge-s02`, and relabeling Option A Stage 4 `n=2` pair as sanity check rather than formal confirmation).
+
 [MICCAI 2027](https://miccai.org/2026/12/01/call-for-papers-for-miccai-2027/) abstract and reviewer registration deadline is February 11.
 The paper deadline is February 25.
