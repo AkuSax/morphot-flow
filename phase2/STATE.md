@@ -106,5 +106,23 @@ All six `s02` receipts (`panel-s02`, `alignment-s02`, `leakage-s02`, `design-s02
   - **B. Frozen-feature extraction:** **NO-GO** (pending encoder choice, human review of `288` blinded overlays via `alignment-s02/review_workflow.py`, and authorized GPU benchmark).
   - **C. Outcome modelling & interpretation (Jan 20):** **NO-GO** (pending Decisions A & B, missing production `EXPERIMENT.md` interfaces/controls from `leakage-s02` and `challenge-s02`, and relabeling Option A Stage 4 `n=2` pair as sanity check rather than formal confirmation).
 
+## Production implementation & pre-outcome validation (`s03`, December 19, 2026)
+
+See the [`s03` synthesis report](s03/REPORT_S03.md), [contract](s03/CONTRACT_S03.md), [production inventory](s03/PRODUCTION_INVENTORY.md), [decision document](s03/DECISION_S03.md), [proposed `EXPERIMENT.md` amendment](s03/EXPERIMENT_AMENDMENT_S03.md), and [January 20 readiness checklist](s03/JAN20_READINESS_CHECKLIST.md).
+
+- **Reusable production pipeline (`phase2/production/`):** Implemented across 10 isolated **Gemini Helium (Medium)** workstreams (`schedule-s03`, `draws-s03`, `transforms-s03`, `atlas-s03`, `isolation-s03`, `controls-s03`, `registration-s03`, `integrity-s03`, `features-s03`, `challenge-s03`) and integrated in `phase2/production/runner/` (`a3a77d1`) without modifying any historical sealed evidence or opening real B1 RNA outcomes (`$0.00` cloud spend).
+- **Verification & receipts:** All **473 Phase 2 tests** (`337` baseline + `136` added `s03` tests, `0` failed, `0` skipped) pass with `-W error`. Two independent integrated synthetic experiment runs matched bit-for-bit (`reproducibility_digest = 57448dafec01720d76326724450debc89f319ac565884d8717d02b409ed60b25` across `600/600` predictions), all **15/15** prespecified synthetic failure-mode scenarios passed, the **18-vector** adversarial challenge (`challenge-s03`) cleared with **0 open defects** (`17` `Rejected with evidence`, `1` `Documented scientific limitation`), and all **28/28** receipts (`6` feasibility + `6` `s01` + `6` `s02` + `10` `s03`) pass artifact integrity (`27/28` full Git provenance; `panel-s01` attested) via `python -m phase2.production.integrity.unified_verifier --require-s03-count 10`.
+- **Ten separated readiness decisions (`A`–`J`):**
+  - **A. Primary dataset selection:** **CONDITIONAL GO** (`15/15` primary `IPF+Control` & `20/24` B1 raw v2 verified; pending Dec 23 user sign-off).
+  - **B. Protocol v2 adoption:** **CONDITIONAL GO** (implemented & verified on `20/20` local samples; pending user approval vs `B19` exclusion).
+  - **C. Matched-draw design:** **CONDITIONAL GO** (Option A all-`5` `set8` & Option B `5/5` unique nested `4⊂8` draws verified; pending user Option B vs A selection).
+  - **D. Offline production pipeline:** **GO** (complete, integrated, reproducible, and adversarially verified offline).
+  - **E. Manual registration review:** **GO** *(to execute human review)* (`288`-overlay uniform randomized blinded sheet & resumable CLI ready; `0/288` human marks completed).
+  - **F. Frozen-feature extraction:** **NO-GO** (pending human `288`-overlay review, user encoder selection, full checkpoint weights, & authorized cross-TMA GPU pilot).
+  - **G. Real outcome modelling:** **NO-GO** (pending Dec 23 user decisions, passing registration review `E`, & verified feature extraction `F`).
+  - **H. Atlas-benefit interpretation:** **CONDITIONAL GO** *(exploratory framework ready; pending real-data controls, user-approved `4`-vs-`8` loss margin, & external image-only composition estimator for Claim `C2`)*.
+  - **I. Independent generalization claims:** **NO-GO** (`GSE136831` biological donor independence remains `unknown`; no local external spatial cohort).
+  - **J. Confirmatory label-efficiency claims:** **NO-GO** (`N <= 13` dependent CV donors; Option A `n=2` Stage 4 is `"descriptive_final_check"` only with `p >= 0.50`).
+
 [MICCAI 2027](https://miccai.org/2026/12/01/call-for-papers-for-miccai-2027/) abstract and reviewer registration deadline is February 11.
 The paper deadline is February 25.

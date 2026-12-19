@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "schema": "s03.receipt.v1",
+  "run": "atlas-s03",
+  "status": "complete",
+  "utc": "2026-12-19T08:04:29.649660+00:00",
+  "python": "3.12.15",
+  "base_commit": "a3a77d12da98e2e688140a701731630da4eac053",
+  "contract_path": "phase2/s03/CONTRACT_S03.md",
+  "contract": "2bd01d2860a1727398305858e40cee8deeaac67c17a4851789068e3b82f1763d",
+  "files": {
+    "phase2/production/atlas/__init__.py": "d30d6ab1f2a2b161b6c92917d5f2670b0e0f6ebedd67e07a92eb1d1c8199d4a1",
+    "phase2/production/atlas/controls.py": "3358a0005847f8e6883091e234f93624988f9d675dd12fab853a1a3452d69181",
+    "phase2/production/atlas/mixtures.py": "8d0fcdc45abaedac6014f472a3a5ab6d0f7357350896ae31cabd973c1caac716",
+    "phase2/production/atlas/test_atlas_s03.py": "f51863fcf61d95d20b110c96e9c574a4c1fe256e901a20ee56a6ef5d61a986ef",
+    "phase2/s03/reports/atlas-s03/REPORT.md": "d8e1934e30823c01ceea86dde577877bf46ed9ec6a0b59b4059d8f7285baf1aa",
+    "phase2/s03/reports/atlas-s03/SUMMARY.md": "ad0c9474a8bcaa16bc5ebcb6b97353cc6032bd74c411d97ff38d1b92740185ca",
+    "phase2/s03/reports/atlas-s03/__init__.py": "2203cfe9c10a74dfc7a5d33f3e254c652e80e3ceaeee07623d3dbebaef2663cc",
+    "phase2/s03/reports/atlas-s03/findings.json": "414494f73742ac06859c135ffcf2ba05e9c979a36e1c2f04430f4ff74c2f3459"
+  }
+}

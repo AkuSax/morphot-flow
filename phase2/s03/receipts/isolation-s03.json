@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "schema": "s03.receipt.v1",
+  "run": "isolation-s03",
+  "status": "complete",
+  "utc": "2026-12-19T08:04:30.063671+00:00",
+  "python": "3.12.15",
+  "base_commit": "a3a77d12da98e2e688140a701731630da4eac053",
+  "contract_path": "phase2/s03/CONTRACT_S03.md",
+  "contract": "2bd01d2860a1727398305858e40cee8deeaac67c17a4851789068e3b82f1763d",
+  "files": {
+    "phase2/production/isolation/__init__.py": "a388369ebc27ecb031d050fe4b03a57b5ed5ea3e1148acb33556824a4843e4af",
+    "phase2/production/isolation/canonical.py": "921ab75d675e81a7bf4e1f87116a9ac2c0b3a432f8f653d95a7f93a120065cca",
+    "phase2/production/isolation/exposure.py": "b1de413c8fc468917becaed1da6ee1b116f240929cf3575cde3e503a0e1f2b35",
+    "phase2/production/isolation/guards.py": "842c1625c8d6b065981f1d4a48d4ec31a4d802df4a54bdc0b69f9f69e4233031",
+    "phase2/production/isolation/perturbation.py": "45169c996903deb0667ec27f2d7f35bc43ddec7b5470b877a5646a13cc5ea378",
+    "phase2/production/isolation/test_isolation_s03.py": "3e04e9240fc8dd486b097d04016fdb6f9bdab99a47e0a52ea13c8c0726ad8caa",
+    "phase2/s03/reports/isolation-s03/REPORT.md": "8d40a0a71c918843fb7dfa1979fcfd9b444b876f51fc9ebe50b05bc9aacc0247",
+    "phase2/s03/reports/isolation-s03/SUMMARY.md": "27546918dc5294fb7240769426a58f7f597ac80556a9588646aa9d1a8d204882",
+    "phase2/s03/reports/isolation-s03/__init__.py": "cf0be10dcf0e3af41eaaa599e940d0cdde207c23f7e89e71cf9a1fdc9a430be4",
+    "phase2/s03/reports/isolation-s03/findings.json": "1ace1e538b5631f31bfb859a14f7f7db3887af7952b9b5a73a8faf7223042959"
+  }
+}

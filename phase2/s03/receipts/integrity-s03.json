@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "schema": "s03.receipt.v1",
+  "run": "integrity-s03",
+  "status": "complete",
+  "utc": "2026-12-19T08:04:31.286120+00:00",
+  "python": "3.12.15",
+  "base_commit": "a3a77d12da98e2e688140a701731630da4eac053",
+  "contract_path": "phase2/s03/CONTRACT_S03.md",
+  "contract": "2bd01d2860a1727398305858e40cee8deeaac67c17a4851789068e3b82f1763d",
+  "files": {
+    "phase2/production/integrity/__init__.py": "eb00d77972a815dd96bce9c1727c5709c1a1cdc154775f3de2a1ae6193b10b2a",
+    "phase2/production/integrity/reconstruction_addendum.py": "c9d645be1c0ab0177218d45487981a46c5279625fd01296238a926bf591ad91d",
+    "phase2/production/integrity/test_integrity_s03.py": "0c3443dfb72e353f3bf38386d403d7a21fc48892d21bcebc1a238b8a83fe1b3f",
+    "phase2/production/integrity/unified_verifier.py": "0d3dc98112ff7ec3d2c2484b62159db7512f66820c597d812b2b3f0b4a6aab8e",
+    "phase2/s03/reports/integrity-s03/RECONSTRUCTION_REPORTING_ADDENDUM.md": "6a5bd7cf8b776bc70c1c9104310c28d3d199d4c67bd76f4952e8f9644af658d4",
+    "phase2/s03/reports/integrity-s03/REPORT.md": "8a563013a39f62d33b15dd14a26f0557ce53f9aace493288663a48d808140637",
+    "phase2/s03/reports/integrity-s03/SUMMARY.md": "b55d43f21812006fc588b37542e807dba9bd3b1c2e2f5790d36f32be82a0e404",
+    "phase2/s03/reports/integrity-s03/__init__.py": "f227320e71b38e6f0e18938e89fda7b07863cd347223b62576595604df4de332",
+    "phase2/s03/reports/integrity-s03/findings.json": "494eee5c5c8c07052b7b99713fcb675c4e1768fe87368ec09c94dac7b14792c6"
+  }
+}

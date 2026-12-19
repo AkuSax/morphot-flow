@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "schema": "s03.receipt.v1",
+  "run": "controls-s03",
+  "status": "complete",
+  "utc": "2026-12-19T08:04:30.451314+00:00",
+  "python": "3.12.15",
+  "base_commit": "a3a77d12da98e2e688140a701731630da4eac053",
+  "contract_path": "phase2/s03/CONTRACT_S03.md",
+  "contract": "2bd01d2860a1727398305858e40cee8deeaac67c17a4851789068e3b82f1763d",
+  "files": {
+    "phase2/production/controls/__init__.py": "bcffc1fb0543a8b031a58850f9d5ed27ff71d7abb6b692d8137c44fad844ec4c",
+    "phase2/production/controls/baselines.py": "58fc2d94797e44338a8798cc726a3a916777a342f0cc36c111f1e413f3017d92",
+    "phase2/production/controls/matrix.py": "1bd421e0d538b4ecc2f088a08f5a485f81f6c0ca26a697bab3da103e973e3528",
+    "phase2/production/controls/test_controls_s03.py": "4daed9b8ad02b62c9d2e715eeb1eeb66862c1c22473ea9a901caf6427d5c4fec",
+    "phase2/s03/reports/controls-s03/REPORT.md": "2cc9d2301464d69f7606b019573ccc90b68e69fc735a75393bad16efc40108d2",
+    "phase2/s03/reports/controls-s03/SUMMARY.md": "0ead25c02adb3e174c43b3de3a4342109258852e363afd101c7a36f9366f0c1d",
+    "phase2/s03/reports/controls-s03/__init__.py": "9a8d36ad84c7fc7b3b1446e63cd623b4cdbbe25d21a2a8478c03c79facdf6ad4",
+    "phase2/s03/reports/controls-s03/findings.json": "aa69b8794951ed46594192dd33b33d8d6d5b82b68e9fe60a007f8ebed0eb9057"
+  }
+}

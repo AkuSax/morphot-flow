@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "schema": "s03.receipt.v1",
+  "run": "features-s03",
+  "status": "partial",
+  "utc": "2026-12-19T08:04:31.656648+00:00",
+  "python": "3.12.15",
+  "base_commit": "a3a77d12da98e2e688140a701731630da4eac053",
+  "contract_path": "phase2/s03/CONTRACT_S03.md",
+  "contract": "2bd01d2860a1727398305858e40cee8deeaac67c17a4851789068e3b82f1763d",
+  "files": {
+    "phase2/production/features/__init__.py": "be69f29f81521faac944153578b921492f709ce9cd5b0564d7a689a693d80cf9",
+    "phase2/production/features/benchmark_spec.py": "6352134d4658f22f51100139e5d55e3212d088802417e652758c309e30111fe6",
+    "phase2/production/features/extractor.py": "feaa3f1052fca7ef3f3a884a731cb02e619e747a44199c50910edb21fe503023",
+    "phase2/production/features/slide_probe.py": "7b615a39d6b075632a361a7e7148ed81a8eeb8f69d35a0bacaea796bdafd1e8c",
+    "phase2/production/features/test_features_s03.py": "6ff6324f30a5d5eddd67087e4030612ec298375f914b1ddc498e5885bf12deda",
+    "phase2/s03/reports/features-s03/GPU_BENCHMARK_SPEC.md": "bfaf2e1435519de0cb7eabcf9571ca8495ab81ea2088954b890744cc9e4ea738",
+    "phase2/s03/reports/features-s03/REPORT.md": "033cb5d6a0983ee1e28fed3b28d572ade30081b13e9ef3c47495c05243a83101",
+    "phase2/s03/reports/features-s03/SUMMARY.md": "875b0c3d64ed56bb35dcbff8370ceb5747ed704e00067a4faadcd33271df6d0c",
+    "phase2/s03/reports/features-s03/__init__.py": "1f0bf60bcb44a8403ba2fdf27f94ad7d9ed8a160d6469365188cfe4a2a6d8adf",
+    "phase2/s03/reports/features-s03/findings.json": "b6bf09a3a9d6ed08faa82038fb2355091f9101a5bb7a9be99a07851d4a85444a"
+  }
+}

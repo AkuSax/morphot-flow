@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "schema": "s03.receipt.v1",
+  "run": "registration-s03",
+  "status": "partial",
+  "utc": "2026-12-19T08:04:30.906481+00:00",
+  "python": "3.12.15",
+  "base_commit": "a3a77d12da98e2e688140a701731630da4eac053",
+  "contract_path": "phase2/s03/CONTRACT_S03.md",
+  "contract": "2bd01d2860a1727398305858e40cee8deeaac67c17a4851789068e3b82f1763d",
+  "files": {
+    "phase2/production/registration/HUMAN_REVIEW_INSTRUCTIONS.md": "adefb708fbf8f7f9264faaa38ee509c3b21cc625febdca144e5189f255a47775",
+    "phase2/production/registration/__init__.py": "194331a09008de7dff2e1ed8ad3961d4f85495147284352ecb6220dbc500832f",
+    "phase2/production/registration/blinded_review.py": "282b79c9338fff5d67b5716294c09cd17d58f50b3694a38ed467f3614f48d1a0",
+    "phase2/production/registration/cli.py": "d223e2347c7446627bbe73cbdbadf3d07e40dd54ca579058f0e7936b7deaa717",
+    "phase2/production/registration/spatial_sensitivity.py": "b97cc2911b7dfd1596fa38cbeebb437ddd85fdb2c182c80062f09eb4af2ce321",
+    "phase2/production/registration/test_registration_s03.py": "1c70a04c82333e9f2d730ea913f9b5b44af7974363a66a6c9a7c6830bb8da2fb",
+    "phase2/s03/reports/registration-s03/REPORT.md": "62c6e3663d24d45b92793d70f8f3e701db88ce86784312538d80955346df6f3a",
+    "phase2/s03/reports/registration-s03/SUMMARY.md": "badc3152216d8a1a3bae55e31087cba7404db18bf22bfdc0123f42c2069030ce",
+    "phase2/s03/reports/registration-s03/__init__.py": "f9376039a1808faef3b76235229531e48f5d8071115b63e48b26ea78b477c739",
+    "phase2/s03/reports/registration-s03/findings.json": "6bac32e3ddbe4a8c9e5dbde9ee85d866eb8358115281ed8fb1de36a9401ebcf6"
+  }
+}

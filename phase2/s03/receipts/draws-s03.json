@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "schema": "s03.receipt.v1",
+  "run": "draws-s03",
+  "status": "complete",
+  "utc": "2026-12-19T08:04:28.830205+00:00",
+  "python": "3.12.15",
+  "base_commit": "a3a77d12da98e2e688140a701731630da4eac053",
+  "contract_path": "phase2/s03/CONTRACT_S03.md",
+  "contract": "2bd01d2860a1727398305858e40cee8deeaac67c17a4851789068e3b82f1763d",
+  "files": {
+    "phase2/production/draws/__init__.py": "c2c4c135c84d66db41f843fc43febd1c0e4aff0c0b78dca7f93bfd631b06fa38",
+    "phase2/production/draws/design_comparison.py": "1e61506f95585485bfa6fe03aef159c953bd349beec1e22dd2934633cbe93aa3",
+    "phase2/production/draws/generator.py": "5610228df155d6311a8e1fbd9ddd297b4e8bb2bba1af6b1c0562c091e96c8fe6",
+    "phase2/production/draws/test_draws_s03.py": "5ac0f3ef3c3c4734ff607cf5107d44a4ae701c94084f8f6a6ecb3aed00e8dc31",
+    "phase2/production/draws/weighting.py": "e51854714263a144e00e2d0f76f429bfc27721ae93f0c3364c4f3a5fee84e3b4",
+    "phase2/s03/reports/draws-s03/REPORT.md": "b4cd45c2d6b79af1a500487dd5afa964a2ee7fa566f2ab88cf7d54490d4b70c0",
+    "phase2/s03/reports/draws-s03/SUMMARY.md": "46a742176fce440947dc9d5c5a3947276bfbe8e61842219e0c77538f755ce64a",
+    "phase2/s03/reports/draws-s03/__init__.py": "54d7e6c3d5426ab648b8257bc8f49cb9056a014f96adf6a23e2fdfdf788b940d",
+    "phase2/s03/reports/draws-s03/findings.json": "ad904e9f571bcdfe47480adab23b1c6d34b959db2d2b81f0b1beb71a2f04b49b"
+  }
+}
