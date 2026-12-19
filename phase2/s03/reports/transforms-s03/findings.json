@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "run": "transforms-s03",
+  "status": "complete",
+  "question": "Implement and validate deterministic, leakage-guarded production RNA panel alignment, 10k+log1p normalization, training-only scaling, hierarchical-weighted paired and 50/50 atlas-assisted PCA, and provenance-bound JSON serialization without opening real B1 outcomes.",
+  "findings": [
+    {
+      "id": "T-01",
+      "claim": "align_and_project_panel projects the locked 343-gene spatial panel to the 336 exact shared genes, preserves documented zero-retained genes (VPREB3), supports explicit alias_map, and rejects duplicate genes, case-fold collisions, ambiguous/colliding aliases, missing targets, and silent column reordering.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/transforms/rna.py",
+        "phase2/production/transforms/test_transforms_s03.py"
+      ]
+    },
+    {
+      "id": "T-02",
+      "claim": "normalize_counts_10k_log1p maps zero-total tiles deterministically to 0.0 with zero_total_mask and produces exact log1p(10000 * count / row_total) values on positive-total tiles with zero NaNs, Infs, or warnings under -W error.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/transforms/rna.py",
+        "phase2/production/transforms/test_transforms_s03.py"
+      ]
+    },
+    {
+      "id": "T-03",
+      "claim": "fit_paired_pca and fit_atlas_assisted_pca match explicit weighted covariance eigendecomposition (np.linalg.eigh) to <1e-11, preserve exact tile-duplication invariance under hierarchical weights, fall back to common feasible rank below 16, and enforce deterministic SVD sign canonicalization.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/transforms/pca.py",
+        "phase2/production/transforms/test_transforms_s03.py"
+      ]
+    },
+    {
+      "id": "T-04",
+      "claim": "Hard donor guards reject non-training donors, invoke OutcomeAccessGuardProtocol and ExposureTrackerProtocol when supplied, and guarantee evaluation-RNA perturbation invariance; pure-JSON serialization rejects tampered payloads, panel mismatches, and cross-fold/cross-draw reuse.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/transforms/rna.py",
+        "phase2/production/transforms/pca.py",
+        "phase2/production/transforms/serialization.py",
+        "phase2/production/transforms/test_transforms_s03.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U-01",
+      "owner": "user",
+      "blocking": false,
+      "dependency": "Confirm any production alias_map entries (default empty) and atlas weighting/independence assumptions before the January 20 experiment."
+    }
+  ],
+  "tests": {
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/transforms -p \"test_*.py\" -v",
+    "count": 12,
+    "failures": 0
+  },
+  "recommendation": "Accept transforms-s03 for sealing and consume its exported API in controls-s03, runner, and challenge-s03 while keeping real B1 RNA outcomes closed.",
+  "next": "Wave 2 controls-s03 and coordinator integration into phase2/production/runner/."
+}

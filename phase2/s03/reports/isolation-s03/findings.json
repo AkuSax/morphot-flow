@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "run": "isolation-s03",
+  "status": "complete",
+  "question": "Implement production donor canonicalization, 5-axis identity separation, sealed outcome boundary protection, persistent 4- vs 8-donor / dev-wide / atlas exposure accounting, and deterministic perturbation invariance tests.",
+  "findings": [
+    {
+      "id": "ISO-01",
+      "claim": "canonicalize_donor_id, audit_canonical_identities, and verify_disjoint_partitions detect whitespace, placeholder, case, punctuation, 5-axis, and cross-source namespace collisions while preserving legitimate distinct IDs and keeping biological_independence_proven=False.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/isolation/canonical.py",
+        "phase2/production/isolation/test_isolation_s03.py"
+      ]
+    },
+    {
+      "id": "ISO-02",
+      "claim": "SealedOutcomeBoundary implements OutcomeAccessGuardProtocol, isolates private read-only Y_counts, strips outcomes in query_view, rejects undeclared operations/purposes with UndeclaredAccessError, and blocks sealed outcomes unless is_sealed_stage4=True and stage4_authorized=True.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/isolation/guards.py",
+        "phase2/production/isolation/test_isolation_s03.py"
+      ]
+    },
+    {
+      "id": "ISO-03",
+      "claim": "PersistentExposureLedger implements ExposureTrackerProtocol, enforces 4-donor and 8-donor budgets independently across all 8 EXPOSURE_OPERATIONS, tracks dev-wide paired and separate atlas exposure, and detects JSON tampering via SHA-256 digest plus full event replay.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/isolation/exposure.py",
+        "phase2/production/isolation/test_isolation_s03.py"
+      ]
+    },
+    {
+      "id": "ISO-04",
+      "claim": "run_perturbation_suite verifies all 11 required perturbations, passes on an isolated canonicalized reference pipeline, and catches a deliberately leaky pipeline that accesses evaluation, sealed, or unselected training RNA.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/isolation/perturbation.py",
+        "phase2/production/isolation/test_isolation_s03.py"
+      ]
+    },
+    {
+      "id": "ISO-05",
+      "claim": "Coordinator-owned build_base_synthetic_fixture in phase2/production/types.py calls np.full(..., dtype=str), truncating cohort.source and atlas.source to single character 's'.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/types.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U-ISO-01",
+      "dependency": "Fix np.full(..., dtype=str) truncation of source strings in phase2/production/types.py (build_base_synthetic_fixture lines 681 and 725).",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "U-ISO-02",
+      "dependency": "Real biological donor independence between spatial and single-cell atlas cohorts remains unknown pending documented crosswalk evidence.",
+      "owner": "authors",
+      "blocking": false
+    },
+    {
+      "id": "U-ISO-03",
+      "dependency": "Wire SealedOutcomeBoundary and PersistentExposureLedger into phase2/production/runner/ during Wave 2 integration.",
+      "owner": "coordinator",
+      "blocking": false
+    }
+  ],
+  "tests": {
+    "count": 17,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/isolation -p \"test_*.py\" -v"
+  },
+  "recommendation": "Integrate phase2.production.isolation into runner and Wave 2 modules, fix source array dtype in phase2/production/types.py, and keep atlas_independence_status='unknown' until verified crosswalk evidence is supplied.",
+  "next": "coord-s03 runner integration and phase2/production/types.py source dtype fix"
+}

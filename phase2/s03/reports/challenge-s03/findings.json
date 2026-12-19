@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "run": "challenge-s03",
+  "status": "complete",
+  "question": "Do the integrated phase2/production/ modules withstand all 18 adversarial attack vectors covering sealed access, restarts, incomplete freezes, budgets, RNA leakage, ID collisions, draws, weighting, gene order, normalization, PCA rank, tuning, shortcuts, confirmatory framing, and uncertainty?",
+  "recommendation": "Zero open engineering or blocking defects remain after independent recheck of fixes for V01, V06, and V10. 17/18 attack vectors are Rejected with evidence and V18 remains a Documented scientific limitation.",
+  "next": "Coordinator seals phase2/s03/receipts/challenge-s03.json; user retains open gates for acceptable_loss_margin_pcc and GSE136831 donor independence.",
+  "findings": [
+    {
+      "id": "V01",
+      "tier": "Rejected with evidence",
+      "claim": "Initially confirmed dummy token fallback ('stage4-authorized') in SealedOutcomeBoundary.scoring_outcomes; independent recheck confirmed fixed (execution_token=None and blank strings raise UndeclaredAccessError).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/isolation/guards.py:223-250",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V02",
+      "tier": "Rejected with evidence",
+      "claim": "Repeated sealed Stage 4 evaluation after disk restart, state corruption backup recovery, and mid-Stage-4 crash is permanently blocked by PersistentEvaluationController.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/schedule/controller.py:988-1077",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V03",
+      "tier": "Rejected with evidence",
+      "claim": "Freezing incomplete development (Stage 1, uncovered donors, or tampered on-disk artifact SHA-256) is rejected by freeze_configuration.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/schedule/controller.py:864-951",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V04",
+      "tier": "Rejected with evidence",
+      "claim": "Training-budget violations via 5th-donor preprocessing are rejected by FeatureScaler.fit, fit_paired_pca, and PersistentExposureLedger.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/transforms/rna.py:24-70",
+        "phase2/production/isolation/exposure.py:136-150",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V05",
+      "tier": "Rejected with evidence",
+      "claim": "Evaluation RNA leakage through fitted transforms is blocked directly and end-to-end: corrupting eval/sealed Y_counts to 99999 produces bit-identical prediction and serialized transform digests.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/runner/experiment_runner.py:224-290",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V06",
+      "tier": "Rejected with evidence",
+      "claim": "Initially confirmed Stage 4 executor omitted exposure_tracker/budget and hardcoded donors_4; independent recheck confirmed fixed across both budgets=(4,) and budgets=(8,) with paired exposure events logged and exposure_ledger.json persisted.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/runner/experiment_runner.py:841-951",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V07",
+      "tier": "Rejected with evidence",
+      "claim": "Case, punctuation, whitespace, and cross-source atlas donor ID collisions raise IdentityCollisionError, and prohibited aliases are excluded from sample_atlas_mixtures.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/isolation/canonical.py:156-251",
+        "phase2/production/atlas/mixtures.py:279-292",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V08",
+      "tier": "Rejected with evidence",
+      "claim": "Option A and Option B split manifests yield 5 distinct set4 and 5 distinct set8 draws per fold; requesting more draws than eligible fails.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/draws/generator.py:169-269",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V09",
+      "tier": "Rejected with evidence",
+      "claim": "Non-nested 4-vs-8 comparisons are rejected by MatchedDrawPair and all cyclic/all-pairs manifests enforce strict set4 subset of set8.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/draws/generator.py:80-90",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V10",
+      "tier": "Rejected with evidence",
+      "claim": "Initially confirmed weighting non-invariance across Ridge/MLP/kNN; independent recheck confirmed duplicate-row collapsing and sample_weight propagation exact (<1e-10 for direct_ridge=0.0, direct_mlp=0.0, knn5=0.0, pca_ridge=1.95e-14; collapsed X/w diff=0.0). PCA+MLP (L-BFGS) shows expected non-convex optimizer sensitivity (0.0832) to ~1.8e-15 float64 rounding in projected scores.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/controls/baselines.py:337-372,450-561,653-770",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V11",
+      "tier": "Rejected with evidence",
+      "claim": "Silent gene reordering is rejected by align_and_project_panel(require_exact_order=True) and load_transform(expected_genes=...); explicit re-indexing aligns permuted columns exactly.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/transforms/rna.py:185-192",
+        "phase2/production/transforms/serialization.py:122-125",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V12",
+      "tier": "Rejected with evidence",
+      "claim": "Negative, non-integer, NaN counts, and invalid target_total are rejected; zero-total tiles map cleanly to finite 0.0 with zero_total_mask set.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/transforms/rna.py:233-269",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V13",
+      "tier": "Rejected with evidence",
+      "claim": "All PCA arms share identical common reduced rank on rank-deficient S12 matrices, and atlas mean shifts do not leak into mu_paired.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/controls/matrix.py:415-443",
+        "phase2/production/transforms/pca.py:397-400",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V14",
+      "tier": "Rejected with evidence",
+      "claim": "Exposure ledger blocks 5th-donor and sealed access under early_stopping and hyperparameter_selection; default tuning_mode is fixed with no eval-driven stopping loop.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/isolation/exposure.py:106-150",
+        "phase2/production/types.py:327-337",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V15",
+      "tier": "Rejected with evidence",
+      "claim": "On S04_slide_only_signal, donor-disjoint slide probe detects slide signal (>0.60) while within-sample PCC stays near zero (<0.15) and C1 remains False.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/features/slide_probe.py:100-205",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V16",
+      "tier": "Rejected with evidence",
+      "claim": "On S05_cell_density_only_signal, low_level_image_density captures the signal (>0.30), paired_pca - density <= 0.08, and C1 remains False.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/runner/experiment_runner.py:361-373",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V17",
+      "tier": "Rejected with evidence",
+      "claim": "Confirmatory sealed classification is rejected by ExperimentConfig; C4 without approved margin, C5, C6 with unknown atlas independence, and C7 stay False.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/types.py:399-402",
+        "phase2/production/runner/experiment_runner.py:350-421",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    },
+    {
+      "id": "V18",
+      "tier": "Documented scientific limitation",
+      "claim": "Bootstrap omits CI for n<2, flags overlapping CV dependence, caps effective independent patients at unique donor count, and never marks biological independence proven; small donor count and unknown GSE136831 independence remain scientific limitations.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/runner/experiment_runner.py:134-194",
+        "phase2/production/isolation/canonical.py:259-277",
+        "phase2/production/challenge/adversarial.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U1",
+      "owner": "user",
+      "blocking": false,
+      "dependency": "Approve acceptable_loss_margin_pcc and verify GSE136831 biological donor independence prior to confirmatory interpretation."
+    }
+  ],
+  "tests": {
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/challenge -p \"test_*.py\" -v",
+    "count": 19,
+    "failures": 0
+  }
+}

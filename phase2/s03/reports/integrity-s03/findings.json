@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "run": "integrity-s03",
+  "status": "complete",
+  "question": "Can a single offline verifier deeply validate all Phase 2 receipt generations (feasibility, validity-s01, validity-s02, s03) including superseded shared dirs and clean clones, and accurately classify the 20-sample protocol v2 reconstruction reporting discrepancy?",
+  "recommendation": "Use phase2.production.integrity.unified_verifier as the consolidated receipt gate (expecting panel-s01 as the sole attested provenance gap) and adopt classify_array_comparison and RECONSTRUCTION_REPORTING_ADDENDUM.md for reporting exact vs float-tolerance equality.",
+  "next": "Coordinator invokes unified_verifier --require-s03-count 10 after Wave 3 sealing.",
+  "findings": [
+    {
+      "id": "INT-01",
+      "claim": "All 18 historical Phase 2 receipts (6 feasibility, 6 validity-s01, 6 validity-s02) pass deep artifact integrity verification via the unified verifier; 3 superseded feasibility-s01 receipts auto-resolve to seal commit ec5bcec and verify cleanly against that Git tree.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/integrity/unified_verifier.py",
+        "local/phase2/integrity-s03/unified_report.json"
+      ]
+    },
+    {
+      "id": "INT-02",
+      "claim": "Git provenance passes on 17/18 historical receipts; panel-s01 is preserved unmodified as artifact_intact_provenance_gap (unreachable base_commit 0dbd8ae) with valid PROVENANCE_ATTESTATION.json, compatible with clean --no-local clones.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/provenance/provenance-s02/PROVENANCE_ATTESTATION.json",
+        "phase2/production/integrity/unified_verifier.py"
+      ]
+    },
+    {
+      "id": "INT-03",
+      "claim": "Across 20 locally reconstructed protocol v2 samples, Y (19 exact_v1 + 1 v1_plus_zero_VPREB3), X, row_id, tile_coords, tile_totals, and discrete registration peaks are 20/20 exact, whereas floating-point registration correlation diagnostics are 0/20 bitwise identical with max abs diff 3.390961872407061e-09 (<= 1e-6).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/panel-s02/existing_s01_verification.json",
+        "local/phase2/panel-s02/comparisons.json",
+        "phase2/s03/reports/integrity-s03/RECONSTRUCTION_REPORTING_ADDENDUM.md"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U-01",
+      "dependency": "panel-s01 unreachable base_commit 0dbd8ae retained unmodified with PROVENANCE_ATTESTATION.json.",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "U-02",
+      "dependency": "Final sealing of 10 s03 receipts pending completion of Waves 1-3 before running --require-s03-count 10.",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "U-03",
+      "dependency": "Four Other-ILD samples (B06, B12, B23, B24) lack raw local files.",
+      "owner": "user",
+      "blocking": false
+    }
+  ],
+  "tests": {
+    "count": 9,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/integrity -p \"test_*.py\" -v"
+  }
+}

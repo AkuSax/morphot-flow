@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "run": "registration-s03",
+  "status": "partial",
+  "question": "Does phase2/production/registration resolve the alignment-s02 positional blinding leak, verify the read-only 288-overlay package without private ID leaks, provide a resumable non-overwriting CLI and instructions, enforce exact scoring boundaries, and deliver ±2/±4 um spatial sensitivity diagnostics with hard RNA-offset-selection guards?",
+  "recommendation": "Use uniform full randomization (build_randomized_blinded_queue) as the primary unbiased default for the 288-overlay review, execute manual marking via phase2.production.registration.cli against local/phase2/registration-s03/blinded_review_sheet.csv, preserve local/phase2/b1-s01/vm/overlays/ read-only, and keep ±2/±4 um spatial sensitivity strictly diagnostic with RNA-based offset selection hard-blocked.",
+  "next": "Human reviewer completes all 288 blinded overlays via python -m phase2.production.registration.cli; coordinator then runs cli score against overlay_key.json.",
+  "findings": [
+    {
+      "id": "reg-s03-f1",
+      "claim": "Legacy deterministic 1..72 block queue leaks TMA1 membership with max P(TMA1|pos)=1.0 and normalized MI=1.0; uniform randomization reduces empirical NMI to 0.000502 (max P=0.2825, analytical 0.25) and mixed_early (early_weight=1.6) bounds max P=0.367 (NMI=0.034049).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/registration/blinded_review.py",
+        "local/phase2/registration-s03/leakage_eval.json"
+      ]
+    },
+    {
+      "id": "reg-s03-f2",
+      "claim": "Read-only verification of local/phase2/b1-s01/vm/overlays/ confirms 288 valid 880x440 PNGs matching 288 unique key codes across 24 samples (12 per sample), 0/288 nonblank rows in original review.csv, and radial framing max 0.4062 um (<0.43 um bound).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/registration-s03/review_manifest_public.json",
+        "phase2/production/registration/blinded_review.py"
+      ]
+    },
+    {
+      "id": "reg-s03-f3",
+      "claim": "Resumable CLI (prepare, status, next, record, import-csv, validate, score, leakage-report) prevents accidental overwrite of completed marks without explicit --allow-amend-reason, writes atomic .bak backups and JSONL edit logs, and passes metadata-leak assertions.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/registration/cli.py",
+        "phase2/production/registration/HUMAN_REVIEW_INSTRUCTIONS.md"
+      ]
+    },
+    {
+      "id": "reg-s03-f4",
+      "claim": "Scoring preserves exact alignment-s02 boundaries (5.0 vs 5.000001 um, 9 vs 10 passing, 9 pass + 1 fail + 2 blank == incomplete, 0 submitted == pending, 288 cohort accounting) and separates threshold_attained from review_complete.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/registration/blinded_review.py",
+        "phase2/production/registration/test_registration_s03.py"
+      ]
+    },
+    {
+      "id": "reg-s03-f5",
+      "claim": "Spatial sensitivity diagnostics cover all 24 nonzero offsets in {-4,-2,0,+2,+4}^2 \\ {(0,0)} (8 in ring_2um, 16 in ring_4um), and select_offset_from_rna/guard_offset_selection_source hard-block evaluation-RNA offset optimization.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/registration/spatial_sensitivity.py",
+        "phase2/production/registration/test_registration_s03.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "reg-s03-u1",
+      "owner": "user",
+      "blocking": true,
+      "dependency": "Human landmark review of all 288 real overlays remains pending (0/288 marked; no annotations fabricated)."
+    }
+  ],
+  "tests": {
+    "count": 14,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/registration -p \"test_*.py\" -v"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "run": "draws-s03",
+  "status": "complete",
+  "question": "How should MorphOT Phase 2 implement deterministic matched draws and invariant hierarchical tile weighting, and which evaluation design (Option A vs Option B) is supported by an independent 8-criterion statistical assessment?",
+  "findings": [
+    {
+      "id": "draws-s03-f01",
+      "claim": "generate_matched_draws_for_pool produces 5/5 unique balanced set4 and 5/5 unique balanced set8 with strict set4 subset-of set8 nesting in every outer fold for both Option A (5/4 pool: 60/5/180) and Option B (6/5 pool: 150/75/2700), eliminating legacy raw-seed set8 collisions.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/draws/generator.py",
+        "phase2/production/draws/test_draws_s03.py"
+      ]
+    },
+    {
+      "id": "draws-s03-f02",
+      "claim": "build_split_manifest enforces strict separation between draw_seed and model_seed, input donor ordering invariance, and exact outer-fold inverse-frequency test weights summing to 1.0 for every tested donor across 6/30 (Option A) and 7/42 (Option B) folds.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/draws/generator.py",
+        "phase2/production/draws/test_draws_s03.py"
+      ]
+    },
+    {
+      "id": "draws-s03-f03",
+      "claim": "compute_tile_weights supports all four weighting schemes with active_mask zeroing and is verified strictly invariant (atol 1e-12) under equal_group_donor_sample_tile when triplicating all tiles of one sample across donor weights, sample weights, weighted gene mean, and weighted covariance.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/draws/weighting.py",
+        "phase2/production/draws/test_draws_s03.py"
+      ]
+    },
+    {
+      "id": "draws-s03-f04",
+      "claim": "On coded b1-s01 metadata only, excluding B19 changes primary sample count from 15 to 14 and kept tiles from 28517 to 26475 while zero-total tiles stay at 81 and max single-sample equal_tile share rises from 28.07% to 30.24%; hierarchical weighting keeps the synthetic donor weight constant (0.071429).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/runs/b1-s01/evidence.json",
+        "phase2/production/draws/design_comparison.py"
+      ]
+    },
+    {
+      "id": "draws-s03-f05",
+      "claim": "An n=2 sealed pair (1 IPF + 1 Control) yields only 3 distinct bootstrap means, invalid group-level CI, and minimum two-sided sign-test p=0.50, so it must be classified strictly as descriptive_final_check rather than confirmatory.",
+      "class": "inferred",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/draws/design_comparison.py",
+        "phase2/s03/reports/draws-s03/REPORT.md"
+      ]
+    },
+    {
+      "id": "draws-s03-f06",
+      "claim": "Independent 8-criterion evaluation favors Option B with pre-frozen specification and strict nested isolation for primary estimation (13 vs 11 donors, 75 vs 5 eligible set8, Kish n_eff 12.25/12.92 vs 10.29/10.91) while acknowledging Option A's anti-overfitting audit value if iterative development tuning is expected; all-pairs CV substantially reduces synthetic TMA train/test share gaps (0.0741->0.0130 Option A, 0.0649->0.0087 Option B).",
+      "class": "inferred",
+      "confidence": "high",
+      "sources": [
+        "phase2/s03/reports/draws-s03/REPORT.md",
+        "phase2/production/draws/design_comparison.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "draws-s03-u01",
+      "dependency": "User decision on Option B (pre-frozen) vs Option A 6-stage (descriptive_final_check) primary design",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "draws-s03-u02",
+      "dependency": "User designation of real sealed 1+1 donor pair if Option A is selected",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "draws-s03-u03",
+      "dependency": "User decision on B19 protocol rule (v2_retain_b19 vs v1_exclude_b19)",
+      "owner": "user",
+      "blocking": true
+    }
+  ],
+  "tests": {
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/draws -p \"test_*.py\" -v",
+    "count": 13,
+    "failures": 0
+  },
+  "recommendation": "Use Option B with a pre-frozen specification and strict nested inner-fold isolation as primary estimator (or Option A strictly labeled descriptive_final_check if iterative development tuning is planned), always paired with all-pairs CV sensitivity, generate_matched_draws_for_pool, and equal_group_donor_sample_tile weighting.",
+  "next": "Await user decision on Option B vs Option A primary design, B19 rule, and (if Option A) sealed donor designation before fitting."
+}

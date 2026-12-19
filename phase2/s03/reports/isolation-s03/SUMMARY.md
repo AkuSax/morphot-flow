@@ -1,0 +1,7 @@
+# Summary: `isolation-s03`
+
+- **Status:** `complete`
+- **Headline:** Implemented production donor canonicalization, 5-axis identity separation, sealed outcome boundary (`OutcomeAccessGuardProtocol`), tamper-evident persistent exposure ledger (`ExposureTrackerProtocol`), and an 11-check deterministic perturbation suite in `phase2/production/isolation/`.
+- **Tests:** 17/17 unit tests passing under `-W error` (`test_isolation_s03.py`), covering NFC/whitespace/placeholder/collision rejection, cross-source namespace separation, crosswalk independence semantics (`biological_independence_proven=False`), 4-donor and 8-donor budget enforcement across all 8 `EXPOSURE_OPERATIONS`, JSON persistence with SHA-256 tamper detection, Stage 4 sealed-outcome gating, and all 11 perturbations including a leaky-pipeline negative test.
+- **Remaining limitations:** Computational checks cannot prove biological donor independence between the real spatial cohort and single-cell atlas; atlas independence remains `"unknown"` pending documented crosswalk evidence. Also flagged a coordinator-owned fixture truncation bug in `phase2/production/types.py` (`np.full(..., dtype=str)` truncates `source` strings to `'s'`).
+- **Next dependency:** Coordinator integration of `SealedOutcomeBoundary` and `PersistentExposureLedger` into `phase2/production/runner/` (`coord-s03`), alongside `schedule-s03` and `transforms-s03`, plus fixing `source` array dtype in `build_base_synthetic_fixture`.

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "run": "schedule-s03",
+  "status": "complete",
+  "question": "Eliminate s02 EvaluationSchedule incomplete-development, caller-supplied outcome, confirmatory-default, and in-memory restart defects with a persistent production controller supporting option_a and option_b.",
+  "recommendation": "Wire PersistentEvaluationController and GuardedCohortLoader into phase2/production/runner/ and enforce OS-level file permissions if physical sealed-data isolation is needed against privileged users.",
+  "next": "coord-s03 runner integration and challenge-s03 adversarial suite",
+  "findings": [
+    {
+      "id": "sched-f1",
+      "claim": "Historical s02 EvaluationSchedule accepts 1-of-11 incomplete development and arbitrary caller-supplied sealed outcomes with retain_as_confirmatory=True by default; reproduced directly in test_reproduce_s02_exploit_and_block_in_s03.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/validity/design/design-s02/design_schedule.py",
+        "phase2/production/schedule/test_schedule_s03.py"
+      ]
+    },
+    {
+      "id": "sched-f2",
+      "claim": "PersistentEvaluationController enforces atomic state persistence, journal and backup recovery from partial/truncated writes, SHA-256 hash-chained audit logs, and O_CREAT|O_EXCL lockfile concurrency rejection with stale-lock inspection/recovery.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/schedule/controller.py",
+        "phase2/production/schedule/test_schedule_s03.py"
+      ]
+    },
+    {
+      "id": "sched-f3",
+      "claim": "freeze_configuration rejects incomplete EvaluationManifest runs, duplicate or unknown run keys, missing or tampered artifact SHA-256 digests, and incomplete development donor coverage.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/schedule/controller.py",
+        "phase2/production/schedule/test_schedule_s03.py"
+      ]
+    },
+    {
+      "id": "sched-f4",
+      "claim": "GuardedCohortLoader (implementing OutcomeAccessGuardProtocol) and execute_sealed_final_check block premature sealed outcome access and caller-supplied dicts, persist pre/post consumption locking across restarts (including failed_consumed), classify n=2 strictly as descriptive_final_check (ci_available=False, statistical_confirmation=False), track post-Stage-4 selection invalidation explicitly, and support both option_a and option_b.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/schedule/controller.py",
+        "phase2/production/schedule/test_schedule_s03.py"
+      ]
+    },
+    {
+      "id": "sched-f5",
+      "claim": "User-space Python guards cannot prevent a privileged user from bypassing Python to read raw outcome files directly from the OS filesystem.",
+      "class": "documented",
+      "confidence": "high",
+      "sources": [
+        "https://docs.python.org/3/library/os.html",
+        "phase2/s03/reports/schedule-s03/REPORT.md"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "sched-u1",
+      "dependency": "Integrate PersistentEvaluationController and GuardedCohortLoader into phase2/production/runner/.",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "sched-u2",
+      "dependency": "Apply OS-level file permissions or external escrow for real sealed donor files prior to January 20 execution.",
+      "owner": "user",
+      "blocking": false
+    }
+  ],
+  "tests": {
+    "count": 8,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/schedule -p \"test_*.py\" -v"
+  }
+}

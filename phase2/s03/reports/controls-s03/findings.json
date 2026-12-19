@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "run": "controls-s03",
+  "status": "complete",
+  "question": "Can the Phase 2 production benchmark reliably distinguish transferable molecular morphology and genuine single-cell atlas supervision from trivial mean offsets, low-level image density shortcuts, RNA-derived composition leakage, generic subspace regularization, spatial misregistration, or tile-pairing artifacts?",
+  "findings": [
+    {
+      "id": "ctrl-s03-01",
+      "claim": "SCIENTIFIC_CONTROL_SPECS registers all 12 required methods and negative controls with alternative explanation tested, morphology/atlas falsification criteria, and unsupported interpretations.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/controls/baselines.py",
+        "phase2/production/controls/test_controls_s03.py"
+      ]
+    },
+    {
+      "id": "ctrl-s03-02",
+      "claim": "run_comparison_matrix enforces identical donor splits, eligible non-zero-total training rows, common feasible PCA rank K <= 16, identical predictor capacity/hyperparameters/model_seed, and mu_paired reconstruction across paired_pca, atlas_pca, gene_shuffled_atlas_pca, and lineage_stratified_atlas_pca.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/controls/matrix.py",
+        "phase2/production/controls/test_controls_s03.py"
+      ]
+    },
+    {
+      "id": "ctrl-s03-03",
+      "claim": "validate_composition_source hard-rejects RNA-derived, unverified, or RNA-flagged provenance inputs for image_cell_composition and returns unresolved_dependency_missing_image_only_estimator when no verified image-only estimator is supplied.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/controls/baselines.py",
+        "phase2/production/controls/matrix.py",
+        "phase2/production/controls/test_controls_s03.py"
+      ]
+    },
+    {
+      "id": "ctrl-s03-04",
+      "claim": "All 12 methods produce bitwise identical predictions across repeated runs and under radical perturbation of evaluation-donor Y_counts, confirming deterministic execution and zero evaluation-RNA leakage.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/controls/matrix.py",
+        "phase2/production/controls/test_controls_s03.py"
+      ]
+    },
+    {
+      "id": "ctrl-s03-05",
+      "claim": "Scoring reuses phase2.design.score directly, excluding constant-truth genes from PCC, assigning 0.0 PCC to constant predictions on variable genes, and reporting zero-total train and eval tile exclusion counts.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/controls/matrix.py",
+        "phase2/production/controls/test_controls_s03.py"
+      ]
+    },
+    {
+      "id": "ctrl-s03-06",
+      "claim": "MLPRegressor(solver='lbfgs', max_iter=500) emits ConvergenceWarning on synthetic log1p targets under -W error; predict_frozen_embedding_mlp captures only ConvergenceWarning while keeping all other warnings fatal.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/controls/baselines.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "ctrl-u01",
+      "dependency": "Verified image-only cell-composition estimator for real B1 cohorts (image_cell_composition remains unresolved_dependency_missing_image_only_estimator).",
+      "owner": "user",
+      "blocking": false
+    },
+    {
+      "id": "ctrl-u02",
+      "dependency": "Real B1 low-level image-only density features (supplied downstream by feature extraction).",
+      "owner": "worker",
+      "blocking": false
+    },
+    {
+      "id": "ctrl-u03",
+      "dependency": "GSE136831 biological donor independence status remains unknown.",
+      "owner": "authors",
+      "blocking": false
+    }
+  ],
+  "tests": {
+    "count": 11,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/controls -p \"test_*.py\" -v"
+  },
+  "recommendation": "Wire phase2.production.controls into the coordinator s03 runner and challenge-s03 adversarial suite while keeping image_cell_composition explicitly unresolved until an image-only estimator is verified.",
+  "next": "coord-s03 integration and challenge-s03 adversarial testing"
+}

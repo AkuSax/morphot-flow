@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "run": "features-s03",
+  "status": "partial",
+  "question": "Are frozen feature extraction, FOV geometry, integrity verification, scale/offset sensitivity, and donor-disjoint slide-confounding diagnostics production-ready offline before authorizing real-weight GPU inference?",
+  "findings": [
+    {
+      "id": "FEAT-S03-01",
+      "claim": "Explicit preprocessing separates fov_preserving_resize_224 (54.4 um FOV, 0.242857 um/px, 100% area retained) from center_crop_224 (47.6 um FOV, 0.2125 um/px, 23.44% area discarded).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/features/extractor.py",
+        "phase2/production/features/test_features_s03.py"
+      ]
+    },
+    {
+      "id": "FEAT-S03-02",
+      "claim": "Atomic chunked extraction with DeterministicMockEncoder is crash-resumable, bitwise identical to uninterrupted runs, batch-size invariant (4 vs 16), and emits a SHA-256 provenance manifest.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/features/extractor.py",
+        "phase2/production/features/test_features_s03.py"
+      ]
+    },
+    {
+      "id": "FEAT-S03-03",
+      "claim": "Integrity verification detects missing, duplicated, extra, and reordered row_ids, truncated payloads, checksum mismatches, non-finite values, and feature collapse (variance, effective rank, mean pairwise cosine).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/features/extractor.py",
+        "phase2/production/features/test_features_s03.py"
+      ]
+    },
+    {
+      "id": "FEAT-S03-04",
+      "claim": "On coded B1 metadata, TMA2 leave-one-slide-out is infeasible for balanced k=8 draws because only 3 Control donors remain (4 required per arm).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/features/slide_probe.py",
+        "phase2/runs/b1-s01/evidence.json",
+        "phase2/validity/alignment/alignment-s01/REPORT.md"
+      ]
+    },
+    {
+      "id": "FEAT-S03-05",
+      "claim": "assess_harmful_slide_dependence implements the challenge-s02 C04 rule: high donor-disjoint slide probe accuracy alone classifies as benign_slide_predictability_only when cross-slide PCC residual disparity is null and RNA PCC survives training-fitted slide-subspace projection ablation.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/features/slide_probe.py",
+        "phase2/production/features/test_features_s03.py"
+      ]
+    },
+    {
+      "id": "FEAT-S03-06",
+      "claim": "Local Midnight-12k weights remain partial (259,911,680 / 4,546,005,432 bytes, 5.72%), so real-weight GPU benchmarks remain unexecuted pending user authorization.",
+      "class": "documented",
+      "confidence": "high",
+      "sources": [
+        "https://huggingface.co/kaiko-ai/midnight",
+        "phase2/validity/encoder/encoder-s01/REPORT.md",
+        "phase2/s03/reports/features-s03/GPU_BENCHMARK_SPEC.md"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "UNRES-FEAT-01",
+      "owner": "coordinator",
+      "blocking": true,
+      "dependency": "Complete Midnight-12k checkpoint (4.55 GB; 5.72% currently present locally) is not available for offline inference."
+    },
+    {
+      "id": "UNRES-FEAT-02",
+      "owner": "user",
+      "blocking": true,
+      "dependency": "Select production encoder and authorize weight license (MIT Midnight-12k vs non-commercial Phikon-v2 / gated UNI2-h) and bounded GPU pilot."
+    },
+    {
+      "id": "UNRES-FEAT-03",
+      "owner": "worker",
+      "blocking": true,
+      "dependency": "Execute cross-TMA real-weight reproducibility, batch-invariance, collapse, and image-only scale/offset checks after authorization."
+    },
+    {
+      "id": "UNRES-FEAT-04",
+      "owner": "worker",
+      "blocking": false,
+      "dependency": "Run donor-disjoint slide probe and assess_harmful_slide_dependence on real frozen embeddings once extracted."
+    }
+  ],
+  "tests": {
+    "count": 11,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/features -p \"test_*.py\" -v"
+  },
+  "recommendation": "Use fov_preserving_resize_224 (54.4 um FOV, 0.2429 um/px) as the primary extraction recipe and defer real-weight extraction until user approval of the cost-bounded 512-tile cross-TMA GPU pilot in GPU_BENCHMARK_SPEC.md.",
+  "next": "Authorize encoder choice/license and execute the bounded cross-TMA GPU pilot before running full B1 feature extraction."
+}

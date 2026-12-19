@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "run": "atlas-s03",
+  "status": "complete",
+  "question": "Implement deterministic single-cell atlas mixture sampling and matched global plus abundance-stratified deranged gene-shuffle negative controls preserving GSE136831 documented status and evaluate 100-cell mixture plausibility relative to 54.4 um lung spatial tiles.",
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "GSE136831_STATUS preserves exact documented metadata (336 exact shared genes, CTGF->CCN2 alias candidate, 6 missing genes, 54 low-detection <1% genes, 144,404 IPF cells/32 donors, 95,303 Control cells/28 donors, 68.5%-77.3% random myeloid range, COPD excluded, biological_donor_independence='unknown') in an immutable frozen dataclass.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/feasibility/reference/s02_aggregate.json",
+        "phase2/production/atlas/mixtures.py"
+      ]
+    },
+    {
+      "id": "F2",
+      "claim": "sample_atlas_mixtures deterministically generates single-donor-per-mixture batches with exact membership_cell_ids/indices, disease and donor balancing, configurable cells_per_mixture (25, 50, 100, 200), with/without replacement and skip_small_donors policies, largest-remainder lineage stratification, NFKC/case-fold/source-alias prohibited-donor blocking, and ExposureTrackerProtocol recording.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/atlas/mixtures.py",
+        "phase2/production/atlas/test_atlas_s03.py"
+      ]
+    },
+    {
+      "id": "F3",
+      "claim": "make_global_gene_shuffle_control and make_abundance_stratified_gene_shuffle_control preserve bit-identical cell memberships, row totals, and marginal distributions while enforcing strictly deranged permutations (0 fixed points globally or within every non-fixed abundance stratum, supporting the 54 <1% low-detection genes in own_stratum and held_fixed modes).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/atlas/controls.py",
+        "phase2/production/atlas/test_atlas_s03.py"
+      ]
+    },
+    {
+      "id": "F4",
+      "claim": "100-cell unstructured single-cell sums exceed typical sectioned cell counts in a 54.4x54.4 um (~2,959 um^2, ~15-45 cells) lung Xenium tile and do not represent measured spatial neighborhoods; 10,000+log1p normalization removes global depth shift but not gene- or lineage-specific capture bias.",
+      "class": "inferred",
+      "confidence": "high",
+      "sources": [
+        "phase2/feasibility/reference/REPORT.md",
+        "phase2/s03/reports/atlas-s03/REPORT.md"
+      ]
+    },
+    {
+      "id": "F5",
+      "claim": "Coordinator-owned build_base_synthetic_fixture in phase2/production/types.py uses np.full(..., dtype=str) on lines 681 and 725, truncating source labels to <U1 ('s').",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/types.py",
+        "phase2/production/atlas/test_atlas_s03.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U1",
+      "owner": "authors",
+      "blocking": false,
+      "dependency": "Documented donor crosswalk or disjointness statement between GSE136831 and GSE250346; biological donor independence remains unknown."
+    },
+    {
+      "id": "U2",
+      "owner": "coordinator",
+      "blocking": false,
+      "dependency": "Replace np.full(..., dtype=str) in phase2/production/types.py lines 681 and 725 so full source strings are preserved."
+    },
+    {
+      "id": "U3",
+      "owner": "coordinator",
+      "blocking": false,
+      "dependency": "Confirm secondary reporting policy for cells_per_mixture sensitivity (25, 50, 100, 200) and own_stratum vs held_fixed mode for the 54 low-detection genes."
+    }
+  ],
+  "tests": {
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/atlas -p \"test_*.py\" -v",
+    "count": 13,
+    "failures": 0
+  },
+  "recommendation": "Integrate phase2/production/atlas into Wave 2 controls-s03 and runner; keep independence_status='unknown' until U1 is resolved and treat 100-cell mixtures as high-depth bulk-like pseudo-tiles rather than measured spatial neighborhoods.",
+  "next": "Wave 2 controls-s03 and coordinator runner integration"
+}
