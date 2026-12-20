@@ -63,6 +63,19 @@ S03_ROLES = (
     "features",
     "challenge",
 )
+S04_RUN_PRODUCTION_DIRS: dict[str, tuple[str, ...]] = {
+    "schedule-s04": ("phase2/production/schedule",),
+    "evidence-s04": ("phase2/production/evidence",),
+    "qualification-s04": ("phase2/production/controls", "phase2/production/qualification"),
+    "adapters-s04": ("phase2/production/adapters",),
+    "review-ui-s04": ("phase2/production/registration",),
+    "encoder-pilot-s04": ("phase2/production/features",),
+    "composition-s04": ("phase2/production/composition",),
+    "challenge-s04": ("phase2/production/challenge",),
+}
+S04_SUPERSEDED_S03_ROLES = frozenset(
+    {"schedule", "controls", "registration", "features", "integrity", "challenge"}
+)
 ATTESTATION_REL = "phase2/validity/provenance/provenance-s02/PROVENANCE_ATTESTATION.json"
 
 
@@ -99,7 +112,24 @@ def _git_run(args: list[str], root: Path) -> subprocess.CompletedProcess[bytes]:
 
 
 def infer_layout(run: str, generation: str | None = None) -> dict[str, Any]:
-    """Return paths and metadata for a run in feasibility, validity_s01, validity_s02, or s03."""
+    """Return paths and metadata for a run in feasibility, validity_s01, validity_s02, s03, or s04."""
+    if generation == "s04" or run in S04_RUN_PRODUCTION_DIRS:
+        if run not in S04_RUN_PRODUCTION_DIRS:
+            raise ValueError(f"unknown s04 run id: {run!r}")
+        role = run.rsplit("-", 1)[0]
+        return {
+            "generation": "s04",
+            "role": role,
+            "series": "s04",
+            "receipt_rel": f"phase2/s04/receipts/{run}.json",
+            "artifact_rels": (
+                *S04_RUN_PRODUCTION_DIRS[run],
+                f"phase2/s04/reports/{run}",
+            ),
+            "findings_rel": f"phase2/s04/reports/{run}/findings.json",
+            "contract_rel": "phase2/s04/CONTRACT_S04.md",
+            "dual_dir": True,
+        }
     match = re.fullmatch(r"([a-z]+)-(s[0-9]{2})", run)
     if not match:
         raise ValueError(f"invalid run id format: {run!r}")
@@ -237,6 +267,13 @@ def validate_schema(
         schema = record.get("schema")
         if schema is not None and schema != "s03.receipt.v1":
             errors.append(f"unexpected s03 schema: {schema!r}")
+        cpath = record.get("contract_path")
+        if cpath is not None and cpath != layout["contract_rel"]:
+            errors.append(f"contract_path mismatch: expected {layout['contract_rel']!r}, got {cpath!r}")
+    elif layout["generation"] == "s04":
+        schema = record.get("schema")
+        if schema is not None and schema != "s04.receipt.v1":
+            errors.append(f"unexpected s04 schema: {schema!r}")
         cpath = record.get("contract_path")
         if cpath is not None and cpath != layout["contract_rel"]:
             errors.append(f"contract_path mismatch: expected {layout['contract_rel']!r}, got {cpath!r}")
@@ -436,19 +473,43 @@ def _check_git_provenance(
 
 
 def _live_tree_is_superseded(layout: dict[str, Any], run: str, root: Path, seal_commit: str | None) -> bool:
-    """Detect shared-directory feasibility runs superseded by a later series (e.g. s01 by s02)."""
-    if layout["generation"] != "feasibility" or seal_commit is None:
+    """Detect shared-directory runs superseded by a later series (feasibility s01->s02, or s03->s04 production)."""
+    if seal_commit is None:
         return False
-    findings_path = root / layout["findings_rel"]
-    if not findings_path.is_file():
+    if layout["generation"] == "feasibility":
+        findings_path = root / layout["findings_rel"]
+        if not findings_path.is_file():
+            return False
+        try:
+            live_findings = parse_json_no_duplicates(findings_path.read_bytes())
+        except (OSError, ValueError, json.JSONDecodeError):
+            return False
+        live_run = live_findings.get("run")
+        if isinstance(live_run, str) and live_run != run:
+            return True
         return False
-    try:
-        live_findings = parse_json_no_duplicates(findings_path.read_bytes())
-    except (OSError, ValueError, json.JSONDecodeError):
-        return False
-    live_run = live_findings.get("run")
-    if isinstance(live_run, str) and live_run != run:
-        return True
+    if layout["generation"] == "s03":
+        if layout["role"] not in S04_SUPERSEDED_S03_ROLES:
+            return False
+        if not (root / "phase2" / "s04" / "CONTRACT_S04.md").is_file():
+            return False
+        # Only allow s03->s04 supersession if the live s03 report dir & contract remain 100% untouched.
+        rep_rel = f"phase2/s03/reports/{run}"
+        live_rep, live_err = _collect_disk_inventory(root, (rep_rel,), dual_dir=True)
+        tree_rep, tree_err = _collect_tree_inventory(root, seal_commit, (rep_rel,), dual_dir=True)
+        if live_err or tree_err or live_rep != tree_rep:
+            return False
+        live_contract_path = root / layout["contract_rel"]
+        c_proc = _git_run(["show", f"{seal_commit}:{layout['contract_rel']}"], root)
+        if not live_contract_path.is_file() or c_proc.returncode != 0:
+            return False
+        if digest_bytes(live_contract_path.read_bytes()) != digest_bytes(c_proc.stdout):
+            return False
+        # Check whether the live production dir actually changed since seal_commit
+        prod_rel = f"phase2/production/{layout['role']}"
+        live_prod, _ = _collect_disk_inventory(root, (prod_rel,), dual_dir=True)
+        tree_prod, _ = _collect_tree_inventory(root, seal_commit, (prod_rel,), dual_dir=True)
+        return live_prod != tree_prod
     return False
 
 
@@ -615,6 +676,17 @@ def discover_s03_runs(root: Path = ROOT) -> list[str]:
     return runs
 
 
+def discover_s04_runs(root: Path = ROOT) -> list[str]:
+    """Return sorted run IDs for all sealed s04 receipts currently present."""
+    receipts_dir = Path(root) / "phase2" / "s04" / "receipts"
+    if not receipts_dir.is_dir():
+        return []
+    runs: list[str] = []
+    for p in sorted(receipts_dir.glob("*-s04.json")):
+        runs.append(p.stem)
+    return runs
+
+
 def check_panel_s01_attestation(root: Path = ROOT) -> dict[str, Any]:
     """Verify presence and consistency of the preserved panel-s01 provenance attestation."""
     att_path = Path(root) / ATTESTATION_REL
@@ -651,10 +723,12 @@ def verify_all_receipts(
     target_ref: str = "HEAD",
     strict_provenance: bool = False,
     require_s03_count: int | None = None,
+    require_s04_count: int | None = None,
 ) -> dict[str, Any]:
-    """Verify all feasibility, validity s01, validity s02, and present s03 receipts."""
+    """Verify all feasibility, validity s01, validity s02, s03, and present s04 receipts."""
     root = Path(root)
     s03_runs = discover_s03_runs(root)
+    s04_runs = discover_s04_runs(root)
     receipts: list[dict[str, Any]] = []
 
     for run in FEASIBILITY_RUNS:
@@ -665,9 +739,11 @@ def verify_all_receipts(
         receipts.append(verify_single_receipt(run, root, generation="validity_s02", target_ref=target_ref))
     for run in s03_runs:
         receipts.append(verify_single_receipt(run, root, generation="s03", target_ref=target_ref))
+    for run in s04_runs:
+        receipts.append(verify_single_receipt(run, root, generation="s04", target_ref=target_ref))
 
     generations: dict[str, dict[str, int]] = {}
-    for gen in ("feasibility", "validity_s01", "validity_s02", "s03"):
+    for gen in ("feasibility", "validity_s01", "validity_s02", "s03", "s04"):
         subset = [r for r in receipts if r["generation"] == gen]
         generations[gen] = {
             "total": len(subset),
@@ -682,6 +758,7 @@ def verify_all_receipts(
 
     attestation = check_panel_s01_attestation(root)
     s03_count_ok = True if require_s03_count is None else len(s03_runs) == require_s03_count
+    s04_count_ok = True if require_s04_count is None else len(s04_runs) == require_s04_count
 
     artifact_integrity_passed = sum(1 for r in receipts if r["artifact_integrity_pass"])
     git_provenance_passed = sum(1 for r in receipts if r["git_provenance_pass"])
@@ -690,6 +767,7 @@ def verify_all_receipts(
     overall_pass = (
         all_artifacts_ok
         and s03_count_ok
+        and s04_count_ok
         and attestation["valid"]
         and (all_provenance_ok if strict_provenance else True)
     )
@@ -699,6 +777,7 @@ def verify_all_receipts(
         "target_ref": target_ref,
         "strict_provenance": strict_provenance,
         "require_s03_count": require_s03_count,
+        "require_s04_count": require_s04_count,
         "generations": generations,
         "summary": {
             "total_receipts": len(receipts),
@@ -714,6 +793,8 @@ def verify_all_receipts(
             "superseded_live_trees": [r["run"] for r in receipts if r.get("live_tree_superseded")],
             "s03_runs_discovered": s03_runs,
             "s03_count_ok": s03_count_ok,
+            "s04_runs_discovered": s04_runs,
+            "s04_count_ok": s04_count_ok,
             "overall_pass": overall_pass,
         },
         "attestations": {
@@ -737,6 +818,12 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Require an exact number of sealed s03 receipts (e.g. 10).",
     )
+    parser.add_argument(
+        "--require-s04-count",
+        type=int,
+        default=None,
+        help="Require an exact number of sealed s04 receipts (e.g. 8).",
+    )
     parser.add_argument("--root", type=Path, default=ROOT, help="Repository root path.")
     parser.add_argument("--target-ref", default="HEAD", help="Git ref for ancestry checks.")
     args = parser.parse_args(argv)
@@ -746,6 +833,7 @@ def main(argv: list[str] | None = None) -> int:
         target_ref=args.target_ref,
         strict_provenance=args.strict_provenance,
         require_s03_count=args.require_s03_count,
+        require_s04_count=args.require_s04_count,
     )
     rendered = json.dumps(report, indent=2) + "\n"
     if args.json_out is not None:

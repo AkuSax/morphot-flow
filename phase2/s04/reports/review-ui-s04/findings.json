@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "run": "review-ui-s04",
+  "status": "complete",
+  "question": "Deliver a local graphical blinded registration review UI for the 288 landmark overlays with exact panel-box coordinate mapping, resize/zoom/High-DPI invariance, zero metadata/key leakage, and atomic persistence via blinded_review.record_review_mark.",
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "Deterministic axes-spine detection detected both square panels across 288/288 existing overlay PNGs (880x440) with n_unique_geometries=1: he=[47,30,422,404] and tx=[479,30,854,404] (375x374 px, aspect ratio 1.002674), including all-black H&E crop edge cases.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/registration/gui.py",
+        "phase2/production/registration/test_review_ui_s04.py"
+      ]
+    },
+    {
+      "id": "F2",
+      "claim": "DisplayTransform and coordinate helpers preserve physical [0, 30] um coordinates under window resize, zoom (1.0x-8.0x), pan, and High-DPI scaling (1.25x, 1.5x, 2.0x), with native pixel-rounded roundtrip error < 0.15 um.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/registration/gui.py",
+        "phase2/production/registration/test_review_ui_s04.py"
+      ]
+    },
+    {
+      "id": "F3",
+      "claim": "Reviewer UI enforces strict zero-metadata leakage by refusing overlay_key.json / *key*.json paths, validating the 7-column blinded CSV through assert_no_metadata_leak, and displaying only blinded codes, queue positions, and aggregate counts.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/registration/gui.py",
+        "phase2/production/registration/test_review_ui_s04.py"
+      ]
+    },
+    {
+      "id": "F4",
+      "claim": "All saves, unusable marks, and explicit amendments route through blinded_review.record_review_mark (atomic swap, .bak backup recovery, overwrite protection, and append-only JSONL history) without modifying real blinded_review_sheet.csv or any of the 288 PNGs.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/registration/gui.py",
+        "phase2/production/registration/blinded_review.py",
+        "phase2/production/registration/test_review_ui_s04.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U1",
+      "owner": "user",
+      "blocking": true,
+      "dependency": "Human reviewer must annotate the 288 blinded overlays via python -m phase2.production.registration.gui; no annotations were fabricated."
+    },
+    {
+      "id": "U2",
+      "owner": "coordinator",
+      "blocking": true,
+      "dependency": "Run separate scoring command (phase2.production.registration.cli score --csv ... --key-path ...) only after blinded human review completes."
+    }
+  ],
+  "tests": {
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/registration -p \"test_*.py\" -v",
+    "count": 28,
+    "failures": 0
+  },
+  "recommendation": "Use phase2.production.registration.gui for local blinded review of all 288 overlays, keeping coordinator scoring strictly separate.",
+  "next": "Human reviewer completes the 288 blinded annotations locally, then coordinator runs cli score."
+}

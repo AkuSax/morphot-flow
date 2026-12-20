@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "run": "adapters-s04",
+  "status": "complete",
+  "question": "Can Phase 2 ingest real B1 (GSE250346) and GSE136831 atlas artifacts using strict header-only metadata verification and default closed-outcome guards without leaking private IDs or loading real RNA?",
+  "recommendation": "Use phase2/production/adapters as the Wave 2 real-data preflight and guarded loading boundary, keeping real B1 outcomes closed until human registration review, verified frozen encoder embeddings, user protocol approval, and explicit unlock are completed.",
+  "next": "Wave 2 integration with experiment_runner.py, evidence-s04 live provenance, and schedule-s04 execution_mode gates.",
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "All 15/15 primary B1 samples (7 IPF + 6 Control donors) verified in both v1 and v2 via header-only inspection with exact 28,517 tiles (v2_retain_b19), 26,475 tiles (v1_exclude_b19), B19 VPREB3 zero-retained column preserved, and 4 Other-ILD samples (B06, B12, B23, B24) cleanly marked unresolved.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": ["local/phase2/adapters-s04/preflight_report.json", "phase2/production/adapters/b1_adapter.py"]
+    },
+    {
+      "id": "F2",
+      "claim": "GSE136831 metadata verified (312,928 cells, 45,947 total genes, 336 exact shared + CTGF alias candidate, 78 donors) with independence_status strictly preserved as unknown and upgrades rejected without crosswalk evidence.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": ["local/phase2/adapters-s04/preflight_report.json", "phase2/production/adapters/atlas_adapter.py"]
+    },
+    {
+      "id": "F3",
+      "claim": "Combined redacted data_manifest_sha256 is 584970bb0e1e6aa95d7b6b54bd189a304d847765b7d15ed30d70c3781863b310 with outcomes_loaded=false, real_rna_fitted=false, and zero private sample/GSM IDs emitted.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": ["local/phase2/adapters-s04/preflight_report.json", "phase2/production/adapters/test_adapters_s04.py"]
+    },
+    {
+      "id": "F4",
+      "claim": "Production entry CLI (entry.py run) hard-blocks real outcome modeling (exit code 2) until all four pre-outcome gates pass, and RealB1CohortAdapter raises OutcomeClosedError by default and MockFeatureRejectedError for placeholder/mock feature sources.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": ["phase2/production/adapters/entry.py", "phase2/production/adapters/b1_adapter.py"]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U1",
+      "owner": "coordinator",
+      "blocking": true,
+      "dependency": "Full frozen encoder embeddings for all 28,517 primary B1 tiles."
+    },
+    {
+      "id": "U2",
+      "owner": "user",
+      "blocking": true,
+      "dependency": "Human blinded registration review of the 288 overlays and protocol approval (v2_retain_b19 vs v1_exclude_b19, split scheme, outcome unlock)."
+    },
+    {
+      "id": "U3",
+      "owner": "authors",
+      "blocking": false,
+      "dependency": "Documented cross-study donor crosswalk or procurement statement for GSE136831 vs GSE250346."
+    },
+    {
+      "id": "U4",
+      "owner": "coordinator",
+      "blocking": false,
+      "dependency": "4 deferred Other-ILD raw GEO sample rebuilds (B06, B12, B23, B24; ~3.1 GB) if Other-ILD modeling is requested."
+    }
+  ],
+  "tests": {
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/adapters -p \"test_*.py\" -v",
+    "count": 11,
+    "failures": 0
+  }
+}

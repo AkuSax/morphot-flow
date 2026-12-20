@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "run": "evidence-s04",
+  "status": "complete",
+  "question": "How do we separate valid prediction hashes from status strings, separate reproducibility from completeness, enforce strict C1-C7 claim guards, and capture/validate live execution provenance without modifying historical s03 artifacts?",
+  "findings": [
+    {
+      "id": "EVID-S04-01",
+      "claim": "Historical s03-integration/run1 and run2 each contain 600 requested runs = 540 completed predictions with valid 64-hex SHA-256 digests and 540 scoring records + 60 unresolved_dependency_missing_image_only_estimator records (0 failed, 60 skipped optional, 0 skipped required).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/evidence-s04/s03_reconciliation.json",
+        "local/phase2/s03-integration/run1/experiment_result.json",
+        "local/phase2/s03-integration/run2/experiment_result.json"
+      ]
+    },
+    {
+      "id": "EVID-S04-02",
+      "claim": "Cross-run comparison of s03 run1 and run2 yields 540/540 matching valid prediction hashes (1.0 match rate), 600/600 status parity, and 60 status-only entries explicitly excluded from prediction matching; experimental completeness is 0.9 overall with both_complete_required=True and both_fully_complete=False.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/evidence-s04/s03_reconciliation.json",
+        "phase2/production/evidence/accounting.py"
+      ]
+    },
+    {
+      "id": "EVID-S04-03",
+      "claim": "evaluate_scientific_claims_s04 enforces synthetic vs real separation (real_scientific_claim_eligible=False in synthetic mode) and guards C1-C7 against missing controls, None permutation scores, synthetic/RNA-derived composition provenance, missing shuffles/direct baselines, missing margins, flat budget slopes, and label-only donor independence.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/evidence/claims.py",
+        "phase2/production/evidence/test_evidence_s04.py"
+      ]
+    },
+    {
+      "id": "EVID-S04-04",
+      "claim": "capture_execution_provenance and validate_execution_provenance/validate_config_provenance capture live 40-hex Git HEAD, working-tree status, production source digest, dependency versions, and environment, and hard-reject placeholder tokens, stale commits, non-64-hex digests, and mismatched config digests in real mode.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/evidence/provenance.py",
+        "phase2/production/evidence/test_evidence_s04.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "UNRES-EVID-01",
+      "owner": "coordinator",
+      "blocking": false,
+      "dependency": "Wave 2 integration of phase2/production/evidence into phase2/production/runner/experiment_runner.py."
+    },
+    {
+      "id": "UNRES-EVID-02",
+      "owner": "user",
+      "blocking": true,
+      "dependency": "Verified RNA-free image-only cell-composition estimator required to evaluate C2 on real B1 data."
+    },
+    {
+      "id": "UNRES-EVID-03",
+      "owner": "user",
+      "blocking": true,
+      "dependency": "User-approved acceptable_loss_margin_pcc required prior to real C4/C5 claim evaluation."
+    }
+  ],
+  "tests": {
+    "count": 15,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/evidence -p \"test_*.py\" -v"
+  },
+  "recommendation": "Wire phase2/production/evidence accounting, claims, and provenance helpers into the Wave 2 experiment runner while keeping historical s03-integration runs untouched.",
+  "next": "Wave 2 coordinator integration into phase2/production/runner/experiment_runner.py."
+}

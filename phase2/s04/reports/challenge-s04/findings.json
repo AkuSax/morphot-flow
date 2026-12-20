@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "run": "challenge-s04",
+  "status": "complete",
+  "question": "Do all 23 executable adversarial qualification vectors (C01-C23) against the actual integrated Phase 2 s04 production codebase fail closed with evidence, do all 18 s03 adversarial vectors remain passing, and do the saved full protocol-equivalent qualification outputs verify independently?",
+  "findings": [
+    {
+      "id": "CHAL-S04-F1",
+      "claim": "Executed all 23 required adversarial challenges (C01-C23) directly against integrated phase2/production/ modules (no mocks): 23/23 classified Rejected with evidence, 0 Confirmed blocking defect, 0 Documented scientific limitation.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/challenge/adversarial_s04.py",
+        "local/phase2/challenge-s04/challenge_s04_results.json"
+      ]
+    },
+    {
+      "id": "CHAL-S04-F2",
+      "claim": "Independently verified local/phase2/s04-integration/full_qualification_summary.json and saved qual_option_{a,b}_run{1,2}/experiment_result.json artifacts: live Git HEAD match, 13 methods, 343-gene locked panel SHA-256, 100-cell mixtures, rank-16 PCA across all 5 PCA arms, matched MLP with 1 unique architecture signature, 780/780 (Option A) and 910/910 (Option B) valid prediction hashes, exact double-run reproducibility digest match, and all real claims blocked in synthetic mode.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/s04-integration/full_qualification_summary.json",
+        "local/phase2/challenge-s04/challenge_s04_results.json"
+      ]
+    },
+    {
+      "id": "CHAL-S04-F3",
+      "claim": "All 28 historical receipts (6 feasibility + 6 s01 + 6 s02 + 10 s03) passed artifact integrity checks, s03-integration/run1/experiment_result.json remains intact, and blinded_review_sheet.csv has 288 rows with 0 fabricated human marks.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/challenge/adversarial_s04.py",
+        "local/phase2/registration-s03/blinded_review_sheet.csv"
+      ]
+    },
+    {
+      "id": "CHAL-S04-F4",
+      "claim": "All 43/43 challenge unit tests (19 preserved s03 tests + 24 new s04 tests) pass under -W error in 63.806s.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/challenge/test_challenge_s03.py",
+        "phase2/production/challenge/test_challenge_s04.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "CHAL-S04-U1",
+      "dependency": "Human blinded landmark review of the 288 registration overlays (0 human marks recorded yet).",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "CHAL-S04-U2",
+      "dependency": "Full frozen encoder embeddings (e.g. Midnight-12k) for all 28,517 primary B1 tiles.",
+      "owner": "coordinator",
+      "blocking": true
+    },
+    {
+      "id": "CHAL-S04-U3",
+      "dependency": "Verified image-only cell-composition estimator for C2, documented GSE136831 vs GSE250346 donor crosswalk for C6, user-approved acceptable_loss_margin_pcc for C4, and independent external cohort for C7.",
+      "owner": "coordinator",
+      "blocking": true
+    }
+  ],
+  "tests": {
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/challenge -p \"test_*.py\" -v",
+    "count": 43,
+    "failures": 0
+  },
+  "recommendation": "Clear challenge-s04 with 0 confirmed blocking defects; keep real B1 RNA outcomes closed until all external human/data/protocol pre-outcome gates are resolved.",
+  "next": "Coordinator seals challenge-s04 receipt and coordinates human blinded review and full encoder extraction before real-data modeling."
+}

@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "run": "qualification-s04",
+  "status": "complete",
+  "question": "Can the Phase 2 production pipeline run all 13 required methods separately on a full 343/336 protocol-equivalent synthetic cohort with verifiable double-run digests and measured compute projections?",
+  "findings": [
+    {
+      "id": "qual-s04-01",
+      "claim": "phase2/production/controls now exposes METHOD_IDS_S04 (13 canonical methods), PCA_METHODS_S04 (5 PCA arms), and EXTENDED_CONTROL_SPECS (14 entries) while keeping METHOD_IDS (12) and SCIENTIFIC_CONTROL_SPECS (12) unchanged so all 11/11 test_controls_s03.py tests pass unmodified.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/controls/baselines.py",
+        "phase2/production/controls/matrix.py",
+        "phase2/production/controls/test_controls_s03.py"
+      ]
+    },
+    {
+      "id": "qual-s04-02",
+      "claim": "gene_shuffled_atlas_pca_global and gene_shuffled_atlas_pca_abundance_stratified run simultaneously in a single run_comparison_matrix call sharing identical atlas_mixture_sha256, identical common_rank, and identical PCA MLP architecture_signature_sha256 while emitting distinct shuffle_mode, gene_permutation_sha256, and pca_basis_sha256 digests.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/controls/matrix.py",
+        "phase2/production/qualification/test_qualification_s04.py"
+      ]
+    },
+    {
+      "id": "qual-s04-03",
+      "claim": "build_protocol_equivalent_synthetic_fixture matches locked spatial_343 (SHA-256 ae3a7df66c839af3b06ee65908c801b5676c29a3fd8dd44944f908dbf165f158), shared_336 (54 low-detection genes), 7 IPF + 6 Control donors, 15 samples (syn_sB19 zero-retained VPREB3), 4 TMAs, zero-total tiles in both groups, and 6 IPF + 6 Control atlas donors with 220 cells/donor (70% myeloid skew).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/qualification/fixtures.py",
+        "phase2/production/qualification/test_qualification_s04.py",
+        "local/phase2/qualification-s04/timing_benchmark.json"
+      ]
+    },
+    {
+      "id": "qual-s04-04",
+      "claim": "Local timing benchmark on 16 CPUs measured 20.527 s per fold-draw (6.409 s at budget 4, 14.118 s at budget 8) for all 13 methods on full 343/336 rank-16 MLP 100-cell mixtures; double-run projections are 20.53 min sequential / 1.71 min parallel (Option A, n2-standard-16 ~$0.0222) and 23.95 min sequential / 2.00 min parallel (Option B, n2-standard-16 ~$0.0258), with no speedup from GPU for CPU-only sklearn MLPRegressor.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/qualification/benchmark.py",
+        "local/phase2/qualification-s04/timing_benchmark.json",
+        "local/phase2/qualification-s04/job_spec.json"
+      ]
+    },
+    {
+      "id": "qual-s04-05",
+      "claim": "compare_qualification_runs verifies prediction digests, PCA basis digests, fitted transform parameters, mixture identities, fold/draw manifests, exposure ledgers, donor metrics (bitwise exact or tolerance mode), claim eligibility, and completed vs missing method counts.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/qualification/comparator.py",
+        "phase2/production/qualification/test_qualification_s04.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "qual-u01",
+      "dependency": "Verified real image-only cell-composition estimator remains unavailable for real B1 runs (synthetic provenance is strictly synthetic).",
+      "owner": "worker",
+      "blocking": false
+    },
+    {
+      "id": "qual-u02",
+      "dependency": "GSE136831 vs GSE250346 biological donor independence status remains unknown.",
+      "owner": "authors",
+      "blocking": false
+    },
+    {
+      "id": "qual-u03",
+      "dependency": "Wave 2 coordinator integration to wire METHOD_IDS_S04, SCENARIO_EXTENSIONS_S16_S18, and compare_qualification_runs into experiment_runner.py and scenarios.py for full 30/35-fold-draw double runs.",
+      "owner": "coordinator",
+      "blocking": false
+    }
+  ],
+  "tests": {
+    "count": 16,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest phase2.production.controls.test_controls_s03 phase2.production.qualification.test_qualification_s04 -v"
+  },
+  "recommendation": "Use local 16-CPU parallel execution (no GPU) for full Option A/B double-run synthetic qualification in Wave 2 after wiring METHOD_IDS_S04, SCENARIO_EXTENSIONS_S16_S18, and compare_qualification_runs into runner/.",
+  "next": "Wave 2 integration into experiment_runner.py and scenarios.py"
+}

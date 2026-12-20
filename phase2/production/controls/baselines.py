@@ -66,6 +66,22 @@ METHOD_IDS: tuple[str, ...] = (
     "spatial_registration_sensitivity",
 )
 
+METHOD_IDS_S04: tuple[str, ...] = (
+    "training_mean",
+    "low_level_image_density",
+    "image_cell_composition",
+    "frozen_embedding_ridge",
+    "frozen_embedding_mlp",
+    "knn5_cosine",
+    "paired_pca",
+    "atlas_pca",
+    "gene_shuffled_atlas_pca_global",
+    "gene_shuffled_atlas_pca_abundance_stratified",
+    "lineage_stratified_atlas_pca",
+    "within_slide_permutation",
+    "spatial_registration_sensitivity",
+)
+
 
 @dataclass(frozen=True)
 class ControlSpec:
@@ -307,6 +323,53 @@ _RAW_CONTROL_SPECS: tuple[ControlSpec, ...] = (
 
 SCIENTIFIC_CONTROL_SPECS: Mapping[str, ControlSpec] = MappingProxyType(
     {spec.method_id: spec for spec in _RAW_CONTROL_SPECS}
+)
+
+_S04_SHUFFLE_SPECS: tuple[ControlSpec, ...] = (
+    ControlSpec(
+        method_id="gene_shuffled_atlas_pca_global",
+        alternative_explanation_tested=(
+            "Generic covariance shrinkage or rank regularization from adding an external matrix "
+            "with globally deranged gene-to-gene alignment and identical mixture cell memberships."
+        ),
+        weakens_morphology_claim_if=(
+            "N/A directly for morphology; primarily tests the atlas gene-alignment mechanism."
+        ),
+        weakens_atlas_claim_if=(
+            "atlas_pca fails to clearly beat globally deranged gene_shuffled_atlas_pca_global "
+            "sharing identical cell memberships and predictor architecture."
+        ),
+        unsupported_interpretation=(
+            "Beating a global gene shuffle alone does not rule out expression-abundance or "
+            "low-detection gene artifacts unless gene_shuffled_atlas_pca_abundance_stratified "
+            "is also cleared."
+        ),
+    ),
+    ControlSpec(
+        method_id="gene_shuffled_atlas_pca_abundance_stratified",
+        alternative_explanation_tested=(
+            "Expression-abundance tier and low-detection sparsity artifacts (e.g., 54 <1% "
+            "low-detection genes) in atlas-assisted PCA with identical mixture cell memberships."
+        ),
+        weakens_morphology_claim_if=(
+            "N/A directly for morphology; primarily tests abundance-tier confounding in atlas PCA."
+        ),
+        weakens_atlas_claim_if=(
+            "atlas_pca fails to clearly beat abundance-stratified "
+            "gene_shuffled_atlas_pca_abundance_stratified sharing identical cell memberships."
+        ),
+        unsupported_interpretation=(
+            "Clearing abundance-stratified shuffling still does not establish spatial niche "
+            "fidelity or biological donor independence from GSE136831."
+        ),
+    ),
+)
+
+EXTENDED_CONTROL_SPECS: Mapping[str, ControlSpec] = MappingProxyType(
+    {
+        **{spec.method_id: spec for spec in _RAW_CONTROL_SPECS},
+        **{spec.method_id: spec for spec in _S04_SHUFFLE_SPECS},
+    }
 )
 
 

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "run": "encoder-pilot-s04",
+  "status": "partial",
+  "question": "Is the repository ready to download, verify, benchmark, and qualify the candidate frozen encoder (Midnight-12k, MIT, ungated) on real image-only B1 tiles across TMA1-4 with deterministic PyTorch inference, resumable checkpointing, cost-bounded GCP projections, and zero RNA/outcome leakage?",
+  "recommendation": "Authorize a Wave 2 real-image-only pilot on a single low-cost GCP GPU (T4 or L4, <$1 est.) using pinned MIT kaiko-ai/midnight (adc6b15679c981cce6f9b018bbad09d16eeeda9f) with fov_preserving_resize_224 (54.4 um FOV) and run run_encoder_qualification_benchmark to verify load parity, determinism, batch invariance, collapse gates, and measured GPU throughput before full extraction.",
+  "next": "Coordinator authorizes Wave 2 Midnight-12k checkpoint download (4.55 GB MIT ungated) and executes the real-image-only cross-TMA pilot across TMA1-4 (64 or 512 tiles, zero RNA) to replace GPU throughput assumptions with measured rates.",
+  "findings": [
+    {
+      "id": "midnight-candidate-pinned-metadata",
+      "claim": "Candidate encoder Midnight-12k (kaiko-ai/midnight, rev adc6b15679c981cce6f9b018bbad09d16eeeda9f) is public, ungated, MIT-licensed, requires no new license acceptance, expects 256->224 resize (54.4 um FOV at 0.2429 um/px) normalized by mean/std (0.5, 0.5, 0.5), outputs 3,072-d [CLS, mean patch tokens], and has documented multi-scale training at 2, 1, 0.5, 0.25 um/px (arXiv:2504.05186).",
+      "class": "documented",
+      "confidence": "high",
+      "sources": [
+        "https://huggingface.co/kaiko-ai/midnight",
+        "https://arxiv.org/abs/2504.05186",
+        "local/phase2/b1-s01/encoders/hf_meta.json",
+        "local/phase2/b1-s01/encoders/kaiko-ai_midnight.README.md",
+        "local/phase2/b1-s01/encoders/midnight/config.json",
+        "phase2/validity/encoder/encoder-s01/REPORT.md"
+      ]
+    },
+    {
+      "id": "local-checkpoint-partial-verified",
+      "claim": "Read-only inspection confirms local/phase2/b1-s01/encoders/midnight/model.safetensors is partial at 259,911,680 of 4,546,005,432 bytes (5.7174%, SHA-256 d8107a227f455b7665932169d322a13cd2c18a8d9ffc8574110ce81591993215 vs expected 52c14f20386ca17c2af8a7bf32c31c352668a8fbf6aefc88d86be6eaa0c72ca1). No multi-GB download was executed in Wave 1.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/encoder-pilot-s04/synthetic_benchmark.json",
+        "local/phase2/b1-s01/encoders/hf_meta.json"
+      ]
+    },
+    {
+      "id": "synthetic-qualification-gates-passed",
+      "claim": "Both DeterministicMockEncoder (42.387 / 50.236 tiles/s at batch 4/16) and TinyPyTorchFrozenEncoder (40.574 / 60.608 tiles/s at batch 4/16, exercising eval(), requires_grad_(False), torch.inference_mode(), determinism flags, and [CLS, mean] pooling) passed all qualification gates including repeated reproducibility, batch-size invariance, resumable interruption, integrity/collapse checks, and donor-disjoint slide probe.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/encoder-pilot-s04/synthetic_benchmark.json",
+        "phase2/production/features/midnight_pilot.py"
+      ]
+    },
+    {
+      "id": "real-image-pilot-all-four-tmas-ready",
+      "claim": "Outcome-free inventory of local/phase2/b1-s01 confirms 21/24 H&E TIFFs and 15/24 row_ids.txt files exist locally across all four slides (TMA1: 4 ready, TMA2: 5 ready, TMA3: 2 ready, TMA4: 4 ready). build_real_image_pilot_manifest selected 64 deterministic tiles (16 per TMA, plan_sha256 ad2ad1f272ec834f39f9a5825dad78cd4655f344b9f1933023c377ee6fd3e439) with zero RNA accessed and strict public/private separation.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/encoder-pilot-s04/real_image_pilot_public_summary.json",
+        "local/phase2/encoder-pilot-s04/synthetic_benchmark.json"
+      ]
+    },
+    {
+      "id": "gcp-cost-projections",
+      "claim": "Cost projections span local 16-CPU (19.18 hr primary / 38.14 hr all, $0), GCP n2-standard-80 CPU (3.834 hr / $14.88 primary, 7.624 hr / $29.58 all, measured encoder-s01 extrapolation), and GPU assumptions pending pilot: T4 (~$0.19 primary / $0.39 all), L4 (~$0.12 primary / $0.25 all), and A100 (~$0.26 primary / $0.53 all).",
+      "class": "inferred",
+      "confidence": "medium",
+      "sources": [
+        "local/phase2/encoder-pilot-s04/synthetic_benchmark.json",
+        "phase2/production/features/midnight_pilot.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "midnight-full-weights-not-downloaded",
+      "owner": "coordinator",
+      "blocking": true,
+      "dependency": "Full 4.55 GB Midnight-12k checkpoint download deferred to Wave 2 pending coordinator authorization."
+    },
+    {
+      "id": "candidate-encoder-protocol-approval",
+      "owner": "user",
+      "blocking": true,
+      "dependency": "Midnight-12k remains a candidate encoder only until user/coordinator confirms final protocol selection."
+    },
+    {
+      "id": "transformers-v5-and-gpu-pilot-parity",
+      "owner": "coordinator",
+      "blocking": true,
+      "dependency": "Verify AutoModel load parity between installed transformers 5.20.2 and checkpoint config.json (4.43.4), and measure real GPU throughput on the cross-TMA pilot."
+    },
+    {
+      "id": "tifffile-missing-locally",
+      "owner": "coordinator",
+      "blocking": false,
+      "dependency": "tifffile is not installed in the local Python environment; needed for direct TIFF crop reading if running real-image extraction locally."
+    }
+  ],
+  "tests": {
+    "count": 20,
+    "failures": 0,
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/features -p \"test_*.py\" -v"
+  }
+}

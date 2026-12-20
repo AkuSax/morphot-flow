@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "run": "composition-s04",
+  "status": "complete",
+  "question": "Which strictly image-only composition or tissue-proxy estimators are feasible for human lung H&E 256x256 patches (0.2125 um/px, 54.4 um FOV), and how does their availability govern Claims C1, C2, and C3/C4?",
+  "recommendation": "Use RuifrokStainNucleiEstimator immediately as a zero-weight C1 strengthener, treat CellViT-256-x40 as an optional bounded image-only pilot for exploratory C2_beyond_broad_nuclear_categories after dependency and CC-BY-NC-SA-4.0 confirmation, keep C2_morphology_beyond_composition blocked, and proceed with the primary paired-versus-atlas (C3/C4) experiment.",
+  "next": "Wave 2 coordinator integration of phase2.production.composition interfaces and optional CellViT-256-x40 pilot authorization decision.",
+  "findings": [
+    {
+      "id": "comp_local_cellvit_weights",
+      "claim": "Local CellViT PanNuke weights exist at local/vision/weights/cellvit/: CellViT-256-x40.pth (187,224,155 bytes, arch CellViT256, epoch 129, 439 tensors, 46,764,240 params, 6 PanNuke nuclei classes, 19 tissue classes including Lung), CellViT-SAM-H-x20.pth (2,799,315,877 bytes), and CellViT-SAM-H-x40.pth (2,799,315,941 bytes).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/vision/weights/cellvit/CellViT-256-x40.pth",
+        "local/vision/weights/cellvit/CellViT-SAM-H-x20.pth",
+        "local/vision/weights/cellvit/CellViT-SAM-H-x40.pth"
+      ]
+    },
+    {
+      "id": "comp_runtime_deps_missing",
+      "claim": "The active Python environment has numpy, scipy, sklearn, PIL, torch, and torchvision, but lacks timm, einops, cellvit, cv2, skimage, stardist, and tiatoolbox.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/composition/proxy_estimators.py"
+      ]
+    },
+    {
+      "id": "comp_pannuke_license_and_domain_shift",
+      "claim": "CellViT uses permissive Apache/MIT code, whereas PanNuke pretrained weights carry CC-BY-NC-SA-4.0 non-commercial restrictions and output 5 coarse pan-cancer categories (Neoplastic, Inflammatory, Connective, Dead, Epithelial) rather than validated lung-specific cell types.",
+      "class": "documented",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/TIO-IKIM/CellViT",
+        "https://warwick.ac.uk/fac/cross_fac/tia/data/pannuke"
+      ]
+    },
+    {
+      "id": "comp_ruifrok_zero_weight_proxy",
+      "claim": "RuifrokStainNucleiEstimator provides a deterministic, zero-weight, CPU-only nuclear_morphology proxy (tissue_fraction, stain OD quantiles, nuclei_count, nuclei_density_per_mm2, nuclear_area_fraction, mean area, eccentricity) using only NumPy/SciPy.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/composition/proxy_estimators.py",
+        "phase2/production/composition/test_composition_s04.py"
+      ]
+    },
+    {
+      "id": "comp_c2_narrowed_c3_c4_unblocked",
+      "claim": "Unavailability of a validated lung cell-type composition estimator blocks C2_morphology_beyond_composition while strengthening C1 via Ruifrok proxies and leaving the primary paired-versus-atlas (C3/C4) experiment unblocked.",
+      "class": "inferred",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/composition/interface.py",
+        "phase2/production/composition/assessment.py",
+        "phase2/s04/CONTRACT_S04.md"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "cellvit_runtime_deps",
+      "dependency": "Install or supply timm, einops, and TIO-IKIM/CellViT model architecture code before running a bounded CellViT-256-x40 image-only pilot.",
+      "owner": "coordinator",
+      "blocking": false
+    },
+    {
+      "id": "pannuke_nc_compliance",
+      "dependency": "Confirm research-only non-commercial compliance with PanNuke CC-BY-NC-SA-4.0 weights before real B1 inference.",
+      "owner": "user",
+      "blocking": false
+    },
+    {
+      "id": "validated_lung_composition_estimator",
+      "dependency": "No validated human lung-specific image-only cell-type composition estimator exists; required to unlock full C2_morphology_beyond_composition.",
+      "owner": "user",
+      "blocking": false
+    }
+  ],
+  "tests": {
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/composition -p \"test_*.py\" -v",
+    "count": 13,
+    "failures": 0
+  }
+}

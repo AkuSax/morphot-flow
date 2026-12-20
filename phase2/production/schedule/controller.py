@@ -1,6 +1,6 @@
 """Persistent evaluation integrity controller with hash-chained audit logs,
 atomic write/recovery, concurrency locking, manifest completeness gates,
-and execution-provenance Stage 4 sealing (Phase 2 s03).
+execution-mode sealing, and execution-provenance Stage 4 sealing (Phase 2 s04).
 """
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import tempfile
 from typing import Any
@@ -48,6 +49,12 @@ AUDIT_LOG_FILENAME = "audit_log.jsonl"
 LOCK_FILENAME = "controller.lock"
 GENESIS_HASH = "0" * 64
 SCHEMA_VERSION = "schedule.s03.v1"
+SUPPORTED_SCHEMA_VERSIONS = frozenset({"schedule.s03.v1", "schedule.s04.v1"})
+
+EXECUTION_MODES = ("final", "qualification", "smoke", "shortened")
+SHORTENED_EXECUTION_MODES = frozenset({"smoke", "shortened"})
+METHOD_REQUIREMENTS = ("required", "optional")
+_SHA256_HEX_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 
 DEV_PURPOSES = frozenset(
     {
@@ -152,6 +159,157 @@ def _array_sha256(arr: np.ndarray) -> str:
     return h.hexdigest()
 
 
+def _validate_sha256_hex(value: str, field_name: str) -> str:
+    if not isinstance(value, str) or not _SHA256_HEX_RE.fullmatch(value):
+        raise EvaluationIntegrityError(f"{field_name} must be a 64-character hexadecimal SHA-256 digest")
+    return value.lower()
+
+
+def _validate_json_artifact_payload(
+    artifact_path: str | Path,
+    *,
+    expected_run_key: str,
+    expected_config_digest: str,
+    expected_execution_status: str,
+) -> None:
+    """Validate JSON artifact contents when the artifact file is a .json file."""
+    p = Path(artifact_path)
+    if p.suffix.casefold() != ".json":
+        return
+    try:
+        raw = p.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise EvaluationIntegrityError(f"cannot read JSON artifact {p}: {exc}") from exc
+    if not raw.strip():
+        raise EvaluationIntegrityError(f"JSON artifact file is empty: {p}")
+    try:
+        payload = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise EvaluationIntegrityError(f"JSON artifact file is corrupted: {p}: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise EvaluationIntegrityError(f"JSON artifact payload must be a JSON object: {p}")
+    if "run_key" in payload and str(payload["run_key"]) != expected_run_key:
+        raise EvaluationIntegrityError(
+            f"JSON artifact run_key {payload['run_key']!r} != declared {expected_run_key!r}"
+        )
+    if "config_digest" in payload and str(payload["config_digest"]) != expected_config_digest:
+        raise EvaluationIntegrityError(
+            f"JSON artifact config_digest {payload['config_digest']!r} != declared {expected_config_digest!r}"
+        )
+    if "status" in payload:
+        payload_status = str(payload["status"])
+        # Preserve compatibility with s03 test fixtures that write {"status": "ok"}.
+        if expected_execution_status == "completed" and payload_status not in ("completed", "ok"):
+            raise EvaluationIntegrityError(
+                f"JSON artifact status {payload_status!r} conflicts with completed run {expected_run_key!r}"
+            )
+        if expected_execution_status != "completed" and payload_status != expected_execution_status:
+            raise EvaluationIntegrityError(
+                f"JSON artifact status {payload_status!r} != declared execution_status {expected_execution_status!r}"
+            )
+
+
+def is_partial_or_shortened(
+    max_folds: int | None = None,
+    max_draws: int | None = None,
+    declared_folds: int | None = None,
+    declared_draws: int | None = None,
+    execution_mode: str | None = None,
+) -> bool:
+    """Return True if an execution is shortened, smoke, or uses fewer folds/draws than declared."""
+    if execution_mode is not None:
+        if execution_mode not in EXECUTION_MODES:
+            raise EvaluationIntegrityError(f"execution_mode must be one of {EXECUTION_MODES}")
+        if execution_mode in SHORTENED_EXECUTION_MODES:
+            return True
+    if max_folds is not None:
+        if isinstance(max_folds, bool) or not isinstance(max_folds, int) or max_folds <= 0:
+            raise EvaluationIntegrityError("max_folds must be a positive integer")
+        if declared_folds is None or max_folds < declared_folds:
+            return True
+    if max_draws is not None:
+        if isinstance(max_draws, bool) or not isinstance(max_draws, int) or max_draws <= 0:
+            raise EvaluationIntegrityError("max_draws must be a positive integer")
+        if declared_draws is None or max_draws < declared_draws:
+            return True
+    return False
+
+
+def can_unlock_final_evaluation(
+    *,
+    max_folds: int | None = None,
+    max_draws: int | None = None,
+    declared_folds: int | None = None,
+    declared_draws: int | None = None,
+    execution_mode: str | None = None,
+    manifest_complete: bool = True,
+    config_digest_matches: bool = True,
+) -> bool:
+    """Return True iff execution is full/non-shortened, manifest is complete, and config matches."""
+    if is_partial_or_shortened(
+        max_folds=max_folds,
+        max_draws=max_draws,
+        declared_folds=declared_folds,
+        declared_draws=declared_draws,
+        execution_mode=execution_mode,
+    ):
+        return False
+    return bool(manifest_complete) and bool(config_digest_matches)
+
+
+def build_declared_manifest(
+    config: ExperimentConfig,
+    split_manifest: Any,
+    expected_dev_donors: Sequence[str],
+    *,
+    seeds: Sequence[int] | None = None,
+    required_methods: Sequence[str] | None = None,
+    optional_methods: Sequence[str] = (),
+    execution_mode: str = "final",
+) -> EvaluationManifest:
+    """Build the COMPLETE declared EvaluationManifest from ExperimentConfig + full SplitManifest.
+
+    Always derives all folds and all declared draws BEFORE any execution limits
+    (such as ``max_folds`` or ``max_draws``) are applied.
+    """
+    if not isinstance(config, ExperimentConfig):
+        raise EvaluationIntegrityError("config must be an ExperimentConfig instance")
+    if execution_mode not in EXECUTION_MODES:
+        raise EvaluationIntegrityError(f"execution_mode must be one of {EXECUTION_MODES}")
+    raw_folds = getattr(split_manifest, "folds", None)
+    if not raw_folds:
+        raise EvaluationIntegrityError("split_manifest must provide a non-empty .folds sequence")
+    fold_ids: list[str] = []
+    for f in raw_folds:
+        if hasattr(f, "fold_index"):
+            fold_ids.append(f"fold_{int(f.fold_index):02d}")
+        else:
+            fold_ids.append(str(f))
+    methods = tuple(config.methods)
+    opt_tuple = tuple(optional_methods)
+    if required_methods is None:
+        req_tuple = tuple(m for m in methods if m not in set(opt_tuple))
+    else:
+        req_tuple = tuple(required_methods)
+    seeds_tuple = tuple(int(s) for s in seeds) if seeds is not None else (int(config.model_seed),)
+    return EvaluationManifest(
+        split_scheme=config.split_scheme,
+        fold_ids=tuple(fold_ids),
+        budgets=tuple(config.budgets),
+        draw_indices=tuple(range(config.draws_per_fold)),
+        methods=methods,
+        seeds=seeds_tuple,
+        expected_dev_donors=tuple(expected_dev_donors),
+        manifest_version="s04.manifest.v1",
+        declared_config_digest=config.digest(),
+        declared_draws_per_fold=int(config.draws_per_fold),
+        declared_fold_count=len(fold_ids),
+        required_methods=req_tuple,
+        optional_methods=opt_tuple,
+        execution_mode=execution_mode,
+    )
+
+
 @dataclass(frozen=True)
 class EvaluationManifest:
     """Declared completeness contract for all required development runs."""
@@ -164,10 +322,18 @@ class EvaluationManifest:
     seeds: tuple[int, ...]
     expected_dev_donors: tuple[str, ...]
     manifest_version: str = "s03.manifest.v1"
+    declared_config_digest: str | None = None
+    declared_draws_per_fold: int | None = None
+    declared_fold_count: int | None = None
+    required_methods: tuple[str, ...] | None = None
+    optional_methods: tuple[str, ...] = ()
+    execution_mode: str = "final"
 
     def __post_init__(self) -> None:
         if self.split_scheme not in SPLIT_SCHEMES:
             raise EvaluationIntegrityError(f"split_scheme must be one of {SPLIT_SCHEMES}")
+        if self.execution_mode not in EXECUTION_MODES:
+            raise EvaluationIntegrityError(f"execution_mode must be one of {EXECUTION_MODES}")
         for name, seq in (
             ("fold_ids", self.fold_ids),
             ("methods", self.methods),
@@ -192,6 +358,53 @@ class EvaluationManifest:
             if len(set(vals)) != len(vals):
                 raise EvaluationIntegrityError(f"{name} contains duplicates")
             object.__setattr__(self, name, tuple(sorted(vals)))
+        if self.declared_config_digest is not None:
+            validate_nonempty_token(self.declared_config_digest, "declared_config_digest")
+        if self.declared_draws_per_fold is not None:
+            if (
+                isinstance(self.declared_draws_per_fold, bool)
+                or not isinstance(self.declared_draws_per_fold, int)
+                or self.declared_draws_per_fold <= 0
+            ):
+                raise EvaluationIntegrityError("declared_draws_per_fold must be a positive integer")
+        if self.declared_fold_count is not None:
+            if (
+                isinstance(self.declared_fold_count, bool)
+                or not isinstance(self.declared_fold_count, int)
+                or self.declared_fold_count <= 0
+            ):
+                raise EvaluationIntegrityError("declared_fold_count must be a positive integer")
+        opt_cleaned = tuple(sorted(validate_nonempty_token(v, "optional_methods") for v in self.optional_methods))
+        if len(set(opt_cleaned)) != len(opt_cleaned):
+            raise EvaluationIntegrityError("optional_methods contains duplicates")
+        method_set = set(self.methods)
+        if not set(opt_cleaned).issubset(method_set):
+            raise EvaluationIntegrityError(
+                f"optional_methods contains unknown method(s): {sorted(set(opt_cleaned) - method_set)}"
+            )
+        object.__setattr__(self, "optional_methods", opt_cleaned)
+        if self.required_methods is not None:
+            req_cleaned = tuple(sorted(validate_nonempty_token(v, "required_methods") for v in self.required_methods))
+            if len(set(req_cleaned)) != len(req_cleaned):
+                raise EvaluationIntegrityError("required_methods contains duplicates")
+            if set(req_cleaned) & set(opt_cleaned):
+                raise EvaluationIntegrityError(
+                    f"methods cannot be both required and optional: {sorted(set(req_cleaned) & set(opt_cleaned))}"
+                )
+            if (set(req_cleaned) | set(opt_cleaned)) != method_set:
+                raise EvaluationIntegrityError(
+                    "required_methods union optional_methods must exactly match methods"
+                )
+            object.__setattr__(self, "required_methods", req_cleaned)
+
+    def effective_required_methods(self) -> tuple[str, ...]:
+        if self.required_methods is not None:
+            return self.required_methods
+        opt_set = set(self.optional_methods)
+        return tuple(m for m in self.methods if m not in opt_set)
+
+    def method_requirement_for(self, method: str) -> str:
+        return "optional" if method in set(self.optional_methods) else "required"
 
     @staticmethod
     def make_run_key(fold_id: str, budget: int, draw_index: int, method: str, seed: int) -> str:
@@ -208,7 +421,7 @@ class EvaluationManifest:
         return tuple(sorted(keys))
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "manifest_version": self.manifest_version,
             "split_scheme": self.split_scheme,
             "fold_ids": list(self.fold_ids),
@@ -218,9 +431,28 @@ class EvaluationManifest:
             "seeds": list(self.seeds),
             "expected_dev_donors": list(self.expected_dev_donors),
         }
+        has_s04_fields = (
+            self.declared_config_digest is not None
+            or self.declared_draws_per_fold is not None
+            or self.declared_fold_count is not None
+            or self.required_methods is not None
+            or bool(self.optional_methods)
+            or self.execution_mode != "final"
+        )
+        if has_s04_fields:
+            payload["declared_config_digest"] = self.declared_config_digest
+            payload["declared_draws_per_fold"] = self.declared_draws_per_fold
+            payload["declared_fold_count"] = self.declared_fold_count
+            payload["required_methods"] = (
+                list(self.required_methods) if self.required_methods is not None else None
+            )
+            payload["optional_methods"] = list(self.optional_methods)
+            payload["execution_mode"] = self.execution_mode
+        return payload
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> EvaluationManifest:
+        raw_req = data.get("required_methods")
         return cls(
             split_scheme=str(data["split_scheme"]),
             fold_ids=tuple(data["fold_ids"]),
@@ -230,6 +462,24 @@ class EvaluationManifest:
             seeds=tuple(int(x) for x in data["seeds"]),
             expected_dev_donors=tuple(data["expected_dev_donors"]),
             manifest_version=str(data.get("manifest_version", "s03.manifest.v1")),
+            declared_config_digest=(
+                str(data["declared_config_digest"])
+                if data.get("declared_config_digest") is not None
+                else None
+            ),
+            declared_draws_per_fold=(
+                int(data["declared_draws_per_fold"])
+                if data.get("declared_draws_per_fold") is not None
+                else None
+            ),
+            declared_fold_count=(
+                int(data["declared_fold_count"])
+                if data.get("declared_fold_count") is not None
+                else None
+            ),
+            required_methods=tuple(raw_req) if raw_req is not None else None,
+            optional_methods=tuple(data.get("optional_methods", ())),
+            execution_mode=str(data.get("execution_mode", "final")),
         )
 
     def digest(self) -> str:
@@ -251,6 +501,9 @@ class CompletedRunArtifact:
     artifact_path: str
     artifact_sha256: str
     config_digest: str
+    execution_status: str = "completed"
+    prediction_sha256: str | None = None
+    method_requirement: str = "required"
 
     def __post_init__(self) -> None:
         validate_nonempty_token(self.run_key, "run_key")
@@ -259,6 +512,18 @@ class CompletedRunArtifact:
         validate_nonempty_token(self.artifact_path, "artifact_path")
         validate_nonempty_token(self.artifact_sha256, "artifact_sha256")
         validate_nonempty_token(self.config_digest, "config_digest")
+        validate_nonempty_token(self.execution_status, "execution_status")
+        if self.method_requirement not in METHOD_REQUIREMENTS:
+            raise EvaluationIntegrityError(
+                f"method_requirement must be one of {METHOD_REQUIREMENTS}"
+            )
+        if self.prediction_sha256 is not None:
+            norm_pred = _validate_sha256_hex(self.prediction_sha256, "prediction_sha256")
+            if self.execution_status != "completed":
+                raise EvaluationIntegrityError(
+                    "non-completed run cannot carry a prediction_sha256"
+                )
+            object.__setattr__(self, "prediction_sha256", norm_pred)
         if isinstance(self.budget, bool) or not isinstance(self.budget, int) or self.budget <= 0:
             raise EvaluationIntegrityError("budget must be a positive integer")
         if isinstance(self.draw_index, bool) or not isinstance(self.draw_index, int) or self.draw_index < 0:
@@ -303,6 +568,13 @@ class CompletedRunArtifact:
             artifact_path=str(data["artifact_path"]),
             artifact_sha256=str(data["artifact_sha256"]),
             config_digest=str(data["config_digest"]),
+            execution_status=str(data.get("execution_status", "completed")),
+            prediction_sha256=(
+                str(data["prediction_sha256"])
+                if data.get("prediction_sha256") is not None
+                else None
+            ),
+            method_requirement=str(data.get("method_requirement", "required")),
         )
 
 
@@ -322,6 +594,10 @@ def _empty_state(
         "sealed_pair": None,
         "manifest": None,
         "manifest_digest": None,
+        "declared_config_digest": None,
+        "declared_draws_per_fold": None,
+        "declared_fold_count": None,
+        "execution_mode": "final",
         "completed_runs": {},
         "dev_donors_used": [],
         "frozen_config": None,
@@ -346,7 +622,7 @@ def _wrap_state(state: Mapping[str, Any]) -> dict[str, Any]:
 def _unwrap_state(wrapped: Any) -> dict[str, Any]:
     if not isinstance(wrapped, dict):
         raise EvaluationIntegrityError("persisted state envelope must be a JSON object")
-    if wrapped.get("schema_version") != SCHEMA_VERSION:
+    if wrapped.get("schema_version") not in SUPPORTED_SCHEMA_VERSIONS:
         raise EvaluationIntegrityError(f"unsupported state schema_version: {wrapped.get('schema_version')!r}")
     inner = wrapped.get("state")
     expected = wrapped.get("state_sha256")
@@ -672,6 +948,42 @@ class PersistentEvaluationController:
         )
 
     @property
+    def execution_mode(self) -> str:
+        return str(self._state.get("execution_mode", "final"))
+
+    @property
+    def declared_config_digest(self) -> str | None:
+        val = self._state.get("declared_config_digest")
+        return str(val) if val is not None else None
+
+    @property
+    def declared_draws_per_fold(self) -> int | None:
+        val = self._state.get("declared_draws_per_fold")
+        return int(val) if val is not None else None
+
+    @property
+    def declared_fold_count(self) -> int | None:
+        val = self._state.get("declared_fold_count")
+        return int(val) if val is not None else None
+
+    @property
+    def manifest(self) -> EvaluationManifest | None:
+        raw = self._state.get("manifest")
+        return EvaluationManifest.from_dict(raw) if raw is not None else None
+
+    def get_completed_run_keys(self) -> frozenset[str]:
+        """Return the set of run keys currently registered on disk."""
+        return frozenset(self._state.get("completed_runs", {}).keys())
+
+    def get_remaining_run_keys(self) -> tuple[str, ...]:
+        """Return the sorted tuple of declared manifest run keys not yet registered."""
+        if self._state.get("manifest") is None:
+            raise EvaluationIntegrityError("no evaluation manifest registered")
+        manifest = EvaluationManifest.from_dict(self._state["manifest"])
+        completed = set(self._state.get("completed_runs", {}).keys())
+        return tuple(k for k in manifest.expected_run_keys() if k not in completed)
+
+    @property
     def frozen_config_digest(self) -> str | None:
         val = self._state.get("frozen_config_digest")
         return str(val) if val is not None else None
@@ -764,7 +1076,63 @@ class PersistentEvaluationController:
     # ------------------------------------------------------------------
     # Stage 2: Manifest & Completed Development Runs
     # ------------------------------------------------------------------
-    def register_manifest(self, manifest: EvaluationManifest) -> str:
+    def _validate_manifest_against_config(
+        self,
+        manifest: EvaluationManifest,
+        config: ExperimentConfig,
+        *,
+        execution_mode: str,
+        require_full_draws: bool,
+    ) -> None:
+        if not isinstance(config, ExperimentConfig):
+            raise EvaluationIntegrityError("config must be an ExperimentConfig instance")
+        if manifest.split_scheme != config.split_scheme:
+            raise EvaluationIntegrityError(
+                f"manifest split_scheme {manifest.split_scheme!r} != config {config.split_scheme!r}"
+            )
+        if manifest.budgets != tuple(sorted(config.budgets)):
+            raise EvaluationIntegrityError(
+                f"manifest budgets {manifest.budgets} != config budgets {tuple(sorted(config.budgets))}"
+            )
+        if manifest.methods != tuple(sorted(config.methods)):
+            raise EvaluationIntegrityError(
+                f"manifest methods {manifest.methods} != config methods {tuple(sorted(config.methods))}"
+            )
+        if config.model_seed not in manifest.seeds:
+            raise EvaluationIntegrityError(
+                f"config.model_seed {config.model_seed} not in manifest seeds {manifest.seeds}"
+            )
+        if manifest.declared_config_digest is not None and manifest.declared_config_digest != config.digest():
+            raise EvaluationIntegrityError(
+                f"manifest declared_config_digest {manifest.declared_config_digest!r} "
+                f"!= config.digest() {config.digest()!r}"
+            )
+        if manifest.declared_draws_per_fold is not None and manifest.declared_draws_per_fold != config.draws_per_fold:
+            raise EvaluationIntegrityError(
+                f"manifest declared_draws_per_fold {manifest.declared_draws_per_fold} "
+                f"!= config.draws_per_fold {config.draws_per_fold}"
+            )
+        expected_draw_tuple = tuple(range(config.draws_per_fold))
+        if require_full_draws and execution_mode not in SHORTENED_EXECUTION_MODES:
+            if len(manifest.draw_indices) != config.draws_per_fold or manifest.draw_indices != expected_draw_tuple:
+                raise EvaluationIntegrityError(
+                    f"manifest draw_indices {manifest.draw_indices} do not match full declared "
+                    f"draws_per_fold={config.draws_per_fold} ({expected_draw_tuple})"
+                )
+        else:
+            if not set(manifest.draw_indices).issubset(set(expected_draw_tuple)):
+                raise EvaluationIntegrityError(
+                    f"manifest draw_indices {manifest.draw_indices} exceed declared "
+                    f"draws_per_fold={config.draws_per_fold}"
+                )
+
+    def register_manifest(
+        self,
+        manifest: EvaluationManifest,
+        *,
+        config: ExperimentConfig | None = None,
+        execution_mode: str | None = None,
+    ) -> str:
         with self.lock():
             self._reload_unlocked()
             if manifest.split_scheme != self.split_scheme:
@@ -780,28 +1148,90 @@ class PersistentEvaluationController:
                     f"option_b manifest must be registered at stage_0_uninitialized (at {self.stage_name})"
                 )
             if self._state.get("manifest") is not None:
-                raise EvaluationIntegrityError("evaluation manifest is already registered")
+                raise EvaluationIntegrityError(
+                    "evaluation manifest is already registered and cannot be replaced or reduced"
+                )
+            eff_mode = execution_mode if execution_mode is not None else manifest.execution_mode
+            if eff_mode not in EXECUTION_MODES:
+                raise EvaluationIntegrityError(f"execution_mode must be one of {EXECUTION_MODES}")
+            if (
+                execution_mode is not None
+                and manifest.execution_mode in SHORTENED_EXECUTION_MODES
+                and eff_mode not in SHORTENED_EXECUTION_MODES
+            ):
+                raise EvaluationIntegrityError(
+                    f"cannot promote manifest from execution_mode={manifest.execution_mode!r} to {eff_mode!r}"
+                )
+            if config is not None:
+                self._validate_manifest_against_config(
+                    manifest,
+                    config,
+                    execution_mode=eff_mode,
+                    require_full_draws=(eff_mode not in SHORTENED_EXECUTION_MODES),
+                )
+            if (
+                eff_mode not in SHORTENED_EXECUTION_MODES
+                and manifest.declared_draws_per_fold is not None
+                and manifest.draw_indices != tuple(range(manifest.declared_draws_per_fold))
+            ):
+                raise EvaluationIntegrityError(
+                    f"manifest draw_indices {manifest.draw_indices} incomplete for "
+                    f"declared_draws_per_fold={manifest.declared_draws_per_fold}"
+                )
+            if (
+                eff_mode not in SHORTENED_EXECUTION_MODES
+                and manifest.declared_fold_count is not None
+                and len(manifest.fold_ids) < manifest.declared_fold_count
+            ):
+                raise EvaluationIntegrityError(
+                    f"manifest fold count {len(manifest.fold_ids)} < "
+                    f"declared_fold_count={manifest.declared_fold_count}"
+                )
+
             dev_i, dev_c = self.dev_pool
             expected_pool = set(dev_i) | set(dev_c)
-            if set(manifest.expected_dev_donors) != expected_pool:
+            if eff_mode in SHORTENED_EXECUTION_MODES:
+                if not set(manifest.expected_dev_donors).issubset(expected_pool):
+                    raise EvaluationIntegrityError(
+                        "shortened manifest expected_dev_donors must be a subset of controller dev_pool"
+                    )
+            elif set(manifest.expected_dev_donors) != expected_pool:
                 raise EvaluationIntegrityError(
                     "manifest expected_dev_donors must exactly match controller dev_pool"
                 )
             self._check_not_sealed(manifest.expected_dev_donors, "register_manifest")
             digest = manifest.digest()
+            bound_cfg_digest = (
+                config.digest() if config is not None else manifest.declared_config_digest
+            )
             state = dict(self._state)
             state["manifest"] = manifest.to_dict()
             state["manifest_digest"] = digest
+            state["declared_config_digest"] = bound_cfg_digest
+            state["declared_draws_per_fold"] = (
+                int(config.draws_per_fold)
+                if config is not None
+                else manifest.declared_draws_per_fold
+            )
+            state["declared_fold_count"] = manifest.declared_fold_count
+            state["execution_mode"] = eff_mode
             self._persist_state(state)
             self._append_audit(
                 "register_manifest",
                 manifest_digest=digest,
+                declared_config_digest=bound_cfg_digest,
+                execution_mode=eff_mode,
                 expected_run_count=len(manifest.expected_run_keys()),
-                expected_dev_donor_count=len(expected_pool),
+                expected_dev_donor_count=len(manifest.expected_dev_donors),
             )
             return digest
 
-    def register_completed_run(self, artifact: CompletedRunArtifact) -> dict[str, Any]:
+    def register_completed_run(
+        self,
+        artifact: CompletedRunArtifact,
+        *,
+        allow_resume_idempotent: bool = False,
+    ) -> dict[str, Any]:
         with self.lock():
             self._reload_unlocked()
             allowed_stages = (
@@ -821,9 +1251,17 @@ class PersistentEvaluationController:
                 raise EvaluationIntegrityError(
                     f"unknown run_key {artifact.run_key!r} not declared in manifest"
                 )
-            completed = dict(self._state.get("completed_runs", {}))
-            if artifact.run_key in completed:
-                raise EvaluationIntegrityError(f"duplicate run_key {artifact.run_key!r}")
+            declared_cfg_digest = self._state.get("declared_config_digest")
+            if declared_cfg_digest is not None and artifact.config_digest != declared_cfg_digest:
+                raise EvaluationIntegrityError(
+                    f"stale/incompatible config_digest for {artifact.run_key!r}: "
+                    f"expected {declared_cfg_digest}, got {artifact.config_digest}"
+                )
+            expected_req = manifest.method_requirement_for(artifact.method)
+            if expected_req == "required" and artifact.method_requirement != "required":
+                raise EvaluationIntegrityError(
+                    f"cannot downgrade required method {artifact.method!r} to {artifact.method_requirement!r}"
+                )
 
             all_run_donors = set(artifact.train_donors) | set(artifact.eval_donors)
             self._check_not_sealed(sorted(all_run_donors), f"run {artifact.run_key}")
@@ -839,6 +1277,39 @@ class PersistentEvaluationController:
                     f"artifact SHA-256 mismatch for {artifact.run_key!r}: "
                     f"expected {artifact.artifact_sha256}, got {actual_sha}"
                 )
+            _validate_json_artifact_payload(
+                artifact.artifact_path,
+                expected_run_key=artifact.run_key,
+                expected_config_digest=artifact.config_digest,
+                expected_execution_status=artifact.execution_status,
+            )
+
+            completed = dict(self._state.get("completed_runs", {}))
+            if artifact.run_key in completed:
+                if not allow_resume_idempotent:
+                    raise EvaluationIntegrityError(f"duplicate run_key {artifact.run_key!r}")
+                existing = CompletedRunArtifact.from_dict(completed[artifact.run_key])
+                identical = (
+                    existing.artifact_sha256 == artifact.artifact_sha256
+                    and existing.config_digest == artifact.config_digest
+                    and existing.train_donors == artifact.train_donors
+                    and existing.eval_donors == artifact.eval_donors
+                    and existing.execution_status == artifact.execution_status
+                    and existing.prediction_sha256 == artifact.prediction_sha256
+                    and existing.method_requirement == artifact.method_requirement
+                )
+                if not identical:
+                    raise EvaluationIntegrityError(
+                        f"conflicting duplicate run_key {artifact.run_key!r} during resume"
+                    )
+                used_existing = self._state.get("dev_donors_used", [])
+                return {
+                    "run_key": artifact.run_key,
+                    "completed_count": len(completed),
+                    "expected_count": len(expected_keys),
+                    "donors_used_total": len(used_existing),
+                    "idempotent_resume": True,
+                }
 
             completed[artifact.run_key] = artifact.to_dict()
             used = sorted(set(self._state.get("dev_donors_used", [])) | all_run_donors)
@@ -851,6 +1322,8 @@ class PersistentEvaluationController:
                 "register_completed_run",
                 run_key=artifact.run_key,
                 artifact_sha256=actual_sha,
+                config_digest=artifact.config_digest,
+                execution_status=artifact.execution_status,
                 completed_count=len(completed),
                 expected_count=len(expected_keys),
             )
@@ -859,13 +1332,50 @@ class PersistentEvaluationController:
                 "completed_count": len(completed),
                 "expected_count": len(expected_keys),
                 "donors_used_total": len(used),
+                "idempotent_resume": False,
             }
 
-    def validate_manifest_completeness(self) -> dict[str, Any]:
+    def validate_manifest_completeness(
+        self,
+        *,
+        expected_config: ExperimentConfig | None = None,
+        require_prediction_sha256: bool = False,
+    ) -> dict[str, Any]:
         """Verify all manifest runs exist, match on-disk SHA-256 digests, and cover all dev donors."""
         if self._state.get("manifest") is None:
             raise EvaluationIntegrityError("no evaluation manifest registered")
         manifest = EvaluationManifest.from_dict(self._state["manifest"])
+        eff_mode = self.execution_mode
+        if eff_mode in SHORTENED_EXECUTION_MODES or manifest.execution_mode in SHORTENED_EXECUTION_MODES:
+            raise EvaluationIntegrityError(
+                f"shortened/smoke execution (execution_mode={eff_mode!r}) cannot unlock final evaluation"
+            )
+        if manifest.declared_fold_count is not None and len(manifest.fold_ids) < manifest.declared_fold_count:
+            raise EvaluationIntegrityError(
+                f"incomplete fold coverage: {len(manifest.fold_ids)} < declared_fold_count={manifest.declared_fold_count}"
+            )
+        if manifest.declared_draws_per_fold is not None and (
+            len(manifest.draw_indices) < manifest.declared_draws_per_fold
+            or manifest.draw_indices != tuple(range(manifest.declared_draws_per_fold))
+        ):
+            raise EvaluationIntegrityError(
+                f"incomplete draw coverage: {manifest.draw_indices} != "
+                f"{tuple(range(manifest.declared_draws_per_fold))}"
+            )
+        declared_cfg_digest = self._state.get("declared_config_digest")
+        if expected_config is not None:
+            self._validate_manifest_against_config(
+                manifest,
+                expected_config,
+                execution_mode=eff_mode,
+                require_full_draws=True,
+            )
+            if declared_cfg_digest is not None and expected_config.digest() != declared_cfg_digest:
+                raise EvaluationIntegrityError(
+                    f"expected_config.digest() {expected_config.digest()!r} "
+                    f"!= persisted declared_config_digest {declared_cfg_digest!r}"
+                )
+
         expected_keys = set(manifest.expected_run_keys())
         completed = self._state.get("completed_runs", {})
         completed_keys = set(completed.keys())
@@ -882,14 +1392,52 @@ class PersistentEvaluationController:
             )
 
         observed_donors: set[str] = set()
+        completed_prediction_count = 0
+        optional_unavailable_keys: list[str] = []
+        target_cfg_digest = (
+            expected_config.digest()
+            if expected_config is not None
+            else declared_cfg_digest
+        )
         for key in sorted(completed_keys):
             rec = CompletedRunArtifact.from_dict(completed[key])
+            if target_cfg_digest is not None and rec.config_digest != target_cfg_digest:
+                raise EvaluationIntegrityError(
+                    f"artifact {key!r} has stale/incompatible config_digest {rec.config_digest!r} "
+                    f"(expected {target_cfg_digest!r})"
+                )
             actual_sha = file_sha256(rec.artifact_path)
             if actual_sha != rec.artifact_sha256:
                 raise EvaluationIntegrityError(
                     f"on-disk artifact tampered/mismatched for {key!r}: "
                     f"expected {rec.artifact_sha256}, got {actual_sha}"
                 )
+            _validate_json_artifact_payload(
+                rec.artifact_path,
+                expected_run_key=rec.run_key,
+                expected_config_digest=rec.config_digest,
+                expected_execution_status=rec.execution_status,
+            )
+            eff_req = manifest.method_requirement_for(rec.method)
+            if eff_req == "required":
+                if rec.method_requirement != "required":
+                    raise EvaluationIntegrityError(
+                        f"required method {rec.method!r} cannot be recorded as {rec.method_requirement!r}"
+                    )
+                if rec.execution_status != "completed":
+                    raise EvaluationIntegrityError(
+                        f"required method run {key!r} is not completed (execution_status={rec.execution_status!r})"
+                    )
+                if require_prediction_sha256 and rec.prediction_sha256 is None:
+                    raise EvaluationIntegrityError(
+                        f"required method run {key!r} missing required 64-hex prediction_sha256"
+                    )
+                completed_prediction_count += 1
+            else:
+                if rec.execution_status == "completed":
+                    completed_prediction_count += 1
+                else:
+                    optional_unavailable_keys.append(key)
             observed_donors.update(rec.train_donors)
             observed_donors.update(rec.eval_donors)
 
@@ -902,15 +1450,28 @@ class PersistentEvaluationController:
         return {
             "manifest_digest": manifest.digest(),
             "run_count": len(completed_keys),
+            "completed_prediction_count": completed_prediction_count,
+            "optional_unavailable_keys": optional_unavailable_keys,
             "dev_donors_covered": len(observed_donors),
+            "execution_mode": eff_mode,
+            "declared_config_digest": declared_cfg_digest,
         }
 
     # ------------------------------------------------------------------
     # Stage 3: Freeze Complete ExperimentConfig
     # ------------------------------------------------------------------
-    def freeze_configuration(self, config: ExperimentConfig) -> str:
+    def freeze_configuration(
+        self,
+        config: ExperimentConfig,
+        *,
+        require_prediction_sha256: bool = False,
+    ) -> str:
         with self.lock():
             self._reload_unlocked()
+            if self.execution_mode in SHORTENED_EXECUTION_MODES:
+                raise EvaluationIntegrityError(
+                    f"cannot freeze configuration from shortened/smoke execution_mode={self.execution_mode!r}"
+                )
             if self.stage_name != "stage_2_development":
                 raise EvaluationIntegrityError(
                     f"Stage 3 freeze requires completed development (at {self.stage_name})"
@@ -933,7 +1494,10 @@ class PersistentEvaluationController:
             elif config.sealed_donors is not None:
                 raise EvaluationIntegrityError("option_b config must not declare sealed_donors")
 
-            completeness = self.validate_manifest_completeness()
+            completeness = self.validate_manifest_completeness(
+                expected_config=config,
+                require_prediction_sha256=require_prediction_sha256,
+            )
             digest = config.digest()
             state = dict(self._state)
             state["frozen_config"] = config.to_dict()
@@ -978,12 +1542,17 @@ class PersistentEvaluationController:
         *,
         config: ExperimentConfig,
         frozen_artifact_paths: Sequence[str | Path] = (),
+        require_prediction_sha256: bool = False,
     ) -> dict[str, Any]:
         with self.lock():
             self._reload_unlocked()
             if self.split_scheme != "option_a":
                 raise EvaluationIntegrityError(
                     "execute_sealed_final_check is prohibited for split_scheme='option_b'"
+                )
+            if self.execution_mode in SHORTENED_EXECUTION_MODES:
+                raise EvaluationIntegrityError(
+                    f"Stage 4 sealed final check forbidden for execution_mode={self.execution_mode!r}"
                 )
             if self.sealed_consumed or self.stage_name in (
                 "stage_4_in_progress",
@@ -1013,8 +1582,11 @@ class PersistentEvaluationController:
                     "config.digest() does not match frozen Stage 3 configuration digest"
                 )
 
-            # Re-verify all development manifest artifacts on disk before consuming Stage 4.
-            completeness = self.validate_manifest_completeness()
+            # Re-verify all development manifest artifacts on disk and config consistency before consuming Stage 4.
+            completeness = self.validate_manifest_completeness(
+                expected_config=config,
+                require_prediction_sha256=require_prediction_sha256,
+            )
             extra_digests = {str(p): file_sha256(p) for p in frozen_artifact_paths}
 
             sealed = self.sealed_pair

@@ -1,13 +1,14 @@
-"""End-to-end MorphOT Phase 2 s03 production synthetic experiment runner.
+"""End-to-end MorphOT Phase 2 production experiment runner (s03/s04).
 
 Composes all reusable production workstreams (``types``, ``schedule``, ``draws``, ``transforms``,
-``atlas``, ``isolation``, ``controls``, ``features``) and ``phase2.design.score`` without ever
-opening real B1 RNA outcomes.
+``atlas``, ``isolation``, ``controls``, ``evidence``, ``features``) and ``phase2.design.score``
+without ever opening real B1 RNA outcomes unless explicitly authorized through real-mode gates.
 """
 from __future__ import annotations
 
 import argparse
 from collections.abc import Mapping, Sequence
+from concurrent.futures import ProcessPoolExecutor
 import json
 from pathlib import Path
 import tempfile
@@ -18,10 +19,21 @@ import numpy as np
 from phase2.design import score as design_score
 from phase2.production.controls import (
     COMPOSITION_SOURCE_VERIFIED,
+    METHOD_IDS_S04,
     MethodRunResult,
     run_comparison_matrix,
 )
 from phase2.production.draws import build_split_manifest, compute_tile_weights
+from phase2.production.evidence import (
+    MethodRequirementPolicy,
+    capture_execution_provenance,
+    default_protocol_policy,
+    evaluate_scientific_claims_s04,
+    is_valid_sha256_hex,
+    summarize_run_accounting,
+    validate_config_provenance,
+    validate_execution_provenance,
+)
 from phase2.production.features import run_donor_disjoint_slide_probe
 from phase2.production.isolation import (
     PersistentExposureLedger,
@@ -31,10 +43,14 @@ from phase2.production.isolation import (
 )
 from phase2.production.schedule import (
     CompletedRunArtifact,
+    EXECUTION_MODES,
     EvaluationManifest,
     GuardedCohortLoader,
     PersistentEvaluationController,
+    build_declared_manifest,
+    can_unlock_final_evaluation,
     file_sha256,
+    is_partial_or_shortened,
 )
 from phase2.production.transforms import (
     align_and_project_panel,
@@ -47,10 +63,12 @@ from phase2.production.types import (
     AtlasReferenceData,
     ExperimentConfig,
     PairedCohortData,
+    ROOT,
     SEALED_EVALUATION_CLASSIFICATION,
     SyntheticFixtureSpec,
     build_base_synthetic_fixture,
     canonical_json,
+    load_reference_panels,
     panel_sha256,
     sha256_hex,
     sha256_json,
@@ -65,27 +83,27 @@ SCIENTIFIC_CLAIMS_SCHEMA: tuple[dict[str, str], ...] = (
         "required_evidence": "Positive donor-weighted ΔPCC (paired_pca - low_level_image_density > 0) surviving within_slide_permutation and spatial_registration_sensitivity.",
         "required_negative_controls": "within_slide_permutation, low_level_image_density, spatial_registration_sensitivity",
         "required_uncertainty_statement": "Conditional 10,000-resample paired donor bootstrap CI over unique evaluated donors (<=11 Option A, <=13 Option B); overlapping outer CV folds are dependent.",
-        "failure_criterion": "ΔPCC(paired_pca - low_level_image_density) <= 0 or indistinguishable from within_slide_permutation.",
+        "failure_criterion": "ΔPCC(paired_pca - low_level_image_density) <= 0 or indistinguishable from within_slide_permutation, or missing required control.",
         "remaining_limitation": "Cannot rule out higher-level cell-type composition shortcuts without a verified image-only composition estimator.",
     },
     {
         "claim_id": "C2_morphology_beyond_composition",
         "statement": "Morphology predicts within-sample RNA variation beyond image-derived cell composition.",
         "required_comparator": "paired_pca vs image_cell_composition (strictly image-only verified estimator)",
-        "required_evidence": "Positive donor-weighted ΔPCC (paired_pca - image_cell_composition > 0) using an independent image-only cell-fraction estimator.",
+        "required_evidence": "Positive donor-weighted ΔPCC (paired_pca - image_cell_composition > 0) using an independent non-synthetic, RNA-free image-only cell-fraction estimator.",
         "required_negative_controls": "image_cell_composition (RNA-free), low_level_image_density, within_slide_permutation",
         "required_uncertainty_statement": "Conditional donor-level bootstrap CI bounded by small primary donor count.",
-        "failure_criterion": "Unavailable verified image-only composition estimator (unresolved dependency) or ΔPCC <= 0.",
-        "remaining_limitation": "Currently blocked on real B1 data until a verified RNA-free image cell-composition estimator is supplied.",
+        "failure_criterion": "Unavailable verified image-only composition estimator (unresolved dependency), synthetic/RNA-derived provenance in real mode, or ΔPCC <= 0.",
+        "remaining_limitation": "Currently blocked on real B1 data until a validated lung image-only cell-composition estimator is supplied.",
     },
     {
         "claim_id": "C3_atlas_improves_fixed_budget",
         "statement": "Atlas supervision improves within-sample RNA prediction at a fixed paired-donor budget (k=4).",
-        "required_comparator": "atlas_pca(k=4) vs paired_pca(k=4) on identical matched 4-donor draws, rank, and MLP/Ridge capacity",
-        "required_evidence": "Positive donor-weighted ΔPCC (atlas_pca(k=4) - paired_pca(k=4) > 0) AND positive gain over both global and abundance-stratified gene_shuffled_atlas_pca(k=4), surviving lineage_stratified_atlas_pca sensitivity.",
-        "required_negative_controls": "gene_shuffled_atlas_pca (global + abundance-stratified), lineage_stratified_atlas_pca, competitive direct baselines (ridge, mlp, knn5_cosine)",
+        "required_comparator": "atlas_pca(k=4) vs paired_pca(k=4) on identical matched 4-donor draws, rank, and MLP capacity",
+        "required_evidence": "Positive donor-weighted ΔPCC (atlas_pca(k=4) - paired_pca(k=4) > 0), positive gain over BOTH global and abundance-stratified gene-shuffled atlas controls, and positive gain over competitive direct baselines (ridge, mlp, knn5_cosine).",
+        "required_negative_controls": "gene_shuffled_atlas_pca_global, gene_shuffled_atlas_pca_abundance_stratified, lineage_stratified_atlas_pca, competitive direct baselines (ridge, mlp, knn5_cosine)",
         "required_uncertainty_statement": "Conditional paired donor bootstrap CI across unique donors plus draw-to-draw variability; CV training folds overlap.",
-        "failure_criterion": "atlas_pca(k=4) <= paired_pca(k=4), or gain disappears relative to gene_shuffled_atlas_pca or competitive tuned/direct paired baselines.",
+        "failure_criterion": "atlas_pca(k=4) <= paired_pca(k=4), missing required control, or gain disappears relative to either shuffled control or competitive direct baselines.",
         "remaining_limitation": "A gain at k=4 alone cannot establish paired-label savings or donor-independent generalization while GSE136831 donor independence is unknown.",
     },
     {
@@ -93,29 +111,29 @@ SCIENTIFIC_CLAIMS_SCHEMA: tuple[dict[str, str], ...] = (
         "statement": "Four atlas-assisted donors approach eight paired-only donors on matched nested draws (D4 ⊂ D8).",
         "required_comparator": "atlas_pca(k=4) vs paired_pca(k=8) on strictly nested matched draws (D4 ⊂ D8) with user-approved acceptable_loss_margin_pcc",
         "required_evidence": "Lower confidence bound of ΔPCC(atlas_pca(k=4) - paired_pca(k=8)) > -acceptable_loss_margin_pcc (prespecified before opening real outcomes) AND paired_pca(k=8) > paired_pca(k=4) (positive budget slope).",
-        "required_negative_controls": "gene_shuffled_atlas_pca(k=4), paired_pca(k=4) vs paired_pca(k=8) positive budget-sensitivity check",
+        "required_negative_controls": "gene_shuffled_atlas_pca (global + abundance-stratified), paired_pca(k=4) vs paired_pca(k=8) positive budget-sensitivity check",
         "required_uncertainty_statement": "Dependent outer-fold donor bootstrap CI over <=11 or <=13 donors; underpowered for tight noninferiority margins.",
-        "failure_criterion": "acceptable_loss_margin_pcc unapproved (None), flat paired budget curve (k=8 <= k=4), or CI lower bound <= -margin.",
+        "failure_criterion": "acceptable_loss_margin_pcc unapproved (None), flat/negative paired budget slope (k=8 <= k=4), or CI lower bound <= -margin.",
         "remaining_limitation": "Requires user approval of acceptable_loss_margin_pcc prior to real outcome access; exploratory precision only.",
     },
     {
         "claim_id": "C5_atlas_reduces_label_requirements",
         "statement": "Atlas supervision reduces paired spatial RNA donor requirements to reach a target accuracy.",
         "required_comparator": "Full multi-budget curve (k in {2, 4, 8, all}) comparing smallest k reaching target PCC for atlas_pca vs paired_pca",
-        "required_evidence": "Claims C3 and C4 both satisfied plus multi-budget interpolation on independent confirmation.",
+        "required_evidence": "Claims C3 and C4 both satisfied plus monotonic multi-budget curve (>=3 budgets) with prespecified margin.",
         "required_negative_controls": "All C3/C4 controls across every evaluated budget k",
         "required_uncertainty_statement": "Discrete even budgets (2, 4, 8) and N<=13 primary donors yield coarse step-function estimates only.",
-        "failure_criterion": "C3 or C4 fails, or budget curve lacks monotonic paired scaling.",
+        "failure_criterion": "C3 or C4 fails, fewer than 3 budgets evaluated, or budget curve lacks monotonic paired scaling.",
         "remaining_limitation": "Exploratory hypothesis generation only in B1; formal label-efficiency confirmation requires a larger independent cohort.",
     },
     {
         "claim_id": "C6_generalizes_to_independent_donors",
         "statement": "The atlas-assisted method generalizes to biologically independent donors.",
         "required_comparator": "Held-out spatial donors verified biologically disjoint from both spatial training donors AND all single-cell atlas donors",
-        "required_evidence": "Verified biological donor disjointness (atlas_independence_status == 'documented_disjoint' or 'documented_overlap_excluded') plus out-of-sample evaluation.",
-        "required_negative_controls": "Canonical cross-source donor crosswalk audit + gene-shuffled atlas controls",
+        "required_evidence": "Verified biological donor disjointness (atlas_independence_status in {'documented_disjoint', 'documented_overlap_excluded'}) AND positive held-out donor predictive evidence (n>=2 eligible donors, atlas_pca PCC > 0, and C3 satisfied).",
+        "required_negative_controls": "Canonical cross-source donor crosswalk audit + dual gene-shuffled atlas controls",
         "required_uncertainty_statement": "Option A Stage 4 has n=2 donors (minimum two-sided sign-test p=0.50; descriptive sanity check only, no CI).",
-        "failure_criterion": "atlas_independence_status == 'unknown' or reliance on n=2 Stage 4 as statistical confirmation.",
+        "failure_criterion": "atlas_independence_status == 'unknown', missing held-out predictive evidence, or reliance on label alone / n=2 Stage 4 as statistical confirmation.",
         "remaining_limitation": "GSE136831 vs GSE250346 biological donor independence is currently 'unknown'; independent-donor atlas generalization cannot be claimed.",
     },
     {
@@ -130,6 +148,8 @@ SCIENTIFIC_CLAIMS_SCHEMA: tuple[dict[str, str], ...] = (
     },
 )
 
+_CLAIMS_SCHEMA_MAP: Mapping[str, dict[str, str]] = {s["claim_id"]: s for s in SCIENTIFIC_CLAIMS_SCHEMA}
+
 
 def paired_donor_bootstrap_ci(
     donor_values: Mapping[str, float],
@@ -137,11 +157,7 @@ def paired_donor_bootstrap_ci(
     n_resamples: int = 10_000,
     seed: int = 0,
 ) -> dict[str, Any]:
-    """Compute conditional 10,000-resample paired donor bootstrap mean & 95% interval.
-
-    Follows ``phase2/design/PLAN.md`` lines 71-80: resamples unique eligible donors
-    (never tiles, draws, or repeated fold rows) and omits the interval when ``n < 2``.
-    """
+    """Compute conditional 10,000-resample paired donor bootstrap mean & 95% interval."""
     if n_resamples <= 0:
         raise ValueError("n_resamples must be positive")
     ordered_donors = sorted(donor_values.keys())
@@ -234,12 +250,7 @@ def _build_outcome_isolated_fold_cohort(
     cell_key: str,
     include_image_composition: bool = False,
 ) -> tuple[PairedCohortData, np.ndarray]:
-    """Assemble a fold/draw cohort containing ONLY authorized training Y_counts and zeroed query Y_counts.
-
-    Unselected training donors and sealed donors have 0 rows in the returned object, and
-    evaluation donor rows contain all-zero placeholder counts so evaluation RNA never enters memory
-    inside any transform, baseline, or control fit.
-    """
+    """Assemble a fold/draw cohort containing ONLY authorized training Y_counts and zeroed query Y_counts."""
     X_tr, Y_tr, tr_meta = boundary.training_view(
         train_donors,
         declared_operation="model_fitting",
@@ -250,7 +261,6 @@ def _build_outcome_isolated_fold_cohort(
     q_view = boundary.query_view(eval_donors)
     assert q_view.Y_counts is None
 
-    # Map row_ids back to optional auxiliary features from outcome-stripped cohort
     rid_to_idx = {str(r): i for i, r in enumerate(full_cohort_no_y.row_id.tolist())}
     tr_idx = np.asarray([rid_to_idx[str(r)] for r in tr_meta["row_id"].tolist()], dtype=int)
     ev_idx = np.asarray([rid_to_idx[str(r)] for r in q_view.row_id.tolist()], dtype=int)
@@ -301,7 +311,6 @@ def _score_isolated_predictions(
     norm_target_total: float,
 ) -> dict[str, Any]:
     """Score pre-computed predictions against held-back evaluation RNA accessed strictly post-prediction."""
-    # Align eval_counts row order to query_row_ids
     meta_idx = {str(r): i for i, r in enumerate(eval_meta["row_id"].tolist())}
     perm = np.asarray([meta_idx[str(r)] for r in query_row_ids.tolist()], dtype=int)
     aligned_counts = eval_counts[perm]
@@ -350,75 +359,168 @@ def _score_isolated_predictions(
 def evaluate_scientific_claims(
     aggregated: Mapping[str, Any],
     config: ExperimentConfig,
+    *,
+    accounting: Any = None,
+    execution_context: str = "synthetic",
+    composition_provenance: Mapping[str, Any] | None = None,
+    external_cohort_evaluated: bool = False,
 ) -> dict[str, dict[str, Any]]:
-    """Evaluate all 7 distinct scientific claims against measured synthetic contrasts and guards."""
-    contrasts = aggregated["contrasts"]
-    methods_b4 = aggregated["methods_by_budget"].get("4", {})
-    out: dict[str, dict[str, Any]] = {}
-    for spec in SCIENTIFIC_CLAIMS_SCHEMA:
-        cid = spec["claim_id"]
-        entry = dict(spec)
-        if cid == "C1_morphology_beyond_density":
-            c_dens = contrasts.get("paired4_minus_density4", {})
-            perm_pcc = methods_b4.get("within_slide_permutation", {}).get("donor_weighted_pcc")
-            paired_pcc = methods_b4.get("paired_pca", {}).get("donor_weighted_pcc")
-            mean_diff = c_dens.get("mean")
-            supported = (
-                mean_diff is not None
-                and mean_diff > 0.08
-                and paired_pcc is not None
-                and (perm_pcc is None or (paired_pcc - perm_pcc) > 0.10)
+    """Evaluate all 7 distinct scientific claims via strict s04 claim-eligibility rules."""
+    evaluated = evaluate_scientific_claims_s04(
+        aggregated,
+        accounting,
+        config,
+        execution_context=execution_context,
+        composition_provenance=composition_provenance,
+        external_cohort_evaluated=external_cohort_evaluated,
+    )
+    merged: dict[str, dict[str, Any]] = {}
+    for cid, entry in evaluated.items():
+        schema_fields = dict(_CLAIMS_SCHEMA_MAP.get(cid, {}))
+        schema_fields.update(entry)
+        merged[cid] = schema_fields
+    return merged
+
+
+def _execute_cell_worker(payload: dict[str, Any]) -> dict[str, Any]:
+    """Top-level picklable worker executing one outcome-isolated (fold, draw, budget) cell."""
+    isolated_cohort: PairedCohortData = payload["isolated_cohort"]
+    query_rids: np.ndarray = payload["query_rids"]
+    train_donors: tuple[str, ...] = payload["train_donors"]
+    eval_donors: tuple[str, ...] = payload["eval_donors"]
+    sealed_pair: tuple[str, str] | None = payload["sealed_pair"]
+    atlas: AtlasReferenceData = payload["atlas"]
+    target_genes: tuple[str, ...] = payload["target_genes"]
+    bound_config: ExperimentConfig = payload["bound_config"]
+    fixed_low_det: tuple[str, ...] = payload["fixed_low_det"]
+    draw_index: int = payload["draw_index"]
+    budget: int = payload["budget"]
+    cell_key: str = payload["cell_key"]
+    composition_source: str | None = payload["composition_source"]
+    composition_provenance: dict[str, Any] | None = payload["composition_provenance"]
+    eval_counts: np.ndarray = payload["eval_counts"]
+    eval_meta: dict[str, np.ndarray] = payload["eval_meta"]
+    source_genes: np.ndarray = payload["source_genes"]
+
+    # Local exposure recorder replayed deterministically into main ledger in canonical order.
+    local_exposure_events: list[dict[str, Any]] = []
+
+    class _LocalExposureCollector:
+        def record_exposure(
+            self,
+            *,
+            operation: str,
+            paired_donors: Sequence[str],
+            budget: int | None = None,
+            atlas_donors: Sequence[str] = (),
+            run_key: str = "",
+        ) -> Mapping[str, Any]:
+            ev = {
+                "operation": str(operation),
+                "paired_donors": tuple(str(d) for d in paired_donors),
+                "budget": budget,
+                "atlas_donors": tuple(str(d) for d in atlas_donors),
+                "run_key": str(run_key),
+            }
+            local_exposure_events.append(ev)
+            return ev
+
+    dummy_eval_norm = np.zeros((len(query_rids), len(target_genes)), dtype=np.float64)
+    matrix_out: dict[str, MethodRunResult] = run_comparison_matrix(
+        paired=isolated_cohort,
+        train_donors=train_donors,
+        eval_donors=eval_donors,
+        atlas=atlas,
+        target_genes=target_genes,
+        alias_map=bound_config.alias_map,
+        methods=bound_config.methods,
+        weighting_scheme=bound_config.weighting_scheme,
+        norm_target_total=bound_config.norm_target_total,
+        pca_rank=bound_config.pca_rank,
+        atlas_cells_per_mixture=bound_config.atlas_cells_per_mixture,
+        atlas_mixtures_per_group=bound_config.atlas_mixtures_per_group,
+        atlas_sampling_with_replacement=bound_config.atlas_sampling_with_replacement,
+        atlas_prohibited_donors=tuple(eval_donors) + (sealed_pair or ()),
+        fixed_low_detection_genes=fixed_low_det,
+        model_seed=bound_config.model_seed,
+        atlas_mixture_seed=bound_config.atlas_mixture_seed + draw_index,
+        control_shuffle_seed=bound_config.control_shuffle_seed + draw_index,
+        hyperparameters=bound_config.hyperparameters,
+        composition_source=composition_source,
+        composition_provenance=composition_provenance,
+        eval_Y_norm_override=dummy_eval_norm,
+        exposure_tracker=_LocalExposureCollector(),
+        budget=budget,
+        split_fold_draw_id=cell_key,
+    )
+
+    method_outputs: dict[str, dict[str, Any]] = {}
+    for method_id in bound_config.methods:
+        m_res = matrix_out[method_id]
+        if m_res.status == "completed" and m_res.predictions is not None:
+            c_pred = np.ascontiguousarray(m_res.predictions, dtype=np.float64)
+            pred_sha = sha256_hex(c_pred.tobytes())
+            scored = _score_isolated_predictions(
+                pred=c_pred,
+                query_row_ids=query_rids,
+                eval_counts=eval_counts,
+                eval_meta=eval_meta,
+                source_genes=source_genes,
+                target_genes=target_genes,
+                alias_map=bound_config.alias_map,
+                norm_target_total=bound_config.norm_target_total,
             )
-            entry["synthetic_supported"] = bool(supported)
-            entry["measured_delta_pcc"] = mean_diff
-        elif cid == "C2_morphology_beyond_composition":
-            comp_info = methods_b4.get("image_cell_composition", {})
-            if comp_info.get("status") != "completed":
-                entry["synthetic_supported"] = False
-                entry["status_detail"] = comp_info.get(
-                    "status", "unresolved_dependency_missing_image_only_estimator"
-                )
-                entry["measured_delta_pcc"] = None
-            else:
-                c_comp = contrasts.get("paired4_minus_composition4", {})
-                mean_diff = c_comp.get("mean")
-                entry["synthetic_supported"] = bool(mean_diff is not None and mean_diff > 0.08)
-                entry["measured_delta_pcc"] = mean_diff
-        elif cid == "C3_atlas_improves_fixed_budget":
-            c_ap = contrasts.get("atlas4_minus_paired4", {})
-            c_as = contrasts.get("atlas4_minus_shuffled4", {})
-            entry["measured_delta_pcc"] = c_ap.get("mean")
-            entry["measured_delta_vs_shuffled"] = c_as.get("mean")
-            entry["synthetic_supported"] = bool(
-                c_ap.get("mean") is not None
-                and c_ap["mean"] > 0.01
-                and c_as.get("mean") is not None
-                and c_as["mean"] > 0.01
-            )
-        elif cid == "C4_four_atlas_approaches_eight_paired":
-            c_4v8 = contrasts.get("atlas4_minus_paired8", {})
-            entry["measured_delta_pcc"] = c_4v8.get("mean")
-            if config.acceptable_loss_margin_pcc is None:
-                entry["synthetic_supported"] = False
-                entry["status_detail"] = "requires_user_approved_acceptable_loss_margin_pcc"
-            else:
-                ci_low = c_4v8.get("ci95_low")
-                entry["synthetic_supported"] = bool(
-                    ci_low is not None and ci_low > -float(config.acceptable_loss_margin_pcc)
-                )
-        elif cid == "C5_atlas_reduces_label_requirements":
-            entry["synthetic_supported"] = False
-            entry["status_detail"] = "exploratory_only_requires_multi_budget_and_approved_margin"
-        elif cid == "C6_generalizes_to_independent_donors":
-            entry["synthetic_supported"] = bool(
-                config.atlas_independence_status in ("documented_disjoint", "documented_overlap_excluded")
-            )
-            entry["status_detail"] = f"atlas_independence_status={config.atlas_independence_status}"
-        elif cid == "C7_generalizes_to_independent_cohort":
-            entry["synthetic_supported"] = False
-            entry["status_detail"] = "pending_external_cohort"
-        out[cid] = entry
-    return out
+            method_outputs[method_id] = {
+                "status": "completed",
+                "reason": "",
+                "prediction_sha256": pred_sha,
+                "effective_rank": m_res.effective_rank,
+                "n_zero_total_train_excluded": m_res.n_zero_total_train_excluded,
+                "provenance": dict(m_res.provenance),
+                "hyperparameters": dict(m_res.hyperparameters),
+                **scored,
+            }
+        else:
+            method_outputs[method_id] = {
+                "status": m_res.status,
+                "reason": m_res.reason,
+                "prediction_sha256": None,
+                "effective_rank": None,
+                "n_zero_total_train_excluded": m_res.n_zero_total_train_excluded,
+                "n_zero_total_eval_excluded": m_res.n_zero_total_eval_excluded,
+                "provenance": dict(m_res.provenance),
+                "hyperparameters": dict(m_res.hyperparameters),
+                "per_donor": {},
+                "mean_pcc": None,
+                "mean_mse": None,
+                "n_degenerate_total": 0,
+            }
+
+    return {
+        "cell_key": cell_key,
+        "method_outputs": method_outputs,
+        "exposure_events": local_exposure_events,
+    }
+
+
+def _default_composition_provenance(
+    composition_source: str | None,
+    composition_provenance: Mapping[str, Any] | None,
+    execution_context: str,
+) -> dict[str, Any] | None:
+    if composition_provenance is not None:
+        prov = dict(composition_provenance)
+        if composition_source is not None and "composition_source" not in prov:
+            prov["composition_source"] = composition_source
+        return prov
+    if composition_source == COMPOSITION_SOURCE_VERIFIED:
+        return {
+            "composition_source": COMPOSITION_SOURCE_VERIFIED,
+            "estimator": "synthetic_image_only_v1",
+            "is_synthetic": execution_context == "synthetic",
+            "uses_rna": False,
+        }
+    return None
 
 
 def run_integrated_synthetic_experiment(
@@ -429,13 +531,26 @@ def run_integrated_synthetic_experiment(
     output_dir: str | Path,
     run_sealed_final_check: bool = True,
     composition_source: str | None = None,
+    composition_provenance: Mapping[str, Any] | None = None,
     max_folds: int | None = None,
     max_draws: int | None = None,
+    execution_mode: str = "final",
+    execution_context: str = "synthetic",
+    policy: MethodRequirementPolicy | None = None,
+    resume: bool = False,
+    n_workers: int = 1,
+    repo_root: str | Path = ROOT,
 ) -> dict[str, Any]:
-    """Execute the full end-to-end production pipeline on synthetic fixtures."""
+    """Execute the end-to-end production pipeline with full s04 integrity, accounting, and provenance."""
     validate_experiment_config(config)
+    if execution_mode not in EXECUTION_MODES:
+        raise ValueError(f"execution_mode must be one of {EXECUTION_MODES}, got {execution_mode!r}")
+    if execution_context not in ("synthetic", "real"):
+        raise ValueError(f"execution_context must be 'synthetic' or 'real', got {execution_context!r}")
+    if n_workers < 1 or isinstance(n_workers, bool):
+        raise ValueError("n_workers must be a positive integer")
     if paired.Y_counts is None:
-        raise ValueError("paired cohort must include synthetic Y_counts for the runner")
+        raise ValueError("paired cohort must include Y_counts for the runner")
 
     out_root = Path(output_dir)
     out_root.mkdir(parents=True, exist_ok=True)
@@ -485,6 +600,15 @@ def run_integrated_synthetic_experiment(
     if config.gene_panel_sha256 and config.gene_panel_sha256 != target_panel_hash:
         raise ValueError("config.gene_panel_sha256 does not match target panel SHA-256")
 
+    # Resolve 54 low-detection genes automatically when operating on the 336-gene shared panel
+    fixed_low_det: tuple[str, ...] = ()
+    try:
+        ref_panels = load_reference_panels(Path(repo_root))
+        if set(ref_panels.low_detection_54).issubset(set(target_genes)):
+            fixed_low_det = ref_panels.low_detection_54
+    except (OSError, ValueError):
+        fixed_low_det = ()
+
     # Bind gene_panel_sha256 into ExperimentConfig if left blank
     bound_cfg_dict = config.to_dict()
     if not bound_cfg_dict["gene_panel_sha256"]:
@@ -521,6 +645,29 @@ def run_integrated_synthetic_experiment(
         acceptable_loss_margin_pcc=bound_cfg_dict["acceptable_loss_margin_pcc"],
     )
 
+    # Strict provenance validation BEFORE any real-mode execution
+    if execution_context == "real":
+        validate_config_provenance(
+            bound_config,
+            repo_root=repo_root,
+            execution_context="real",
+            strict=True,
+        )
+
+    eff_comp_prov = _default_composition_provenance(
+        composition_source, composition_provenance, execution_context
+    )
+    active_policy = (
+        policy
+        if policy is not None
+        else default_protocol_policy(
+            bound_config.methods,
+            composition_optional=(composition_source is None),
+        )
+    )
+    req_methods = tuple(sorted(m for m in bound_config.methods if active_policy.requirement_tier(m) == "required"))
+    opt_methods = tuple(sorted(m for m in bound_config.methods if active_policy.requirement_tier(m) == "optional"))
+
     strata = active_paired.donor_strata()
     ipf_donors = sorted(d for d, g in strata.items() if g == "IPF")
     ctrl_donors = sorted(d for d, g in strata.items() if g == "Control")
@@ -536,16 +683,21 @@ def run_integrated_synthetic_experiment(
     if bound_config.split_scheme == "option_a":
         if bound_config.sealed_donors is None:
             raise ValueError("option_a requires sealed_donors=(ipf_donor, ctrl_donor) in ExperimentConfig")
-        sealed_pair = controller.select_and_seal_pair(
-            bound_config.sealed_donors[0],
-            bound_config.sealed_donors[1],
-            user_approved=True,
-        )
+        if controller.sealed_pair is None:
+            sealed_pair = controller.select_and_seal_pair(
+                bound_config.sealed_donors[0],
+                bound_config.sealed_donors[1],
+                user_approved=True,
+            )
+        else:
+            if controller.sealed_pair != bound_config.sealed_donors:
+                raise ValueError("persisted controller sealed_pair does not match config.sealed_donors")
+            sealed_pair = controller.sealed_pair
 
     loader = GuardedCohortLoader(active_paired, controller)
     full_no_y = loader.cohort_without_outcomes()
 
-    # 3. Build deterministic SplitManifest across outer folds and matched 4⊂8 draws
+    # 3. Build COMPLETE deterministic SplitManifest & COMPLETE declared EvaluationManifest FIRST
     donor_to_tma = {
         str(d): str(sl)
         for d, sl in zip(active_paired.donor.tolist(), active_paired.slide.tolist())
@@ -563,6 +715,43 @@ def run_integrated_synthetic_experiment(
         n_draws=bound_config.draws_per_fold,
     )
 
+    declared_folds = len(split_manifest.folds)
+    declared_draws = bound_config.draws_per_fold
+    shortened = is_partial_or_shortened(
+        max_folds=max_folds,
+        max_draws=max_draws,
+        declared_folds=declared_folds,
+        declared_draws=declared_draws,
+        execution_mode=execution_mode,
+    )
+    effective_mode = "shortened" if (shortened and execution_mode not in ("smoke", "shortened")) else execution_mode
+
+    dev_i, dev_c = controller.dev_pool
+    full_dev_donors = tuple(sorted(set(dev_i) | set(dev_c)))
+
+    # Construct the COMPLETE expected manifest from declared config BEFORE applying any limits!
+    eval_manifest = build_declared_manifest(
+        bound_config,
+        split_manifest,
+        expected_dev_donors=full_dev_donors,
+        seeds=(bound_config.model_seed,),
+        required_methods=req_methods,
+        optional_methods=opt_methods,
+        execution_mode=effective_mode,
+    )
+
+    if controller.manifest is None:
+        controller.register_manifest(
+            eval_manifest,
+            config=bound_config,
+            execution_mode=effective_mode,
+        )
+    elif not resume:
+        raise ValueError(
+            "controller already has a registered manifest; pass resume=True to resume or use a fresh output_dir"
+        )
+
+    # Apply execution limits ONLY AFTER establishing and registering the full manifest!
     active_folds = split_manifest.folds[:max_folds] if max_folds is not None else split_manifest.folds
     n_draws_active = (
         min(max_draws, bound_config.draws_per_fold)
@@ -570,52 +759,26 @@ def run_integrated_synthetic_experiment(
         else bound_config.draws_per_fold
     )
 
-    # Determine covered dev donors across active_folds for EvaluationManifest registration
-    dev_i, dev_c = controller.dev_pool
-    if max_folds is None:
-        expected_dev_donors = tuple(sorted(set(dev_i) | set(dev_c)))
-    else:
-        covered: set[str] = set()
-        for f in active_folds:
-            covered.update(f.test_donors)
-            for md in f.matched_draws[:n_draws_active]:
-                covered.update(md.donors_8 if 8 in bound_config.budgets else md.donors_4)
-        expected_dev_donors = tuple(sorted(covered))
-
-    fold_ids = tuple(f"fold_{f.fold_index:02d}" for f in active_folds)
-    eval_manifest = EvaluationManifest(
-        split_scheme=bound_config.split_scheme,
-        fold_ids=fold_ids,
-        budgets=bound_config.budgets,
-        draw_indices=tuple(range(n_draws_active)),
-        methods=bound_config.methods,
-        seeds=(bound_config.model_seed,),
-        expected_dev_donors=expected_dev_donors,
-    )
-
-    # Note: controller enforcesexpected_dev_donors == dev_pool; when max_folds is None this is exact.
-    use_controller_manifest = set(expected_dev_donors) == (set(dev_i) | set(dev_c))
-    if use_controller_manifest:
-        controller.register_manifest(eval_manifest)
-
     # 4. Exposure ledger
     spatial_src = str(active_paired.source[0])
     atlas_src = str(atlas.source[0])
-    ledger = PersistentExposureLedger(
-        ledger_id=f"s03-{bound_config.split_scheme}-{bound_config.protocol_rule}",
-        allowed_budgets=bound_config.budgets,
-        sealed_donors=sealed_pair or (),
-        source=spatial_src,
-        atlas_source=atlas_src,
-        atlas_independence_status=bound_config.atlas_independence_status,
-    )
+    ledger_path = out_root / "exposure_ledger.json"
+    if resume and ledger_path.is_file():
+        ledger = PersistentExposureLedger.load(ledger_path)
+    else:
+        ledger = PersistentExposureLedger(
+            ledger_id=f"s04-{bound_config.split_scheme}-{bound_config.protocol_rule}",
+            allowed_budgets=bound_config.budgets,
+            sealed_donors=sealed_pair or (),
+            source=spatial_src,
+            atlas_source=atlas_src,
+            atlas_independence_status=bound_config.atlas_independence_status,
+        )
 
-    # Storage for deterministic aggregation
-    # cell_scores[(fold_idx, budget, draw_idx, method_id)] = scored dict
-    cell_scores: dict[tuple[int, int, int, str], dict[str, Any]] = {}
-    prediction_digests: dict[str, str] = {}
-    serialized_transform_digests: dict[str, str] = {}
+    completed_keys_existing = controller.get_completed_run_keys() if resume else frozenset()
 
+    # Build deterministic list of (fold, draw, budget) tasks
+    cell_specs: list[dict[str, Any]] = []
     for fold in active_folds:
         fold_id = f"fold_{fold.fold_index:02d}"
         eval_donors = fold.test_donors
@@ -625,7 +788,6 @@ def run_integrated_synthetic_experiment(
             eval_donors=eval_donors,
             source=spatial_src,
         )
-
         for draw in fold.matched_draws[:n_draws_active]:
             for budget in bound_config.budgets:
                 if budget == 4:
@@ -649,6 +811,29 @@ def run_integrated_synthetic_experiment(
                 )
 
                 cell_key = f"{fold_id}_b{budget}_d{draw.draw_index}"
+                expected_cell_run_keys = [
+                    EvaluationManifest.make_run_key(
+                        fold_id, budget, draw.draw_index, mid, bound_config.model_seed
+                    )
+                    for mid in bound_config.methods
+                ]
+                all_cell_resumed = resume and all(rk in completed_keys_existing for rk in expected_cell_run_keys)
+
+                if all_cell_resumed:
+                    cell_specs.append(
+                        {
+                            "resumed": True,
+                            "fold": fold,
+                            "fold_id": fold_id,
+                            "draw": draw,
+                            "budget": budget,
+                            "train_donors": train_donors,
+                            "eval_donors": eval_donors,
+                            "cell_key": cell_key,
+                        }
+                    )
+                    continue
+
                 isolated_cohort, query_rids = _build_outcome_isolated_fold_cohort(
                     boundary=boundary,
                     ledger=ledger,
@@ -662,173 +847,269 @@ def run_integrated_synthetic_experiment(
                     include_image_composition=(composition_source is not None),
                 )
 
-                dummy_eval_norm = np.zeros((len(query_rids), len(target_genes)), dtype=np.float64)
-                matrix_out: dict[str, MethodRunResult] = run_comparison_matrix(
-                    paired=isolated_cohort,
-                    train_donors=train_donors,
-                    eval_donors=eval_donors,
-                    atlas=atlas,
-                    target_genes=target_genes,
-                    alias_map=bound_config.alias_map,
-                    methods=bound_config.methods,
-                    weighting_scheme=bound_config.weighting_scheme,
-                    norm_target_total=bound_config.norm_target_total,
-                    pca_rank=bound_config.pca_rank,
-                    atlas_cells_per_mixture=bound_config.atlas_cells_per_mixture,
-                    atlas_mixtures_per_group=bound_config.atlas_mixtures_per_group,
-                    atlas_sampling_with_replacement=bound_config.atlas_sampling_with_replacement,
-                    atlas_prohibited_donors=tuple(eval_donors) + (sealed_pair or ()),
-                    model_seed=bound_config.model_seed,
-                    atlas_mixture_seed=bound_config.atlas_mixture_seed + draw.draw_index,
-                    control_shuffle_seed=bound_config.control_shuffle_seed + draw.draw_index,
-                    hyperparameters=bound_config.hyperparameters,
-                    composition_source=composition_source,
-                    composition_provenance=(
-                        {"estimator": "synthetic_image_only_v1", "uses_rna": False}
-                        if composition_source == COMPOSITION_SOURCE_VERIFIED
-                        else None
-                    ),
-                    eval_Y_norm_override=dummy_eval_norm,
-                    access_guard=boundary,
-                    exposure_tracker=ledger,
-                    budget=budget,
-                    split_fold_draw_id=cell_key,
-                )
-
-                # Exercise transform serialization & roundtrip verification on first draw of fold 0
-                if fold.fold_index == active_folds[0].fold_index and draw.draw_index == 0:
-                    tr_mask_iso = np.isin(isolated_cohort.donor, list(train_donors))
-                    assert isolated_cohort.Y_counts is not None
-                    tr_proj = align_and_project_panel(
-                        isolated_cohort.Y_counts[tr_mask_iso],
-                        isolated_cohort.genes,
-                        target_genes,
-                        alias_map=bound_config.alias_map,
-                    )
-                    tr_norm = normalize_counts_10k_log1p(
-                        tr_proj.counts,
-                        target_genes,
-                        target_total=bound_config.norm_target_total,
-                    )
-                    elig = ~tr_norm.zero_total_mask
-                    w_tr = compute_tile_weights(
-                        isolated_cohort.donor[tr_mask_iso],
-                        isolated_cohort.sample[tr_mask_iso],
-                        isolated_cohort.disease_group[tr_mask_iso],
-                        scheme=bound_config.weighting_scheme,
-                        active_mask=elig,
-                    )[elig]
-                    eff_rank = (
-                        matrix_out["paired_pca"].effective_rank
-                        if "paired_pca" in matrix_out and matrix_out["paired_pca"].effective_rank is not None
-                        else min(bound_config.pca_rank, int(np.sum(elig)) - 1, len(target_genes))
-                    )
-                    pca_obj = fit_paired_pca(
-                        tr_norm.Y_norm[elig],
-                        target_genes,
-                        isolated_cohort.donor[tr_mask_iso][elig],
-                        train_donors,
-                        paired_weights=w_tr,
-                        requested_rank=bound_config.pca_rank,
-                        effective_rank=max(1, eff_rank),
-                        weighting_scheme=bound_config.weighting_scheme,
-                        split_fold_draw_id=cell_key,
-                        access_guard=boundary,
-                        exposure_tracker=ledger,
-                        budget=budget,
-                        run_key=cell_key,
-                    )
-                    tf_path = transforms_dir / f"{cell_key}_paired_pca.json"
-                    save_transform(pca_obj, tf_path)
-                    reloaded = load_transform(
-                        tf_path,
-                        expected_genes=target_genes,
-                        expected_panel_sha256=target_panel_hash,
-                    )
-                    assert np.allclose(reloaded.components, pca_obj.components, atol=1e-12)
-                    serialized_transform_digests[cell_key] = file_sha256(tf_path)
-
-                # Post-prediction scoring: retrieve held-back eval RNA strictly AFTER prediction
+                # Retrieve held-back eval outcomes separately for post-prediction scoring ONLY
                 loader.authorize_outcome_access(purpose="evaluation", requested_donors=eval_donors)
                 eval_counts, eval_meta = boundary.scoring_outcomes(eval_donors)
 
-                for method_id in bound_config.methods:
-                    m_res = matrix_out[method_id]
-                    run_key = EvaluationManifest.make_run_key(
-                        fold_id, budget, draw.draw_index, method_id, bound_config.model_seed
-                    )
-                    if m_res.status == "completed" and m_res.predictions is not None:
-                        c_pred = np.ascontiguousarray(m_res.predictions, dtype=np.float64)
-                        pred_sha = sha256_hex(c_pred.tobytes())
-                        prediction_digests[run_key] = pred_sha
-                        scored = _score_isolated_predictions(
-                            pred=c_pred,
-                            query_row_ids=query_rids,
-                            eval_counts=eval_counts,
-                            eval_meta=eval_meta,
-                            source_genes=active_paired.genes,
-                            target_genes=target_genes,
-                            alias_map=bound_config.alias_map,
-                            norm_target_total=bound_config.norm_target_total,
-                        )
-                        scored_record = {
-                            "run_key": run_key,
-                            "method_id": method_id,
-                            "status": "completed",
-                            "prediction_sha256": pred_sha,
-                            "effective_rank": m_res.effective_rank,
-                            "n_zero_total_train_excluded": m_res.n_zero_total_train_excluded,
-                            **scored,
-                        }
-                    else:
-                        prediction_digests[run_key] = f"status:{m_res.status}"
-                        scored_record = {
-                            "run_key": run_key,
-                            "method_id": method_id,
-                            "status": m_res.status,
-                            "reason": m_res.reason,
-                            "prediction_sha256": None,
-                            "effective_rank": None,
-                            "n_zero_total_train_excluded": m_res.n_zero_total_train_excluded,
-                            "n_zero_total_eval_excluded": m_res.n_zero_total_eval_excluded,
-                            "per_donor": {},
-                            "mean_pcc": None,
-                            "mean_mse": None,
-                            "n_degenerate_total": 0,
-                        }
+                cell_specs.append(
+                    {
+                        "resumed": False,
+                        "fold": fold,
+                        "fold_id": fold_id,
+                        "draw": draw,
+                        "budget": budget,
+                        "train_donors": train_donors,
+                        "eval_donors": eval_donors,
+                        "cell_key": cell_key,
+                        "boundary": boundary,
+                        "worker_payload": {
+                            "isolated_cohort": isolated_cohort,
+                            "query_rids": query_rids,
+                            "train_donors": tuple(train_donors),
+                            "eval_donors": tuple(eval_donors),
+                            "sealed_pair": sealed_pair,
+                            "atlas": atlas,
+                            "target_genes": target_genes,
+                            "bound_config": bound_config,
+                            "fixed_low_det": fixed_low_det,
+                            "draw_index": draw.draw_index,
+                            "budget": budget,
+                            "cell_key": cell_key,
+                            "composition_source": composition_source,
+                            "composition_provenance": eff_comp_prov,
+                            "eval_counts": eval_counts,
+                            "eval_meta": dict(eval_meta),
+                            "source_genes": active_paired.genes,
+                        },
+                    }
+                )
 
-                    cell_scores[(fold.fold_index, budget, draw.draw_index, method_id)] = scored_record
-                    safe_fname = run_key.replace("|", "__") + ".json"
-                    art_path = artifacts_dir / safe_fname
-                    art_path.write_text(canonical_json(scored_record) + "\n", encoding="utf-8")
-                    if use_controller_manifest:
-                        controller.register_completed_run(
-                            CompletedRunArtifact(
-                                run_key=run_key,
-                                fold_id=fold_id,
-                                budget=budget,
-                                draw_index=draw.draw_index,
-                                method=method_id,
-                                seed=bound_config.model_seed,
-                                train_donors=train_donors,
-                                eval_donors=eval_donors,
-                                artifact_path=str(art_path),
-                                artifact_sha256=file_sha256(art_path),
-                                config_digest=bound_config.digest(),
-                            )
-                        )
+    # Execute non-resumed cells (sequentially when n_workers == 1, or in parallel pool)
+    to_compute_indices = [idx for idx, sp in enumerate(cell_specs) if not sp["resumed"]]
+    computed_by_index: dict[int, dict[str, Any]] = {}
+    if to_compute_indices:
+        payloads = [cell_specs[idx]["worker_payload"] for idx in to_compute_indices]
+        if n_workers == 1 or len(payloads) == 1:
+            results_list = [_execute_cell_worker(p) for p in payloads]
+        else:
+            max_w = min(n_workers, len(payloads))
+            with ProcessPoolExecutor(max_workers=max_w) as ex:
+                results_list = list(ex.map(_execute_cell_worker, payloads))
+        for idx, res in zip(to_compute_indices, results_list):
+            computed_by_index[idx] = res
 
-    # 5. Persist and verify exposure ledger
-    ledger_path = out_root / "exposure_ledger.json"
+    # Collect results in STRICT deterministic order, serialize transforms, register artifacts
+    cell_scores: dict[tuple[int, int, int, str], dict[str, Any]] = {}
+    cell_records_by_key: dict[str, dict[str, Any]] = {}
+    serialized_transform_digests: dict[str, str] = {}
+    pca_basis_digests: dict[str, str] = {}
+    atlas_mixture_digests: dict[str, str] = {}
+    architecture_signature_digests: dict[str, str] = {}
+    gene_permutation_digests: dict[str, str] = {}
+    fitted_transform_parameters: dict[str, dict[str, Any]] = {}
+
+    for idx, spec in enumerate(cell_specs):
+        fold = spec["fold"]
+        fold_id = spec["fold_id"]
+        draw = spec["draw"]
+        budget = spec["budget"]
+        train_donors = spec["train_donors"]
+        eval_donors = spec["eval_donors"]
+        cell_key = spec["cell_key"]
+
+        if spec["resumed"]:
+            for method_id in bound_config.methods:
+                run_key = EvaluationManifest.make_run_key(
+                    fold_id, budget, draw.draw_index, method_id, bound_config.model_seed
+                )
+                safe_fname = run_key.replace("|", "__") + ".json"
+                art_path = artifacts_dir / safe_fname
+                scored_record = json.loads(art_path.read_text(encoding="utf-8"))
+                cell_scores[(fold.fold_index, budget, draw.draw_index, method_id)] = scored_record
+                cell_records_by_key[run_key] = scored_record
+            continue
+
+        worker_res = computed_by_index[idx]
+        method_outputs = worker_res["method_outputs"]
+
+        # Replay exposure events deterministically into main ledger
+        for ev in worker_res["exposure_events"]:
+            ledger.record_exposure(
+                operation=ev["operation"],
+                paired_donors=ev["paired_donors"],
+                budget=ev["budget"],
+                atlas_donors=ev["atlas_donors"],
+                run_key=ev["run_key"],
+            )
+
+        # Exercise transform serialization & roundtrip verification on first draw of fold 0
+        if fold.fold_index == active_folds[0].fold_index and draw.draw_index == 0:
+            isolated_cohort = spec["worker_payload"]["isolated_cohort"]
+            boundary = spec["boundary"]
+            tr_mask_iso = np.isin(isolated_cohort.donor, list(train_donors))
+            assert isolated_cohort.Y_counts is not None
+            tr_proj = align_and_project_panel(
+                isolated_cohort.Y_counts[tr_mask_iso],
+                isolated_cohort.genes,
+                target_genes,
+                alias_map=bound_config.alias_map,
+            )
+            tr_norm = normalize_counts_10k_log1p(
+                tr_proj.counts,
+                target_genes,
+                target_total=bound_config.norm_target_total,
+            )
+            elig = ~tr_norm.zero_total_mask
+            w_tr = compute_tile_weights(
+                isolated_cohort.donor[tr_mask_iso],
+                isolated_cohort.sample[tr_mask_iso],
+                isolated_cohort.disease_group[tr_mask_iso],
+                scheme=bound_config.weighting_scheme,
+                active_mask=elig,
+            )[elig]
+            eff_rank = (
+                method_outputs["paired_pca"]["effective_rank"]
+                if "paired_pca" in method_outputs and method_outputs["paired_pca"]["effective_rank"] is not None
+                else min(bound_config.pca_rank, int(np.sum(elig)) - 1, len(target_genes))
+            )
+            pca_obj = fit_paired_pca(
+                tr_norm.Y_norm[elig],
+                target_genes,
+                isolated_cohort.donor[tr_mask_iso][elig],
+                train_donors,
+                paired_weights=w_tr,
+                requested_rank=bound_config.pca_rank,
+                effective_rank=max(1, eff_rank),
+                weighting_scheme=bound_config.weighting_scheme,
+                split_fold_draw_id=cell_key,
+                access_guard=boundary,
+                exposure_tracker=ledger,
+                budget=budget,
+                run_key=cell_key,
+            )
+            tf_path = transforms_dir / f"{cell_key}_paired_pca.json"
+            save_transform(pca_obj, tf_path)
+            reloaded = load_transform(
+                tf_path,
+                expected_genes=target_genes,
+                expected_panel_sha256=target_panel_hash,
+            )
+            assert np.allclose(reloaded.components, pca_obj.components, atol=1e-12)
+            serialized_transform_digests[cell_key] = file_sha256(tf_path)
+            fitted_transform_parameters[cell_key] = {
+                "effective_rank": int(pca_obj.effective_rank),
+                "requested_rank": int(pca_obj.requested_rank),
+                "n_genes": len(pca_obj.genes),
+                "components_sha256": sha256_hex(np.ascontiguousarray(pca_obj.components, dtype=np.float64).tobytes()),
+                "mu_paired_sha256": sha256_hex(np.ascontiguousarray(pca_obj.mu_paired, dtype=np.float64).tobytes()),
+            }
+
+        for method_id in bound_config.methods:
+            m_out = method_outputs[method_id]
+            run_key = EvaluationManifest.make_run_key(
+                fold_id, budget, draw.draw_index, method_id, bound_config.model_seed
+            )
+            prov = m_out.get("provenance", {})
+            if isinstance(prov, Mapping):
+                if isinstance(prov.get("pca_basis_sha256"), str):
+                    pca_basis_digests[run_key] = prov["pca_basis_sha256"]
+                if isinstance(prov.get("atlas_mixture_sha256"), str):
+                    atlas_mixture_digests[run_key] = prov["atlas_mixture_sha256"]
+                if isinstance(prov.get("architecture_signature_sha256"), str):
+                    architecture_signature_digests[run_key] = prov["architecture_signature_sha256"]
+                if isinstance(prov.get("gene_permutation_sha256"), str):
+                    gene_permutation_digests[run_key] = prov["gene_permutation_sha256"]
+
+            scored_record = {
+                "run_key": run_key,
+                "method_id": method_id,
+                "config_digest": bound_config.digest(),
+                "status": m_out["status"],
+                "reason": m_out.get("reason", ""),
+                "prediction_sha256": m_out["prediction_sha256"],
+                "effective_rank": m_out["effective_rank"],
+                "n_zero_total_train_excluded": m_out["n_zero_total_train_excluded"],
+                "n_zero_total_eval_excluded": m_out["n_zero_total_eval_excluded"],
+                "per_donor": m_out["per_donor"],
+                "mean_pcc": m_out["mean_pcc"],
+                "mean_mse": m_out["mean_mse"],
+                "n_degenerate_total": m_out["n_degenerate_total"],
+                "provenance": dict(prov) if isinstance(prov, Mapping) else {},
+            }
+
+            cell_scores[(fold.fold_index, budget, draw.draw_index, method_id)] = scored_record
+            cell_records_by_key[run_key] = scored_record
+
+            safe_fname = run_key.replace("|", "__") + ".json"
+            art_path = artifacts_dir / safe_fname
+            art_path.write_text(canonical_json(scored_record) + "\n", encoding="utf-8")
+
+            controller.register_completed_run(
+                CompletedRunArtifact(
+                    run_key=run_key,
+                    fold_id=fold_id,
+                    budget=budget,
+                    draw_index=draw.draw_index,
+                    method=method_id,
+                    seed=bound_config.model_seed,
+                    train_donors=train_donors,
+                    eval_donors=eval_donors,
+                    artifact_path=str(art_path),
+                    artifact_sha256=file_sha256(art_path),
+                    config_digest=bound_config.digest(),
+                    execution_status=m_out["status"],
+                    prediction_sha256=m_out["prediction_sha256"],
+                    method_requirement=eval_manifest.method_requirement_for(method_id),
+                ),
+                allow_resume_idempotent=resume,
+            )
+
+    # 5. Strict prediction accounting (separating valid 64-hex digests from method statuses!)
+    accounting_summary = summarize_run_accounting(
+        cell_records_by_key,
+        policy=active_policy,
+        artifact_registration_count=len(cell_records_by_key),
+    )
+    # Strictly valid 64-hex prediction digests ONLY (NEVER "status:..." strings!)
+    prediction_digests = dict(sorted(accounting_summary.prediction_digests.items()))
+    method_status_records = {
+        rk: rec.to_dict() for rk, rec in sorted(accounting_summary.method_status_records.items())
+    }
+
+    # 6. Persist and verify exposure ledger
     ledger.save(ledger_path)
     reloaded_ledger = PersistentExposureLedger.load(ledger_path)
 
-    # 6. Freeze configuration and simulate process restart before Stage 4 / Option B execution
+    # 7. Gate freezing & Stage 4 / Option B execution strictly on FULL manifest completeness
+    remaining_keys = controller.get_remaining_run_keys()
+    manifest_complete = len(remaining_keys) == 0
+    config_digest_matches = controller.declared_config_digest == bound_config.digest()
+    final_evaluation_unlocked = can_unlock_final_evaluation(
+        max_folds=max_folds,
+        max_draws=max_draws,
+        declared_folds=declared_folds,
+        declared_draws=declared_draws,
+        execution_mode=effective_mode,
+        manifest_complete=manifest_complete,
+        config_digest_matches=config_digest_matches,
+    )
+    unlock_check = {
+        "allowed": final_evaluation_unlocked,
+        "execution_mode": effective_mode,
+        "is_shortened": bool(shortened),
+        "manifest_complete": manifest_complete,
+        "remaining_run_count": len(remaining_keys),
+        "config_digest_matches": config_digest_matches,
+    }
     stage4_summary: dict[str, Any] | None = None
     option_b_exec_summary: dict[str, Any] | None = None
-    if use_controller_manifest:
-        frozen_digest = controller.freeze_configuration(bound_config)
-        assert frozen_digest == bound_config.digest()
+
+    if final_evaluation_unlocked:
+        if controller.stage_name != "stage_3_spec_frozen":
+            frozen_digest = controller.freeze_configuration(
+                bound_config, require_prediction_sha256=True
+            )
+            assert frozen_digest == bound_config.digest()
 
         # Reload controller from disk to verify persistence across process restarts!
         restarted_ctrl = PersistentEvaluationController(state_dir)
@@ -836,7 +1117,6 @@ def run_integrated_synthetic_experiment(
 
         if bound_config.split_scheme == "option_a" and run_sealed_final_check:
             assert sealed_pair is not None
-            # Deterministic Stage 4 executor fitting strictly on dev pool (first fold's draw 0)
             dev_draw = active_folds[0].matched_draws[0]
             s4_budget = 4 if 4 in bound_config.budgets else bound_config.budgets[0]
             s4_train = dev_draw.donors_4 if s4_budget == 4 else dev_draw.donors_8
@@ -864,7 +1144,10 @@ def run_integrated_synthetic_experiment(
                     genes=masked_cohort.genes.copy(),
                     X=np.vstack([masked_cohort.X[tr_mask], masked_cohort.X[ev_mask]]),
                     Y_counts=np.vstack(
-                        [tr_y.astype(np.float32), np.zeros((int(np.sum(ev_mask)), len(masked_cohort.genes)), dtype=np.float32)]
+                        [
+                            tr_y.astype(np.float32),
+                            np.zeros((int(np.sum(ev_mask)), len(masked_cohort.genes)), dtype=np.float32),
+                        ]
                     ),
                     tile_coords_um=(
                         None
@@ -901,11 +1184,13 @@ def run_integrated_synthetic_experiment(
                     atlas_mixtures_per_group=bound_config.atlas_mixtures_per_group,
                     atlas_sampling_with_replacement=bound_config.atlas_sampling_with_replacement,
                     atlas_prohibited_donors=sealed_pair,
+                    fixed_low_detection_genes=fixed_low_det,
                     model_seed=bound_config.model_seed,
                     atlas_mixture_seed=bound_config.atlas_mixture_seed,
                     control_shuffle_seed=bound_config.control_shuffle_seed,
                     hyperparameters=bound_config.hyperparameters,
                     composition_source=composition_source,
+                    composition_provenance=eff_comp_prov,
                     eval_Y_norm_override=np.zeros((int(np.sum(ev_mask)), len(target_genes)), dtype=np.float64),
                     exposure_tracker=ledger,
                     budget=s4_budget,
@@ -944,9 +1229,9 @@ def run_integrated_synthetic_experiment(
                 _stage4_executor,
                 config=bound_config,
                 frozen_artifact_paths=[ledger_path],
+                require_prediction_sha256=True,
             )
             restarted_ctrl.verify_audit_log()
-            # Persist updated exposure ledger including Stage 4 training-donor & atlas records
             ledger.save(ledger_path)
             reloaded_ledger = PersistentExposureLedger.load(ledger_path)
         elif bound_config.split_scheme == "option_b":
@@ -956,9 +1241,8 @@ def run_integrated_synthetic_experiment(
             )
             restarted_ctrl.verify_audit_log()
 
-    # 7. Donor-level aggregation with equal donor weights across outer folds
+    # 8. Donor-level aggregation with equal donor weights across outer folds
     fold_weight_map = {f.fold_index: f.test_donor_weights for f in active_folds}
-    # Verify donor test weight sums
     active_donor_weight_sums: dict[str, float] = {}
     for f in active_folds:
         for d, w in f.test_donor_weights.items():
@@ -1074,10 +1358,22 @@ def run_integrated_synthetic_experiment(
         }
 
     b_ref = 4 if 4 in bound_config.budgets else bound_config.budgets[0]
+    shuf_global_key = (
+        "gene_shuffled_atlas_pca_global"
+        if "gene_shuffled_atlas_pca_global" in bound_config.methods
+        else "gene_shuffled_atlas_pca"
+    )
     contrasts = {
         "atlas4_minus_paired4": _compute_matched_contrast("atlas_pca", b_ref, "paired_pca", b_ref),
-        "atlas4_minus_shuffled4": _compute_matched_contrast(
-            "atlas_pca", b_ref, "gene_shuffled_atlas_pca", b_ref
+        "atlas4_minus_shuffled4": _compute_matched_contrast("atlas_pca", b_ref, shuf_global_key, b_ref),
+        "atlas4_minus_shuffled_global4": _compute_matched_contrast(
+            "atlas_pca", b_ref, "gene_shuffled_atlas_pca_global", b_ref
+        ),
+        "atlas4_minus_shuffled_abundance4": _compute_matched_contrast(
+            "atlas_pca", b_ref, "gene_shuffled_atlas_pca_abundance_stratified", b_ref
+        ),
+        "atlas4_minus_lineage4": _compute_matched_contrast(
+            "atlas_pca", b_ref, "lineage_stratified_atlas_pca", b_ref
         ),
         "atlas4_minus_paired8": _compute_matched_contrast("atlas_pca", 4, "paired_pca", 8),
         "paired8_minus_paired4": _compute_matched_contrast("paired_pca", 8, "paired_pca", 4),
@@ -1095,8 +1391,8 @@ def run_integrated_synthetic_experiment(
         ),
     }
 
-    # 8. Donor-disjoint slide classification probe on outcome-free dev embeddings
-    dev_mask = np.isin(full_no_y.donor, list(expected_dev_donors))
+    # 9. Donor-disjoint slide classification probe on outcome-free dev embeddings
+    dev_mask = np.isin(full_no_y.donor, list(full_dev_donors))
     slide_probe = run_donor_disjoint_slide_probe(
         full_no_y.X[dev_mask],
         full_no_y.slide[dev_mask],
@@ -1114,21 +1410,68 @@ def run_integrated_synthetic_experiment(
             else None
         ),
     }
-    claims = evaluate_scientific_claims(aggregated, bound_config)
+    claims = evaluate_scientific_claims(
+        aggregated,
+        bound_config,
+        accounting=accounting_summary,
+        execution_context=execution_context,
+        composition_provenance=eff_comp_prov,
+        external_cohort_evaluated=False,
+    )
 
-    # Deterministic payload (excluding wall timestamps / temp file paths) for reproducibility digest!
+    exposure_dict = reloaded_ledger.to_dict()
+    exposure_summary = exposure_dict["summary"]
+    exposure_ledger_digest = sha256_json(exposure_summary)
+
+    # Capture live execution provenance (kept outside deterministic_core timestamps/paths)
+    fitted_digests_valid = {
+        k: v for k, v in sorted(serialized_transform_digests.items()) if is_valid_sha256_hex(v)
+    }
+    execution_provenance = capture_execution_provenance(
+        repo_root,
+        execution_context=execution_context,
+        data_manifest_sha256=bound_config.data_manifest_sha256,
+        gene_panel_sha256=bound_config.gene_panel_sha256,
+        encoder_name=bound_config.encoder_name,
+        encoder_digest=bound_config.encoder_digest,
+        config_digest=bound_config.digest(),
+        fitted_transform_digests=fitted_digests_valid,
+    )
+    if execution_context == "real":
+        validate_execution_provenance(
+            execution_provenance,
+            repo_root=repo_root,
+            execution_context="real",
+            expected_config_digest=bound_config.digest(),
+            strict=True,
+        )
+
+    # Deterministic payload for bitwise reproducibility digest
     deterministic_core = {
+        "execution_context": execution_context,
+        "execution_mode": effective_mode,
+        "is_shortened": bool(shortened),
+        "final_evaluation_unlocked": final_evaluation_unlocked,
         "config": bound_config.to_dict(),
         "config_digest": bound_config.digest(),
+        "declared_manifest_digest": eval_manifest.digest(),
         "split_manifest_digest": split_manifest.digest(),
         "target_panel_sha256": target_panel_hash,
         "identity_audit": {
             "n_records": identity_audit["n_records"],
             "biological_independence_proven": identity_audit["biological_independence_proven"],
         },
-        "prediction_digests": dict(sorted(prediction_digests.items())),
+        "prediction_digests": prediction_digests,
+        "method_status_records": method_status_records,
+        "prediction_accounting": accounting_summary.to_dict(),
         "serialized_transform_digests": dict(sorted(serialized_transform_digests.items())),
-        "exposure_summary": reloaded_ledger.to_dict()["summary"],
+        "pca_basis_digests": dict(sorted(pca_basis_digests.items())),
+        "atlas_mixture_digests": dict(sorted(atlas_mixture_digests.items())),
+        "architecture_signature_digests": dict(sorted(architecture_signature_digests.items())),
+        "gene_permutation_digests": dict(sorted(gene_permutation_digests.items())),
+        "fitted_transform_parameters": dict(sorted(fitted_transform_parameters.items())),
+        "exposure_summary": exposure_summary,
+        "exposure_ledger_digest": exposure_ledger_digest,
         "aggregated": aggregated,
         "slide_probe_accuracy": slide_probe["donor_balanced_accuracy"],
         "claims": claims,
@@ -1139,6 +1482,8 @@ def run_integrated_synthetic_experiment(
     full_report = {
         "reproducibility_digest": reproducibility_digest,
         **deterministic_core,
+        "final_evaluation_gate": unlock_check,
+        "execution_provenance": execution_provenance,
         "stage4_execution_provenance": (
             stage4_summary["execution_provenance"] if stage4_summary is not None else None
         ),
@@ -1155,6 +1500,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split-scheme", choices=("option_a", "option_b"), default="option_a")
     parser.add_argument("--out-dir", type=str, default="")
+    parser.add_argument("--n-workers", type=int, default=1)
     args = parser.parse_args()
 
     paired, atlas = build_base_synthetic_fixture(SyntheticFixtureSpec(seed=20261218, n_genes_small=24))
@@ -1162,33 +1508,32 @@ def main() -> None:
     cfg = ExperimentConfig(
         split_scheme=args.split_scheme,
         sealed_donors=sealed,
-        methods=(
-            "training_mean",
-            "low_level_image_density",
-            "image_cell_composition",
-            "frozen_embedding_ridge",
-            "knn5_cosine",
-            "paired_pca",
-            "atlas_pca",
-            "gene_shuffled_atlas_pca",
-            "within_slide_permutation",
-            "spatial_registration_sensitivity",
-        ),
+        methods=METHOD_IDS_S04,
     )
     if args.out_dir:
         res = run_integrated_synthetic_experiment(
-            paired=paired, atlas=atlas, config=cfg, output_dir=Path(args.out_dir)
+            paired=paired,
+            atlas=atlas,
+            config=cfg,
+            output_dir=Path(args.out_dir),
+            n_workers=args.n_workers,
         )
     else:
         with tempfile.TemporaryDirectory() as td:
             res = run_integrated_synthetic_experiment(
-                paired=paired, atlas=atlas, config=cfg, output_dir=Path(td)
+                paired=paired,
+                atlas=atlas,
+                config=cfg,
+                output_dir=Path(td),
+                n_workers=args.n_workers,
             )
     print(
         json.dumps(
             {
                 "split_scheme": args.split_scheme,
                 "reproducibility_digest": res["reproducibility_digest"],
+                "valid_prediction_hashes": res["prediction_accounting"]["valid_prediction_hashes"],
+                "requested_runs": res["prediction_accounting"]["requested_runs"],
                 "equal_donor_weights_verified": res["aggregated"]["equal_donor_weights_verified"],
                 "paired_pca_k4_pcc": res["aggregated"]["methods_by_budget"]["4"]["paired_pca"]["donor_weighted_pcc"],
                 "atlas_pca_k4_pcc": res["aggregated"]["methods_by_budget"]["4"]["atlas_pca"]["donor_weighted_pcc"],

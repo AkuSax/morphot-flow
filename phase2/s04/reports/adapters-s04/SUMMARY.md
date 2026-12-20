@@ -1,0 +1,7 @@
+# adapters-s04 Summary
+
+- **Status:** `complete` (metadata-only preflight and synthetic-outcome isolation dry run verified; real B1 outcomes remain strictly closed).
+- **Headline:** Implemented `phase2/production/adapters/` (`b1_adapter.py`, `atlas_adapter.py`, `preflight.py`, `entry.py`, `test_adapters_s04.py`). Verified all 15/15 primary B1 samples (7 IPF + 6 Control donors) in both v1 and v2 using header-only `.npy`/`.npz` inspection: exact **28,517** primary tiles (`v2_retain_b19`), **26,475** (`v1_exclude_b19`), B19 `VPREB3` zero-retained column explicitly preserved, 343/336 gene panel SHA-256 matched, and 4 deferred Other-ILD samples (`B06`, `B12`, `B23`, `B24`) marked unresolved. Verified GSE136831 metadata (312,928 cells, 45,947 total genes, 336 exact shared + `CTGF` alias candidate, 78 donors) with `independence_status="unknown"` strictly enforced. Combined deterministic `data_manifest_sha256`: `584970bb0e1e6aa95d7b6b54bd189a304d847765b7d15ed30d70c3781863b310`.
+- **Tests:** `11/11` passing under `-W error` (`7.766s`).
+- **Remaining limitations:** Real B1 `X.npy` holds 6-dim placeholder RGB statistics only; real outcome modeling is hard-blocked (`entry.py run` exits `2`) until pre-outcome gates pass.
+- **Next dependency:** Full frozen encoder embeddings for the 28,517 primary tiles, human registration review, user protocol approval, and Wave 2 integration into `experiment_runner.py`.

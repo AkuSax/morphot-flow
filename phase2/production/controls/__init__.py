@@ -4,7 +4,9 @@ from __future__ import annotations
 from phase2.production.controls.baselines import (
     COMPOSITION_SOURCE_VERIFIED,
     DEFAULT_HYPERPARAMETERS,
+    EXTENDED_CONTROL_SPECS,
     METHOD_IDS,
+    METHOD_IDS_S04,
     SCIENTIFIC_CONTROL_SPECS,
     ControlSpec,
     permute_within_sample_rows,
@@ -20,6 +22,7 @@ from phase2.production.controls.baselines import (
 )
 from phase2.production.controls.matrix import (
     PCA_METHODS,
+    PCA_METHODS_S04,
     MethodRunResult,
     run_comparison_matrix,
 )
@@ -27,8 +30,11 @@ from phase2.production.controls.matrix import (
 __all__ = [
     "COMPOSITION_SOURCE_VERIFIED",
     "DEFAULT_HYPERPARAMETERS",
+    "EXTENDED_CONTROL_SPECS",
     "METHOD_IDS",
+    "METHOD_IDS_S04",
     "PCA_METHODS",
+    "PCA_METHODS_S04",
     "SCIENTIFIC_CONTROL_SPECS",
     "ControlSpec",
     "MethodRunResult",

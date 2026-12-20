@@ -16,7 +16,9 @@ from phase2.production.atlas import (
 )
 from phase2.production.controls.baselines import (
     COMPOSITION_SOURCE_VERIFIED,
+    EXTENDED_CONTROL_SPECS,
     METHOD_IDS,
+    METHOD_IDS_S04,
     SCIENTIFIC_CONTROL_SPECS,
     _merge_hyperparameters,
     _validate_seed,
@@ -32,6 +34,7 @@ from phase2.production.controls.baselines import (
     validate_composition_source,
 )
 from phase2.production.transforms import (
+    FittedPCABasis,
     align_and_project_panel,
     compute_hierarchical_tile_weights,
     determine_common_feasible_rank,
@@ -45,6 +48,8 @@ from phase2.production.types import (
     OutcomeAccessGuardProtocol,
     PairedCohortData,
     normalize_weighting_scheme,
+    sha256_hex,
+    sha256_json,
     validate_1d_id_array,
     validate_2d_float_array,
 )
@@ -55,6 +60,92 @@ PCA_METHODS: tuple[str, ...] = (
     "gene_shuffled_atlas_pca",
     "lineage_stratified_atlas_pca",
 )
+
+PCA_METHODS_S04: tuple[str, ...] = (
+    "paired_pca",
+    "atlas_pca",
+    "gene_shuffled_atlas_pca_global",
+    "gene_shuffled_atlas_pca_abundance_stratified",
+    "lineage_stratified_atlas_pca",
+)
+
+_ALL_PCA_METHOD_IDS: frozenset[str] = frozenset(PCA_METHODS) | frozenset(PCA_METHODS_S04)
+_BASE_ATLAS_METHOD_IDS: frozenset[str] = frozenset(
+    {
+        "atlas_pca",
+        "gene_shuffled_atlas_pca",
+        "gene_shuffled_atlas_pca_global",
+        "gene_shuffled_atlas_pca_abundance_stratified",
+    }
+)
+
+
+def _pca_basis_sha256(basis: FittedPCABasis) -> str:
+    """Compute a deterministic SHA-256 digest over fitted PCA basis parameters."""
+    import hashlib
+
+    h = hashlib.sha256()
+    h.update(str(basis.transform_kind).encode("utf-8"))
+    h.update(b"|")
+    h.update(str(basis.panel_sha256).encode("utf-8"))
+    h.update(b"|")
+    h.update(str(int(basis.effective_rank)).encode("utf-8"))
+    h.update(b"|")
+    h.update(np.ascontiguousarray(basis.mu_paired, dtype=np.float64).tobytes())
+    h.update(b"|")
+    h.update(np.ascontiguousarray(basis.components, dtype=np.float64).tobytes())
+    h.update(b"|")
+    h.update(np.ascontiguousarray(basis.explained_variance, dtype=np.float64).tobytes())
+    if basis.mu_atlas is not None:
+        h.update(b"|atlas|")
+        h.update(np.ascontiguousarray(basis.mu_atlas, dtype=np.float64).tobytes())
+    return h.hexdigest()
+
+
+def _atlas_mixture_sha256(batch: MixtureBatch) -> str:
+    """Compute a deterministic SHA-256 digest over atlas mixture memberships and identities."""
+    payload = {
+        "mixture_id": [str(x) for x in batch.mixture_id.tolist()],
+        "donor": [str(x) for x in batch.donor.tolist()],
+        "disease_group": [str(x) for x in batch.disease_group.tolist()],
+        "genes": [str(x) for x in batch.genes.tolist()],
+        "membership_cell_ids": [
+            [str(cid) for cid in row] for row in batch.membership_cell_ids.tolist()
+        ],
+        "cells_per_mixture": int(batch.cells_per_mixture),
+        "sampling_seed": int(batch.sampling_seed),
+        "sampling_mode": str(batch.sampling_mode),
+        "with_replacement": bool(batch.with_replacement),
+    }
+    return sha256_json(payload)
+
+
+def _permutation_sha256(perm: np.ndarray) -> str:
+    """Compute a deterministic SHA-256 digest over a gene permutation index vector."""
+    return sha256_hex(np.ascontiguousarray(perm, dtype=np.int64).tobytes())
+
+
+def _build_pca_architecture_signature(
+    hp: Mapping[str, Any],
+    pca_pred_kind: str,
+    model_seed: int,
+) -> dict[str, Any]:
+    """Build canonical fixed-architecture signature shared across all PCA arms."""
+    if pca_pred_kind == "mlp":
+        return {
+            "predictor": "mlp",
+            "hidden_layer_sizes": [int(h) for h in hp["mlp_hidden_layer_sizes"]],
+            "activation": str(hp["mlp_activation"]),
+            "alpha": float(hp["mlp_alpha"]),
+            "max_iter": int(hp["mlp_max_iter"]),
+            "tol": float(hp["mlp_tol"]),
+            "seed": int(model_seed),
+        }
+    return {
+        "predictor": str(pca_pred_kind),
+        "alpha": float(hp["ridge_alpha"]),
+        "seed": int(model_seed),
+    }
 
 
 @dataclass(frozen=True)
@@ -207,7 +298,7 @@ def run_comparison_matrix(
         requested_methods = tuple(methods)
         if not requested_methods:
             raise ValueError("methods must not be empty")
-        unknown = [m for m in requested_methods if m not in SCIENTIFIC_CONTROL_SPECS]
+        unknown = [m for m in requested_methods if m not in EXTENDED_CONTROL_SPECS]
         if unknown:
             raise ValueError(f"unknown method_id(s): {unknown}")
 
@@ -348,14 +439,22 @@ def run_comparison_matrix(
     base_mixtures: MixtureBatch | None = atlas_mixtures
     base_atlas_norm: np.ndarray | None = None
     base_atlas_zero: np.ndarray | None = None
+    base_mixture_digest: str | None = None
     shuffled_ctrl = None
     shuffled_atlas_norm: np.ndarray | None = None
     shuffled_atlas_zero: np.ndarray | None = None
+    shuffled_global_ctrl = None
+    shuffled_global_norm: np.ndarray | None = None
+    shuffled_global_zero: np.ndarray | None = None
+    shuffled_abund_ctrl = None
+    shuffled_abund_norm: np.ndarray | None = None
+    shuffled_abund_zero: np.ndarray | None = None
     lineage_mixtures: MixtureBatch | None = None
     lineage_atlas_norm: np.ndarray | None = None
     lineage_atlas_zero: np.ndarray | None = None
+    lineage_mixture_digest: str | None = None
 
-    need_base_atlas = any(m in requested_methods for m in ("atlas_pca", "gene_shuffled_atlas_pca"))
+    need_base_atlas = any(m in requested_methods for m in _BASE_ATLAS_METHOD_IDS)
     if need_base_atlas and base_mixtures is None and atlas is not None:
         base_mixtures = sample_atlas_mixtures(
             atlas,
@@ -372,6 +471,7 @@ def run_comparison_matrix(
         base_atlas_norm, base_atlas_zero, _ = _normalize_mixture_batch(
             base_mixtures, panel_genes, norm_target_total
         )
+        base_mixture_digest = _atlas_mixture_sha256(base_mixtures)
 
     if "gene_shuffled_atlas_pca" in requested_methods and base_mixtures is not None:
         shuffle_mode = str(hp["gene_shuffle_mode"])
@@ -389,6 +489,24 @@ def run_comparison_matrix(
             raise ValueError(f"unsupported gene_shuffle_mode: {shuffle_mode!r}")
         shuffled_atlas_norm, shuffled_atlas_zero, _ = _normalize_mixture_batch(
             shuffled_ctrl.mixtures, panel_genes, norm_target_total
+        )
+
+    if "gene_shuffled_atlas_pca_global" in requested_methods and base_mixtures is not None:
+        shuffled_global_ctrl = make_global_gene_shuffle_control(base_mixtures, seed=c_seed)
+        shuffled_global_norm, shuffled_global_zero, _ = _normalize_mixture_batch(
+            shuffled_global_ctrl.mixtures, panel_genes, norm_target_total
+        )
+
+    if "gene_shuffled_atlas_pca_abundance_stratified" in requested_methods and base_mixtures is not None:
+        shuffled_abund_ctrl = make_abundance_stratified_gene_shuffle_control(
+            base_mixtures,
+            seed=c_seed,
+            n_strata=int(hp["gene_shuffle_n_strata"]),
+            fixed_low_detection_genes=fixed_low_detection_genes,
+            low_detection_mode=str(hp["gene_shuffle_low_detection_mode"]),
+        )
+        shuffled_abund_norm, shuffled_abund_zero, _ = _normalize_mixture_batch(
+            shuffled_abund_ctrl.mixtures, panel_genes, norm_target_total
         )
 
     if "lineage_stratified_atlas_pca" in requested_methods and atlas is not None:
@@ -411,16 +529,19 @@ def run_comparison_matrix(
         lineage_atlas_norm, lineage_atlas_zero, _ = _normalize_mixture_batch(
             lineage_mixtures, panel_genes, norm_target_total
         )
+        lineage_mixture_digest = _atlas_mixture_sha256(lineage_mixtures)
 
     # Compute exact common feasible PCA rank across paired + all available atlas arms.
     common_rank: int | None = None
-    if any(m in requested_methods for m in PCA_METHODS):
+    if any(m in _ALL_PCA_METHOD_IDS for m in requested_methods):
         mu_p = w_tr @ Y_tr
         Yp_c = Y_tr - mu_p
         ranks = [determine_common_feasible_rank(Yp_c, w_tr, max_rank=int(pca_rank))]
         for ya, ya_zero in (
             (base_atlas_norm, base_atlas_zero),
             (shuffled_atlas_norm, shuffled_atlas_zero),
+            (shuffled_global_norm, shuffled_global_zero),
+            (shuffled_abund_norm, shuffled_abund_zero),
             (lineage_atlas_norm, lineage_atlas_zero),
         ):
             if ya is not None:
@@ -442,6 +563,8 @@ def run_comparison_matrix(
         common_rank = int(min(ranks))
 
     pca_pred_kind = str(hp["pca_predictor"])
+    pca_arch_sig = _build_pca_architecture_signature(hp, pca_pred_kind, m_seed)
+    pca_arch_sig_sha = sha256_json(pca_arch_sig)
     pca_hp = {
         "effective_rank": common_rank,
         "requested_rank": int(pca_rank),
@@ -450,6 +573,7 @@ def run_comparison_matrix(
         "activation": str(hp["mlp_activation"]),
         "alpha": float(hp["mlp_alpha"] if pca_pred_kind == "mlp" else hp["ridge_alpha"]),
         "max_iter": int(hp["mlp_max_iter"]),
+        "tol": float(hp["mlp_tol"]),
         "model_seed": m_seed,
         "tuning_mode": str(hp["tuning_mode"]),
     }
@@ -469,6 +593,7 @@ def run_comparison_matrix(
             eval_zero_mask=ev_zero_mask,
             pred=pred,
         )
+        pred_sha = sha256_hex(np.ascontiguousarray(pred, dtype=np.float64).tobytes())
         return MethodRunResult(
             method_id=method_id,
             status="completed",
@@ -489,6 +614,7 @@ def run_comparison_matrix(
                 "n_eval_donors": len(eval_set),
                 "split_fold_draw_id": str(split_fold_draw_id),
                 "uses_eval_rna_for_fit": False,
+                "prediction_sha256": pred_sha,
                 **(provenance or {}),
             },
         )
@@ -588,6 +714,12 @@ def run_comparison_matrix(
                     sample_weight=w_tr,
                     seed=m_seed,
                 )
+                comp_prov: dict[str, Any] = {
+                    "composition_source": COMPOSITION_SOURCE_VERIFIED,
+                    "is_synthetic": bool((composition_provenance or {}).get("is_synthetic", False)),
+                }
+                if composition_provenance is not None:
+                    comp_prov["composition_provenance"] = dict(composition_provenance)
                 results[method_id] = _finalize(
                     method_id,
                     pred,
@@ -597,7 +729,7 @@ def run_comparison_matrix(
                         "model_seed": m_seed,
                         "tuning_mode": str(hp["tuning_mode"]),
                     },
-                    provenance={"composition_source": COMPOSITION_SOURCE_VERIFIED},
+                    provenance=comp_prov,
                 )
 
         elif method_id == "frozen_embedding_ridge":
@@ -700,6 +832,9 @@ def run_comparison_matrix(
                     "transform_kind": basis.transform_kind,
                     "assay_weights": list(basis.assay_weights),
                     "reconstruction_mean": "mu_paired",
+                    "pca_basis_sha256": _pca_basis_sha256(basis),
+                    "architecture_signature": dict(pca_arch_sig),
+                    "architecture_signature_sha256": pca_arch_sig_sha,
                 },
             )
 
@@ -753,27 +888,51 @@ def run_comparison_matrix(
                         "atlas_mixture_seed": a_seed,
                         "atlas_independence_status": base_mixtures.independence_status,
                         "atlas_sampling_mode": base_mixtures.sampling_mode,
+                        "atlas_mixture_sha256": base_mixture_digest,
+                        "pca_basis_sha256": _pca_basis_sha256(basis),
+                        "architecture_signature": dict(pca_arch_sig),
+                        "architecture_signature_sha256": pca_arch_sig_sha,
                     },
                 )
 
-        elif method_id == "gene_shuffled_atlas_pca":
-            if shuffled_ctrl is None or shuffled_atlas_norm is None:
+        elif method_id in (
+            "gene_shuffled_atlas_pca",
+            "gene_shuffled_atlas_pca_global",
+            "gene_shuffled_atlas_pca_abundance_stratified",
+        ):
+            if method_id == "gene_shuffled_atlas_pca":
+                active_ctrl = shuffled_ctrl
+                active_norm = shuffled_atlas_norm
+                active_zero = shuffled_atlas_zero
+                active_mode = str(hp["gene_shuffle_mode"])
+            elif method_id == "gene_shuffled_atlas_pca_global":
+                active_ctrl = shuffled_global_ctrl
+                active_norm = shuffled_global_norm
+                active_zero = shuffled_global_zero
+                active_mode = "global"
+            else:
+                active_ctrl = shuffled_abund_ctrl
+                active_norm = shuffled_abund_norm
+                active_zero = shuffled_abund_zero
+                active_mode = "abundance_stratified"
+
+            if active_ctrl is None or active_norm is None:
                 results[method_id] = _unresolved(
                     method_id,
                     "unresolved_dependency_missing_atlas",
-                    "Neither atlas nor atlas_mixtures was supplied for gene_shuffled_atlas_pca.",
+                    f"Neither atlas nor atlas_mixtures was supplied for {method_id}.",
                 )
             else:
                 assert common_rank is not None
                 basis = fit_atlas_assisted_pca(
                     Y_tr,
-                    shuffled_atlas_norm,
+                    active_norm,
                     panel_genes,
                     tr_donors,
                     allowed_train_sorted,
-                    atlas_donors=shuffled_ctrl.mixtures.donor.tolist(),
+                    atlas_donors=active_ctrl.mixtures.donor.tolist(),
                     paired_weights=w_tr,
-                    atlas_zero_total_mask=shuffled_atlas_zero,
+                    atlas_zero_total_mask=active_zero,
                     requested_rank=int(pca_rank),
                     effective_rank=common_rank,
                     weighting_scheme=canon_weight,
@@ -782,11 +941,7 @@ def run_comparison_matrix(
                     access_guard=access_guard,
                     exposure_tracker=exposure_tracker,
                     budget=budget,
-                    run_key=(
-                        f"{split_fold_draw_id}:gene_shuffled_atlas_pca"
-                        if split_fold_draw_id
-                        else "gene_shuffled_atlas_pca"
-                    ),
+                    run_key=f"{split_fold_draw_id}:{method_id}" if split_fold_draw_id else method_id,
                 )
                 pred = predict_pca_regression(
                     X_tr,
@@ -807,12 +962,20 @@ def run_comparison_matrix(
                         "transform_kind": basis.transform_kind,
                         "assay_weights": list(basis.assay_weights),
                         "reconstruction_mean": "mu_paired",
-                        "control_type": shuffled_ctrl.control_type,
+                        "control_type": active_ctrl.control_type,
+                        "shuffle_mode": active_mode,
                         "control_shuffle_seed": c_seed,
-                        "fixed_point_count": shuffled_ctrl.fixed_point_count,
-                        "fixed_gene_fraction": shuffled_ctrl.fixed_gene_fraction,
-                        "low_detection_mode": shuffled_ctrl.low_detection_mode,
+                        "fixed_point_count": active_ctrl.fixed_point_count,
+                        "fixed_gene_fraction": active_ctrl.fixed_gene_fraction,
+                        "low_detection_mode": active_ctrl.low_detection_mode,
+                        "n_strata": active_ctrl.n_strata,
+                        "fixed_low_detection_count": len(active_ctrl.fixed_low_detection_genes),
+                        "gene_permutation_sha256": _permutation_sha256(active_ctrl.gene_permutation),
                         "atlas_mixture_seed": a_seed,
+                        "atlas_mixture_sha256": base_mixture_digest,
+                        "pca_basis_sha256": _pca_basis_sha256(basis),
+                        "architecture_signature": dict(pca_arch_sig),
+                        "architecture_signature_sha256": pca_arch_sig_sha,
                     },
                 )
 
@@ -870,6 +1033,10 @@ def run_comparison_matrix(
                         "atlas_mixture_seed": a_seed,
                         "atlas_sampling_mode": lineage_mixtures.sampling_mode,
                         "replaced_mixture_count": lineage_mixtures.replaced_mixture_count,
+                        "atlas_mixture_sha256": lineage_mixture_digest,
+                        "pca_basis_sha256": _pca_basis_sha256(basis),
+                        "architecture_signature": dict(pca_arch_sig),
+                        "architecture_signature_sha256": pca_arch_sig_sha,
                         "lineage_fraction_means": {
                             k: float(np.mean(v))
                             for k, v in sorted(lineage_mixtures.lineage_fractions.items())

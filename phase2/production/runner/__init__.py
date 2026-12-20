@@ -1,4 +1,4 @@
-"""End-to-end production synthetic experiment runner and 15-scenario validation suite (s03)."""
+"""End-to-end production experiment runner and 15/18-scenario validation suite (s03/s04)."""
 from phase2.production.runner.experiment_runner import (
     SCIENTIFIC_CLAIMS_SCHEMA,
     evaluate_scientific_claims,
@@ -7,18 +7,22 @@ from phase2.production.runner.experiment_runner import (
 )
 from phase2.production.runner.scenarios import (
     SCENARIO_DEFINITIONS,
+    SCENARIO_DEFINITIONS_S04,
     build_scenario_fixture,
     run_all_15_synthetic_scenarios,
+    run_all_18_synthetic_scenarios,
     run_single_scenario,
 )
 
 __all__ = [
     "SCENARIO_DEFINITIONS",
+    "SCENARIO_DEFINITIONS_S04",
     "SCIENTIFIC_CLAIMS_SCHEMA",
     "build_scenario_fixture",
     "evaluate_scientific_claims",
     "paired_donor_bootstrap_ci",
     "run_all_15_synthetic_scenarios",
+    "run_all_18_synthetic_scenarios",
     "run_integrated_synthetic_experiment",
     "run_single_scenario",
 ]

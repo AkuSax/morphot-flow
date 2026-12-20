@@ -369,10 +369,13 @@ def _fast_scenario_config(
 
 def run_single_scenario(scenario_id: str, work_dir: Path) -> dict[str, Any]:
     """Execute one prespecified synthetic scenario and evaluate whether expected safeguards hold."""
-    defn = _SCENARIO_MAP[scenario_id]
+    defn = _SCENARIO_MAP_S04[scenario_id]
     s_dir = work_dir / scenario_id
     s_dir.mkdir(parents=True, exist_ok=True)
-    paired, atlas = build_scenario_fixture(scenario_id)
+    if scenario_id in _SCENARIO_MAP:
+        paired, atlas = build_scenario_fixture(scenario_id)
+    else:
+        paired, atlas = build_base_synthetic_fixture(SyntheticFixtureSpec(seed=20261219, embed_dim=20, n_genes_small=24))
 
     if scenario_id == "S01_strong_transferable_morphology":
         cfg = _fast_scenario_config(
@@ -1013,7 +1016,231 @@ def run_single_scenario(scenario_id: str, work_dir: Path) -> dict[str, Any]:
             },
         }
 
+    if scenario_id == "S16_dual_gene_shuffle_distinction":
+        from phase2.production.qualification import (
+            build_protocol_equivalent_synthetic_fixture,
+        )
+
+        fx = build_protocol_equivalent_synthetic_fixture(seed=20261220)
+        cfg = ExperimentConfig(
+            split_scheme="option_b",
+            budgets=(4,),
+            draws_per_fold=1,
+            pca_rank=16,
+            atlas_cells_per_mixture=100,
+            atlas_mixtures_per_group=40,
+            methods=(
+                "paired_pca",
+                "atlas_pca",
+                "gene_shuffled_atlas_pca_global",
+                "gene_shuffled_atlas_pca_abundance_stratified",
+            ),
+            hyperparameters={
+                "ridge_alpha": 1.0,
+                "mlp_hidden_layer_sizes": [16],
+                "mlp_activation": "tanh",
+                "mlp_alpha": 1e-4,
+                "mlp_max_iter": 500,
+                "knn_k": 5,
+                "pca_predictor": "mlp",
+                "tuning_mode": "fixed",
+            },
+        )
+        res = run_integrated_synthetic_experiment(
+            paired=fx.paired,
+            atlas=fx.atlas,
+            config=cfg,
+            output_dir=s_dir,
+            max_folds=1,
+            max_draws=1,
+            execution_mode="shortened",
+        )
+        rk_a = "fold_00|b4|d0|atlas_pca|s17"
+        rk_g = "fold_00|b4|d0|gene_shuffled_atlas_pca_global|s17"
+        rk_ab = "fold_00|b4|d0|gene_shuffled_atlas_pca_abundance_stratified|s17"
+        rk_p = "fold_00|b4|d0|paired_pca|s17"
+        same_mix = (
+            res["atlas_mixture_digests"].get(rk_a)
+            == res["atlas_mixture_digests"].get(rk_g)
+            == res["atlas_mixture_digests"].get(rk_ab)
+            and res["atlas_mixture_digests"].get(rk_a) is not None
+        )
+        distinct_perm = (
+            res["gene_permutation_digests"].get(rk_g) is not None
+            and res["gene_permutation_digests"].get(rk_ab) is not None
+            and res["gene_permutation_digests"][rk_g] != res["gene_permutation_digests"][rk_ab]
+        )
+        same_arch = (
+            len(
+                {
+                    res["architecture_signature_digests"].get(k)
+                    for k in (rk_p, rk_a, rk_g, rk_ab)
+                }
+            )
+            == 1
+        )
+        m4 = res["aggregated"]["methods_by_budget"]["4"]
+        ranks = {tuple(m4[m]["effective_ranks_observed"]) for m in cfg.methods}
+        passed = same_mix and distinct_perm and same_arch and len(ranks) == 1
+        return {
+            "scenario_id": scenario_id,
+            "expected_behavior": defn.expected_behavior,
+            "passed": bool(passed),
+            "metrics": {
+                "same_atlas_mixture_sha256": same_mix,
+                "distinct_gene_permutation_sha256": distinct_perm,
+                "identical_mlp_architecture_signature": same_arch,
+                "common_ranks": [list(r) for r in ranks],
+            },
+        }
+
+    if scenario_id == "S17_lineage_stratified_vs_myeloid_skewed_atlas":
+        from phase2.production.qualification import (
+            build_protocol_equivalent_synthetic_fixture,
+        )
+
+        fx = build_protocol_equivalent_synthetic_fixture(seed=20261220)
+        cfg = ExperimentConfig(
+            split_scheme="option_b",
+            budgets=(4,),
+            draws_per_fold=1,
+            pca_rank=16,
+            atlas_cells_per_mixture=100,
+            atlas_mixtures_per_group=40,
+            methods=("paired_pca", "atlas_pca", "lineage_stratified_atlas_pca"),
+            hyperparameters={
+                "ridge_alpha": 1.0,
+                "mlp_hidden_layer_sizes": [16],
+                "mlp_activation": "tanh",
+                "mlp_alpha": 1e-4,
+                "mlp_max_iter": 500,
+                "knn_k": 5,
+                "pca_predictor": "mlp",
+                "tuning_mode": "fixed",
+            },
+        )
+        res = run_integrated_synthetic_experiment(
+            paired=fx.paired,
+            atlas=fx.atlas,
+            config=cfg,
+            output_dir=s_dir,
+            max_folds=1,
+            max_draws=1,
+            execution_mode="shortened",
+        )
+        rk_a = "fold_00|b4|d0|atlas_pca|s17"
+        rk_l = "fold_00|b4|d0|lineage_stratified_atlas_pca|s17"
+        rk_p = "fold_00|b4|d0|paired_pca|s17"
+        distinct_mix = (
+            res["atlas_mixture_digests"].get(rk_a) is not None
+            and res["atlas_mixture_digests"].get(rk_l) is not None
+            and res["atlas_mixture_digests"][rk_a] != res["atlas_mixture_digests"][rk_l]
+        )
+        same_arch = (
+            len({res["architecture_signature_digests"].get(k) for k in (rk_p, rk_a, rk_l)}) == 1
+        )
+        m4 = res["aggregated"]["methods_by_budget"]["4"]
+        all_done = all(m4[m]["status"] == "completed" for m in cfg.methods)
+        passed = distinct_mix and same_arch and all_done
+        return {
+            "scenario_id": scenario_id,
+            "expected_behavior": defn.expected_behavior,
+            "passed": bool(passed),
+            "metrics": {
+                "distinct_random_vs_lineage_mixtures": distinct_mix,
+                "identical_mlp_architecture_signature": same_arch,
+                "all_completed": all_done,
+            },
+        }
+
+    if scenario_id == "S18_full_protocol_343_336_rank16_mlp":
+        from phase2.production.controls import METHOD_IDS_S04, PCA_METHODS_S04
+        from phase2.production.qualification import (
+            build_protocol_equivalent_synthetic_fixture,
+            build_protocol_qualification_config,
+        )
+        from phase2.production.types import panel_sha256
+
+        fx = build_protocol_equivalent_synthetic_fixture(seed=20261220)
+        cfg = build_protocol_qualification_config(
+            "option_b",
+            code_commit="0" * 40,
+            data_manifest_sha256=fx.data_manifest_sha256,
+            gene_panel_sha256=panel_sha256(fx.shared_336),
+            encoder_digest="1" * 64,
+            budgets=(4,),
+            draws_per_fold=1,
+        )
+        r1 = run_integrated_synthetic_experiment(
+            paired=fx.paired,
+            atlas=fx.atlas,
+            config=cfg,
+            output_dir=s_dir / "r1",
+            composition_source=COMPOSITION_SOURCE_VERIFIED,
+            max_folds=1,
+            max_draws=1,
+            execution_mode="shortened",
+        )
+        r2 = run_integrated_synthetic_experiment(
+            paired=fx.paired,
+            atlas=fx.atlas,
+            config=cfg,
+            output_dir=s_dir / "r2",
+            composition_source=COMPOSITION_SOURCE_VERIFIED,
+            max_folds=1,
+            max_draws=1,
+            execution_mode="shortened",
+        )
+        arch_sigs = {
+            r1["architecture_signature_digests"].get(f"fold_00|b4|d0|{m}|s17")
+            for m in PCA_METHODS_S04
+        }
+        passed = (
+            len(r1["prediction_digests"]) == len(METHOD_IDS_S04)
+            and r1["prediction_digests"] == r2["prediction_digests"]
+            and r1["pca_basis_digests"] == r2["pca_basis_digests"]
+            and len(arch_sigs) == 1
+            and None not in arch_sigs
+            and all(
+                c["real_scientific_claim_eligible"] is False for c in r1["claims"].values()
+            )
+        )
+        return {
+            "scenario_id": scenario_id,
+            "expected_behavior": defn.expected_behavior,
+            "passed": bool(passed),
+            "metrics": {
+                "n_valid_prediction_hashes": len(r1["prediction_digests"]),
+                "bitwise_match": r1["prediction_digests"] == r2["prediction_digests"],
+                "n_unique_pca_arch_sigs": len(arch_sigs),
+            },
+        }
+
     raise ValueError(f"unhandled scenario_id: {scenario_id}")
+
+
+SCENARIO_DEFINITIONS_S04: tuple[ScenarioDefinition, ...] = SCENARIO_DEFINITIONS + (
+    ScenarioDefinition(
+        "S16_dual_gene_shuffle_distinction",
+        "Dual global and abundance-stratified gene-shuffle distinction",
+        "Full 336-gene shared panel with 54 low-detection genes; both shuffle controls run together sharing identical atlas mixtures.",
+        "Both controls complete separately with identical atlas_mixture_sha256, common rank, identical MLP architecture, and distinct gene_permutation_sha256.",
+    ),
+    ScenarioDefinition(
+        "S17_lineage_stratified_vs_myeloid_skewed_atlas",
+        "Lineage-stratified vs myeloid-skewed atlas sensitivity",
+        "Single-cell atlas with 70% myeloid predominance across 4 lineages (Myeloid, Epithelial, Stromal, Lymphoid).",
+        "atlas_pca uses random mixtures while lineage_stratified_atlas_pca uses balanced multi-lineage mixtures at identical common_rank and MLP architecture.",
+    ),
+    ScenarioDefinition(
+        "S18_full_protocol_343_336_rank16_mlp",
+        "Full 343/336 protocol-equivalent rank-16 MLP check",
+        "Full 343 spatial / 336 shared genes, 15 samples across 7 IPF + 6 Control donors, 100-cell mixtures, rank-16 PCA, matched MLP, all 13 methods.",
+        "All 13 methods complete with identical MLP architecture across all 5 PCA arms, bitwise double-run reproducibility, and real_scientific_claim_eligible=False.",
+    ),
+)
+
+_SCENARIO_MAP_S04: Mapping[str, ScenarioDefinition] = {s.scenario_id: s for s in SCENARIO_DEFINITIONS_S04}
 
 
 def run_all_15_synthetic_scenarios(work_dir: str | Path | None = None) -> dict[str, Any]:
@@ -1032,5 +1259,25 @@ def run_all_15_synthetic_scenarios(work_dir: str | Path | None = None) -> dict[s
         "n_scenarios": len(SCENARIO_DEFINITIONS),
         "n_passed": n_passed,
         "all_passed": n_passed == len(SCENARIO_DEFINITIONS),
+        "scenarios": results,
+    }
+
+
+def run_all_18_synthetic_scenarios(work_dir: str | Path | None = None) -> dict[str, Any]:
+    """Run all 18 s04 synthetic scenarios (S01-S15 + S16-S18) and return consolidated matrix."""
+    if work_dir is not None:
+        base = Path(work_dir)
+        base.mkdir(parents=True, exist_ok=True)
+        results = [run_single_scenario(defn.scenario_id, base) for defn in SCENARIO_DEFINITIONS_S04]
+    else:
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            results = [run_single_scenario(defn.scenario_id, base) for defn in SCENARIO_DEFINITIONS_S04]
+
+    n_passed = sum(1 for r in results if r["passed"])
+    return {
+        "n_scenarios": len(SCENARIO_DEFINITIONS_S04),
+        "n_passed": n_passed,
+        "all_passed": n_passed == len(SCENARIO_DEFINITIONS_S04),
         "scenarios": results,
     }

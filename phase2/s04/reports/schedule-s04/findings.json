@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "run": "schedule-s04",
+  "status": "complete",
+  "question": "Does the Phase 2 s03 evaluation controller allow shortened or partial runs (Finding A: max_draws=1 with draws_per_fold=5) to freeze configuration and unlock Stage 4 sealed evaluation, and do the s04 corrections in phase2/production/schedule/ eliminate that bypass while preserving s03 guarantees and safe crash resumption?",
+  "findings": [
+    {
+      "id": "SCHED-S04-F1",
+      "claim": "Independently reproduced Finding A on unmodified experiment_runner.py: Option A with 6 outer folds, 5 declared draws per fold, budgets (4, 8), 2 methods, and max_draws=1 executed 24 of 120 declared runs and Stage 4 completed with stage_4_accepted=true and sealed_consumed=true.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "local/phase2/schedule-s04/reproduce_finding_a.json",
+        "phase2/production/runner/experiment_runner.py"
+      ]
+    },
+    {
+      "id": "SCHED-S04-F2",
+      "claim": "Added EXECUTION_MODES, SHORTENED_EXECUTION_MODES, build_declared_manifest, is_partial_or_shortened, and can_unlock_final_evaluation, and extended EvaluationManifest and CompletedRunArtifact with backward-compatible s04 fields (declared_config_digest, declared_draws_per_fold, declared_fold_count, required_methods, optional_methods, execution_mode, execution_status, prediction_sha256, method_requirement).",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/schedule/controller.py",
+        "phase2/production/schedule/__init__.py"
+      ]
+    },
+    {
+      "id": "SCHED-S04-F3",
+      "claim": "PersistentEvaluationController now binds manifest registration to ExperimentConfig and execution_mode, forbids replacing/reducing the manifest after initialization, validates JSON artifact payloads and config_digest, enforces required vs optional method semantics, supports idempotent crash resumption without allowing conflicting duplicates, and re-validates full completeness immediately before both freeze_configuration and execute_sealed_final_check.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/schedule/controller.py",
+        "phase2/production/schedule/test_schedule_s04.py"
+      ]
+    },
+    {
+      "id": "SCHED-S04-F4",
+      "claim": "All 20/20 schedule unit tests pass under -W error (8 existing s03 tests + 12 new s04 regression tests), including max_draws=1..4 blocked, max_folds below declared blocked, missing models/budgets/seeds/folds, duplicate conflict vs idempotent resume, corrupted JSON artifacts, required vs optional unavailable methods, stale config digests, partial-to-full resume, pre- vs post-access Stage 4 interruption, concurrent Stage 4 lock rejection, smoke/shortened debugging modes, and Option B mode.",
+      "class": "measured",
+      "confidence": "high",
+      "sources": [
+        "phase2/production/schedule/test_schedule_s03.py",
+        "phase2/production/schedule/test_schedule_s04.py"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "SCHED-S04-U1",
+      "dependency": "Wire build_declared_manifest, is_partial_or_shortened, can_unlock_final_evaluation, execution_mode, CompletedRunArtifact s04 fields, and require_prediction_sha256=True into phase2/production/runner/experiment_runner.py during Wave 2 coordinator integration.",
+      "owner": "coordinator",
+      "blocking": true
+    }
+  ],
+  "tests": {
+    "command": ".\\run.ps1 python -W error -m unittest discover -s phase2/production/schedule -p \"test_*.py\" -v",
+    "count": 20,
+    "failures": 0
+  },
+  "recommendation": "Accept schedule-s04 for Wave 2 integration and immediately wire the documented API calls into phase2/production/runner/experiment_runner.py.",
+  "next": "Coordinator integrates schedule-s04 into experiment_runner.py in Wave 2 and re-runs Finding A to verify shortened runs are rejected before freeze and Stage 4."
+}
