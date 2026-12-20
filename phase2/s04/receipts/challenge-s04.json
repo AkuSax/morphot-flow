@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "schema": "s04.receipt.v1",
+  "run": "challenge-s04",
+  "status": "complete",
+  "utc": "2026-12-20T17:24:43.920704+00:00",
+  "python": "3.12.15",
+  "base_commit": "1ece3a63248d3df4f90ed9a3e4099a6ae9acb584",
+  "contract_path": "phase2/s04/CONTRACT_S04.md",
+  "contract": "ee02409a50d985baf2e35142022ac51e0ca1acdb96b5be961ede7b4f840e4fa7",
+  "files": {
+    "phase2/production/challenge/__init__.py": "02e4c18c909c36dfe9e734ba91325250618aa649e890d29e2fc892d336b92145",
+    "phase2/production/challenge/adversarial.py": "851bd49bb2251c78dacdd02e6de9cde3ba3af99cd2e5c8b96a2c5c04d71ac5d6",
+    "phase2/production/challenge/adversarial_s04.py": "d6ab155b5eb57884b511646560dc6b3a263f5da9a853020c9e5b88a3f1f76547",
+    "phase2/production/challenge/test_challenge_s03.py": "058c8b04b44316d4d38e88a8aa428c48c49b6d9400aaa9d93250871a356f4cb2",
+    "phase2/production/challenge/test_challenge_s04.py": "e9366df9ae667c6f8789c6545594c2160de88624af4c6b65a9a5c56cbfa90943",
+    "phase2/s04/reports/challenge-s04/REPORT.md": "b7b06b06abb62d93893c74454dd381cd3dd62c167cc3583fae0382426dd5c832",
+    "phase2/s04/reports/challenge-s04/SUMMARY.md": "2473f53270a5fca5fec3c20de6af33e3fe82e41b664a013e80fea1987f88a7c3",
+    "phase2/s04/reports/challenge-s04/__init__.py": "bfdb26cf798cade05c5f4d35793c3e7610346a10ffc127e311cd6305abcacbb8",
+    "phase2/s04/reports/challenge-s04/findings.json": "47e86577f4bf1536ac635580505c8d1b1a6c94ff33bc072d82ec3aec574cab98"
+  }
+}

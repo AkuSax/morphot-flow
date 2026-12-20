@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "schema": "s04.receipt.v1",
+  "run": "evidence-s04",
+  "status": "complete",
+  "utc": "2026-12-20T17:24:40.936212+00:00",
+  "python": "3.12.15",
+  "base_commit": "1ece3a63248d3df4f90ed9a3e4099a6ae9acb584",
+  "contract_path": "phase2/s04/CONTRACT_S04.md",
+  "contract": "ee02409a50d985baf2e35142022ac51e0ca1acdb96b5be961ede7b4f840e4fa7",
+  "files": {
+    "phase2/production/evidence/__init__.py": "c31c2558802fab8b7d14a21ca79d5c8e7c57bee0481e692313a5665cd1cef313",
+    "phase2/production/evidence/accounting.py": "25b672886e2134ef8ff7da65ec37f2530263f21286bf32ce2b85beeddc7f68ae",
+    "phase2/production/evidence/claims.py": "f7cda36951478d5571ed41e7fc918a550a87dee9b3199f4659dddf67d22ba628",
+    "phase2/production/evidence/provenance.py": "1898fa470af72e6d87bfe9edf4a2dc1805ba6fb3c6119dcf4fde4272d385fe51",
+    "phase2/production/evidence/test_evidence_s04.py": "05a5376c07220e45db698b6a4cabe40b1a2f0ed7aa392c6023ff9b2006b92799",
+    "phase2/s04/reports/evidence-s04/REPORT.md": "13d9b8748cb42f68d336b87fbd51e235f6cc7b3a155ddd2a4d55af4077d7f231",
+    "phase2/s04/reports/evidence-s04/SUMMARY.md": "2ebd5f226cc660bfdfb158d887ca965764c05f0c04839ab5592a21dfbe239034",
+    "phase2/s04/reports/evidence-s04/__init__.py": "585ca57bb433f915222dc3332609a668db61e0b848e19b2e962947146d91c871",
+    "phase2/s04/reports/evidence-s04/findings.json": "8399f2c30ac9432bae67e9f06b1599547897fe3deabbb020a7f6d29b4338e9e7"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "schema": "s04.receipt.v1",
+  "run": "schedule-s04",
+  "status": "complete",
+  "utc": "2026-12-20T17:24:40.465656+00:00",
+  "python": "3.12.15",
+  "base_commit": "1ece3a63248d3df4f90ed9a3e4099a6ae9acb584",
+  "contract_path": "phase2/s04/CONTRACT_S04.md",
+  "contract": "ee02409a50d985baf2e35142022ac51e0ca1acdb96b5be961ede7b4f840e4fa7",
+  "files": {
+    "phase2/production/schedule/__init__.py": "2dbca30aeaa5b7a37d81cb6da224006ab36e75c3ff04c7e330518a1ec674d911",
+    "phase2/production/schedule/controller.py": "f483db5c9168463d26bfb5433b566aaef3afb941d2e0e7331b3309db6aad9f6a",
+    "phase2/production/schedule/test_schedule_s03.py": "cabb2324d0b86c2ddaab1e01e11c51073e83dd726b2cc6866b7e060a024e7403",
+    "phase2/production/schedule/test_schedule_s04.py": "dd84a266bee0a47c83fe956b357e6d3912bc58133d3b89569c8e104711bc08a0",
+    "phase2/s04/reports/schedule-s04/REPORT.md": "e6aaf7e71eeab0116c7f55227edbebbdd9d4232a54a78b0547b26ef041082021",
+    "phase2/s04/reports/schedule-s04/SUMMARY.md": "7369cf0d1768c962e85bc651086e85d7df40da256d13ae753ebcb574e3d2608f",
+    "phase2/s04/reports/schedule-s04/__init__.py": "e3126ceca62b54baabfc47d30430ca2016bd3ffbe5bac2a9318a5f686c1592c5",
+    "phase2/s04/reports/schedule-s04/findings.json": "44e34ba273f7d9eabd99ffcd6ed4e55972a9eec741b85d06d875f19c7a0a02f5"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "schema": "s04.receipt.v1",
+  "run": "qualification-s04",
+  "status": "complete",
+  "utc": "2026-12-20T17:24:41.500174+00:00",
+  "python": "3.12.15",
+  "base_commit": "1ece3a63248d3df4f90ed9a3e4099a6ae9acb584",
+  "contract_path": "phase2/s04/CONTRACT_S04.md",
+  "contract": "ee02409a50d985baf2e35142022ac51e0ca1acdb96b5be961ede7b4f840e4fa7",
+  "files": {
+    "phase2/production/controls/__init__.py": "23c6c1105efa7925b6632b6e76ee381ff2aafa6b7c78a1773e35c4ef92204893",
+    "phase2/production/controls/baselines.py": "1b69b3e1665a6d6feaef1f85059db56f652bde8e25c914d284fbc0d91381addc",
+    "phase2/production/controls/matrix.py": "41e1b0759ea23dd9aaceddf557efd3fc0d1a088e2a1ae544f9f43b2c1721d7ba",
+    "phase2/production/controls/test_controls_s03.py": "4daed9b8ad02b62c9d2e715eeb1eeb66862c1c22473ea9a901caf6427d5c4fec",
+    "phase2/production/qualification/__init__.py": "fab9dc161aef3792f371a023e58559627c8e1d697e5d7b788d9eb9ec2f03cd5e",
+    "phase2/production/qualification/benchmark.py": "6c38019dbfd446afa52603a0015deefd3a7950821765049d1d55afe867e30186",
+    "phase2/production/qualification/comparator.py": "a70a96827e2167938bc49d10dac8a68616fbfee29ecc6cb66da82b0393601226",
+    "phase2/production/qualification/config.py": "f7c675918d9fa08092211213833f4643d49dad4a4a849fab5dabf9f900657340",
+    "phase2/production/qualification/fixtures.py": "1f62b8ed728a6c374438778bf588bfaecb9dec7e3fbe01ecc92a6a140ed20cd0",
+    "phase2/production/qualification/test_qualification_s04.py": "6c521b5ca21967e0a1d56413081fc8de14e2b2621b92a55e2a9a4012b5cef9e1",
+    "phase2/s04/reports/qualification-s04/REPORT.md": "01e637931d21b356a6e7342dab0f4460dc1d70b68bd3264b03229cc12c277089",
+    "phase2/s04/reports/qualification-s04/SUMMARY.md": "4cddadcd4e38760aa5b363ef7e11f32b84f8cf8815b5ab2644fc7231a929bc05",
+    "phase2/s04/reports/qualification-s04/__init__.py": "2e679583adf591775baf04ecdcc896d804e3af17b15ad2d95d9e83fe693bb234",
+    "phase2/s04/reports/qualification-s04/findings.json": "d481a0c44d2d7e733920b8b201d0601f0c1ffded53b0aaf087511f3b475e360a"
+  }
+}

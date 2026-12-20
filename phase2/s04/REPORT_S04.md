@@ -65,3 +65,17 @@ See [DEFECT_REPRODUCTION_S04.md](file:///C:/Users/Saxen/Documents/Codex/2026-12-
 11. GCP Pre-Flight & Shutdown Reports: [GCP_PREFLIGHT_PLAN_S04.md](file:///C:/Users/Saxen/Documents/Codex/2026-12-16/new-chat/morphot_flow/phase2/s04/GCP_PREFLIGHT_PLAN_S04.md) & [GCP_COST_AND_SHUTDOWN_REPORT_S04.md](file:///C:/Users/Saxen/Documents/Codex/2026-12-16/new-chat/morphot_flow/phase2/s04/GCP_COST_AND_SHUTDOWN_REPORT_S04.md)
 12. Experimental Decision Packet (`A`–`M`): [DECISION_PACKET_S04.md](file:///C:/Users/Saxen/Documents/Codex/2026-12-16/new-chat/morphot_flow/phase2/s04/DECISION_PACKET_S04.md)
 13. Unified Receipt Verification Report: [UNIFIED_RECEIPT_REPORT_S04.md](file:///C:/Users/Saxen/Documents/Codex/2026-12-16/new-chat/morphot_flow/phase2/s04/UNIFIED_RECEIPT_REPORT_S04.md)
+
+---
+
+## 5. Final Consolidated Regression Test & Receipt Summary
+
+- **Implementation commit (`base_commit` for `s04` receipts):** `1ece3a63248d3df4f90ed9a3e4099a6ae9acb584` (`1ece3a6`)
+- **Complete Phase 2 Test Suite Command:** `.\run.ps1 python -W error -m tools.suite phase2`
+  - **Result:** `Ran 584 tests in 416.830s` — **`OK`**
+  - **Exit code:** `0`
+  - **Counts:** `584` executed (`473` baseline + `111` added `s04` tests), `0` failures, `0` errors, `0` skipped, `0` warnings (strict `-W error`).
+- **Handoff & Receipt Verification:**
+  - All `8 / 8` `s04` workstreams passed `handoff_s04 check` (`0` private-ID leaks) and are sealed in `phase2/s04/receipts/*-s04.json`.
+  - All `36 / 36` Phase 2 receipts (`6` feasibility + `6` `s01` + `6` `s02` + `10` `s03` + `8` `s04`) pass artifact integrity (`35 / 36` full Git provenance; historical `panel-s01` gap attested).
+

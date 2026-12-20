@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "schema": "s04.receipt.v1",
+  "run": "composition-s04",
+  "status": "complete",
+  "utc": "2026-12-20T17:24:43.470699+00:00",
+  "python": "3.12.15",
+  "base_commit": "1ece3a63248d3df4f90ed9a3e4099a6ae9acb584",
+  "contract_path": "phase2/s04/CONTRACT_S04.md",
+  "contract": "ee02409a50d985baf2e35142022ac51e0ca1acdb96b5be961ede7b4f840e4fa7",
+  "files": {
+    "phase2/production/composition/__init__.py": "091a9d603d321eb08b2f2e38335beeba117ec6ddcea49df2f4d1a4071dfe996b",
+    "phase2/production/composition/assessment.py": "85d422cbc15ffbbf4652b4611590a9ba4a0e06a90601e572259c886ee252e515",
+    "phase2/production/composition/interface.py": "f13699c8d7dfac13b0ccade4762ebcfdee0a236f1617188d949cc0dbd663b3bc",
+    "phase2/production/composition/proxy_estimators.py": "51a82f0a3b0558df41f7afb29fd98c007d2720866a0965023c84bb5a51fd4e7b",
+    "phase2/production/composition/test_composition_s04.py": "21bb6c6abaed800f02f3d4985dee62083944f60d0c1a4c49fe6665a0e80e43e3",
+    "phase2/s04/reports/composition-s04/REPORT.md": "f01ae76290c32fa00e6ab3ecd96af15133e780e701b63b7ef8f9cdf58ab9351f",
+    "phase2/s04/reports/composition-s04/SUMMARY.md": "602af1b11e46ffecb86cf42a81806386a36dac76ee3af29c9473511cb3643b93",
+    "phase2/s04/reports/composition-s04/__init__.py": "9824ea6e6641f979913e035b16f02ab66983d38ff17850c42dfd3878a9648ab7",
+    "phase2/s04/reports/composition-s04/findings.json": "6707f8c9404f5bf5abd7614b64b2eb6324ec2528a7bdc6dc21382ecb9ee4920a"
+  }
+}

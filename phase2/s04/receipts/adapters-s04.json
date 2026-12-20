@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "schema": "s04.receipt.v1",
+  "run": "adapters-s04",
+  "status": "complete",
+  "utc": "2026-12-20T17:24:41.978048+00:00",
+  "python": "3.12.15",
+  "base_commit": "1ece3a63248d3df4f90ed9a3e4099a6ae9acb584",
+  "contract_path": "phase2/s04/CONTRACT_S04.md",
+  "contract": "ee02409a50d985baf2e35142022ac51e0ca1acdb96b5be961ede7b4f840e4fa7",
+  "files": {
+    "phase2/production/adapters/__init__.py": "3bf588802532b3eb40d4d6ec8f7d0396e8a2de8e04dbd9c6d04b07b9cc2be6ff",
+    "phase2/production/adapters/atlas_adapter.py": "9b6d150200f6239991ce40a9e0a72b82ee6798c139814a47d084b5d31d8f3c72",
+    "phase2/production/adapters/b1_adapter.py": "bddc6ce567412e2d873fc907a247b82890faebf83f4099d0b17c62179a160f9f",
+    "phase2/production/adapters/entry.py": "aa881bbe79f1de2c8bde2540aa55be5f7bf979282fbbeb7a290496869a79764c",
+    "phase2/production/adapters/preflight.py": "c4bd02387adbec74b660abe30eae40b43c3ca072f19227c0c8883641b6749700",
+    "phase2/production/adapters/test_adapters_s04.py": "c74c4cd248ff0e0495876d8b216d4d40d52bba444a56e0f2d38db77ca9979348",
+    "phase2/s04/reports/adapters-s04/REPORT.md": "351330eca5d8d137f9eee77eb420aaf221a4501e5c0c3ac889bb8d26adca0017",
+    "phase2/s04/reports/adapters-s04/SUMMARY.md": "4f6dc5440bf6f22f9fb9169d747eba8d157b81ecc880f1a188b660d5a30df6b4",
+    "phase2/s04/reports/adapters-s04/__init__.py": "8b440b2c4fccdd0beb1c6d54dc0ef5f163e411042d03b6c35eabec04244c64b5",
+    "phase2/s04/reports/adapters-s04/findings.json": "f16fc20145b049f5aaec314d0d841d6f83bb3ff802a035a3e976779582b54d77"
+  }
+}

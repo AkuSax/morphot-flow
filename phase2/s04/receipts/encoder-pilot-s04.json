@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "schema": "s04.receipt.v1",
+  "run": "encoder-pilot-s04",
+  "status": "partial",
+  "utc": "2026-12-20T17:24:43.008003+00:00",
+  "python": "3.12.15",
+  "base_commit": "1ece3a63248d3df4f90ed9a3e4099a6ae9acb584",
+  "contract_path": "phase2/s04/CONTRACT_S04.md",
+  "contract": "ee02409a50d985baf2e35142022ac51e0ca1acdb96b5be961ede7b4f840e4fa7",
+  "files": {
+    "phase2/production/features/__init__.py": "0855dbdad40e2b85f65e6c65ef05a9a261153be0e7b7d1bdedaf8c1fb04d6f09",
+    "phase2/production/features/benchmark_spec.py": "6352134d4658f22f51100139e5d55e3212d088802417e652758c309e30111fe6",
+    "phase2/production/features/extractor.py": "feaa3f1052fca7ef3f3a884a731cb02e619e747a44199c50910edb21fe503023",
+    "phase2/production/features/midnight_pilot.py": "1615cd615a75d597daa18822784641cab72673f6ac3a65f83c5a56622c66c415",
+    "phase2/production/features/slide_probe.py": "7b615a39d6b075632a361a7e7148ed81a8eeb8f69d35a0bacaea796bdafd1e8c",
+    "phase2/production/features/test_encoder_pilot_s04.py": "06546befeeab2aa930f76ef195c969c75fd77209287afb8c6af84367db81a1df",
+    "phase2/production/features/test_features_s03.py": "6ff6324f30a5d5eddd67087e4030612ec298375f914b1ddc498e5885bf12deda",
+    "phase2/s04/reports/encoder-pilot-s04/REPORT.md": "5ce8415ad8e5b3fdc1e726c40f5f72d0485f14b42fcaebfee3b4c9c1e8305b59",
+    "phase2/s04/reports/encoder-pilot-s04/SUMMARY.md": "e4f6e9a4c4716adf0dcfc0a8ef9b7031bc1bccba4bd3d35cd3712b8d1afaf0eb",
+    "phase2/s04/reports/encoder-pilot-s04/__init__.py": "c80ecb0657a36c272e9570c5cef791b5d218b8c3852e7b42e703416bb9936214",
+    "phase2/s04/reports/encoder-pilot-s04/findings.json": "daf4498817e8b3b703cfa893ec33c6e753ef6c0c110e5b5162384ec75d2b6d82"
+  }
+}

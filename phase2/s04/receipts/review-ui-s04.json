@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "schema": "s04.receipt.v1",
+  "run": "review-ui-s04",
+  "status": "complete",
+  "utc": "2026-12-20T17:24:42.466991+00:00",
+  "python": "3.12.15",
+  "base_commit": "1ece3a63248d3df4f90ed9a3e4099a6ae9acb584",
+  "contract_path": "phase2/s04/CONTRACT_S04.md",
+  "contract": "ee02409a50d985baf2e35142022ac51e0ca1acdb96b5be961ede7b4f840e4fa7",
+  "files": {
+    "phase2/production/registration/HUMAN_REVIEW_INSTRUCTIONS.md": "adefb708fbf8f7f9264faaa38ee509c3b21cc625febdca144e5189f255a47775",
+    "phase2/production/registration/REVIEW_UI_INSTRUCTIONS.md": "8ee56805939781805579f017a95f4845ad3afbc81853821e599eadc18c2bf51a",
+    "phase2/production/registration/__init__.py": "194331a09008de7dff2e1ed8ad3961d4f85495147284352ecb6220dbc500832f",
+    "phase2/production/registration/blinded_review.py": "282b79c9338fff5d67b5716294c09cd17d58f50b3694a38ed467f3614f48d1a0",
+    "phase2/production/registration/cli.py": "d223e2347c7446627bbe73cbdbadf3d07e40dd54ca579058f0e7936b7deaa717",
+    "phase2/production/registration/gui.py": "d8b75a94333274bc3ab9d0ef0556f87cd2d5f8e57f4fa7c9552e8b65daa49287",
+    "phase2/production/registration/spatial_sensitivity.py": "b97cc2911b7dfd1596fa38cbeebb437ddd85fdb2c182c80062f09eb4af2ce321",
+    "phase2/production/registration/test_registration_s03.py": "1c70a04c82333e9f2d730ea913f9b5b44af7974363a66a6c9a7c6830bb8da2fb",
+    "phase2/production/registration/test_review_ui_s04.py": "7904c23320ef0ef9c9763c582adb075d93aa0d1726828e69084c7bf0047a190c",
+    "phase2/s04/reports/review-ui-s04/REPORT.md": "58f460d4e793816ce3298e1e84d0da023f6e0100934334368432b3f37aac7124",
+    "phase2/s04/reports/review-ui-s04/SUMMARY.md": "4de45c06b9182f308ba9c393dd75083a93fafbf203beea9ab51e69e13f5a486b",
+    "phase2/s04/reports/review-ui-s04/__init__.py": "d5713cf0d8581d1e513c882cffd149a3af772339f77374c1eb5904210f9752b7",
+    "phase2/s04/reports/review-ui-s04/findings.json": "f176aca2b2a6a41e9546cc81f734bb409f7f7afb2b1b605ce849ee471381cf5a"
+  }
+}
