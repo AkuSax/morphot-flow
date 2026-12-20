@@ -1,0 +1,767 @@
+{
+ "records": 25,
+ "thresholds": {
+  "px_tol": 2.0,
+  "scale_tol": 0.02,
+  "gene_target": 336
+ },
+ "gene_pass_records": 25,
+ "align_pass_records": 25,
+ "distinct_feature_lists": 1,
+ "feature_list_sizes": {
+  "36601": 25
+ },
+ "total_spots": 124800,
+ "records_detail": {
+  "00": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5018,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.0,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    12000,
+    11621
+   ],
+   "hires_wh": [
+    2000,
+    1937
+   ]
+  },
+  "01": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.502,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.0,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    12000,
+    11621
+   ],
+   "hires_wh": [
+    2000,
+    1937
+   ]
+  },
+  "02": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5071,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.0,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    12000,
+    11621
+   ],
+   "hires_wh": [
+    2000,
+    1937
+   ]
+  },
+  "03": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5005,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.0009,
+    "hires_scale_rel_err": 0.0,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    12000,
+    11621
+   ],
+   "hires_wh": [
+    2000,
+    1937
+   ]
+  },
+  "04": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5008,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.0,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    12000,
+    11621
+   ],
+   "hires_wh": [
+    2000,
+    1937
+   ]
+  },
+  "05": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5016,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.0,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    12000,
+    11621
+   ],
+   "hires_wh": [
+    2000,
+    1937
+   ]
+  },
+  "06": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5041,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.0,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    12000,
+    11621
+   ],
+   "hires_wh": [
+    2000,
+    1937
+   ]
+  },
+  "07": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.4999,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.000168,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    11872,
+    12000
+   ],
+   "hires_wh": [
+    1979,
+    2000
+   ]
+  },
+  "08": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5006,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.000168,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    11872,
+    12000
+   ],
+   "hires_wh": [
+    1979,
+    2000
+   ]
+  },
+  "09": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5032,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.000168,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    11872,
+    12000
+   ],
+   "hires_wh": [
+    1979,
+    2000
+   ]
+  },
+  "10": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5018,
+    "scale_fit": 0.999999,
+    "scale_from_dia_rel_err": 1e-06,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.000168,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    11872,
+    12000
+   ],
+   "hires_wh": [
+    1979,
+    2000
+   ]
+  },
+  "11": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5039,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.000168,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    11872,
+    12000
+   ],
+   "hires_wh": [
+    1979,
+    2000
+   ]
+  },
+  "12": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5022,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.000168,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    11872,
+    12000
+   ],
+   "hires_wh": [
+    1979,
+    2000
+   ]
+  },
+  "13": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5026,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.0,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    12000,
+    11621
+   ],
+   "hires_wh": [
+    2000,
+    1937
+   ]
+  },
+  "14": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5011,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.0009,
+    "hires_scale_rel_err": 0.0,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    12000,
+    11621
+   ],
+   "hires_wh": [
+    2000,
+    1937
+   ]
+  },
+  "15": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5006,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.0009,
+    "hires_scale_rel_err": 0.0,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    12000,
+    11621
+   ],
+   "hires_wh": [
+    2000,
+    1937
+   ]
+  },
+  "16": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5015,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.0,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    12000,
+    11621
+   ],
+   "hires_wh": [
+    2000,
+    1937
+   ]
+  },
+  "17": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5018,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.000168,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    11872,
+    12000
+   ],
+   "hires_wh": [
+    1979,
+    2000
+   ]
+  },
+  "18": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5035,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.0009,
+    "hires_scale_rel_err": 0.0,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    12000,
+    11621
+   ],
+   "hires_wh": [
+    2000,
+    1937
+   ]
+  },
+  "19": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5051,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.0,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    12000,
+    11621
+   ],
+   "hires_wh": [
+    2000,
+    1937
+   ]
+  },
+  "20": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5011,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.0,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    12000,
+    11621
+   ],
+   "hires_wh": [
+    2000,
+    1937
+   ]
+  },
+  "21": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5006,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.000168,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    11872,
+    12000
+   ],
+   "hires_wh": [
+    1979,
+    2000
+   ]
+  },
+  "22": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5006,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.0009,
+    "hires_scale_rel_err": 0.000168,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    11872,
+    12000
+   ],
+   "hires_wh": [
+    1979,
+    2000
+   ]
+  },
+  "23": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.5135,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.000168,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    11872,
+    12000
+   ],
+   "hires_wh": [
+    1979,
+    2000
+   ]
+  },
+  "24": {
+   "gene": {
+    "features": 36601,
+    "symbol_hits": 336,
+    "id_hits": 336,
+    "missing_symbols": [],
+    "feature_list_hash": "3a5b3f31ab21773f",
+    "gene_pass": true
+   },
+   "alignment": {
+    "spots": 4992,
+    "matched": 4992,
+    "tissue_agree": 4992,
+    "max_residual_px": 0.501,
+    "scale_fit": 1.0,
+    "scale_from_dia_rel_err": 0.0,
+    "json_transform_max_px": 0.001,
+    "hires_scale_rel_err": 0.000168,
+    "imagexy_outside_jpeg": 0,
+    "pass": true
+   },
+   "jpeg_wh": [
+    11872,
+    12000
+   ],
+   "hires_wh": [
+    1979,
+    2000
+   ]
+  }
+ }
+}

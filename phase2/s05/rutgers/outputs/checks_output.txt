@@ -1,0 +1,34 @@
+Records by batch: {'A': 9, 'B': 8}
+Submission date by batch: {'A': ['Nov 17 2023'], 'B': ['Feb 20 2024']}
+Release status: {'Public on Nov 22 2024': 17}
+Records by diagnosis: {'IPF': 12, 'control': 5}
+Platform by diagnosis: {('IPF', 'Visium'): 2, ('IPF', 'CytAssist'): 10, ('control', 'CytAssist'): 3, ('control', 'Visium'): 2}
+Same-capture groups (ordinals): [[5, 15], [7, 16]]
+Same-capture data comparison [5, 15] {'barcodes_identical': False, 'features_identical': False, 'matrix_bytes_identical': False}
+Same-capture data comparison [7, 16] {'barcodes_identical': True, 'features_identical': True, 'matrix_bytes_identical': True}
+Barcode lists fetched: 17 of 17
+Tissue-call mismatches (barcodes vs in-tissue flags): [15]
+Positions outside estimated full-res bounds (records): 2
+Positions outside estimated full-res bounds (spots): 329
+In-tissue spot fraction (min/max): 0.36 0.946
+Feature-table rows per record (distinct counts): [(18085, 12), (36601, 4), (37082, 1)]
+Matrix bytes, same-capture pair 1 (ord05,ord15): 80320060 99594477
+Matrix bytes, same-capture pair 2 (ord07,ord16): 66161131 66161131
+Spot diameter px, rounded (distinct values): [16, 18, 19, 34, 35, 92, 184]
+Retained records: 15 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17]
+Excluded records: {15: 'barcode list differs from in-tissue calls', 16: 'same capture as ord07; earlier upload retained'}
+Retained IPF / control: {'IPF': 10, 'control': 5}
+Eligibility groups (diagnosis, platform, spot px) -> retained records:
+   ('IPF', 'CytAssist', 18) 1 [9]
+   ('IPF', 'CytAssist', 19) 2 [7, 8]
+   ('IPF', 'CytAssist', 34) 1 [5]
+   ('IPF', 'CytAssist', 92) 2 [2, 3]
+   ('IPF', 'CytAssist', 184) 2 [4, 6]
+   ('control', 'CytAssist', 92) 3 [10, 11, 12]
+   ('IPF', 'Visium', 16) 2 [1, 17]
+   ('control', 'Visium', 16) 1 [13]
+   ('control', 'Visium', 35) 1 [14]
+IPF records, batch A: 9 | batch B: 3
+Distinct IPF layouts after dedup: 10
+Control layouts (distinct positions): 5
+Median full-res megapixels by diagnosis: {'IPF': 10.5, 'control': 79.7}

@@ -1,0 +1,8 @@
+{
+  "inputs_sha256": {
+    "geo_soft_gz": "c54e06c1b441dacc15f26217e339c2b6c78f620da8f4fefbc68374864053e7c7",
+    "geo_filelist": "8b1161fe6f6d131de2faa0a156a5b3001bba87c92fe65dc4a6d5401b149edc73",
+    "spatial_summary": "b2ca66cb96f41d1ce4d41048d74c4ae0c795fcf7e678720a395033dd2f1bc375"
+  },
+  "barcode_lists_present": 17
+}

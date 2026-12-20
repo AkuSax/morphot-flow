@@ -1,9 +1,19 @@
-"""End-to-end production experiment runner and 15/18-scenario validation suite (s03/s04)."""
+"""End-to-end production experiment runner, 15/18-scenario validation suite (s03/s04) and prepared-input bridge."""
 from phase2.production.runner.experiment_runner import (
     SCIENTIFIC_CLAIMS_SCHEMA,
     evaluate_scientific_claims,
     paired_donor_bootstrap_ci,
     run_integrated_synthetic_experiment,
+)
+from phase2.production.runner.prepared_inputs import (
+    PreparedInputError,
+    PreparedRunnerInputs,
+    RealOutcomeLockedError,
+    SuppliedEmbeddings,
+    SyntheticRNAFixture,
+    build_prepared_inputs,
+    open_real_outcome_bridge,
+    run_prepared_input_experiment,
 )
 from phase2.production.runner.scenarios import (
     SCENARIO_DEFINITIONS,
@@ -15,6 +25,14 @@ from phase2.production.runner.scenarios import (
 )
 
 __all__ = [
+    "PreparedInputError",
+    "PreparedRunnerInputs",
+    "RealOutcomeLockedError",
+    "SuppliedEmbeddings",
+    "SyntheticRNAFixture",
+    "build_prepared_inputs",
+    "open_real_outcome_bridge",
+    "run_prepared_input_experiment",
     "SCENARIO_DEFINITIONS",
     "SCENARIO_DEFINITIONS_S04",
     "SCIENTIFIC_CLAIMS_SCHEMA",

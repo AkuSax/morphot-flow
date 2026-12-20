@@ -1,0 +1,260 @@
+{
+ "GSE136831": {
+  "series": "GSE136831",
+  "samples": 78,
+  "groups": {
+   "COPD": 18,
+   "Control": 28,
+   "IPF": 32
+  },
+  "eligible_samples": 60,
+  "rules": [
+   "eligible: diagnosis eligible; source independence unresolved",
+   "excluded: COPD excluded by protocol"
+  ],
+  "pseudonyms": [
+   "GSE136831-Control-01",
+   "GSE136831-Control-02",
+   "GSE136831-Control-03",
+   "GSE136831-Control-04",
+   "GSE136831-Control-05",
+   "GSE136831-Control-06",
+   "GSE136831-Control-07",
+   "GSE136831-Control-08",
+   "GSE136831-Control-09",
+   "GSE136831-Control-10",
+   "GSE136831-Control-11",
+   "GSE136831-Control-12",
+   "GSE136831-Control-13",
+   "GSE136831-Control-14",
+   "GSE136831-Control-15",
+   "GSE136831-Control-16",
+   "GSE136831-Control-17",
+   "GSE136831-Control-18",
+   "GSE136831-Control-19",
+   "GSE136831-Control-20",
+   "GSE136831-Control-21",
+   "GSE136831-Control-22",
+   "GSE136831-Control-23",
+   "GSE136831-Control-24",
+   "GSE136831-Control-25",
+   "GSE136831-Control-26",
+   "GSE136831-Control-27",
+   "GSE136831-Control-28",
+   "GSE136831-IPF-01",
+   "GSE136831-IPF-02",
+   "GSE136831-IPF-03",
+   "GSE136831-IPF-04",
+   "GSE136831-IPF-05",
+   "GSE136831-IPF-06",
+   "GSE136831-IPF-07",
+   "GSE136831-IPF-08",
+   "GSE136831-IPF-09",
+   "GSE136831-IPF-10",
+   "GSE136831-IPF-11",
+   "GSE136831-IPF-12",
+   "GSE136831-IPF-13",
+   "GSE136831-IPF-14",
+   "GSE136831-IPF-15",
+   "GSE136831-IPF-16",
+   "GSE136831-IPF-17",
+   "GSE136831-IPF-18",
+   "GSE136831-IPF-19",
+   "GSE136831-IPF-20",
+   "GSE136831-IPF-21",
+   "GSE136831-IPF-22",
+   "GSE136831-IPF-23",
+   "GSE136831-IPF-24",
+   "GSE136831-IPF-25",
+   "GSE136831-IPF-26",
+   "GSE136831-IPF-27",
+   "GSE136831-IPF-28",
+   "GSE136831-IPF-29",
+   "GSE136831-IPF-30",
+   "GSE136831-IPF-31",
+   "GSE136831-IPF-32"
+  ],
+  "distinct_donor_keys_eligible": 60,
+  "distinct_donor_keys_by_group": {
+   "Control": 28,
+   "IPF": 32
+  }
+ },
+ "GSE128033": {
+  "series": "GSE128033",
+  "samples": 18,
+  "groups": {
+   "BAL": 2,
+   "IPF_lung": 8,
+   "control_lung": 8
+  },
+  "eligible_samples": 10,
+  "rules": [
+   "eligible: Table 1 main study",
+   "excluded: outside Table 1"
+  ],
+  "pseudonyms": [
+   "GSE128033-IPF_lung-01",
+   "GSE128033-IPF_lung-02",
+   "GSE128033-IPF_lung-04",
+   "GSE128033-IPF_lung-05",
+   "GSE128033-IPF_lung-07",
+   "GSE128033-IPF_lung-08",
+   "GSE128033-control_lung-05",
+   "GSE128033-control_lung-06",
+   "GSE128033-control_lung-07",
+   "GSE128033-control_lung-08"
+  ],
+  "distinct_donor_keys_eligible": 6,
+  "distinct_donor_keys_by_group": {
+   "IPF_lung": 3,
+   "control_lung": 3
+  },
+  "lobe_counts_eligible": {
+   "IPF_lung|lower": 3,
+   "IPF_lung|upper": 3,
+   "control_lung|lower": 1,
+   "control_lung|mixed": 2,
+   "control_lung|upper": 1
+  }
+ },
+ "GSE132771": {
+  "series": "GSE132771",
+  "samples": 16,
+  "groups": {
+   "IPF_all": 3,
+   "IPF_lineage_neg": 3,
+   "control_all": 3,
+   "control_lineage_neg": 3,
+   "other_all": 2,
+   "other_lineage_neg": 2
+  },
+  "eligible_samples": 6,
+  "rules": [
+   "eligible: all-cell fraction, normal or IPF",
+   "excluded: lineage-negative fraction excluded",
+   "excluded: scleroderma excluded"
+  ],
+  "pseudonyms": [
+   "GSE132771-IPF_all-01",
+   "GSE132771-IPF_all-02",
+   "GSE132771-IPF_all-03",
+   "GSE132771-control_all-01",
+   "GSE132771-control_all-02",
+   "GSE132771-control_all-03"
+  ],
+  "distinct_donor_keys_eligible": 6,
+  "distinct_donor_keys_by_group": {
+   "IPF_all": 3,
+   "control_all": 3
+  }
+ },
+ "GSE122960": {
+  "series": "GSE122960",
+  "samples": 17,
+  "groups": {
+   "IPF_cryobiopsy": 1,
+   "IPF_explant": 4,
+   "control_donor": 8,
+   "other_ILD": 4
+  },
+  "eligible_samples": 12,
+  "rules": [
+   "eligible: IPF explant",
+   "eligible: transplant-donor control",
+   "excluded: bronchoscopic cryobiopsy; different tissue type excluded",
+   "excluded: non-IPF ILD excluded"
+  ],
+  "pseudonyms": [
+   "GSE122960-IPF_explant-01",
+   "GSE122960-IPF_explant-02",
+   "GSE122960-IPF_explant-03",
+   "GSE122960-IPF_explant-04",
+   "GSE122960-control_donor-01",
+   "GSE122960-control_donor-02",
+   "GSE122960-control_donor-03",
+   "GSE122960-control_donor-04",
+   "GSE122960-control_donor-05",
+   "GSE122960-control_donor-06",
+   "GSE122960-control_donor-07",
+   "GSE122960-control_donor-08"
+  ],
+  "distinct_donor_keys_eligible": 12,
+  "distinct_donor_keys_by_group": {
+   "IPF_explant": 4,
+   "control_donor": 8
+  }
+ },
+ "GSE250346": {
+  "series": "GSE250346",
+  "samples": 45,
+  "groups": {
+   "IPF": 16,
+   "control": 10,
+   "other_ILD": 19
+  },
+  "eligible_samples": 26,
+  "rules": [
+   "eligible: diagnosis IPF or control",
+   "excluded: non-IPF ILD excluded (CPFE)",
+   "excluded: non-IPF ILD excluded (CTD-ILD)",
+   "excluded: non-IPF ILD excluded (CTD_ILD)",
+   "excluded: non-IPF ILD excluded (ILD)",
+   "excluded: non-IPF ILD excluded (IPAF)",
+   "excluded: non-IPF ILD excluded (NSIP)",
+   "excluded: non-IPF ILD excluded (Sarcoidosis)",
+   "excluded: non-IPF ILD excluded (cHP)"
+  ],
+  "pseudonyms": [
+   "GSE250346-IPF-01",
+   "GSE250346-IPF-02",
+   "GSE250346-IPF-03",
+   "GSE250346-IPF-04",
+   "GSE250346-IPF-05",
+   "GSE250346-IPF-06",
+   "GSE250346-IPF-07",
+   "GSE250346-IPF-08",
+   "GSE250346-IPF-09",
+   "GSE250346-IPF-10",
+   "GSE250346-IPF-11",
+   "GSE250346-IPF-12",
+   "GSE250346-IPF-13",
+   "GSE250346-IPF-14",
+   "GSE250346-IPF-15",
+   "GSE250346-IPF-16",
+   "GSE250346-control-01",
+   "GSE250346-control-02",
+   "GSE250346-control-03",
+   "GSE250346-control-04",
+   "GSE250346-control-05",
+   "GSE250346-control-06",
+   "GSE250346-control-07",
+   "GSE250346-control-08",
+   "GSE250346-control-09",
+   "GSE250346-control-10"
+  ],
+  "distinct_donor_keys_eligible": 21,
+  "distinct_donor_keys_by_group": {
+   "IPF": 12,
+   "control": 9
+  }
+ },
+ "GSE135893_sources_context": {
+  "cells_by_diagnosis_source": {
+   "Control|DNA": 8359,
+   "Control|Vanderbilt": 23285,
+   "ILD|NTI": 4006,
+   "IPF|NTI": 17820,
+   "IPF|Vanderbilt": 39862,
+   "NSIP|Vanderbilt": 8638,
+   "Sarcoidosis|NTI": 3082,
+   "Sarcoidosis|Vanderbilt": 1809,
+   "cHP|Vanderbilt": 7535
+  },
+  "sample_names_by_source": {
+   "DNA": 3,
+   "NTI": 7,
+   "Vanderbilt": 20
+  }
+ }
+}

@@ -1,0 +1,478 @@
+[
+  {
+    "ord": 1,
+    "batch": "A",
+    "submitted": "Nov 17 2023",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "IPF",
+    "platform": "Visium",
+    "spot_px": 16,
+    "hires": [
+      2000,
+      1952
+    ],
+    "est_full": [
+      2016,
+      1968
+    ],
+    "spots": 4992,
+    "in_tissue": 2611,
+    "oob_positions": 0,
+    "barcodes": 2611,
+    "barcodes_match_tissue": true,
+    "feature_rows": 36601,
+    "matrix_bytes": 17062750,
+    "barcode_bytes": 15107,
+    "positions_sha": "923d1ae7e62d",
+    "retained": true,
+    "decision": "passes tissue QC"
+  },
+  {
+    "ord": 2,
+    "batch": "A",
+    "submitted": "Nov 17 2023",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "IPF",
+    "platform": "CytAssist",
+    "spot_px": 92,
+    "hires": [
+      1997,
+      2000
+    ],
+    "est_full": [
+      10946,
+      10962
+    ],
+    "spots": 4992,
+    "in_tissue": 4721,
+    "oob_positions": 0,
+    "barcodes": 4721,
+    "barcodes_match_tissue": true,
+    "feature_rows": 18085,
+    "matrix_bytes": 54020365,
+    "barcode_bytes": 25867,
+    "positions_sha": "df0a146d240d",
+    "retained": true,
+    "decision": "passes tissue QC"
+  },
+  {
+    "ord": 3,
+    "batch": "A",
+    "submitted": "Nov 17 2023",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "IPF",
+    "platform": "CytAssist",
+    "spot_px": 92,
+    "hires": [
+      2000,
+      1991
+    ],
+    "est_full": [
+      10395,
+      10348
+    ],
+    "spots": 4992,
+    "in_tissue": 4650,
+    "oob_positions": 0,
+    "barcodes": 4650,
+    "barcodes_match_tissue": true,
+    "feature_rows": 18085,
+    "matrix_bytes": 32039094,
+    "barcode_bytes": 25499,
+    "positions_sha": "2c85ace4f7f1",
+    "retained": true,
+    "decision": "passes tissue QC"
+  },
+  {
+    "ord": 4,
+    "batch": "A",
+    "submitted": "Nov 17 2023",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "IPF",
+    "platform": "CytAssist",
+    "spot_px": 184,
+    "hires": [
+      2000,
+      1968
+    ],
+    "est_full": [
+      20309,
+      19984
+    ],
+    "spots": 4992,
+    "in_tissue": 4430,
+    "oob_positions": 0,
+    "barcodes": 4430,
+    "barcodes_match_tissue": true,
+    "feature_rows": 18085,
+    "matrix_bytes": 75470072,
+    "barcode_bytes": 24358,
+    "positions_sha": "a762dbccd6e8",
+    "retained": true,
+    "decision": "passes tissue QC"
+  },
+  {
+    "ord": 5,
+    "batch": "A",
+    "submitted": "Nov 17 2023",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "IPF",
+    "platform": "CytAssist",
+    "spot_px": 34,
+    "hires": [
+      2000,
+      1987
+    ],
+    "est_full": [
+      4000,
+      3974
+    ],
+    "spots": 4992,
+    "in_tissue": 4076,
+    "oob_positions": 0,
+    "barcodes": 4076,
+    "barcodes_match_tissue": true,
+    "feature_rows": 18085,
+    "matrix_bytes": 80320060,
+    "barcode_bytes": 22462,
+    "positions_sha": "2d1c53f03c43",
+    "retained": true,
+    "decision": "passes tissue QC; kept as earliest passing record of a same-capture group"
+  },
+  {
+    "ord": 6,
+    "batch": "A",
+    "submitted": "Nov 17 2023",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "IPF",
+    "platform": "CytAssist",
+    "spot_px": 184,
+    "hires": [
+      2000,
+      1957
+    ],
+    "est_full": [
+      20738,
+      20292
+    ],
+    "spots": 4992,
+    "in_tissue": 4235,
+    "oob_positions": 0,
+    "barcodes": 4235,
+    "barcodes_match_tissue": true,
+    "feature_rows": 18085,
+    "matrix_bytes": 86329693,
+    "barcode_bytes": 23299,
+    "positions_sha": "bc972f12dd3c",
+    "retained": true,
+    "decision": "passes tissue QC"
+  },
+  {
+    "ord": 7,
+    "batch": "A",
+    "submitted": "Nov 17 2023",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "IPF",
+    "platform": "CytAssist",
+    "spot_px": 19,
+    "hires": [
+      1926,
+      2000
+    ],
+    "est_full": [
+      2185,
+      2269
+    ],
+    "spots": 4992,
+    "in_tissue": 4117,
+    "oob_positions": 0,
+    "barcodes": 4117,
+    "barcodes_match_tissue": true,
+    "feature_rows": 18085,
+    "matrix_bytes": 66161131,
+    "barcode_bytes": 22666,
+    "positions_sha": "46296d3b9c0e",
+    "retained": true,
+    "decision": "passes tissue QC; kept as earliest passing record of a same-capture group"
+  },
+  {
+    "ord": 8,
+    "batch": "A",
+    "submitted": "Nov 17 2023",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "IPF",
+    "platform": "CytAssist",
+    "spot_px": 19,
+    "hires": [
+      1961,
+      2000
+    ],
+    "est_full": [
+      2224,
+      2268
+    ],
+    "spots": 4992,
+    "in_tissue": 4458,
+    "oob_positions": 0,
+    "barcodes": 4458,
+    "barcodes_match_tissue": true,
+    "feature_rows": 18085,
+    "matrix_bytes": 87191643,
+    "barcode_bytes": 24466,
+    "positions_sha": "48f6bb328307",
+    "retained": true,
+    "decision": "passes tissue QC"
+  },
+  {
+    "ord": 9,
+    "batch": "A",
+    "submitted": "Nov 17 2023",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "IPF",
+    "platform": "CytAssist",
+    "spot_px": 18,
+    "hires": [
+      2000,
+      1856
+    ],
+    "est_full": [
+      2323,
+      2156
+    ],
+    "spots": 4992,
+    "in_tissue": 4653,
+    "oob_positions": 0,
+    "barcodes": 4653,
+    "barcodes_match_tissue": true,
+    "feature_rows": 18085,
+    "matrix_bytes": 93194950,
+    "barcode_bytes": 25469,
+    "positions_sha": "2bf7e875bb14",
+    "retained": true,
+    "decision": "passes tissue QC"
+  },
+  {
+    "ord": 10,
+    "batch": "B",
+    "submitted": "Feb 20 2024",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "control",
+    "platform": "CytAssist",
+    "spot_px": 92,
+    "hires": [
+      2000,
+      1999
+    ],
+    "est_full": [
+      10228,
+      10223
+    ],
+    "spots": 4992,
+    "in_tissue": 4332,
+    "oob_positions": 0,
+    "barcodes": 4332,
+    "barcodes_match_tissue": true,
+    "feature_rows": 18085,
+    "matrix_bytes": 40950192,
+    "barcode_bytes": 23766,
+    "positions_sha": "b12b160a6309",
+    "retained": true,
+    "decision": "passes tissue QC"
+  },
+  {
+    "ord": 11,
+    "batch": "B",
+    "submitted": "Feb 20 2024",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "control",
+    "platform": "CytAssist",
+    "spot_px": 92,
+    "hires": [
+      2000,
+      1789
+    ],
+    "est_full": [
+      9438,
+      8442
+    ],
+    "spots": 4992,
+    "in_tissue": 2944,
+    "oob_positions": 265,
+    "barcodes": 2944,
+    "barcodes_match_tissue": true,
+    "feature_rows": 18085,
+    "matrix_bytes": 4777355,
+    "barcode_bytes": 16409,
+    "positions_sha": "438814ef5456",
+    "retained": true,
+    "decision": "passes tissue QC"
+  },
+  {
+    "ord": 12,
+    "batch": "B",
+    "submitted": "Feb 20 2024",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "control",
+    "platform": "CytAssist",
+    "spot_px": 92,
+    "hires": [
+      2000,
+      1998
+    ],
+    "est_full": [
+      9876,
+      9866
+    ],
+    "spots": 4992,
+    "in_tissue": 3393,
+    "oob_positions": 64,
+    "barcodes": 3393,
+    "barcodes_match_tissue": true,
+    "feature_rows": 18085,
+    "matrix_bytes": 16029262,
+    "barcode_bytes": 18830,
+    "positions_sha": "0f0175aa2641",
+    "retained": true,
+    "decision": "passes tissue QC"
+  },
+  {
+    "ord": 13,
+    "batch": "B",
+    "submitted": "Feb 20 2024",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "control",
+    "platform": "Visium",
+    "spot_px": 16,
+    "hires": [
+      2000,
+      1949
+    ],
+    "est_full": [
+      2016,
+      1965
+    ],
+    "spots": 4992,
+    "in_tissue": 1798,
+    "oob_positions": 0,
+    "barcodes": 1798,
+    "barcodes_match_tissue": true,
+    "feature_rows": 36601,
+    "matrix_bytes": 2183883,
+    "barcode_bytes": 10541,
+    "positions_sha": "b834ec97c2a7",
+    "retained": true,
+    "decision": "passes tissue QC"
+  },
+  {
+    "ord": 14,
+    "batch": "B",
+    "submitted": "Feb 20 2024",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "control",
+    "platform": "Visium",
+    "spot_px": 35,
+    "hires": [
+      2000,
+      1944
+    ],
+    "est_full": [
+      4323,
+      4202
+    ],
+    "spots": 4992,
+    "in_tissue": 4547,
+    "oob_positions": 0,
+    "barcodes": 4547,
+    "barcodes_match_tissue": true,
+    "feature_rows": 36601,
+    "matrix_bytes": 9069189,
+    "barcode_bytes": 25906,
+    "positions_sha": "56e1cc59b15f",
+    "retained": true,
+    "decision": "passes tissue QC"
+  },
+  {
+    "ord": 15,
+    "batch": "B",
+    "submitted": "Feb 20 2024",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "IPF",
+    "platform": "CytAssist",
+    "spot_px": 34,
+    "hires": [
+      2000,
+      1987
+    ],
+    "est_full": [
+      4000,
+      3974
+    ],
+    "spots": 4992,
+    "in_tissue": 4076,
+    "oob_positions": 0,
+    "barcodes": 4992,
+    "barcodes_match_tissue": false,
+    "feature_rows": 37082,
+    "matrix_bytes": 99594477,
+    "barcode_bytes": 27896,
+    "positions_sha": "2d1c53f03c43",
+    "retained": false,
+    "decision": "barcode list differs from in-tissue calls"
+  },
+  {
+    "ord": 16,
+    "batch": "B",
+    "submitted": "Feb 20 2024",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "IPF",
+    "platform": "CytAssist",
+    "spot_px": 19,
+    "hires": [
+      1926,
+      2000
+    ],
+    "est_full": [
+      2185,
+      2269
+    ],
+    "spots": 4992,
+    "in_tissue": 4117,
+    "oob_positions": 0,
+    "barcodes": 4117,
+    "barcodes_match_tissue": true,
+    "feature_rows": 18085,
+    "matrix_bytes": 66161131,
+    "barcode_bytes": 22666,
+    "positions_sha": "46296d3b9c0e",
+    "retained": false,
+    "decision": "same capture as ord07; earlier upload retained"
+  },
+  {
+    "ord": 17,
+    "batch": "B",
+    "submitted": "Feb 20 2024",
+    "released": "Public on Nov 22 2024",
+    "diagnosis": "IPF",
+    "platform": "Visium",
+    "spot_px": 16,
+    "hires": [
+      2000,
+      1981
+    ],
+    "est_full": [
+      2031,
+      2012
+    ],
+    "spots": 4992,
+    "in_tissue": 2753,
+    "oob_positions": 0,
+    "barcodes": 2753,
+    "barcodes_match_tissue": true,
+    "feature_rows": 36601,
+    "matrix_bytes": 8964190,
+    "barcode_bytes": 15902,
+    "positions_sha": "c935504e9700",
+    "retained": true,
+    "decision": "passes tissue QC"
+  }
+]
