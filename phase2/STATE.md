@@ -154,3 +154,7 @@ The reduced audit has started. It cannot replace the 12-landmark review. Keep th
 The reduced audit finished with 68 responses. The scorer found 33 passes, 6 failures, 8 unusable and 13 unresolved evaluation items. Reliability failed. Do not request more non-expert annotation. The [report](s07/REPORT_S07.md) supersedes the earlier queue status. The [decisions](s07/REGISTRATION_DECISION.md) retain the original gates. The [amendment](s07/PROPOSED_CONTRACT_AMENDMENT.md) remains inactive.
 
 Retain the supplied registered images for technical checks. Keep TMA5 provisional. Keep Sweden external and resolve three position-file issues. Full extraction and biological work remain closed. No real outcome informed s07.
+
+## s08 DAPI confirmation · 21 December 2026
+
+The [independent channel comparison](s08/REPORT_S08.md) corroborated the s06 warnings in 13 new primary samples from 11 donors. The mean difference was 67.6 percentage points. The comparison shares the original DAPI target. It cannot certify registration accuracy. Keep the existing gates closed. Do not repeat the non-expert audit.

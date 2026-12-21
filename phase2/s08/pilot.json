@@ -1,0 +1,16 @@
+{
+  "n": 221,
+  "vector_change_um": {
+    "min": 0.3141100149447541,
+    "median": 0.4474667447594403,
+    "p95": 0.5889403344052514,
+    "max": 8.732121295680312
+  },
+  "original_only": 4,
+  "median_pyramid_minus_original_xy_um": [
+    -0.31184573317003006,
+    -0.3179425694427084
+  ],
+  "pyramid_only": 5,
+  "unchanged": 212
+}
