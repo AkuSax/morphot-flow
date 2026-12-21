@@ -1,0 +1,1306 @@
+{
+ "date": "2026-12-21",
+ "by": "s07 D coordinator",
+ "method": "Crossref REST and arXiv export API for metadata; Europe PMC fullTextXML and arxiv.org/html for text. Quote check: tags stripped, case and punctuation removed, substring match; each miss was then read in context by hand.",
+ "metadata": [
+  {
+   "id": "W1-S1",
+   "doi": "10.1038/s41551-020-0578-x",
+   "crossref_status": 200,
+   "cr_title": "Integrating spatial gene expression and breast tumour morphology via deep learning",
+   "cr_first": "He",
+   "cr_last": "Zou",
+   "cr_year": 2020,
+   "cr_venue": "Nature Biomedical Engineering",
+   "cr_vol": "4",
+   "cr_page": "827-834",
+   "row_title": "Integrating spatial gene expression and breast tumour morphology via deep learning"
+  },
+  {
+   "id": "W1-S2",
+   "doi": "10.1101/2021.11.28.470212",
+   "crossref_status": 200,
+   "cr_title": "Leveraging information in spatial transcriptomics to predict super-resolution gene expression from histology images in tumors",
+   "cr_first": "Pang",
+   "cr_last": "Li",
+   "cr_year": 2021,
+   "cr_venue": "bioRxiv",
+   "cr_vol": null,
+   "cr_page": null,
+   "row_title": "Leveraging information in spatial transcriptomics to predict super-resolution gene expression from histology images in tumors"
+  },
+  {
+   "id": "W1-S3",
+   "doi": "10.1093/bib/bbac297",
+   "crossref_status": 200,
+   "cr_title": "Spatial transcriptomics prediction from histology jointly through Transformer and graph neural networks",
+   "cr_first": "Zeng",
+   "cr_last": "Yang",
+   "cr_year": 2022,
+   "cr_venue": "Briefings in Bioinformatics",
+   "cr_vol": "23",
+   "cr_page": "bbac297",
+   "row_title": "Spatial transcriptomics prediction from histology jointly through Transformer and graph neural networks"
+  },
+  {
+   "id": "W1-S4",
+   "doi": "10.1093/bib/bbad464",
+   "crossref_status": 200,
+   "cr_title": "THItoGene: a deep learning method for predicting spatial transcriptomics from histological images",
+   "cr_first": "Jia",
+   "cr_last": "Wang",
+   "cr_year": 2023,
+   "cr_venue": "Briefings in Bioinformatics",
+   "cr_vol": "25",
+   "cr_page": "bbad464",
+   "row_title": "THItoGene: a deep learning method for predicting spatial transcriptomics from histological images"
+  },
+  {
+   "id": "W1-S5",
+   "arxiv": "2210.16721",
+   "arxiv_status": 429,
+   "row_title": "Exemplar Guided Deep Neural Network for Spatial Transcriptomics Analysis of Gene Expression Prediction"
+  },
+  {
+   "id": "W1-S6",
+   "arxiv": "2403.07592",
+   "arxiv_status": 429,
+   "row_title": "Accurate Spatial Gene Expression Prediction by Integrating Multi-Resolution Features"
+  },
+  {
+   "id": "W1-S7",
+   "doi": "10.1038/s41598-022-07685-4",
+   "crossref_status": 200,
+   "cr_title": "Efficient prediction of a spatial transcriptomics profile better characterizes breast cancer tissue sections without costly experimentation",
+   "cr_first": "Monjo",
+   "cr_last": "Kamatani",
+   "cr_year": 2022,
+   "cr_venue": "Scientific Reports",
+   "cr_vol": "12",
+   "cr_page": "4133",
+   "row_title": "Efficient prediction of a spatial transcriptomics profile better characterizes breast cancer tissue sections without costly experimentation"
+  },
+  {
+   "id": "W1-S8",
+   "doi": "10.1093/bib/bbae500",
+   "crossref_status": 200,
+   "cr_title": "Gene expression prediction from histology images via hypergraph neural networks",
+   "cr_first": "Li",
+   "cr_last": "Song",
+   "cr_year": 2024,
+   "cr_venue": "Briefings in Bioinformatics",
+   "cr_vol": "25",
+   "cr_page": "bbae500",
+   "row_title": "Gene expression prediction from histology images via hypergraph neural networks"
+  },
+  {
+   "id": "W1-S9",
+   "arxiv": "2401.10608",
+   "arxiv_status": 429,
+   "row_title": "M2ORT: Many-To-One Regression Transformer for Spatial Transcriptomics Prediction from Histopathology Images"
+  },
+  {
+   "id": "W1-S10",
+   "arxiv": "2409.15092",
+   "arxiv_status": "ERR",
+   "row_title": "M2OST: Many-to-one Regression for Predicting Spatial Transcriptomics from Digital Pathology Images"
+  },
+  {
+   "id": "W2-S1",
+   "arxiv": "2306.01859",
+   "arxiv_status": 200,
+   "ax_title": "Spatially Resolved Gene Expression Prediction from H&E Histology Images via Bi-modal Contrastive Learning",
+   "ax_first": "Ronald Xie",
+   "ax_last": "Gary D. Bader",
+   "ax_published": "2023-06-02",
+   "row_title": "Spatially Resolved Gene Expression Prediction from Histology Images via Bi-modal Contrastive Learning"
+  },
+  {
+   "id": "W2-S2",
+   "arxiv": "2407.08216",
+   "arxiv_status": 200,
+   "ax_title": "Multimodal contrastive learning for spatial gene expression prediction using histology images",
+   "ax_first": "Wenwen Min",
+   "ax_last": "Changmiao Wang",
+   "ax_published": "2024-07-11",
+   "row_title": "Multimodal contrastive learning for spatial gene expression prediction using histology images"
+  },
+  {
+   "id": "W2-S3",
+   "doi": "10.1038/s41592-025-02707-1",
+   "crossref_status": 200,
+   "cr_title": "A visual–omics foundation model to bridge histopathology with spatial transcriptomics",
+   "cr_first": "Chen",
+   "cr_last": "Wang",
+   "cr_year": 2025,
+   "cr_venue": "Nature Methods",
+   "cr_vol": "22",
+   "cr_page": "1568-1582",
+   "row_title": "A visual–omics foundation model to bridge histopathology with spatial transcriptomics"
+  },
+  {
+   "id": "W2-S4",
+   "arxiv": "2501.15598",
+   "arxiv_status": 200,
+   "ax_title": "Diffusion Generative Modeling for Spatially Resolved Gene Expression Inference from Histology Images",
+   "ax_first": "Sichen Zhu",
+   "ax_last": "Peng Qiu",
+   "ax_published": "2025-01-26",
+   "row_title": "Diffusion Generative Modeling for Spatially Resolved Gene Expression Inference from Histology Images"
+  },
+  {
+   "id": "W2-S5",
+   "doi": "10.1038/s41746-025-02020-3",
+   "crossref_status": 200,
+   "cr_title": "STPath: a generative foundation model for integrating spatial transcriptomics and whole-slide images",
+   "cr_first": "Huang",
+   "cr_last": "Jin",
+   "cr_year": 2025,
+   "cr_venue": "npj Digital Medicine",
+   "cr_vol": "8",
+   "cr_page": "659",
+   "row_title": "STPath: a generative foundation model for integrating spatial transcriptomics and whole-slide images"
+  },
+  {
+   "id": "W2-S6",
+   "doi": "10.1101/2025.02.09.25321567",
+   "crossref_status": 200,
+   "cr_title": "DeepSpot: Leveraging Spatial Context for Enhanced Spatial Transcriptomics Prediction from H&amp;E Images",
+   "cr_first": "Nonchev",
+   "cr_last": "Rätsch",
+   "cr_year": 2025,
+   "cr_venue": "medRxiv",
+   "cr_vol": null,
+   "cr_page": null,
+   "row_title": "DeepSpot: Leveraging Spatial Context for Enhanced Spatial Transcriptomics Prediction from H&E Images"
+  },
+  {
+   "id": "W2-S7",
+   "doi": "10.1101/2025.09.23.678121",
+   "crossref_status": 200,
+   "cr_title": "DeepSpot2Cell: Predicting Virtual Single-Cell Spatial Transcriptomics from H&amp;E images using Spot-Level Supervision",
+   "cr_first": "Nonchev",
+   "cr_last": "Rätsch",
+   "cr_year": 2025,
+   "cr_venue": "bioRxiv",
+   "cr_vol": null,
+   "cr_page": null,
+   "row_title": "DeepSpot2Cell: Predicting Virtual Single-Cell Spatial Transcriptomics from H&E images using Spot-Level Supervision"
+  },
+  {
+   "id": "W2-S8",
+   "arxiv": "2411.16793",
+   "arxiv_status": 200,
+   "ax_title": "ST-Align: A Multimodal Foundation Model for Image-Gene Alignment in Spatial Transcriptomics",
+   "ax_first": "Yuxiang Lin",
+   "ax_last": "Rongshan Yu",
+   "ax_published": "2024-11-25",
+   "row_title": "ST-Align: A Multimodal Foundation Model for Image-Gene Alignment in Spatial Transcriptomics"
+  },
+  {
+   "id": "W2-S9",
+   "arxiv": "2511.15464",
+   "arxiv_status": 200,
+   "ax_title": "SIGMMA: Hierarchical Graph-Based Multi-Scale Multi-modal Contrastive Alignment of Histopathology Image and Spatial Transcriptome",
+   "ax_first": "Dabin Jeong",
+   "ax_last": "Mohammad Lotfollahi",
+   "ax_published": "2025-11-19",
+   "row_title": "NC (exact title not captured this run; search label 'SIGMMA')"
+  },
+  {
+   "id": "W3-S1",
+   "doi": "10.1038/s41587-023-02019-9",
+   "crossref_status": 200,
+   "cr_title": "Inferring super-resolution tissue architecture by integrating spatial transcriptomics with histology",
+   "cr_first": "Zhang",
+   "cr_last": "Li",
+   "cr_year": 2024,
+   "cr_venue": "Nature Biotechnology",
+   "cr_vol": "42",
+   "cr_page": "1372-1377",
+   "row_title": "Inferring super-resolution tissue architecture by integrating spatial transcriptomics with histology"
+  },
+  {
+   "id": "W3-S2",
+   "doi": "10.1038/s41587-021-01075-3",
+   "crossref_status": 200,
+   "cr_title": "Super-resolved spatial transcriptomics by deep data fusion",
+   "cr_first": "Bergenstråhle",
+   "cr_last": "Maaskola",
+   "cr_year": 2021,
+   "cr_venue": "Nature Biotechnology",
+   "cr_vol": "40",
+   "cr_page": "476-479",
+   "row_title": "Super-resolved spatial transcriptomics by deep data fusion"
+  },
+  {
+   "id": "W3-S3",
+   "doi": "10.1016/j.cels.2023.03.008",
+   "crossref_status": 200,
+   "cr_title": "Deciphering tumor ecosystems at super resolution from spatial transcriptomics with TESLA",
+   "cr_first": "Hu",
+   "cr_last": "Li",
+   "cr_year": 2023,
+   "cr_venue": "Cell Systems",
+   "cr_vol": "14",
+   "cr_page": "404-417.e4",
+   "row_title": "Deciphering tumor ecosystems at super-resolution from spatial transcriptomics with TESLA"
+  },
+  {
+   "id": "W3-S4",
+   "doi": "10.1038/s41467-026-68487-0",
+   "crossref_status": 200,
+   "cr_title": "Robust and interpretable prediction of gene markers and cell types from spatial transcriptomics data",
+   "cr_first": "Tan",
+   "cr_last": "Nguyen",
+   "cr_year": 2026,
+   "cr_venue": "Nature Communications",
+   "cr_vol": "17",
+   "cr_page": "1781",
+   "row_title": "Robust and interpretable prediction of gene markers and cell types from spatial transcriptomics data"
+  },
+  {
+   "id": "W3-S5",
+   "doi": "10.1038/s41592-025-02795-z",
+   "crossref_status": 200,
+   "cr_title": "Spatial gene expression at single-cell resolution from histology using deep learning with GHIST",
+   "cr_first": "Fu",
+   "cr_last": "Yang",
+   "cr_year": 2025,
+   "cr_venue": "Nature Methods",
+   "cr_vol": "22",
+   "cr_page": "1900-1910",
+   "row_title": "Spatial gene expression at single-cell resolution from histology using deep learning with GHIST"
+  },
+  {
+   "id": "W3-S6",
+   "doi": "10.1016/j.xgen.2025.101137",
+   "crossref_status": 200,
+   "cr_title": "Hist2Cell: Deciphering fine-grained cellular architectures from histology images",
+   "cr_first": "Zhao",
+   "cr_last": "Yu",
+   "cr_year": 2026,
+   "cr_venue": "Cell Genomics",
+   "cr_vol": "6",
+   "cr_page": "101137",
+   "row_title": "Hist2Cell: Deciphering fine-grained cellular architectures from histology images"
+  },
+  {
+   "id": "W3-S7",
+   "doi": "10.1038/s41467-025-67965-1",
+   "crossref_status": 429,
+   "row_title": "sCellST predicts single-cell gene expression from H&E images"
+  },
+  {
+   "id": "W3-S8",
+   "doi": "10.1038/s41467-025-57072-6",
+   "crossref_status": 429,
+   "row_title": "Systematic inference of super-resolution cell spatial profiles from histology images"
+  },
+  {
+   "id": "W3-S9",
+   "doi": "10.1186/s13073-026-01713-y",
+   "crossref_status": 200,
+   "cr_title": "Trimodal, uncertainty-guided whole-slide framework for genome-scale spatial expression and image-only virtual perturbation in cancer cohorts",
+   "cr_first": "Wang",
+   "cr_last": "Sun",
+   "cr_year": 2026,
+   "cr_venue": "Genome Medicine",
+   "cr_vol": "18",
+   "cr_page": "147",
+   "row_title": "Trimodal, uncertainty-guided whole-slide framework for genome-scale spatial expression and image-only virtual perturbation in cancer cohorts"
+  },
+  {
+   "id": "W4-S1",
+   "arxiv": "2406.16192",
+   "arxiv_status": 200,
+   "ax_title": "HEST-1k: A Dataset for Spatial Transcriptomics and Histology Image Analysis",
+   "ax_first": "Guillaume Jaume",
+   "ax_last": "Faisal Mahmood",
+   "ax_published": "2024-06-23",
+   "row_title": "HEST-1k: A Dataset for Spatial Transcriptomics and Histology Image Analysis"
+  },
+  {
+   "id": "W4-S2",
+   "arxiv": "2406.06393",
+   "arxiv_status": 200,
+   "ax_title": "STimage-1K4M: A histopathology image-gene expression dataset for spatial transcriptomics",
+   "ax_first": "Jiawen Chen",
+   "ax_last": "Didong Li",
+   "ax_published": "2024-06-10",
+   "row_title": "STimage-1K4M: A histopathology image-gene expression dataset for spatial transcriptomics"
+  },
+  {
+   "id": "W4-S3",
+   "arxiv": "2508.01490",
+   "arxiv_status": 200,
+   "ax_title": "A Large-Scale Benchmark of Cross-Modal Learning for Histology and Gene Expression in Spatial Transcriptomics",
+   "ax_first": "Rushin H. Gindra",
+   "ax_last": "Tingying Peng",
+   "ax_published": "2025-08-02",
+   "row_title": "A Large-Scale Benchmark of Cross-Modal Learning for Histology and Gene Expression in Spatial Transcriptomics"
+  },
+  {
+   "id": "W4-S4",
+   "arxiv": "2407.13027",
+   "arxiv_status": 200,
+   "ax_title": "SpaRED benchmark: Enhancing Gene Expression Prediction from Histology Images with Spatial Transcriptomics Completion",
+   "ax_first": "Gabriel Mejia",
+   "ax_last": "Pablo Arbeláez",
+   "ax_published": "2024-07-17",
+   "row_title": "SpaRED benchmark: Enhancing Gene Expression Prediction from Histology Images with Spatial Transcriptomics Completion"
+  },
+  {
+   "id": "W4-S5",
+   "doi": "10.1016/j.media.2025.103754",
+   "crossref_status": 200,
+   "cr_title": "Completing spatial transcriptomics data for gene expression prediction benchmarking",
+   "cr_first": "Ruiz",
+   "cr_last": "Arbeláez",
+   "cr_year": 2025,
+   "cr_venue": "Medical Image Analysis",
+   "cr_vol": "106",
+   "cr_page": "103754",
+   "arxiv": "2505.02980",
+   "arxiv_status": 200,
+   "ax_title": "Completing Spatial Transcriptomics Data for Gene Expression Prediction Benchmarking",
+   "ax_first": "Daniela Ruiz",
+   "ax_last": "Pablo Arbeláez",
+   "ax_published": "2025-05-05",
+   "row_title": "Completing Spatial Transcriptomics Data for Gene Expression Prediction Benchmarking"
+  },
+  {
+   "id": "W4-S6",
+   "doi": "10.1038/s41467-025-56618-y",
+   "crossref_status": 200,
+   "cr_title": "Benchmarking the translational potential of spatial gene expression prediction from histology",
+   "cr_first": "Wang",
+   "cr_last": "Yang",
+   "cr_year": 2025,
+   "cr_venue": "Nature Communications",
+   "cr_vol": "16",
+   "cr_page": "1544",
+   "row_title": "Benchmarking the translational potential of spatial gene expression prediction from histology"
+  },
+  {
+   "id": "W4-S7",
+   "doi": "10.1038/s41467-023-43458-x",
+   "crossref_status": 200,
+   "cr_title": "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis",
+   "cr_first": "Janesick",
+   "cr_last": "Taylor",
+   "cr_year": 2023,
+   "cr_venue": "Nature Communications",
+   "cr_vol": "14",
+   "cr_page": "8353",
+   "row_title": "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis"
+  },
+  {
+   "id": "W4-S8",
+   "doi": "10.1038/s41588-025-02193-3",
+   "crossref_status": 200,
+   "cr_title": "High-definition spatial transcriptomic profiling of immune cell populations in colorectal cancer",
+   "cr_first": "Oliveira",
+   "cr_last": "Taylor",
+   "cr_year": 2025,
+   "cr_venue": "Nature Genetics",
+   "cr_vol": "57",
+   "cr_page": "1512-1523",
+   "row_title": "High-definition spatial transcriptomic profiling of immune cell populations in colorectal cancer"
+  },
+  {
+   "id": "W4-S9",
+   "arxiv": "2611.13649",
+   "arxiv_status": 200,
+   "ax_title": "Predicting Single-Cell Spatial Gene Expression from H&E using Pathology Foundation Models",
+   "ax_first": "Ashley P. Tsang",
+   "ax_last": "Kenneth T. Gao",
+   "ax_published": "2026-11-10",
+   "row_title": "Predicting Single-Cell Spatial Gene Expression from H&E using Pathology Foundation Models"
+  },
+  {
+   "id": "W4-S10",
+   "arxiv": "2609.36429",
+   "arxiv_status": 200,
+   "ax_title": "Towards Scalable Context-Aware Single-Cell Spatial Transcriptomics Prediction from Histology Images",
+   "ax_first": "Zijun Gao",
+   "ax_last": "Pheng-Ann Heng",
+   "ax_published": "2026-09-29",
+   "row_title": "Towards Scalable Context-Aware Single-Cell Spatial Transcriptomics Prediction from Histology Images"
+  }
+ ],
+ "metadata_notes": [
+  "arXiv API returned 429 for 2210.16721, 2403.07592, 2401.10608, 2409.15092; title and first author confirmed from arxiv.org/html <title> and author block instead.",
+  "Crossref 429 on first try for sCellST and HistoCell; retry 200: sCellST Nat Commun 17:1194 (2026), HistoCell Nat Commun 16:1838 (2025)."
+ ],
+ "quote_check_automatic": {
+  "W1-S1": "no text",
+  "W1-S2": "no text",
+  "W1-S3": "no text",
+  "W1-S4": [
+   [
+    true,
+    "Segmentation of the histological image into patches corresponding to each spot's location"
+   ],
+   [
+    true,
+    "To match the diameter of the spots, we set W and H to 112 pixels."
+   ],
+   [
+    true,
+    "We retained 32 sections with a spot count greater than 180 to assess the performance of TH"
+   ],
+   [
+    true,
+    "encode the spatial location information coordinates"
+   ]
+  ],
+  "W1-S5": [
+   [
+    true,
+    "each window is annotated with gene expression."
+   ],
+   [
+    true,
+    "We perform experiments in the publicly available STNet dataset."
+   ],
+   [
+    true,
+    "We use a ViT backbone with the following settings: patch size 32."
+   ]
+  ],
+  "W1-S6": [
+   [
+    true,
+    "For preprocessing, we crop each spot image to 224x224 pixels using the center coordinates "
+   ],
+   [
+    true,
+    "This approach addresses the issue of non-uniform alignment and spacing between spots in ST"
+   ],
+   [
+    true,
+    "Neighbor views are obtained by capturing a 1120x1120 image centered on the spot, which is "
+   ],
+   [
+    true,
+    "For the extraction of target spot images, we employ pre-defined center coordinates to obta"
+   ]
+  ],
+  "W1-S7": [
+   [
+    true,
+    "Each spot image was cropped from a tissue slide image, based on the position table in the "
+   ],
+   [
+    true,
+    "New spot image files were created by cropping around three adjacent spots to impute the ex"
+   ],
+   [
+    true,
+    "an image size of 150% gave better outcomes than the original and smaller image sizes"
+   ],
+   [
+    true,
+    "Spot size is adjusted to smaller than the exact spot size of the Visium platform to show t"
+   ]
+  ],
+  "W1-S8": [
+   [
+    true,
+    "For each histology image in the datasets, we segment it into multiple sub-images based on "
+   ],
+   [
+    true,
+    "Each sub-image is cropped by 112 × 112 pixels around the spot's center."
+   ],
+   [
+    true,
+    "All source codes and trained models in our experiments have been deposited at https://gith"
+   ]
+  ],
+  "W1-S9": [
+   [
+    true,
+    "columns detailing the pixel position of this spot in the level 0 pathology image"
+   ],
+   [
+    false,
+    "For all datasets, we use a patch size of 224×224 for each matching spot on level 0 patholo"
+   ],
+   [
+    false,
+    "Download the datasets from their official site."
+   ]
+  ],
+  "W1-S10": [
+   [
+    false,
+    "we use a patch size of 224×224 (which covers around 110µm×110µm in the pathology image)"
+   ],
+   [
+    true,
+    "The spots in this dataset exhibit a diameter of 100 µm, arranged in a grid with a center-t"
+   ],
+   [
+    true,
+    "All the spots have a diameter of 110µm and are arranged in a centered rectangular lattice "
+   ]
+  ],
+  "W2-S1": [
+   [
+    false,
+    "A 224×224 image patch centered around each spot roughly 55μm each side is extracted from t"
+   ],
+   [
+    true,
+    "The dataset [2, 3] used to train and benchmark BLEEP, HisToGene, and ST-Net"
+   ],
+   [
+    true,
+    "imaged using the 10x Genomics Visium platform"
+   ],
+   [
+    true,
+    "After quality control, the slices contain 2378, 2349, 2277, and 2265 spots respectively."
+   ],
+   [
+    true,
+    "The data is publicly available for download at https://www.ncbi.nlm.nih.gov/geo/query/acc."
+   ]
+  ],
+  "W2-S2": [
+   [
+    false,
+    "We segment 224 × 224 pixel image patches from H&E images based on the positions of spots."
+   ],
+   [
+    true,
+    "Specifically, the partitioning of H&E image patches is based on the positions of spots."
+   ],
+   [
+    true,
+    "the procedure commences by segmenting the H&E image into NN small patches"
+   ],
+   [
+    true,
+    "Our source code is available at https://github.com/shizhiceng/mclSTExp."
+   ]
+  ],
+  "W2-S3": [
+   [
+    true,
+    "segmenting it into image patches matching Visium spot size"
+   ],
+   [
+    true,
+    "H&E images were cropped to match ST spot sizes"
+   ],
+   [
+    true,
+    "excluding low-resolution H&E images (<2,000 × 2,000 pixels)"
+   ],
+   [
+    true,
+    "using a standard 10x Space Ranger pipeline"
+   ],
+   [
+    true,
+    "using publicly available 10x Visium datasets (Supplementary Table 1)"
+   ],
+   [
+    true,
+    "input image size of 224 × 224 pixels"
+   ]
+  ],
+  "W2-S4": [
+   [
+    false,
+    "Images are cropped into 224×224 patches surrounding every spot and then tokenized via path"
+   ],
+   [
+    false,
+    "An image patch of 224×224 pixels is cropped centered around each spot."
+   ],
+   [
+    false,
+    "An image patch of 224×224 is cropped around each spot."
+   ],
+   [
+    true,
+    "We randomly choose and hold out the slide with ID MEND145 in the HEST-1k database."
+   ]
+  ],
+  "W2-S5": [
+   [
+    true,
+    "both the HEST-1K and STImage-1k4m datasets implement preprocessing pipelines to harmonize "
+   ],
+   [
+    true,
+    "STPath receives a sequence of spot representations along with their corresponding coordina"
+   ],
+   [
+    true,
+    "Spot coordinates are normalized to a fixed spatial scale"
+   ],
+   [
+    true,
+    "each WSI is segmented into spots with a resolution of 256 × 256 pixels at 10× magnificatio"
+   ],
+   [
+    true,
+    "The dataset spans four spatial sequencing protocols: Visium HD, Xenium, Visium, and ST."
+   ]
+  ],
+  "W2-S6": "no text",
+  "W2-S7": "no text",
+  "W2-S8": [
+   [
+    true,
+    "tessellate it into spot-level patches based on the coordinates of the spatial transcriptom"
+   ],
+   [
+    true,
+    "ST spot-level images are relatively small, measuring only 28×28 pixels"
+   ],
+   [
+    true,
+    "All image-gene pair data were derived from the public dataset STimage-1K4M"
+   ],
+   [
+    true,
+    "we retained only data from human tissues and sequenced with 10x Visium technology"
+   ]
+  ],
+  "W2-S9": [
+   [
+    true,
+    "Since the HE image and Xenium ST profile are acquired on different imaging systems"
+   ],
+   [
+    true,
+    "whole-slide HE image and immunofluorescence (IF) were registered using Palom [9]."
+   ],
+   [
+    true,
+    "Image registration was performed using the DAPI (IF) and green (HE) channels."
+   ],
+   [
+    true,
+    "Coarse affine alignment was initialized using 4,000 keypoints, followed by local shift ref"
+   ],
+   [
+    true,
+    "The final HE image was reconstructed using a blockwise affine transformation"
+   ],
+   [
+    true,
+    "The Public HEST1k dataset was provided with registration already completed."
+   ],
+   [
+    false,
+    "we tessellate each WSI into 256×256 pixel-sized tiles at 20x magnification level"
+   ]
+  ],
+  "W3-S1": "no text",
+  "W3-S2": "no text",
+  "W3-S3": "no text",
+  "W3-S4": [
+   [
+    true,
+    "This process aligns the DAPI-derived cell segmentation mask with cell type annotations obt"
+   ],
+   [
+    false,
+    "The Xenium labels were then mapped to the H&E image by applying Scale-Invariant Feature Tr"
+   ],
+   [
+    true,
+    "Raw fluorescence images were processed using Xenium onboard Analysis version 1.4.0.6 with "
+   ],
+   [
+    true,
+    "with large histology images cropped into 299 × 299 pixel tiles"
+   ],
+   [
+    true,
+    "each tile contains one spot of 55 μm for 10x Visium"
+   ],
+   [
+    true,
+    "SpaceRanger V1.0 was used to map FASTQ reads to the human reference genome"
+   ],
+   [
+    true,
+    "The STimage software and web-app tools are available on GitHub at https://github.com/Biome"
+   ]
+  ],
+  "W3-S5": [
+   [
+    true,
+    "The H&E image was aligned with its corresponding DAPI image for each dataset and visually "
+   ],
+   [
+    true,
+    "An H&E nucleus had a matching subcellular SGE nucleus if the amount of overlap between two"
+   ],
+   [
+    true,
+    "Cells with zero total expression counts, cells classified as 'unassigned"
+   ],
+   [
+    true,
+    "For LungAdenocarcinoma, overlap was calculated with cells in the SGE data, rather than nuc"
+   ],
+   [
+    true,
+    "For the histology images, 224 × 224-pixel patches were extracted around each sequencing sp"
+   ],
+   [
+    true,
+    "Our code for GHIST is available via GitHub at https://github.com/SydneyBioX/GHIST/."
+   ]
+  ],
+  "W3-S6": [
+   [
+    true,
+    "Hist2Cell crops the entire slide image into a multitude of spot patches, with a spot size "
+   ],
+   [
+    true,
+    "each node corresponds to a 224 × 224 image patch, centered on specific spatial spots"
+   ],
+   [
+    true,
+    "we calculate the distances between nodes using the Euclidean distance"
+   ],
+   [
+    true,
+    "The Hist2Cell source code is available in GitHub: https://github.com/Weiqin-Zhao/Hist2Cell"
+   ]
+  ],
+  "W3-S7": [
+   [
+    true,
+    "Based on the spatial coordinates of the spots, cells, and the spot radius, we linked each "
+   ],
+   [
+    true,
+    "we extracted a 12μm × 12μm (typical cell size) image centered on the cell's segmentation c"
+   ],
+   [
+    true,
+    "we used the 9 Xenium Breast cancer samples available in the HEST database and applied sCel"
+   ],
+   [
+    true,
+    "We excluded slides which were not preserved with FFPE and where the H&E staining quality w"
+   ],
+   [
+    true,
+    "The code used to develop the model is publicly available ... (https://github.com/loicchado"
+   ]
+  ],
+  "W3-S8": [
+   [
+    true,
+    "For histology images co-registered in single-cell level ST data sequenced by 10× Xenium te"
+   ],
+   [
+    true,
+    "HistoCell requires ST data co-registering high-resolution histology images"
+   ],
+   [
+    true,
+    "the 10× Xenium breast cancer ST dataset provided the in-situ sequencing information as cel"
+   ],
+   [
+    true,
+    "Code to reproduce data processing and analysis is available on GitHub https://github.com/r"
+   ]
+  ],
+  "W3-S9": [
+   [
+    true,
+    "For Xenium, native transcript measurements were converted into processed spot-level target"
+   ],
+   [
+    true,
+    "Fluorescence stacks were rigidly aligned to the accompanying bright-field/H&E reference vi"
+   ],
+   [
+    true,
+    "If a slide's spot-diameter metadata indicated a native spot size between 48 µm and 64 µm, "
+   ],
+   [
+    true,
+    "(processed details see HEST-1k [33])"
+   ]
+  ],
+  "W4-S1": [
+   [
+    true,
+    "an alignment file describing the mapping between the image and the spots is needed. Howeve"
+   ],
+   [
+    true,
+    "For all Visium samples, we developed an automatic alignment pipeline based on fiducial det"
+   ],
+   [
+    true,
+    "we also provide the list of all measured transcripts with their exact 2D position in the t"
+   ],
+   [
+    true,
+    "In early versions that do not provide corner fiducials (e.g., STv1), we realigned using th"
+   ],
+   [
+    true,
+    "For Xenium samples, we use the H&E alignment file provided as part of the assay, which pro"
+   ],
+   [
+    true,
+    "The spot coordinates are then derived if at least 3 of the 4 corner fiducials are detected"
+   ],
+   [
+    false,
+    "All images with a pixel size higher than 1.15 μm/px were discarded to ensure an acceptable"
+   ],
+   [
+    true,
+    "All alignment files have been manually inspected and included if missing."
+   ]
+  ],
+  "W4-S2": [
+   [
+    true,
+    "Spatial Transcriptomics data posed additional hurdles. This kind of data requires CytAssis"
+   ],
+   [
+    true,
+    "To address this, we manually processed and verified every dataset to ensure accurate coord"
+   ],
+   [
+    true,
+    "Only datasets with mapped and unmapped coordinates could be included in the study for the "
+   ],
+   [
+    true,
+    "For each dataset, we provide histopathology images, spot center coordinates and radius, as"
+   ]
+  ],
+  "W4-S3": [
+   [
+    false,
+    "All datasets were imaged at 40x magnification. Pixel sizes range from 0.137 μm to 0.364 μm"
+   ],
+   [
+    false,
+    "Each input to the vision encoder is an image patch I_i surrounding a Xenium patch."
+   ],
+   [
+    false,
+    "Since we use 10x Xenium samples with sub-cellular transcript detection, we need to simulat"
+   ],
+   [
+    true,
+    "For the final benchmark, we filter out replicates with different gene panels and single ge"
+   ]
+  ],
+  "W4-S4": [
+   [
+    true,
+    "We only include datasets with more than one WSI and split the publications"
+   ],
+   [
+    true,
+    "In total, SpaRED contains 105 slides (308,843 spots) collected from 35 patients."
+   ],
+   [
+    true,
+    "Our project's benchmark and source code is publicly available at https://bcv-uniandes.gith"
+   ]
+  ],
+  "W4-S5": [
+   [
+    false,
+    "In the filtering stage, we begin by setting minimum and maximum cell count thresholds [10,"
+   ],
+   [
+    true,
+    "we present SpaRED, a systematically curated Visium database comprising 26 standardized dat"
+   ],
+   [
+    true,
+    "Data is published at https://github.com/BCV-Uniandes/SpaRED"
+   ]
+  ],
+  "W4-S6": [
+   [
+    true,
+    "For the histology images, 224 × 224 pixel patches were extracted around each sequencing sp"
+   ],
+   [
+    true,
+    "The DeepSpaCE pipeline was originally developed to read data output from the Space Ranger "
+   ],
+   [
+    true,
+    "genes that were expressed in less than 1000 spots across all tissue sections were excluded"
+   ],
+   [
+    true,
+    "Histology QC metrics were calculated using HistoQC python package."
+   ]
+  ],
+  "W4-S7": [
+   [
+    true,
+    "Next, we compared Visium and Xenium data by registering the corresponding H&E images to id"
+   ],
+   [
+    true,
+    "We mapped Xenium expression data onto the Visium capture area using the H&E registration i"
+   ],
+   [
+    true,
+    "Image registration': 'For registration of IF images to the Xenium morphology images, which"
+   ],
+   [
+    false,
+    "Image registration': 'For registration of Visium to Xenium data, serial sections were rota"
+   ],
+   [
+    false,
+    "spot interpolation': 'we binned cells (by centroid) and transcripts from Xenium into the V"
+   ]
+  ],
+  "W4-S8": [
+   [
+    true,
+    "To quantify the spatial accuracy of Visium HD, we analyzed genes with distinct localizatio"
+   ],
+   [
+    true,
+    "We observed that most transcripts (98.3–99%) were localized in their expected morphologica"
+   ],
+   [
+    true,
+    "Space Ranger version 3.0 was used for analysis. In addition to the native 2-µm feature siz"
+   ],
+   [
+    true,
+    "The Xenium Onboard Analysis pipeline version 2.0.0 was run directly on the instrument for "
+   ]
+  ],
+  "W4-S9": [
+   [
+    false,
+    "H&E images were acquired at 40× resolution (0.2125 μm/pixel), registered to the Xenium dat"
+   ],
+   [
+    false,
+    "For single-cell prediction, we instead extract patches spanning a 47.6 × 47.6 μm FOV at 40"
+   ],
+   [
+    true,
+    "To assess the concordance between cell coordinates derived from the Xenium platform and th"
+   ],
+   [
+    true,
+    "Matching resulted in a precision of 0.901 and recall of 0.876 using the conservative dista"
+   ]
+  ],
+  "W4-S10": [
+   [
+    true,
+    "For every Xenium sample, the H&E image and the transcript readout come from the same tissu"
+   ],
+   [
+    true,
+    "HEST-1k uses this alignment, re-estimates the pixel size of each slide and converts all sa"
+   ],
+   [
+    true,
+    "Each cell is represented by its segmentation centroid in whole-slide pixel coordinates."
+   ],
+   [
+    true,
+    "Code is available at https://github.com/zjgao02/CELLO."
+   ]
+  ]
+ },
+ "quote_check_manual": {
+  "note": "All automatic misses were math or unicode markup (×, µ/μ). Each was found verbatim in context by hand, except W1-S9 'Download the datasets from their official site.', which is a README quote, not paper text.",
+  "W4-S7": "Worker missed 'Post-Xenium H&E and IF images were registered to Xenium data using Fiji BigWarp.' Row corrected.",
+  "Andersson 2021": "'in order to obtain Cy3-images for image alignment and spot detection, as described in the protocol' found.",
+  "Ji 2020": "'The two images were aligned and the built-in tissue recognition tool was used to extract spots covered by tissue.' found (ST Spot Detector). Paper states GEO GSE144240."
+ },
+ "access_log": [
+  {
+   "row": "W1-S3",
+   "url": "epmc-search 10.1093/bib/bbac297",
+   "status": 200,
+   "bytes": "no PMCID"
+  },
+  {
+   "row": "W1-S8",
+   "url": "epmc-search 10.1093/bib/bbae500",
+   "status": 200,
+   "bytes": "PMC11472757"
+  },
+  {
+   "row": "W3-S4",
+   "url": "epmc-search 10.1038/s41467-026-68487-0",
+   "status": 200,
+   "bytes": "PMC12917206"
+  },
+  {
+   "row": "W3-S2",
+   "url": "epmc-search 10.1038/s41587-021-01075-3",
+   "status": 200,
+   "bytes": "no PMCID"
+  },
+  {
+   "row": "W1-S1",
+   "url": "epmc-search 10.1038/s41551-020-0578-x",
+   "status": 200,
+   "bytes": "no PMCID"
+  },
+  {
+   "row": "W1-S4",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10749789/fullTextXML",
+   "status": 200,
+   "bytes": 149740
+  },
+  {
+   "row": "W1-S7",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8904587/fullTextXML",
+   "status": 200,
+   "bytes": 108102
+  },
+  {
+   "row": "W2-S3",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12240810/fullTextXML",
+   "status": 200,
+   "bytes": 280581
+  },
+  {
+   "row": "W2-S5",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12618518/fullTextXML",
+   "status": 200,
+   "bytes": 197492
+  },
+  {
+   "row": "W3-S1",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11260191/fullTextXML",
+   "status": "ERR",
+   "bytes": 0
+  },
+  {
+   "row": "W3-S3",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10246692/fullTextXML",
+   "status": 500,
+   "bytes": 0
+  },
+  {
+   "row": "W3-S5",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12446070/fullTextXML",
+   "status": 200,
+   "bytes": 358069
+  },
+  {
+   "row": "W3-S6",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12985364/fullTextXML",
+   "status": 200,
+   "bytes": 256492
+  },
+  {
+   "row": "W3-S7",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12858858/fullTextXML",
+   "status": 200,
+   "bytes": 154116
+  },
+  {
+   "row": "W3-S8",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11845739/fullTextXML",
+   "status": 200,
+   "bytes": 267547
+  },
+  {
+   "row": "W3-S9",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13651337/fullTextXML",
+   "status": 200,
+   "bytes": 385259
+  },
+  {
+   "row": "W4-S6",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11814321/fullTextXML",
+   "status": 200,
+   "bytes": 217552
+  },
+  {
+   "row": "W4-S7",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10730913/fullTextXML",
+   "status": 200,
+   "bytes": 135903
+  },
+  {
+   "row": "W4-S8",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12165841/fullTextXML",
+   "status": 200,
+   "bytes": 179602
+  },
+  {
+   "row": "W1-S8",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11472757/fullTextXML",
+   "status": "ERR",
+   "bytes": 0
+  },
+  {
+   "row": "W3-S4",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12917206/fullTextXML",
+   "status": 200,
+   "bytes": 211592
+  },
+  {
+   "row": "W1-S5",
+   "url": "https://arxiv.org/html/2210.16721",
+   "status": 200,
+   "bytes": 239598
+  },
+  {
+   "row": "W1-S6",
+   "url": "https://arxiv.org/html/2403.07592",
+   "status": 200,
+   "bytes": 365143
+  },
+  {
+   "row": "W1-S9",
+   "url": "https://arxiv.org/html/2401.10608",
+   "status": 200,
+   "bytes": 289417
+  },
+  {
+   "row": "W1-S10",
+   "url": "https://arxiv.org/html/2409.15092",
+   "status": 200,
+   "bytes": 185475
+  },
+  {
+   "row": "W2-S1",
+   "url": "https://arxiv.org/html/2306.01859",
+   "status": 200,
+   "bytes": 144566
+  },
+  {
+   "row": "W2-S2",
+   "url": "https://arxiv.org/html/2407.08216",
+   "status": 200,
+   "bytes": 158812
+  },
+  {
+   "row": "W2-S4",
+   "url": "https://arxiv.org/html/2501.15598",
+   "status": 200,
+   "bytes": 296695
+  },
+  {
+   "row": "W2-S8",
+   "url": "https://arxiv.org/html/2411.16793",
+   "status": 200,
+   "bytes": 237781
+  },
+  {
+   "row": "W2-S9",
+   "url": "https://arxiv.org/html/2511.15464",
+   "status": 200,
+   "bytes": 410640
+  },
+  {
+   "row": "W4-S1",
+   "url": "https://arxiv.org/html/2406.16192",
+   "status": 200,
+   "bytes": 658411
+  },
+  {
+   "row": "W4-S2",
+   "url": "https://arxiv.org/html/2406.06393",
+   "status": 200,
+   "bytes": 241667
+  },
+  {
+   "row": "W4-S3",
+   "url": "https://arxiv.org/html/2508.01490",
+   "status": 200,
+   "bytes": 329807
+  },
+  {
+   "row": "W4-S4",
+   "url": "https://arxiv.org/html/2407.13027",
+   "status": 200,
+   "bytes": 88095
+  },
+  {
+   "row": "W4-S5",
+   "url": "https://arxiv.org/html/2505.02980",
+   "status": 200,
+   "bytes": 202718
+  },
+  {
+   "row": "W4-S9",
+   "url": "https://arxiv.org/html/2611.13649",
+   "status": 200,
+   "bytes": 299148
+  },
+  {
+   "row": "W4-S10",
+   "url": "https://arxiv.org/html/2609.36429",
+   "status": 200,
+   "bytes": 560471
+  },
+  {
+   "row": "W3-S1",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11260191/fullTextXML (retry)",
+   "status": 500,
+   "bytes": 0
+  },
+  {
+   "row": "W3-S3",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10246692/fullTextXML (retry)",
+   "status": 500,
+   "bytes": 0
+  },
+  {
+   "row": "W1-S8",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11472757/fullTextXML (retry)",
+   "status": 200,
+   "bytes": 172264
+  },
+  {
+   "row": "trace Andersson 2021",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8516894/fullTextXML",
+   "status": 200,
+   "bytes": null
+  },
+  {
+   "row": "trace Ji 2020",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7391009/fullTextXML",
+   "status": 200,
+   "bytes": null
+  },
+  {
+   "row": "W3-S7",
+   "url": "https://api.crossref.org/works/10.1038/s41467-025-67965-1 (retry)",
+   "status": 200,
+   "bytes": null
+  },
+  {
+   "row": "W3-S8",
+   "url": "https://api.crossref.org/works/10.1038/s41467-025-57072-6 (retry)",
+   "status": 200,
+   "bytes": null
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+  "13": {
+    "nested_pairs": 18900,
+    "risk_difference": {
+      "min": -0.21108355568586326,
+      "max": 0.21108355568586334,
+      "mean": -6.4616154872363605e-18,
+      "median_abs": 0.052040552471909404,
+      "p95_abs": 0.14348107691754253
+    },
+    "tma5_difference": {
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "median_abs": 0.0,
+      "p95_abs": 0.0
+    },
+    "group_mean": {
+      "Control": 0.3082941221691481,
+      "IPF": 0.3140052650377666
+    },
+    "two_panels": false
+  },
+  "19": {
+    "nested_pairs": 831600,
+    "risk_difference": {
+      "min": -0.25505365204232133,
+      "max": 0.25505365204232133,
+      "mean": -3.606823033283495e-18,
+      "median_abs": 0.05387837319946032,
+      "p95_abs": 0.14758721845784864
+    },
+    "tma5_difference": {
+      "min": -0.5,
+      "max": 0.5,
+      "mean": 0.0,
+      "median_abs": 0.125,
+      "p95_abs": 0.375
+    },
+    "group_mean": {
+      "Control": 0.24265351845612937,
+      "IPF": 0.20209711898751437
+    },
+    "two_panels": true
+  },
+  "audit": {
+    "verdict": "INCONCLUSIVE: reviewer reliability checks failed; a trained second reviewer is required",
+    "completeness": {
+      "reduced": {
+        "items": 68,
+        "answered": 68
+      },
+      "full": {
+        "items": 364,
+        "answered": 0
+      }
+    },
+    "reliability": {
+      "sentinels": {
+        "n": 4,
+        "caught": 4,
+        "by_kind": {
+          "displaced": [
+            2,
+            2
+          ],
+          "mismatched": [
+            2,
+            2
+          ]
+        }
+      },
+      "repeats": {
+        "n": 4,
+        "disagree": 2,
+        "max_delta_um": 0.183015395519615
+      },
+      "unresolved_rate": 0.21666666666666667,
+      "flagged": 4,
+      "anchored_rate": 0.125,
+      "reviewer_reliable": false,
+      "reasons": [
+        "repeat disagreement",
+        "unresolved rate above 20%"
+      ]
+    },
+    "random": {
+      "n": 60,
+      "pass": 33,
+      "fail": 6,
+      "unusable": 8,
+      "unresolved": 13,
+      "note": "no bound: the stratified audit is incomplete or not all-pass; report counts and follow the escalation rules"
+    },
+    "strata": {
+      "random": {
+        "n": 60,
+        "classes": {
+          "pass": 33,
+          "fail": 6,
+          "unusable": 8,
+          "unresolved": 13
+        }
+      },
+      "sentinel": {
+        "n": 4,
+        "classes": {
+          "pass": 0,
+          "fail": 0,
+          "unusable": 3,
+          "unresolved": 1
+        }
+      },
+      "repeat": {
+        "n": 4,
+        "classes": {
+          "pass": 1,
+          "fail": 0,
+          "unusable": 1,
+          "unresolved": 2
+        }
+      }
+    },
+    "original_gate_counts": {
+      "NOT_EVALUATED": 30
+    },
+    "expert_items": 13,
+    "conflicts": {
+      "n": 3,
+      "followup_disagree": 0,
+      "repeat_disagree": 2,
+      "followup_not_clean": 0,
+      "revised_items": 3,
+      "revised_changed_class": 1,
+      "reduced_after_census": false
+    },
+    "cohorts_full": [
+      "original"
+    ],
+    "pending_full": 25,
+    "pending_plus2": 2
+  },
+  "sha256": {
+    "evidence_codes_private.json": "584d3e1adaf91ebe69f34afd2ca1ae8b16faede578bc00078c6f08864d436ac3",
+    "manifest.json": "6609c5bdae88fc55c1d536b51ae940e306414c08eea5b2be835c31a551d27c0e",
+    "tma5_release_map.csv": "fc266c588eb62ab16b34f310a5581b6de2a69adf80c2a2a23e4c6dbd684adb00",
+    "cohorts.json": "745b1eb759860befa8972f73e553323f2e34cfd1c7a8c071de06005bb9865322"
+  }
+}

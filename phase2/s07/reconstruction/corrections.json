@@ -1,0 +1,42 @@
+[
+ {
+  "id": "E1",
+  "target": "w1/W1_SOURCES.md Q6; w1/claims.json Q6",
+  "wrong": "Current GEO listing has no per-sample registered TIFFs; only whole-TMA svs.tiff.gz.",
+  "correct": "Per-sample registered H&E TIFFs are listed at GEO sample level (C2: ..._registered_HE.tiff.gz; C4: GSM7990532 SOFT). The series directory lists only series-level files. Local B1 inputs are these per-sample files.",
+  "evidence": [
+   "C2",
+   "C4",
+   "local/phase2/b1-s01/inputs/"
+  ]
+ },
+ {
+  "id": "E2",
+  "target": "w1/W1_SOURCES.md Gaps; S13",
+  "wrong": "GEO filelist.txt 404.",
+  "correct": "W1 requested the series root path. suppl/filelist.txt returns HTTP 200 (C3); prior s05 work cached it.",
+  "evidence": [
+   "C3"
+  ]
+ },
+ {
+  "id": "E3",
+  "target": "w1/claims.json Q3",
+  "wrong": "none; wording clarification",
+  "correct": "Landmark count (~200 per pair) is documented. Manual placement is inferred from 'Anchors were placed', not stated.",
+  "evidence": [
+   "C1"
+  ]
+ },
+ {
+  "id": "E4",
+  "target": "w1/W1_SOURCES.md Q5",
+  "wrong": "No registration or imaging exclusions found (incomplete).",
+  "correct": "Release-level exclusions exist: three samples share one Xenium output due to FOV overlap, plus series files remove_coordinates/remove_nuclei for one of them. None of the three is in B1 (checked against b1-s01 manifest and inputs). Status of the files remains UNRESOLVED (L1).",
+  "evidence": [
+   "L1",
+   "C2",
+   "local/phase2/b1-s01/manifest.json"
+  ]
+ }
+]

@@ -1,0 +1,207 @@
+{
+ "scope": "W2 production audit, s07b-w2. Read-only except phase2/s07/reconstruction/w2/",
+ "verdict_A": "No second registration is applied in the production B1 or TMA5 coordinate chain. Shifts and fields are diagnostic only.",
+ "verdict_B": "No scale error for registered H&E. Minor items: user-overridable CLI pixel size (A-10), header resolution-unit ambiguity (A-11), framing and quantization rounding (A-14, A-15).",
+ "findings": [
+  {
+   "id": "A-01",
+   "file": "phase2/feasibility/reconstruction/single_sample.py",
+   "line": "31, 436, 519, 521",
+   "category": "ok",
+   "observed": "B1 H&E-to-um map is fixed at origin (0,0); tile origins = 256*k px * 0.2125 um; no fitted or grid-search offset is in the map",
+   "expected": "Authors registered H&E is used as delivered (origin 0)",
+   "severity": "none",
+   "evidence": "code_read"
+  },
+  {
+   "id": "A-02",
+   "file": "phase2/feasibility/reconstruction/single_sample.py",
+   "line": "459-483",
+   "category": "ok",
+   "observed": "+/-40 um grid (2 um step) peak is computed and written to criteria.registration_peak; no consumer applies dx/dy to origins, tiles or landmarks. 21/24 peak at (0,0); 3 at (2,2),(2,2),(2,4) um",
+   "expected": "Diagnostic only; a non-zero peak must not change tile assignment without a new protocol",
+   "severity": "none",
+   "evidence": "measured"
+  },
+  {
+   "id": "A-03",
+   "file": "phase2/s05/prepare_tma5.py",
+   "line": "38; s05/whole_check.py:28; s06/geometry/run.py:21,123-128",
+   "category": "ok",
+   "observed": "TMA5 crops use a pure translation xy - origin_um, with origins from stain cross-correlation; no scale, rotation, flip or affine applied",
+   "expected": "Translation-only, as protocol",
+   "severity": "none",
+   "evidence": "code_read"
+  },
+  {
+   "id": "A-04",
+   "file": "phase2/production/registration/spatial_sensitivity.py; production/controls/baselines.py; production/features/benchmark_spec.py; phase2/s06/geometry/field_model.py; s06/geometry/core.py",
+   "line": "163-200; 886-960; 82-93; 1-8; 393-420",
+   "category": "second_registration",
+   "observed": "Shifts and fitted displacement fields exist (+/-2/+/-4 um sensitivity, simulated misregistration, dry-run window shifts, affine/smooth field fits, vote_field shift); all are documented as diagnostic and none feeds the production coordinate map",
+   "expected": "Diagnostic-only; not applied to production tiles or overlays",
+   "severity": "none",
+   "evidence": "code_read"
+  },
+  {
+   "id": "A-05",
+   "file": "phase2/feasibility/reconstruction/single_sample.py",
+   "line": "291-301",
+   "category": "sign_convention",
+   "observed": "shift_correlation: peak (dx,dy) means transcript points at (x,y) match H&E at (x+dx, y+dy); the sign for any correction (add dx to transcript um) is only in the docstring and no test ties it to apply_affine",
+   "expected": "Sign of any future correction stated and tested",
+   "severity": "minor",
+   "evidence": "code_read"
+  },
+  {
+   "id": "A-06",
+   "file": "phase2/s06/geometry/core.py; phase2/b1/overlays.py",
+   "line": "core.py:4,156-161; overlays.py:34-38",
+   "category": "ok",
+   "observed": "Pixel to um uses edge coordinates: um = (ds*j + ds/2)*0.2125 + origin for detections; px = floor((um - origin)/0.2125) for crops. Half-pixel convention is consistent between detection and crop code",
+   "expected": "Edge coordinates throughout",
+   "severity": "none",
+   "evidence": "code_read"
+  },
+  {
+   "id": "A-07",
+   "file": "phase2 mapping paths (single_sample, s05, b1, s06 geometry)",
+   "line": "grep flip|transpose|[::-1]|T ",
+   "category": "ok",
+   "observed": "No y-flip or x/y swap in any coordinate-to-pixel path. [::-1] occurs only in convolution kernels (s05/translation.py:46; s05/whole_check.py:16) and histogram cumulation. For B1, r_zero equals r_peak for 21/24 samples, consistent with no flip",
+   "expected": "No flip or swap",
+   "severity": "none",
+   "evidence": "measured"
+  },
+  {
+   "id": "A-08",
+   "file": "phase2/feasibility/reconstruction/__init__.py; production/features/extractor.py; s05/translation.py; s05/prepare_tma5.py; s06/ui/session.py; production/registration/blinded_review.py",
+   "line": "31; 33; 11; 77; 40; 37",
+   "category": "ok",
+   "observed": "Registered H&E scale is 0.2125 um/px everywhere; measured XResolution 4.705882 px/um (1/XRes = 0.2125) in all 24 B1 run headers, 4 local gz files and 6 TMA5 candidate crops",
+   "expected": "0.2125 um/px for registered H&E",
+   "severity": "none",
+   "evidence": "measured"
+  },
+  {
+   "id": "A-09",
+   "file": "phase2/production/features/extractor.py; phase2/b1/encoder_bench.py",
+   "line": "34-35; 80",
+   "category": "ok",
+   "observed": "256 px = 54.4 um tile; 224 px model input = 0.2429 um/px (intended resize, not a registration change)",
+   "expected": "54.4 um tile; resize factor 256/224 recorded",
+   "severity": "none",
+   "evidence": "code_read"
+  },
+  {
+   "id": "A-10",
+   "file": "phase2/production/registration/cli.py",
+   "line": "243, 58, 105",
+   "category": "scale",
+   "observed": "--pixel-um is user-overridable (default 0.2125) and is passed to overlay verification and overlay rendering without a check against TIFF XResolution",
+   "expected": "Scale taken from registered file tags or fixed constant, not a free CLI value",
+   "severity": "minor",
+   "evidence": "code_read"
+  },
+  {
+   "id": "A-11",
+   "file": "phase2/s05/cache/gse250346_headers (ord13_tma2, ord16_tma2); feasibility/reconstruction/single_sample.py",
+   "line": "single_sample.py:433-434",
+   "category": "scale",
+   "observed": "Two cached headers carry XRes 47058.82 with ResolutionUnit=1 and ImageJ unit=pixel. Naive 1/XRes = 2.125e-5 um/px; 0.2125 only if read as px per cm. The B1 reader uses naive 1/XRes but the production constant is used, so no effect on the 24 runs (all 0.2125). Dimensions of these two and ord22 match no B1 run",
+   "expected": "Resolution unit checked before converting tags",
+   "severity": "minor",
+   "evidence": "measured"
+  },
+  {
+   "id": "A-12",
+   "file": "phase2/s05/origins/probe.py",
+   "line": "20, 116",
+   "category": "ok",
+   "observed": "0.5029 um/px (raw whole-slide SVS) appears only in a report field; crop extents are computed at 0.2125. Measured: transcript span is 0.73-0.91 of crop span at 0.2125 but only 0.31-0.38 at 0.5029",
+   "expected": "Raw-slide scale never used for registered H&E",
+   "severity": "none",
+   "evidence": "measured"
+  },
+  {
+   "id": "A-13",
+   "file": "phase2/production/composition/assessment.py; phase2/production/composition/interface.py",
+   "line": "assessment.py:41,109,137,166; interface.py:170,317",
+   "category": "ok",
+   "observed": "0.25 and 0.5 um/px appear as native scales of other encoders; the H&E default is 0.2125",
+   "expected": "Scale passed per encoder",
+   "severity": "none",
+   "evidence": "code_read"
+  },
+  {
+   "id": "A-14",
+   "file": "phase2/s05/translation.py",
+   "line": "11-12, 52",
+   "category": "rounding",
+   "observed": "TMA5 origins are searched on an 8-px stain grid (1.7 um). All six origins lie on that grid; half-cell quantization is +/-0.85 um per axis. extra2 whole-check residual is -1.7 um",
+   "expected": "Sub-cell origin refinement or stated tolerance",
+   "severity": "minor",
+   "evidence": "measured"
+  },
+  {
+   "id": "A-15",
+   "file": "phase2/b1/overlays.py; phase2/production/registration/blinded_review.py",
+   "line": "overlays.py:34-38,81; blinded_review.py:344-393",
+   "category": "rounding",
+   "observed": "H&E crop starts at floor(cx/px) minus ceil(half/px) px while transcripts are centred on cx. The H&E panel is offset +0.09 to +0.30 um per axis; the framing check bounds the radial offset at 0.43 um. This bias enters reviewer-mark errors (blinded_review.py:722)",
+   "expected": "Same origin for H&E and transcript panels",
+   "severity": "minor",
+   "evidence": "code_read"
+  },
+  {
+   "id": "A-16",
+   "file": "phase2/production/features/benchmark_spec.py",
+   "line": "90-91",
+   "category": "rounding",
+   "observed": "Window shifts use int(round(dx/0.2125)) px: +/-2 um becomes 9 px (1.91 um), +/-4 um becomes 19 px (4.04 um). Dry-run only",
+   "expected": "Shift applied as rounded px and reported as the realised um",
+   "severity": "minor",
+   "evidence": "code_read"
+  },
+  {
+   "id": "A-17",
+   "file": "phase2/feasibility/reconstruction/single_sample.py (landmark_surrogate); b1-s01 results",
+   "line": "single_sample.py:498-499",
+   "category": "ok",
+   "observed": "Landmark residuals at origin 0 (24 samples, 1,413 landmarks): per-sample median 1.29-3.98 um; 18.8% exceed 5 um; per-sample mean residual below 1 um in 22/24, so no systematic offset is visible. The scatter (SD about 2-3 um) is the limit of the surrogate. passed=False for all samples under the strict all-landmarks rule; meets_count true for all",
+   "expected": "Context for the registration verdict",
+   "severity": "none",
+   "evidence": "measured"
+  },
+  {
+   "id": "A-18",
+   "file": "phase2/s05/coord_probe; b1-s01 results; local gz registered files",
+   "line": "n/a",
+   "category": "ok",
+   "observed": "Registered H&E and TMA5 crops are single-IFD (next IFD = 0). No pyramid level is used for mapping; the raw SVS directory at offset 209,458,102 is not used",
+   "expected": "Full-resolution first IFD of the registered file",
+   "severity": "none",
+   "evidence": "measured"
+  },
+  {
+   "id": "A-19",
+   "file": "phase2/s06/verify.py; phase2/s06/resolution.py",
+   "line": "verify.py:9-11,48; resolution.py:25",
+   "category": "ok",
+   "observed": "Synthetic-challenge panel resampling to 0.25 um/px and the cropped-panel scale (1-4/h)*0.1 are correct; diagnostic only, not H&E registration",
+   "expected": "Consistent physical scale",
+   "severity": "none",
+   "evidence": "code_read"
+  },
+  {
+   "id": "A-20",
+   "file": "phase2/s06/vision2/build_v2.py",
+   "line": "63-65",
+   "category": "ok",
+   "observed": "B1 peaks used only to exclude non-zero-peak samples from the synthetic pool; no coordinate change",
+   "expected": "Selection only",
+   "severity": "none",
+   "evidence": "code_read"
+  }
+ ]
+}

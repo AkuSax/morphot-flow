@@ -1,0 +1,265 @@
+{
+ "constants": {
+  "pixel_um": 0.2125,
+  "tile_px": 256,
+  "tile_um": 54.4,
+  "stride_px": 256,
+  "lattice_origin_px": [
+   0,
+   0
+  ],
+  "min_tissue_fraction": 0.5,
+  "tissue_od_min": 0.15,
+  "qv_min": 20.0,
+  "boundary_rule": "half-open: a point at (x, y) belongs to the patch with x0 <= x < x0 + size and y0 <= y < y0 + size; points on a shared edge go to the right/lower patch",
+  "encoder_input_px": 256,
+  "model_input_px": 224,
+  "model_um_per_px": 0.24285714285714285,
+  "landmark_tol_um": 5.0,
+  "landmark_min": 10
+ },
+ "units": {
+  "nucleus_d7": {
+   "kind": "disk",
+   "size_um": 7.0,
+   "retained_by_shift": {
+    "0": 1.0,
+    "1": 0.8187,
+    "2": 0.6412,
+    "3": 0.4715,
+    "4": 0.3142,
+    "5": 0.1753,
+    "6": 0.0634,
+    "8": 0.0,
+    "10": 0.0,
+    "15": 0.0,
+    "20": 0.0,
+    "25": 0.0,
+    "30": 0.0,
+    "50": 0.0
+   },
+   "shift_for_95pct_um": 0.275,
+   "shift_for_90pct_um": 0.55,
+   "shift_for_80pct_um": 1.104,
+   "shift_for_50pct_um": 2.828
+  },
+  "cell_d15": {
+   "kind": "disk",
+   "size_um": 15.0,
+   "retained_by_shift": {
+    "0": 1.0,
+    "1": 0.9152,
+    "2": 0.8307,
+    "3": 0.7471,
+    "4": 0.6645,
+    "5": 0.5836,
+    "6": 0.5046,
+    "8": 0.3547,
+    "10": 0.2191,
+    "15": 0.0,
+    "20": 0.0,
+    "25": 0.0,
+    "30": 0.0,
+    "50": 0.0
+   },
+   "shift_for_95pct_um": 0.589,
+   "shift_for_90pct_um": 1.179,
+   "shift_for_80pct_um": 2.366,
+   "shift_for_50pct_um": 6.06
+  },
+  "visium_spot_d55": {
+   "kind": "disk",
+   "size_um": 55.0,
+   "retained_by_shift": {
+    "0": 1.0,
+    "1": 0.9769,
+    "2": 0.9537,
+    "3": 0.9306,
+    "4": 0.9075,
+    "5": 0.8844,
+    "6": 0.8614,
+    "8": 0.8155,
+    "10": 0.7698,
+    "15": 0.6571,
+    "20": 0.5474,
+    "25": 0.4419,
+    "30": 0.3417,
+    "50": 0.0325
+   },
+   "shift_for_95pct_um": 2.16,
+   "shift_for_90pct_um": 4.324,
+   "shift_for_80pct_um": 8.675,
+   "shift_for_50pct_um": 22.219
+  },
+  "morphot_tile_54p4": {
+   "kind": "square",
+   "size_um": 54.4,
+   "retained_by_shift": {
+    "0": 1.0,
+    "1": 0.9767,
+    "2": 0.9536,
+    "3": 0.9308,
+    "4": 0.9081,
+    "5": 0.8857,
+    "6": 0.8634,
+    "8": 0.8196,
+    "10": 0.7767,
+    "15": 0.6731,
+    "20": 0.5749,
+    "25": 0.4821,
+    "30": 0.3947,
+    "50": 0.0986
+   },
+   "shift_for_95pct_um": 2.158,
+   "shift_for_90pct_um": 4.36,
+   "shift_for_80pct_um": 8.91,
+   "shift_for_50pct_um": 24.013,
+   "axial_retained": {
+    "0": 1.0,
+    "1": 0.9816,
+    "2": 0.9632,
+    "3": 0.9449,
+    "4": 0.9265,
+    "5": 0.9081,
+    "6": 0.8897,
+    "8": 0.8529,
+    "10": 0.8162,
+    "15": 0.7243,
+    "20": 0.6324,
+    "25": 0.5404,
+    "30": 0.4485,
+    "50": 0.0809
+   },
+   "diagonal_retained": {
+    "0": 1.0,
+    "1": 0.9742,
+    "2": 0.9487,
+    "3": 0.9235,
+    "4": 0.8987,
+    "5": 0.8742,
+    "6": 0.8501,
+    "8": 0.8028,
+    "10": 0.7569,
+    "15": 0.6481,
+    "20": 0.5477,
+    "25": 0.4557,
+    "30": 0.3722,
+    "50": 0.1226
+   }
+  },
+  "neighbourhood_d100": {
+   "kind": "disk",
+   "size_um": 100.0,
+   "retained_by_shift": {
+    "0": 1.0,
+    "1": 0.9873,
+    "2": 0.9745,
+    "3": 0.9618,
+    "4": 0.9491,
+    "5": 0.9364,
+    "6": 0.9237,
+    "8": 0.8982,
+    "10": 0.8729,
+    "15": 0.8097,
+    "20": 0.7471,
+    "25": 0.685,
+    "30": 0.6238,
+    "50": 0.391
+   },
+   "shift_for_95pct_um": 3.928,
+   "shift_for_90pct_um": 7.862,
+   "shift_for_80pct_um": 15.774,
+   "shift_for_50pct_um": 40.397
+  },
+  "neighbourhood_d200": {
+   "kind": "disk",
+   "size_um": 200.0,
+   "retained_by_shift": {
+    "0": 1.0,
+    "1": 0.9936,
+    "2": 0.9873,
+    "3": 0.9809,
+    "4": 0.9745,
+    "5": 0.9682,
+    "6": 0.9618,
+    "8": 0.9491,
+    "10": 0.9364,
+    "15": 0.9046,
+    "20": 0.8729,
+    "25": 0.8413,
+    "30": 0.8097,
+    "50": 0.685
+   },
+   "shift_for_95pct_um": 7.856,
+   "shift_for_90pct_um": 15.724,
+   "shift_for_80pct_um": 31.547,
+   "shift_for_50pct_um": 80.795
+  }
+ },
+ "landmark_rule": {
+  "n": 12,
+  "k": 10,
+  "p_sample_pass_given_per_landmark_pass_rate": {
+   "0.5": 0.0193,
+   "0.6": 0.0834,
+   "0.7": 0.2528,
+   "0.8": 0.5583,
+   "0.85": 0.7358,
+   "0.9": 0.8891,
+   "0.95": 0.9804,
+   "0.99": 0.9998
+  }
+ },
+ "density": {
+  "source": "local/phase2/s06/geometry/samples/*.json (s06 detectors; method-dependent sensitivity)",
+  "n_samples": 30,
+  "tile_area_mm2": 0.00295936,
+  "by_group": {
+   "original_TMA1-4": {
+    "n": 24,
+    "xenium_nuclei_per_mm2": {
+     "median": 6778.55662779987,
+     "min": 4547.218895816988,
+     "max": 11356.059892645259
+    },
+    "he_nuclei_per_mm2": {
+     "median": 8098.183256233222,
+     "min": 7547.553093259464,
+     "max": 8991.717801696677
+    },
+    "he_nuclei_per_tile_median": 23.965439601166345,
+    "poisson_mean_nn_um_from_he_median": 5.556178686361839
+   },
+   "TMA5": {
+    "n": 6,
+    "xenium_nuclei_per_mm2": {
+     "median": 3603.7393457819558,
+     "min": 1866.1946180631437,
+     "max": 5852.604990288995
+    },
+    "he_nuclei_per_mm2": {
+     "median": 8248.550806981944,
+     "min": 6505.674781823214,
+     "max": 8437.842757461904
+    },
+    "he_nuclei_per_tile_median": 24.410431316150085,
+    "poisson_mean_nn_um_from_he_median": 5.50530237691434
+   }
+  }
+ },
+ "tissue_fraction": {
+  "source": "local/phase2/b1-s01/run1/*/tile_tissue_fraction.npy",
+  "n_samples": 15,
+  "n_full_tiles": 81651,
+  "n_kept": 30565,
+  "kept_fraction_quantiles": {
+   "p5": 0.559,
+   "p25": 0.747,
+   "p50": 0.883,
+   "p75": 0.951,
+   "p95": 0.988
+  },
+  "kept_below_0.6": 0.0874,
+  "near_miss_0.4_to_0.5_over_kept": 0.0791
+ }
+}

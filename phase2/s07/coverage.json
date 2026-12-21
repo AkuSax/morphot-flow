@@ -1,0 +1,146 @@
+{
+  "B01": {
+    "tiles": 346,
+    "fully_covered": 292,
+    "no_coverage": 1,
+    "mean_coverage": 0.9558667270036203,
+    "mean_high_area": 0.5504549022941376,
+    "any_high": 235,
+    "all_high": 139
+  },
+  "B02": {
+    "tiles": 1169,
+    "fully_covered": 1013,
+    "no_coverage": 15,
+    "mean_coverage": 0.9533315968162539,
+    "mean_high_area": 0.30988504947593687,
+    "any_high": 492,
+    "all_high": 212
+  },
+  "B03": {
+    "tiles": 1872,
+    "fully_covered": 1416,
+    "no_coverage": 62,
+    "mean_coverage": 0.8857475305355929,
+    "mean_high_area": 0.5981160398737172,
+    "any_high": 1395,
+    "all_high": 793
+  },
+  "B04": {
+    "tiles": 3616,
+    "fully_covered": 3472,
+    "no_coverage": 6,
+    "mean_coverage": 0.9855418990377255,
+    "mean_high_area": 0.0009019529695011789,
+    "any_high": 8,
+    "all_high": 1
+  },
+  "B07": {
+    "tiles": 807,
+    "fully_covered": 592,
+    "no_coverage": 49,
+    "mean_coverage": 0.8526549697071042,
+    "mean_high_area": 0.23048193145616,
+    "any_high": 274,
+    "all_high": 109
+  },
+  "B08": {
+    "tiles": 341,
+    "fully_covered": 323,
+    "no_coverage": 0,
+    "mean_coverage": 0.9925963226415286,
+    "mean_high_area": 0.208960770784077,
+    "any_high": 108,
+    "all_high": 36
+  },
+  "B09": {
+    "tiles": 167,
+    "fully_covered": 103,
+    "no_coverage": 14,
+    "mean_coverage": 0.8323521641837431,
+    "mean_high_area": 0.35528251455566373,
+    "any_high": 83,
+    "all_high": 35
+  },
+  "B10": {
+    "tiles": 1818,
+    "fully_covered": 1543,
+    "no_coverage": 38,
+    "mean_coverage": 0.9199560526986954,
+    "mean_high_area": 0.3680387826844968,
+    "any_high": 907,
+    "all_high": 497
+  },
+  "B11": {
+    "tiles": 1715,
+    "fully_covered": 1015,
+    "no_coverage": 279,
+    "mean_coverage": 0.7385692091962837,
+    "mean_high_area": 0.3466099044659881,
+    "any_high": 800,
+    "all_high": 348
+  },
+  "B13": {
+    "tiles": 2773,
+    "fully_covered": 2560,
+    "no_coverage": 31,
+    "mean_coverage": 0.9693918089286584,
+    "mean_high_area": 0.22308450118979734,
+    "any_high": 767,
+    "all_high": 486
+  },
+  "B14": {
+    "tiles": 8005,
+    "fully_covered": 6323,
+    "no_coverage": 544,
+    "mean_coverage": 0.8734400158637876,
+    "mean_high_area": 0.567965415214107,
+    "any_high": 5511,
+    "all_high": 3434
+  },
+  "B17": {
+    "tiles": 986,
+    "fully_covered": 796,
+    "no_coverage": 37,
+    "mean_coverage": 0.911943024137229,
+    "mean_high_area": 0.25983996539792387,
+    "any_high": 370,
+    "all_high": 139
+  },
+  "B18": {
+    "tiles": 1985,
+    "fully_covered": 1757,
+    "no_coverage": 31,
+    "mean_coverage": 0.9532769560632076,
+    "mean_high_area": 0.032163261659679435,
+    "any_high": 100,
+    "all_high": 28
+  },
+  "B19": {
+    "tiles": 2042,
+    "fully_covered": 1780,
+    "no_coverage": 31,
+    "mean_coverage": 0.9439201085169908,
+    "mean_high_area": 0.08301956491532488,
+    "any_high": 256,
+    "all_high": 85
+  },
+  "B20": {
+    "tiles": 875,
+    "fully_covered": 685,
+    "no_coverage": 9,
+    "mean_coverage": 0.9281789421651013,
+    "mean_high_area": 0.024530647553138902,
+    "any_high": 39,
+    "all_high": 9
+  },
+  "all": {
+    "tiles": 28517,
+    "fully_covered": 23670,
+    "no_coverage": 1147,
+    "mean_coverage": 0.9111334731070995,
+    "mean_high_area": 0.31321590423875134,
+    "any_high": 11345,
+    "all_high": 6351
+  }
+}

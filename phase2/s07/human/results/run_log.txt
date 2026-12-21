@@ -1,0 +1,9 @@
+s07 human reassessment run 2026-12-21T17:59:04.735159+00:00
+s06 verdict: INCONCLUSIVE: reviewer reliability checks failed; a trained second reviewer is required
+selection integrity: {'seed_hash_matches_receipt': True, 'draw_reproduced': True, 'two_per_sample': True, 'queue_hash_in_receipt': True, 'queue_items_equal_key': True, 'answered_items_equal_key': True}
+random classes: {'pass': 33, 'fail': 6, 'unusable': 8, 'unresolved': 13, 'n': 60}
+fail 6/60 CP (0.03759126910856603, 0.20505773670806393) with unresolved {'point_low': 0.1, 'point_high': 0.31666666666666665, 'ci_low': 0.03759126910856603, 'ci_high': 0.4495596877640526}
+nonpass 14/60 CP (0.13383734388884805, 0.3603827871057576) with unresolved {'point_low': 0.23333333333333334, 'point_high': 0.45, 'ci_low': 0.13383734388884805, 'ci_high': 0.5838808543667842}
+G2 expected >5um 15.6 vs observed fail 6
+aggregate sha256 64d6653c555e4fcbdce124f1987028a2e47899f09ffed32100aa951faaa17748
+identifier leak check: 0 of 513 identifiers found

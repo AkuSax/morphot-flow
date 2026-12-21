@@ -1,0 +1,13 @@
+{"n": 1, "actor": "coordinator", "action": "read", "target": "AGENTS.md, phase2/STATE.md, CONTRACT.md, s05/TMA5.md, s05/DATA_RESOLUTION.md, s06/EXISTING_REGISTRATION_AUDIT.md, feasibility/reconstruction/REPORT.md", "result": "hit"}
+{"n": 2, "actor": "coordinator", "action": "grep", "target": "bigwarp|vannan in phase2 docs", "result": "hit: 20 files"}
+{"n": 3, "actor": "coordinator", "action": "delegate", "target": "W1 s07b-w1 Claude Haiku medium: sources", "result": "complete; 39 log entries in w1/search_log.jsonl"}
+{"n": 4, "actor": "coordinator", "action": "delegate", "target": "W2 s07b-w2 Claude Haiku medium: production audit", "result": "complete; 30 log entries in w2/search_log.jsonl"}
+{"n": 5, "actor": "coordinator", "action": "fetch", "target": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11906353/fullTextXML", "result": "hit; W1 quotes Q1-Q4 confirmed"}
+{"n": 6, "actor": "coordinator", "action": "fetch", "target": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7990nnn/GSM7990538/suppl/", "result": "hit; registered_HE.tiff.gz present (corrects W1 Q6)"}
+{"n": 7, "actor": "coordinator", "action": "fetch", "target": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/", "result": "hit; series-level files only"}
+{"n": 8, "actor": "coordinator", "action": "fetch", "target": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/filelist.txt", "result": "HTTP 200 (corrects W1 S13)"}
+{"n": 9, "actor": "coordinator", "action": "read", "target": "local/phase2/s05/batch/vuild105ma1_exclusion_status.md", "result": "hit; UNRESOLVED exclusion files"}
+{"n": 10, "actor": "coordinator", "action": "grep", "target": "three merged-output sample names in local/phase2/b1-s01 manifest and inputs", "result": "0 matches: none in B1"}
+{"n": 11, "actor": "coordinator", "action": "read", "target": "single_sample.py:28-31,430-446,515-522; prepare_tma5.py:30-40; cli.py:238-246; translation.py:45-52", "result": "W2 citations confirmed"}
+{"n": 12, "actor": "coordinator", "action": "compute", "target": "TMA5 fitted origins / 0.2125 mod 400 px", "result": "11/12 axes on 400 px lattice; extra2 x off by 8 px"}
+{"n": 13, "actor": "requesting_agent", "action": "fetch", "target": "GSM7990532 sample SOFT", "result": "lists registered_HE.tif.gz (reported to coordinator)"}

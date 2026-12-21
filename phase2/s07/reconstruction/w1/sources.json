@@ -1,0 +1,242 @@
+[
+  {
+    "id": "S1",
+    "kind": "paper",
+    "title": "Spatial transcriptomics identifies molecular niche dysregulation associated with distal lung remodeling in pulmonary fibrosis (Nature Genetics 2025)",
+    "url": "https://www.nature.com/articles/s41588-025-02080-x",
+    "version_or_commit": "doi 10.1038/s41588-025-02080-x; published 2025-02-03 (Nature page); accepted 2025-01-08 (PMC)",
+    "accessed": "2026-12-21",
+    "sections_used": "Article HTML: Methods (TMA construction, Postrun histology, Image registration, Data preprocessing), Data availability, Code availability, correction search",
+    "status": "read"
+  },
+  {
+    "id": "S2",
+    "kind": "paper",
+    "title": "Same paper, PubMed Central full text (PMC11906353, CC BY 4.0)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906353/",
+    "version_or_commit": "PMC11906353; Received 2024 Jan 22, Accepted 2025 Jan 8, Issue 2025",
+    "accessed": "2026-12-21",
+    "sections_used": "Full text: Methods (all imaging sections), Data/Code availability, supplement list",
+    "status": "read"
+  },
+  {
+    "id": "S3",
+    "kind": "preprint",
+    "title": "Image-based spatial transcriptomics identifies molecular niche dysregulation associated with distal lung remodeling in pulmonary fibrosis (bioRxiv v1)",
+    "url": "https://www.biorxiv.org/content/10.1101/2023.12.15.571954v1.full",
+    "version_or_commit": "v1, posted 2023-12-16 (bioRxiv API)",
+    "accessed": "2026-12-21",
+    "sections_used": "Methods: Tissue microarray, Post-run histology, Image registration, Xenium Analyzer instrument, Data availability",
+    "status": "read"
+  },
+  {
+    "id": "S4",
+    "kind": "preprint",
+    "title": "Same preprint, bioRxiv v2",
+    "url": "https://www.biorxiv.org/content/10.1101/2023.12.15.571954v2.full",
+    "version_or_commit": "v2, posted 2023-12-17 (bioRxiv API)",
+    "accessed": "2026-12-21",
+    "sections_used": "Methods (same sections as S3), Results (sample counts), Discussion (limitations)",
+    "status": "read"
+  },
+  {
+    "id": "S5",
+    "kind": "preprint",
+    "title": "bioRxiv v3 and v4 full-text URLs",
+    "url": "https://www.biorxiv.org/content/10.1101/2023.12.15.571954v3.full",
+    "version_or_commit": "bioRxiv details API lists only v1 and v2",
+    "accessed": "2026-12-21",
+    "sections_used": "none",
+    "status": "failed"
+  },
+  {
+    "id": "S6",
+    "kind": "database",
+    "title": "bioRxiv API details record for 10.1101/2023.12.15.571954",
+    "url": "https://api.biorxiv.org/details/biorxiv/10.1101/2023.12.15.571954",
+    "version_or_commit": "API JSON, 2 versions; published DOI 10.1038/s41588-025-02080-x on both",
+    "accessed": "2026-12-21",
+    "sections_used": "version list and published-in link",
+    "status": "read"
+  },
+  {
+    "id": "S7",
+    "kind": "code",
+    "title": "Banovich-Lab/Spatial_PF GitHub repository, default branch main (README, file tree, partition_cells_xenium.py, commit history, branches, tags)",
+    "url": "https://github.com/Banovich-Lab/Spatial_PF",
+    "version_or_commit": "main HEAD = 99da8d1954 (2025-10-22); tag Publication = d02c445d4e (2024-12-20); branch tniche",
+    "accessed": "2026-12-21",
+    "sections_used": "file tree (12 root files), README, partition_cells_xenium.py, commit log, tag tree comparison",
+    "status": "read"
+  },
+  {
+    "id": "S8",
+    "kind": "code",
+    "title": "Zenodo record 14538392, Banovich-Lab/Spatial_PF Publication snapshot (zip, 468 KB; zip NOT downloaded)",
+    "url": "https://zenodo.org/records/14538392",
+    "version_or_commit": "version Publication, 2024-12-20, DOI 10.5281/zenodo.14538392",
+    "accessed": "2026-12-21",
+    "sections_used": "record metadata and file listing only",
+    "status": "partial"
+  },
+  {
+    "id": "S9",
+    "kind": "geo",
+    "title": "GEO series GSE250346 series page (HTML)",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE250346",
+    "version_or_commit": "not versioned",
+    "accessed": "2026-12-21",
+    "sections_used": "not read: returned reCAPTCHA interstitial",
+    "status": "failed"
+  },
+  {
+    "id": "S10",
+    "kind": "geo",
+    "title": "GEO series GSE250346 eSummary (gds uid 200250346)",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&id=200250346&retmode=json",
+    "version_or_commit": "public date 2024/06/04; 45 samples; PubMed IDs 38168317, 39901013, 41390915",
+    "accessed": "2026-12-21",
+    "sections_used": "title, summary, sample titles, suppfile types",
+    "status": "partial"
+  },
+  {
+    "id": "S11",
+    "kind": "geo",
+    "title": "GEO GSE250346 RDS README",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_RDS_README.txt",
+    "version_or_commit": "README text (mentions updated files, CORRECTED 082024 RDS)",
+    "accessed": "2026-12-21",
+    "sections_used": "all sections: Xenium output, Images, Pathology annotations, Changes from prior versions with gene-swap table",
+    "status": "read"
+  },
+  {
+    "id": "S12",
+    "kind": "geo",
+    "title": "GEO GSE250346 supplementary directory listing",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/",
+    "version_or_commit": "FTP listing, current at 2026-12-21",
+    "accessed": "2026-12-21",
+    "sections_used": "file names (IPFTMA1-5.svs.tiff.gz, HE_annotations.tar.gz, RAW.tar, RDS, CSVs)",
+    "status": "read"
+  },
+  {
+    "id": "S13",
+    "kind": "geo",
+    "title": "GEO GSE250346 filelist.txt",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/filelist.txt",
+    "version_or_commit": "n/a",
+    "accessed": "2026-12-21",
+    "sections_used": "not available: HTTP 404",
+    "status": "failed"
+  },
+  {
+    "id": "S14",
+    "kind": "supplement",
+    "title": "Nature Genetics Supplementary Information PDF (MOESM1, 9.6 MB): Supplementary Note and Supplementary Figs 1-22 legends",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-025-02080-x/MediaObjects/41588_2025_2080_MOESM1_ESM.pdf",
+    "version_or_commit": "Nature MOESM1",
+    "accessed": "2026-12-21",
+    "sections_used": "Supplementary Fig 1-2 legends (TMA sizes, sample counts)",
+    "status": "partial"
+  },
+  {
+    "id": "S15",
+    "kind": "supplement",
+    "title": "Nature Reporting Summary PDF (MOESM2, 0.46 MB)",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-025-02080-x/MediaObjects/41588_2025_2080_MOESM2_ESM.pdf",
+    "version_or_commit": "Last updated Nov 25, 2024",
+    "accessed": "2026-12-21",
+    "sections_used": "software list (Xenium Explorer 3.0.0), data exclusions",
+    "status": "read"
+  },
+  {
+    "id": "S16",
+    "kind": "supplement",
+    "title": "Peer Review File PDF (MOESM3, 3.3 MB)",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-025-02080-x/MediaObjects/41588_2025_2080_MOESM3_ESM.pdf",
+    "version_or_commit": "Decision 21 Feb 2024; revision response 11 Nov 2024",
+    "accessed": "2026-12-21",
+    "sections_used": "reviewer comments and author responses on gene-label/JSON error and detachment artifact",
+    "status": "read"
+  },
+  {
+    "id": "S17",
+    "kind": "correction",
+    "title": "Crossref works record for 10.1038/s41588-025-02080-x",
+    "url": "https://api.crossref.org/works/10.1038/s41588-025-02080-x",
+    "version_or_commit": "Crossref JSON",
+    "accessed": "2026-12-21",
+    "sections_used": "relation (has-preprint 10.1101/2023.12.15.571954), no update-to/updated-by entries",
+    "status": "read"
+  },
+  {
+    "id": "S18",
+    "kind": "correction",
+    "title": "Crossref transform endpoint for the same DOI",
+    "url": "https://api.crossref.org/works/10.1038/s41588-025-02080-x/transform",
+    "version_or_commit": "n/a",
+    "accessed": "2026-12-21",
+    "sections_used": "not available: HTTP 406",
+    "status": "failed"
+  },
+  {
+    "id": "S19",
+    "kind": "database",
+    "title": "HEST-1k metadata HEST_v1_1_0.csv (mahmoodlab/HEST, assets)",
+    "url": "https://raw.githubusercontent.com/mahmoodlab/HEST/main/assets/HEST_v1_1_0.csv",
+    "version_or_commit": "HEST v1.1.0, 1229 rows",
+    "accessed": "2026-12-21",
+    "sections_used": "20 rows for this study (NCBI865-884): pixel_size_um_embedded 0.2125, study_link to bioRxiv v2",
+    "status": "read"
+  },
+  {
+    "id": "S20",
+    "kind": "database",
+    "title": "PubMed eSummary for PMC11906353",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=PMC11906353&retmode=json",
+    "version_or_commit": "n/a",
+    "accessed": "2026-12-21",
+    "sections_used": "not available: 117-byte error response",
+    "status": "failed"
+  },
+  {
+    "id": "S21",
+    "kind": "database",
+    "title": "PMC Open Access service for PMC11906353",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=PMC11906353",
+    "version_or_commit": "n/a",
+    "accessed": "2026-12-21",
+    "sections_used": "HTTP 404, no OA package link",
+    "status": "failed"
+  },
+  {
+    "id": "S22",
+    "kind": "code",
+    "title": "GitHub Spatial_PF tree at tag Publication (d02c445d4e)",
+    "url": "https://api.github.com/repos/Banovich-Lab/Spatial_PF/git/trees/d02c445d4e58bc11a958e6478652b9b979c48ccf?recursive=1",
+    "version_or_commit": "commit d02c445d4e58bc11a958e6478652b9b979c48ccf",
+    "accessed": "2026-12-21",
+    "sections_used": "9 files; lacks 3 cellproximity files present on main; no registration files",
+    "status": "read"
+  },
+  {
+    "id": "S23",
+    "kind": "database",
+    "title": "GitHub commit list, tniche branch tree",
+    "url": "https://api.github.com/repos/Banovich-Lab/Spatial_PF/git/trees/tniche?recursive=1",
+    "version_or_commit": "branch tniche",
+    "accessed": "2026-12-21",
+    "sections_used": "no registration or image files",
+    "status": "read"
+  },
+  {
+    "id": "S24",
+    "kind": "database",
+    "title": "GitHub mahmoodlab/HEST tree (locate HEST_v1_1_0.csv)",
+    "url": "https://api.github.com/repos/mahmoodlab/HEST/git/trees/main?recursive=1",
+    "version_or_commit": "main",
+    "accessed": "2026-12-21",
+    "sections_used": "assets/HEST_v1_1_0.csv confirmed",
+    "status": "read"
+  }
+]

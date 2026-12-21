@@ -1,0 +1,2 @@
+code,group,slide,n_kept,wall_s,peak_mem_gb,all_pass,C0_tissue_fraction_exact,C5_inputs,C1_identity,C2_axis_analytic,C3_calibration,A1_inverse_validity,C4_permutation,q_f_pool,q_f_nucpool,q_n_pool,q_n_lattice,q_n_bins_region,q_lattice_density,q_inv_iters,s06_n_vote,s06_n_confident,s06_n_nn
+B01,primary,TMA1,346,338.3,0.372,True,True,True,True,True,True,,True,0.053387,0.14264,120147,1192778,412672,0.25,5,297,297,191

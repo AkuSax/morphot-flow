@@ -1,0 +1,39 @@
+id,short_title,reg_origin,reg_source,reg_method,validation,landmarks,numeric_error_um,alignment_threshold,image_or_alignment_exclusion,misalignment_sensitivity,patch_size_um,alignment_code
+W1-S1,Integrating spatial gene expression and breast tumour morpho,own data; method NR,R,NR,NR,NR,NR,NR,NC,NC,R,NC
+W1-S2,Leveraging information in spatial transcriptomics to predict,inherited,I,I,NR,NR,NR,NR,NC,NC,P,NR
+W1-S3,Spatial transcriptomics prediction from histology jointly th,inherited,I,I,NR,NR,NR,NR,R,NR,P,NR
+W1-S4,THItoGene: a deep learning method for predicting spatial tra,not stated,NR,NR,NR,NR,NR,NR,NR,NR,P,NC
+W1-S5,Exemplar Guided Deep Neural Network for Spatial Transcriptom,not stated,NR,NR,NR,NR,NR,NR,NR,NR,NR,NR
+W1-S6,Accurate Spatial Gene Expression Prediction by Integrating M,inherited,I,I,NR,NR,NR,NR,NR,P,P,NC
+W1-S7,Efficient prediction of a spatial transcriptomics profile be,platform,R,R,NR,NR,NR,NR,NR,P,P,NC
+W1-S8,Gene expression prediction from histology images via hypergr,not stated,NR,NR,NR,NR,NR,NR,NR,NR,P,NC
+W1-S9,M2ORT: Many-To-One Regression Transformer for Spatial Transc,inherited,I,I,NR,NR,NR,NR,NR,NR,P,NC
+W1-S10,M2OST: Many-to-one Regression for Predicting Spatial Transcr,not stated,NR,NR,NR,NR,NR,NR,NR,NR,R,NC
+W2-S1,Spatially Resolved Gene Expression Prediction from Histology,not stated,NR,NR,NR,NR,NR,NR,P,NR,R,NC
+W2-S2,Multimodal contrastive learning for spatial gene expression ,not stated,NR,NR,NR,NR,NR,NR,NC,NR,P,NR
+W2-S3,A visual–omics foundation model to bridge histopathology wit,platform (fine-tuning only),P,NR,NR,NR,NR,NR,R,NR,P,NC
+W2-S4,Diffusion Generative Modeling for Spatially Resolved Gene Ex,not stated,NR,NR,NR,NR,NR,NR,NR,NR,P,NC
+W2-S5,STPath: a generative foundation model for integrating spatia,inherited,I,I,NR,NR,NR,NR,NR,NR,P,NC
+W2-S6,DeepSpot: Leveraging Spatial Context for Enhanced Spatial Tr,not stated,NR,NR,P,NR,NR,NR,R,NR,NC,NR
+W2-S7,DeepSpot2Cell: Predicting Virtual Single-Cell Spatial Transc,not stated,NR,NR,NR,NR,NR,NR,NR,NR,R,NR
+W2-S8,ST-Align: A Multimodal Foundation Model for Image-Gene Align,inherited,I,I,NR,NR,NR,NR,NR,NR,P,NR
+W2-S9,SIGMMA: Hierarchical Graph-Based Multi-Scale Multi-modal Con,own,R,R,NR,P,NR,NR,NR,NR,R,NR
+W3-S1,Inferring super-resolution tissue architecture by integratin,not stated,NR,NR,P,NR,NR,NR,NR,NR,R,NC
+W3-S2,Super-resolved spatial transcriptomics by deep data fusion,not stated,NR,NR,NR,NR,NR,NR,NR,R,NR,NC
+W3-S3,Deciphering tumor ecosystems at super-resolution from spatia,not stated,NR,NR,NR,NR,NR,NR,NR,NR,NR,NC
+W3-S4,Robust and interpretable prediction of gene markers and cell,own,R,R,NR,P,NR,NR,R,NR,R,NC
+W3-S5,Spatial gene expression at single-cell resolution from histo,"not stated (aligned, visually verified)",NR,NR,R,NR,NR,P,R,NR,P,NC
+W3-S6,Hist2Cell: Deciphering fine-grained cellular architectures f,not stated,NR,NR,NR,NR,NR,NR,NR,NR,P,NC
+W3-S7,sCellST predicts single-cell gene expression from H&E images,inherited,I,I,NR,NR,NR,P,R,NR,R,NC
+W3-S8,Systematic inference of super-resolution cell spatial profil,not stated,NR,NR,NR,NR,NR,NR,NR,NR,NR,NC
+W3-S9,"Trimodal, uncertainty-guided whole-slide framework for genom",inherited,I,I,NR,NR,NR,NR,NR,NR,R,NC
+W4-S1,HEST-1k: A Dataset for Spatial Transcriptomics and Histology,own,R,R,R,P,NR,R,R,NR,R,NC
+W4-S2,STimage-1K4M: A histopathology image-gene expression dataset,own,R,P,R,NR,NR,NR,R,NR,NR,NR
+W4-S3,A Large-Scale Benchmark of Cross-Modal Learning for Histolog,not stated,NR,NR,NR,NR,NR,NR,NR,NR,R,NR
+W4-S4,SpaRED benchmark: Enhancing Gene Expression Prediction from ,not stated,NR,NR,NR,NR,NR,NR,NR,NR,NR,NR
+W4-S5,Completing Spatial Transcriptomics Data for Gene Expression ,not stated,NR,NR,NR,NR,NR,NR,NR,NR,NR,NR
+W4-S6,Benchmarking the translational potential of spatial gene exp,not stated,NR,NR,NR,NR,NR,NR,NR,NR,P,NR
+W4-S7,High resolution mapping of the tumor microenvironment using ,own,R,R,P,R,NR,NR,NR,NR,NR,NR
+W4-S8,High-definition spatial transcriptomic profiling of immune c,platform,R,P,P,NR,NR,NR,NR,NR,NR,NR
+W4-S9,Predicting Single-Cell Spatial Gene Expression from H&E usin,not stated,NR,NR,P,NR,P,P,NR,NR,R,NR
+W4-S10,Towards Scalable Context-Aware Single-Cell Spatial Transcrip,inherited,I,I,I,NR,NR,NR,NR,NR,P,NC

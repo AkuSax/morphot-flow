@@ -1,0 +1,266 @@
+[
+  {
+    "question": "Q1",
+    "claim": "H&E was stained on the same Xenium slide after the run (post-Xenium H&E).",
+    "quote": "After the run, slides were removed from the Xenium Analyzer instrument and had quencher removed according to 10X Genomics' Demonstrated Protocol CG000613. Immediately following, the slides were H&E stained",
+    "source_id": "S2",
+    "location": "Methods, Postrun histology (same text in S1, S3)",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q1",
+    "claim": "Registration was between DAPI morphology and H&E of the same slice.",
+    "quote": "Registration was performed between Xenium DAPI morphology images (that is, nuclei) and H&E-stained images of the same slice",
+    "source_id": "S2",
+    "location": "Methods, Image registration",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q1",
+    "claim": "H&E scanner and objective: Leica Aperio CS2 at x20. Native um/px of the H&E scan was NOT stated.",
+    "quote": "Histology images were taken on a ×20 Leica Biosystems Aperio CS2.",
+    "source_id": "S2",
+    "location": "Methods, Postrun histology",
+    "evidence": "documented (scanner/objective); native um/px not_found"
+  },
+  {
+    "question": "Q1",
+    "claim": "A separate pre-run H&E on an adjacent 5-um section was used by a pathologist to label LF/MF areas (not the registration image).",
+    "quote": "A 5-µm section of each lung formalin-fixed paraffin-embedded (FFPE) block was hematoxylin and eosin (H&E) stained and presented to a physician who identified areas of interest",
+    "source_id": "S2",
+    "location": "Methods, Tissue microarray (TMA) construction",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q2",
+    "claim": "BigWarp in ImageJ 2.14.0; H&E is the moving image and DAPI morphology is the target.",
+    "quote": "the H&E stained image was specified as the moving image, and the DAPI morphology was specified as the target",
+    "source_id": "S2",
+    "location": "Methods, Image registration (S3 and S4 same wording)",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q2",
+    "claim": "Transform type is thin-plate spline (not affine).",
+    "quote": "A thin plate spline warp was then applied to align the corresponding anchor points between the two images.",
+    "source_id": "S2",
+    "location": "Methods, Image registration",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q2",
+    "claim": "Which DAPI image level (morphology_focus/mip) and resolution were used: not stated in text. Repo code states Xenium coordinates are 0.2125 um/px.",
+    "quote": "Xenium is always .2125 microns/pixel",
+    "source_id": "S7",
+    "location": "partition_cells_xenium.py, lines 50-52 (repo code, not registration code)",
+    "evidence": "not_found for DAPI level; 0.2125 um/px documented for Xenium coordinates only"
+  },
+  {
+    "question": "Q2",
+    "claim": "HEST metadata lists this study's H&E at 0.2125 um/px (embedded and estimated) for 20 rows.",
+    "quote": "pixel_size_um_embedded 0.2125000159375012 (e.g., NCBI884, Lung, Healthy, Xenium)",
+    "source_id": "S19",
+    "location": "HEST_v1_1_0.csv rows NCBI865-NCBI884",
+    "evidence": "inferred (consistent with DAPI px size; not a registration statement)"
+  },
+  {
+    "question": "Q3",
+    "claim": "About 200 anchor landmarks per image pair, placed on identifiable features on both images.",
+    "quote": "Anchors were placed on identifiable landmarks on both images (approximately 200 landmarks per image pair).",
+    "source_id": "S2",
+    "location": "Methods, Image registration (preprint: 'approx. 200 landmarks')",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q3",
+    "claim": "Anchors were placed by hand (manual); algorithmic or automatic landmark detection not described.",
+    "quote": "Anchors were placed on identifiable landmarks on both images",
+    "source_id": "S2",
+    "location": "Methods, Image registration",
+    "evidence": "inferred (manual placement implied; the word manual is not used for anchors)"
+  },
+  {
+    "question": "Q3",
+    "claim": "Landmark files (csv/json/xml/BigWarp landmark files) were released.",
+    "quote": "not found",
+    "source_id": "S7",
+    "location": "GitHub main, tags Publication and tniche trees contain no landmark or registration files",
+    "evidence": "not_found; GEO suppl listing S12 also has none"
+  },
+  {
+    "question": "Q4",
+    "claim": "No numeric registration error or accuracy value is reported.",
+    "quote": "not found",
+    "source_id": "S2",
+    "location": "Methods; full text search for error, accuracy, registration",
+    "evidence": "not_found"
+  },
+  {
+    "question": "Q4",
+    "claim": "QC procedure was manual visual review for artifacts.",
+    "quote": "Registered images were manually reviewed for potential visual artifacts resulting from the registration process.",
+    "source_id": "S2",
+    "location": "Methods, Image registration (identical in S3/S4)",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q5",
+    "claim": "No sample, core or region was excluded for registration or imaging artifacts.",
+    "quote": "not found",
+    "source_id": "S2",
+    "location": "Methods; search for excluded, damage, artifact, lost, folded",
+    "evidence": "not_found"
+  },
+  {
+    "question": "Q5",
+    "claim": "Transcripts and nuclei from closely placed samples were removed (not an imaging-registration exclusion).",
+    "quote": "These transcripts and nuclei were removed from downstream analyses.",
+    "source_id": "S2",
+    "location": "Methods, TMA construction",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q5",
+    "claim": "H&E annotations that were poor examples or covered over 95% of cells were removed from the release.",
+    "quote": "Any annotation which was a poor example of the feature, did not contain any cells, or covered more than 95% of the cells in a sample was removed",
+    "source_id": "S11",
+    "location": "GEO RDS README, Pathology annotations",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q5",
+    "claim": "Every TMA (TMA1-5) has a whole-slide H&E file in the GEO listing; no sample is absent from the H&E release.",
+    "quote": "GSE250346_IPFTMA1.svs.tiff.gz ... GSE250346_IPFTMA5.svs.tiff.gz",
+    "source_id": "S12",
+    "location": "GEO suppl directory listing",
+    "evidence": "inferred (whole-TMA files, per-sample exclusion check not possible without downloading)"
+  },
+  {
+    "question": "Q6",
+    "claim": "Per-sample 'registered' H&E TIFFs are on GEO as the README describes.",
+    "quote": "Files ending in .tif.gz are single sample high res TIFFs that have been registered to be in a common coordinate system with the associated Xenium data",
+    "source_id": "S11",
+    "location": "GEO RDS README, IMAGES section",
+    "evidence": "documented in README, but NOT PRESENT in S12 listing: no .tif.gz per-sample files exist in the current suppl directory"
+  },
+  {
+    "question": "Q6",
+    "claim": "Public H&E files are whole-TMA svs.tiff.gz files; exported crop/frame method not described.",
+    "quote": "Files ending in .svs.tif.gz are high res whole slide TIFFs of TMA slices",
+    "source_id": "S11",
+    "location": "GEO RDS README, IMAGES section; file names in S12",
+    "evidence": "documented (method of crop/export not_found)"
+  },
+  {
+    "question": "Q6",
+    "claim": "TMA1-4 vs TMA5 Xenium software: TMA1-4 instrument 1.1.2.4 with analysis xenium-1.1.0.2; TMA5 instrument 2.0.1.0 with analysis xenium-2.0.0.10.",
+    "quote": "Data for TMA1–TMA4 were acquired on instrument software version 1.1.2.4 and analysis version xenium-1.1.0.2. Data for TMA5 were acquired on instrument software version 2.0.1.0 and analysis version xenium-2.0.0.10.",
+    "source_id": "S2",
+    "location": "Methods, Xenium data acquisition",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q6",
+    "claim": "TMA5 cells were segmented with a cell boundary stain; TMA1-4 nuclei expanded by 15 um.",
+    "quote": "For samples on TMA5, cells were segmented using a cell boundary stain.",
+    "source_id": "S2",
+    "location": "Methods, Cell segmentation",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q6",
+    "claim": "Slide-level coordinates were manually adjusted for visualization only.",
+    "quote": "the nuclei coordinates were manually adjusted for visualization so that no samples overlapped during plotting",
+    "source_id": "S2",
+    "location": "Methods, Quality filtering and data preprocessing",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q6",
+    "claim": "GEO TMA5 output has an extra codeword_index column; TMA1-4 do not.",
+    "quote": "For this reason, samples on TMA5 have an additional column \"codeword_index\".",
+    "source_id": "S11",
+    "location": "GEO RDS README, transcripts.csv directions",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q7",
+    "claim": "GEO updated for a decoding error that mislabeled genes; the corrected RDS is the 082024 version.",
+    "quote": "in the decoding step of Xenium processing, the file that decodes \"codewords\" from the Xenium platform was incorrectly assigning a number of codewords to an incorrect gene",
+    "source_id": "S11",
+    "location": "GEO RDS README, IMPORTANT CHANGES FROM PRIOR VERSIONS; GitHub README note says files updated August 20, 2024 (S7)",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q7",
+    "claim": "Gene-label swap table: e.g., ACTA2 to MRC1, COL1A2 to ACTA2, CSPG4 to APLNR.",
+    "quote": "ACTA2 --> MRC1",
+    "source_id": "S11",
+    "location": "GEO RDS README, swap table (about 35 gene pairs)",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q7",
+    "claim": "Peer review response: a JSON coded incorrectly by 10X created swaps for 35 genes (reviewer text says 34 mislabeled probes).",
+    "quote": "10X had provided an incorrectly coded JSON file which is used to assign genes to codeword indexes. Ultimately, this created a complicated series of round robin swaps for 35 of the genes",
+    "source_id": "S16",
+    "location": "Peer Review File, author response (revision, 11 Nov 2024)",
+    "evidence": "documented (peer review, pre-publication)"
+  },
+  {
+    "question": "Q7",
+    "claim": "No journal correction, erratum or Author Correction found for the paper.",
+    "quote": "not found",
+    "source_id": "S1",
+    "location": "Nature article HTML (no Correction/Erratum text); Crossref has no update relations (S17)",
+    "evidence": "not_found"
+  },
+  {
+    "question": "Q7",
+    "claim": "No registration or coordinate correction found in GEO notes.",
+    "quote": "not found",
+    "source_id": "S11",
+    "location": "GEO README: only gene-label swap section",
+    "evidence": "not_found"
+  },
+  {
+    "question": "Q8",
+    "claim": "Preprint and paper use the same registration text; the paper adds an Xenium Explorer sentence and 'approximately'.",
+    "quote": "These registered images were then visualized in Xenium Explorer 3.0.0 software",
+    "source_id": "S2",
+    "location": "Methods, Image registration (absent from S3/S4)",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q8",
+    "claim": "Preprint: 28 cores from 6 unaffected and 13 PF donors; paper: 45 cores, 9 unaffected and 26 PF donors, incl. TMA5.",
+    "quote": "28 3-5 mm lung tissue cores from 6 unaffected and 13 PF donors",
+    "source_id": "S4",
+    "location": "preprint v2 Results (paper: 45 lung tissue cores; 'nine unaffected donors and 26 participants')",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q8",
+    "claim": "Preprint sentence on adjacent sections not run on Xenium is absent from paper text.",
+    "quote": "we demonstrate this phenomenon is not driven by sample processing on the Xenium platform by identifying regions of detachment in adjacent sections that did not undergo spatial transcriptomic analysis",
+    "source_id": "S4",
+    "location": "preprint v2 Results; PMC text search for 'adjacent section' returned 0 hits (S2)",
+    "evidence": "inferred (absence by text search)"
+  },
+  {
+    "question": "Q8",
+    "claim": "Preprint v1 and v2 registration text is identical.",
+    "quote": "v1 and v2 registration paragraph compared: identical (710 characters)",
+    "source_id": "S3",
+    "location": "Methods, Image registration (v1 vs v2)",
+    "evidence": "documented"
+  },
+  {
+    "question": "Q8",
+    "claim": "Preprint title and transcript count differ from paper.",
+    "quote": "210,370,118 high quality transcripts across the 28 samples",
+    "source_id": "S4",
+    "location": "preprint v2 Results (paper: 299,018,086 transcripts across 45 cores; title changed from 'Image-based spatial transcriptomics...')",
+    "evidence": "documented"
+  }
+]

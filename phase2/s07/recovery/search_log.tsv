@@ -1,0 +1,202 @@
+actor	utc	method	query_or_url	result	note
+lead	2026-12-21T15:21:32Z	GET	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/filelist.txt	200	
+lead	2026-12-21T15:21:32Z	GET	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/soft/GSE250346_family.soft.gz	200	
+lead	2026-12-21T15:21:33Z	GET	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/	200	
+lead	2026-12-21T15:21:34Z	GET	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE250346&targ=self&form=text&view=brief	200	
+lead	2026-12-21T15:21:34Z	GET	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE276nnn/GSE276945/suppl/filelist.txt	200	
+lead	2026-12-21T15:21:35Z	GET	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE276nnn/GSE276945/soft/GSE276945_family.soft.gz	200	
+lead	2026-12-21T15:21:36Z	GET	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE276nnn/GSE276945/suppl/	200	
+lead	2026-12-21T15:21:36Z	GET	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE276945&targ=self&form=text&view=brief	200	
+lead	2026-12-21T15:21:37Z	GET	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE276nnn/GSE276934/suppl/filelist.txt	200	
+lead	2026-12-21T15:21:37Z	GET	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE276nnn/GSE276934/soft/GSE276934_family.soft.gz	200	
+lead	2026-12-21T15:21:38Z	GET	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE276nnn/GSE276934/suppl/	200	
+lead	2026-12-21T15:21:38Z	GET	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE276934&targ=self&form=text&view=brief	200	
+lead	2026-12-21T15:24:43Z	GET	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8509nnn/GSM8509590/suppl/GSM8509590_H1-K3WKZHN-D1-fiducials-image-registration.json.gz	200	
+lead	2026-12-21T15:24:53Z	GET	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8509590&targ=self&form=text&view=brief	200	
+lead	2026-12-21T15:25:05Z	GET	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=sra&term=PRJNA1056041&retmax=200&retmode=json	0	
+lead	2026-12-21T15:25:06Z	GET	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=bioproject&term=PRJNA1056041&retmode=json	0	
+lead	2026-12-21T15:25:07Z	GET	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=bioproject&id=1056041&retmode=json	0	
+lead	2026-12-21T15:25:08Z	GET	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=sra&term=PRJNA1159772&retmax=200&retmode=json	0	
+lead	2026-12-21T15:25:09Z	GET	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=bioproject&term=PRJNA1159772&retmode=json	0	
+lead	2026-12-21T15:25:09Z	GET	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=bioproject&id=1159772&retmode=json	0	
+lead	2026-12-21T15:25:11Z	GET	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=sra&term=PRJNA1160022&retmax=200&retmode=json	0	
+lead	2026-12-21T15:25:12Z	GET	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=bioproject&term=PRJNA1160022&retmode=json	0	
+lead	2026-12-21T15:25:12Z	GET	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=bioproject&id=1160022&retmode=json	0	
+lead	2026-12-21T15:25:23Z	GET	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&id=35166480&rettype=runinfo&retmode=csv	0	
+lead	2026-12-21T15:25:23Z	GET	https://locate.ncbi.nlm.nih.gov/sdl/2/retrieve?acc=&filetype=all&location=s3.us-east-1	200	
+lead	2026-12-21T15:25:53Z	GET	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=38168317,39901013,41390915&retmode=json	0	
+lead	2026-12-21T15:26:03Z	GET	https://web.archive.org/cdx/search/cdx?url=ftp.ncbi.nlm.nih.gov%2Fgeo%2Fseries%2FGSE250nnn%2FGSE250346%2F%2A&output=json&fl=timestamp,original,statuscode,length&limit=200	200	
+lead	2026-12-21T15:26:05Z	GET	https://web.archive.org/cdx/search/cdx?url=www.ncbi.nlm.nih.gov%2Fgeo%2Fquery%2Facc.cgi%3Facc%3DGSE250346%2A&output=json&fl=timestamp,original,statuscode,length&limit=200	200	
+lead	2026-12-21T15:26:08Z	GET	https://web.archive.org/cdx/search/cdx?url=ftp.ncbi.nlm.nih.gov%2Fgeo%2Fsamples%2FGSM7990nnn%2F%2A&output=json&fl=timestamp,original,statuscode,length&limit=200	200	
+lead	2026-12-21T15:26:11Z	GET	https://web.archive.org/cdx/search/cdx?url=ftp.ncbi.nlm.nih.gov%2Fgeo%2Fsamples%2FGSM8505nnn%2F%2A&output=json&fl=timestamp,original,statuscode,length&limit=200	200	
+lead	2026-12-21T15:26:18Z	GET	https://web.archive.org/cdx/search/cdx?url=github.com%2FBanovich-Lab%2FSpatial_PF%2A&output=json&fl=timestamp,original,statuscode,length&limit=200	200	
+lead	2026-12-21T15:26:20Z	GET	https://web.archive.org/cdx/search/cdx?url=ftp.ncbi.nlm.nih.gov%2Fgeo%2Fseries%2FGSE276nnn%2FGSE276945%2F%2A&output=json&fl=timestamp,original,statuscode,length&limit=200	200	
+lead	2026-12-21T15:26:28Z	GET	https://web.archive.org/web/20250318085112id_/https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE250346	200	
+lead	2026-12-21T15:26:30Z	GET	https://web.archive.org/web/20231220041733id_/https://github.com/Banovich-Lab/Spatial_PF	200	
+lead	2026-12-21T15:26:55Z	HEAD	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_HE_TMA_sample_placements.txt.gz	404	
+lead	2026-12-21T15:26:56Z	HEAD	https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE250346&format=file&file=GSE250346_HE_TMA_sample_placements.txt.gz	301	
+lead	2026-12-21T15:26:56Z	HEAD	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_README.txt	404	
+lead	2026-12-21T15:26:57Z	HEAD	https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE250346&format=file&file=GSE250346_README.txt	301	
+lead	2026-12-21T15:26:57Z	HEAD	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_20230317_Xen_IPFTMA1_0003817.svs.tif.gz	404	
+lead	2026-12-21T15:26:58Z	HEAD	https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE250346&format=file&file=GSE250346_20230317_Xen_IPFTMA1_0003817.svs.tif.gz	301	
+lead	2026-12-21T15:27:08Z	GET	https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE250346&format=file&file=GSE250346_HE_TMA_sample_placements.txt.gz	404 https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_HE_TMA_sample_placements.txt.gz 990	
+lead	2026-12-21T15:27:09Z	GET	https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE250346&format=file&file=GSE250346_README.txt	404 https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_README.txt 990	
+lead	2026-12-21T15:27:13Z	GET	https://web.archive.org/cdx/search/cdx?url=www.ncbi.nlm.nih.gov%2Fgeo%2Fdownload%2F%3Facc%3DGSE250346%2A&output=json&fl=timestamp,original,statuscode,length&limit=100	0	
+lead	2026-12-21T15:27:17Z	GET	https://web.archive.org/cdx/search/cdx?url=ftp.ncbi.nlm.nih.gov%2Fgeo%2Fseries%2FGSE250nnn%2FGSE250346%2Fsuppl%2FGSE250346_HE%2A&output=json&fl=timestamp,original,statuscode,length&limit=100	0	
+lead	2026-12-21T15:27:19Z	GET	https://web.archive.org/cdx/search/cdx?url=ftp%3A%2F%2Fftp.ncbi.nlm.nih.gov%2Fgeo%2Fseries%2FGSE250nnn%2FGSE250346%2A&output=json&fl=timestamp,original,statuscode,length&limit=100	0	
+lead	2026-12-21T15:27:21Z	GET	https://web.archive.org/cdx/search/cdx?url=www.ncbi.nlm.nih.gov%2Fgeo%2Fquery%2Facc.cgi%3Facc%3DGSM79905%2A&output=json&fl=timestamp,original,statuscode,length&limit=100	0	
+lead	2026-12-21T15:27:23Z	GET	https://web.archive.org/cdx/search/cdx?url=www.ncbi.nlm.nih.gov%2Fgeo%2Fquery%2Facc.cgi%3Facc%3DGSM8505%2A&output=json&fl=timestamp,original,statuscode,length&limit=100	0	
+lead	2026-12-21T15:27:26Z	GET	https://web.archive.org/cdx/search/cdx?url=www.ncbi.nlm.nih.gov%2Fgeo%2Fquery%2Facc.cgi%3Facc%3DGSE276945%2A&output=json&fl=timestamp,original,statuscode,length&limit=100	0	
+lead	2026-12-21T15:27:39Z	GET	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_RDS_README.txt	0	
+lead	2026-12-21T15:28:03Z	GET Range 0-32MiB	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_output-XETG00048__0003789__VUILD104MA2VUILD48LA1VUILD105MA1__20230308__003731.tar.gz	206 33554432	
+lead	2026-12-21T15:28:09Z	GET Range 0-32MiB	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7990nnn/GSM7990538/suppl/GSM7990538_output-XETG00048__0003789__VUHD095__20230308__003731.tar.gz	206 33554432	
+lead	2026-12-21T15:28:58Z	HEAD	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_IPFTMA1.svs.tiff.gz	200	
+lead	2026-12-21T15:28:58Z	HEAD	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_IPFTMA2.svs.tiff.gz	200	
+lead	2026-12-21T15:28:58Z	HEAD	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_IPFTMA3.svs.tiff.gz	200	
+lead	2026-12-21T15:28:59Z	HEAD	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_IPFTMA4.svs.tiff.gz	200	
+lead	2026-12-21T15:28:59Z	HEAD	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_IPFTMA5.svs.tiff.gz	200	
+lead	2026-12-21T15:28:59Z	HEAD	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_HE_annotations.tar.gz	200	
+lead	2026-12-21T15:28:59Z	HEAD	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_IPFTMA5.tar.gz	200	
+lead	2026-12-21T15:29:00Z	HEAD	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_RAW.tar	200	
+lead	2026-12-21T15:30:00Z	GET	https://zenodo.org/api/records/14538392	0	
+lead	2026-12-21T15:30:02Z	GET	https://api.github.com/repos/Banovich-Lab/Spatial_PF/branches	200	
+lead	2026-12-21T15:30:03Z	GET	https://api.github.com/repos/Banovich-Lab/Spatial_PF/tags	200	
+lead	2026-12-21T15:30:04Z	GET	https://archive.softwareheritage.org/api/1/origin/https://github.com/Banovich-Lab/Spatial_PF/get/	404	
+lead	2026-12-21T15:30:15Z	GET	https://zenodo.org/api/records/14538392	200	
+lead	2026-12-21T15:30:16Z	GET	https://api.github.com/repos/Banovich-Lab/Spatial_PF/git/trees/fbd42a2?recursive=1	200	
+lead	2026-12-21T15:30:17Z	GET	https://api.github.com/repos/Banovich-Lab/Spatial_PF/git/trees/d02c445?recursive=1	200	
+lead	2026-12-21T15:30:18Z	GET	https://api.github.com/repos/Banovich-Lab/Spatial_PF/commits?per_page=100	200	
+lead	2026-12-21T15:30:28Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/README.md<CR>	000	
+lead	2026-12-21T15:30:29Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/analysis/2024-07-10_celltype_prop_all_trans_props_pathology_scores_regression_revision.Rmd<CR>	000	
+lead	2026-12-21T15:30:29Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/analysis/2024-07-10_trans_props_vs_perc_pathology.Rmd<CR>	000	
+lead	2026-12-21T15:30:29Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/analysis/2024-08-15_aggregated_cells_per_annotation_instance.Rmd<CR>	000	
+lead	2026-12-21T15:30:30Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/analysis/2024-08-26_trans_props_vs_perc_pathology_perCT.Rmd<CR>	000	
+lead	2026-12-21T15:30:30Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/cell_niche_identification.R<CR>	000	
+lead	2026-12-21T15:30:30Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/clustering_subclustering.ipynb<CR>	000	
+lead	2026-12-21T15:30:31Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/figures.R<CR>	000	
+lead	2026-12-21T15:30:31Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/figures_lineage_UMAPs.R<CR>	000	
+lead	2026-12-21T15:30:31Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_analysis/gene_expr_along_time/gene_spec_cluster/final_heatmap_only.R<CR>	000	
+lead	2026-12-21T15:30:32Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_analysis/gene_expr_along_time/gene_spec_cluster/gene_expr_patterns_specc4.R<CR>	000	
+lead	2026-12-21T15:30:32Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_analysis/gene_expr_along_time/offset_total_trans_tma_fixed_effect.R<CR>	000	
+lead	2026-12-21T15:30:32Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_analysis/gene_expr_along_time/specc_c4_c5_lineplot_heatmps.R<CR>	000	
+lead	2026-12-21T15:30:33Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_analysis/lumen_order_by_T4.Rmd<CR>	000	
+lead	2026-12-21T15:30:33Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_analysis/prep_sces_lumen_ordering.R<CR>	000	
+lead	2026-12-21T15:30:33Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_analysis/sig_test_celltype_and_gene.R<CR>	000	
+lead	2026-12-21T15:30:33Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_preprocessing.R<CR>	000	
+lead	2026-12-21T15:30:34Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_segmentation.py<CR>	000	
+lead	2026-12-21T15:30:34Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/partition_cells_xenium.py<CR>	000	
+lead	2026-12-21T15:30:35Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/preprocessing_and_celltype_annotation.R<CR>	000	
+lead	2026-12-21T15:30:35Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/README.md<CR>	000	
+lead	2026-12-21T15:30:35Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/lumen_orders_gene_prop_gam_fit_per_ct_plot_slurm.R<CR>	000	
+lead	2026-12-21T15:30:36Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/lumen_orders_gene_prop_gam_fit_per_ct_slurm.R<CR>	000	
+lead	2026-12-21T15:30:36Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/svi_buildFullGraph_input_dmax.py<CR>	000	
+lead	2026-12-21T15:30:36Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/svi_get_DEGs_heatmaps_xenium_may2024.R<CR>	000	
+lead	2026-12-21T15:30:37Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/svi_get_emb_xenium_fullpanel_inputg_filterMinComp_aug2023.py<CR>	000	
+lead	2026-12-21T15:30:37Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/svi_plot_hex_summary_xenium_revision_new_ori_samples_June2024.R<CR>	000	
+lead	2026-12-21T15:30:38Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/svi_run_filter_and_subgraph_3NB_aug2023.py<CR>	000	
+lead	2026-12-21T15:30:38Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/svi_run_merge_subgraphs_xenium_aug2023.py<CR>	000	
+lead	2026-12-21T15:30:39Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/svi_run_training_subgraphs_xenium_fullpanel.py<CR>	000	
+lead	2026-12-21T15:30:39Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/svi_run_build-full-g-xenium-unify-dmax.smk<CR>	000	
+lead	2026-12-21T15:30:40Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/svi_run_fit_gam_per_ct_revisions2024.smk<CR>	000	
+lead	2026-12-21T15:30:40Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/svi_run_plot_hex_revision_new_ori_samples_June2024.smk<CR>	000	
+lead	2026-12-21T15:30:41Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/README.md<CR>	000	
+lead	2026-12-21T15:30:41Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/cell_niche_identification.R<CR>	000	
+lead	2026-12-21T15:30:42Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/clustering_subclustering.ipynb<CR>	000	
+lead	2026-12-21T15:30:42Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/figures.R<CR>	000	
+lead	2026-12-21T15:30:43Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/figures_lineage_UMAPs.R<CR>	000	
+lead	2026-12-21T15:30:43Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/lumen_preprocessing.R<CR>	000	
+lead	2026-12-21T15:30:44Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/lumen_segmentation.py<CR>	000	
+lead	2026-12-21T15:30:44Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/partition_cells_xenium.py<CR>	000	
+lead	2026-12-21T15:30:44Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/preprocessing_and_celltype_annotation.R<CR>	000	
+lead	2026-12-21T15:30:55Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/README.md	200	
+lead	2026-12-21T15:30:55Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/analysis/2024-07-10_celltype_prop_all_trans_props_pathology_scores_regression_revision.Rmd	200	
+lead	2026-12-21T15:30:56Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/analysis/2024-07-10_trans_props_vs_perc_pathology.Rmd	200	
+lead	2026-12-21T15:30:56Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/analysis/2024-08-15_aggregated_cells_per_annotation_instance.Rmd	200	
+lead	2026-12-21T15:30:57Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/analysis/2024-08-26_trans_props_vs_perc_pathology_perCT.Rmd	200	
+lead	2026-12-21T15:30:57Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/cell_niche_identification.R	200	
+lead	2026-12-21T15:30:58Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/clustering_subclustering.ipynb	200	
+lead	2026-12-21T15:30:58Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/figures.R	200	
+lead	2026-12-21T15:30:59Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/figures_lineage_UMAPs.R	200	
+lead	2026-12-21T15:30:59Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_analysis/gene_expr_along_time/gene_spec_cluster/final_heatmap_only.R	200	
+lead	2026-12-21T15:31:00Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_analysis/gene_expr_along_time/gene_spec_cluster/gene_expr_patterns_specc4.R	200	
+lead	2026-12-21T15:31:00Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_analysis/gene_expr_along_time/offset_total_trans_tma_fixed_effect.R	200	
+lead	2026-12-21T15:31:01Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_analysis/gene_expr_along_time/specc_c4_c5_lineplot_heatmps.R	200	
+lead	2026-12-21T15:31:01Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_analysis/lumen_order_by_T4.Rmd	200	
+lead	2026-12-21T15:31:02Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_analysis/prep_sces_lumen_ordering.R	200	
+lead	2026-12-21T15:31:02Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_analysis/sig_test_celltype_and_gene.R	200	
+lead	2026-12-21T15:31:02Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_preprocessing.R	200	
+lead	2026-12-21T15:31:03Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/lumen_segmentation.py	200	
+lead	2026-12-21T15:31:03Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/partition_cells_xenium.py	200	
+lead	2026-12-21T15:31:03Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/preprocessing_and_celltype_annotation.R	200	
+lead	2026-12-21T15:31:04Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/README.md	200	
+lead	2026-12-21T15:31:04Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/lumen_orders_gene_prop_gam_fit_per_ct_plot_slurm.R	200	
+lead	2026-12-21T15:31:05Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/lumen_orders_gene_prop_gam_fit_per_ct_slurm.R	200	
+lead	2026-12-21T15:31:05Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/svi_buildFullGraph_input_dmax.py	200	
+lead	2026-12-21T15:31:06Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/svi_get_DEGs_heatmaps_xenium_may2024.R	200	
+lead	2026-12-21T15:31:06Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/svi_get_emb_xenium_fullpanel_inputg_filterMinComp_aug2023.py	200	
+lead	2026-12-21T15:31:07Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/svi_plot_hex_summary_xenium_revision_new_ori_samples_June2024.R	200	
+lead	2026-12-21T15:31:07Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/svi_run_filter_and_subgraph_3NB_aug2023.py	200	
+lead	2026-12-21T15:31:08Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/svi_run_merge_subgraphs_xenium_aug2023.py	200	
+lead	2026-12-21T15:31:08Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/code/svi_run_training_subgraphs_xenium_fullpanel.py	200	
+lead	2026-12-21T15:31:09Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/svi_run_build-full-g-xenium-unify-dmax.smk	200	
+lead	2026-12-21T15:31:09Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/svi_run_fit_gam_per_ct_revisions2024.smk	200	
+lead	2026-12-21T15:31:10Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/fbd42a2/transcript_niche/svi_run_plot_hex_revision_new_ori_samples_June2024.smk	200	
+lead	2026-12-21T15:31:10Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/README.md	200	
+lead	2026-12-21T15:31:11Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/cell_niche_identification.R	200	
+lead	2026-12-21T15:31:11Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/clustering_subclustering.ipynb	200	
+lead	2026-12-21T15:31:12Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/figures.R	200	
+lead	2026-12-21T15:31:12Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/figures_lineage_UMAPs.R	200	
+lead	2026-12-21T15:31:13Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/lumen_preprocessing.R	200	
+lead	2026-12-21T15:31:13Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/lumen_segmentation.py	200	
+lead	2026-12-21T15:31:13Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/partition_cells_xenium.py	200	
+lead	2026-12-21T15:31:14Z	GET	https://raw.githubusercontent.com/Banovich-Lab/Spatial_PF/d02c445/preprocessing_and_celltype_annotation.R	200	
+lead	2026-12-21T15:31:31Z	GET	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=42891635,42205905,41692967&retmode=json	0	
+lead	2026-12-21T15:31:40Z	GET	https://www.lungmap.net/dataset/?experiment_id=LMEX0000004411	200 53587	
+lead	2026-12-21T15:31:49Z	GET	https://lungmap-data-submissions.s3.us-east-1.amazonaws.com/tmp/vitessce/configs/GSE250346/VUHD095.json	200 23414	
+lead	2026-12-21T15:31:49Z	GET	https://lungmap-data-submissions.s3.us-east-1.amazonaws.com/?list-type=2&prefix=tmp/vitessce/&max-keys=1000	403	
+lead	2026-12-21T15:31:58Z	HEAD	https://lungmap-data-submissions.s3.us-east-1.amazonaws.com/tmp/vitessce/processed_data/public/GSE250346/VUHD095/VUHD095.morphology_mip.pyramid.ome.tiff	done	
+lead	2026-12-21T15:31:59Z	HEAD	https://lungmap-data-submissions.s3.us-east-1.amazonaws.com/tmp/vitessce/processed_data/public/GSE250346/VUHD095/VUHD095.registered_HE.pyramid.ome.tiff	done	
+lead	2026-12-21T15:31:59Z	GET Range 0-256KiB	https://lungmap-data-submissions.s3.us-east-1.amazonaws.com/tmp/vitessce/processed_data/public/GSE250346/VUHD095/VUHD095.registered_HE.pyramid.ome.tiff	0	
+lead	2026-12-21T15:32:17Z	GET	https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12988772/fullTextXML	200 64965	
+lead	2026-12-21T15:32:31Z	GET	https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13835349/fullTextXML	500 151	
+lead	2026-12-21T15:32:52Z	GET	https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12777972/fullTextXML	200 55000	
+lead	2026-12-21T15:33:09Z	GET	https://api.github.com/repos/SpatialPathology/InSituPy	0	
+lead	2026-12-21T15:33:10Z	GET	https://api.github.com/repos/SpatialPathology/InSituPy/git/trees/main?recursive=1	200	
+lead	2026-12-21T15:33:18Z	GET	https://raw.githubusercontent.com/SpatialPathology/InSituPy/main/insitupy/datasets/__init__.py<CR>	3	
+lead	2026-12-21T15:33:19Z	GET	https://raw.githubusercontent.com/SpatialPathology/InSituPy/main/insitupy/datasets/datasets.py<CR>	3	
+lead	2026-12-21T15:33:19Z	GET	https://raw.githubusercontent.com/SpatialPathology/InSituPy/main/insitupy/datasets/download.py<CR>	3	
+lead	2026-12-21T15:33:20Z	GET	https://raw.githubusercontent.com/SpatialPathology/InSituPy/main/tests/test_datasets_download.py<CR>	3	
+lead	2026-12-21T15:33:21Z	GET	https://raw.githubusercontent.com/SpatialPathology/InSituPy/main/tests/test_datasets_exports.py	0	
+lead	2026-12-21T15:33:28Z	GET	https://raw.githubusercontent.com/SpatialPathology/InSituPy/main/docs/source/tutorials/02_multisample_analysis/InSituPy_Vannan_paper_import.ipynb	200 4036727	
+A_literature	2026-12-21T15:21:00Z	Bash grep	cached PMC11906353.xml	3	File is 20 KB and is a server-error page; no article text.
+A_literature	2026-12-21T15:21:30Z	Bash curl	https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11906353/supplementaryFiles	0	1.8 MB, no valid zip end record; truncated. Only image-file name visible.
+A_literature	2026-12-21T15:22:30Z	Bash curl	https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11906353/fullTextXML	1	Full text obtained; BigWarp, landmarks, GSE250346, GitHub and Zenodo statements found.
+A_literature	2026-12-21T15:22:30Z	Bash curl	https://www.nature.com/articles/s41588-025-02080-x	1	Data and code availability and supplement list confirmed.
+A_literature	2026-12-21T15:26:30Z	Bash curl	Springer static-content MOESM1-5 URLs	5	All under 20 MB; downloaded to scratchpad dl folder. Grep for registr/BigWarp/landmark/crop: no hits in PDFs (MOESM1, MOESM3).
+A_literature	2026-12-21T15:24:54Z	Bash curl	api.biorxiv.org details 10.1101/2023.12.15.571954	3	Two bioRxiv versions (v1 2023-12-16, v2 2023-12-17); both published as 10.1038/s41588-025-02080-x.
+A_literature	2026-12-21T15:25:04Z	Bash curl	biorxiv .source.xml and .full (v1, v2), Europe PMC PPR775248 fullTextXML	0	bioRxiv returned HTTP 429 twice; Europe PMC returned 500.
+A_literature	2026-12-21T15:24:42Z	Bash curl	Europe PMC search GSE250346, Spatial_PF, BigWarp AND Xenium, title phrase	30	No citing paper surfaced with GSE250346 or Spatial_PF text in its abstract or metadata.
+A_literature	2026-12-21T15:24:42Z	Bash curl	Europe PMC citations MED/39901013	100	Citing list fetched; full texts not checked for registration statements.
+A_literature	2026-12-21T15:28:57Z	Bash curl	https://zenodo.org/api/records/14538392	1	Code archive Spatial_PF-Publication.zip, 468445 bytes; not downloaded (code scope of another worker).
+A_literature	2026-12-21T15:29:30Z	WebFetch	https://www.biorxiv.org/content/10.1101/2023.12.15.571954v2.full (offsets 0 and 100000)	1	Summarized by a small model; quotes are paraphrase-level, not raw text. No registration files or landmark files mentioned.
+B_code	2026-12-21T15:24:44Z	Bash curl	api.github.com/orgs/Banovich-Lab/repos	10	10 public repos listed (complete, <100)
+B_code	2026-12-21T15:24:44Z	Bash curl	api.github.com/repos/Banovich-Lab/Spatial_PF/{branches,tags,forks,commits}	2 branches, 1 tag, 7 forks, 32 commits	forks not inspected
+B_code	2026-12-21T15:24:44Z	Bash curl	api.github.com/search/users?q=vannan	143	search rate limit 10/min; top hit login vannan
+B_code	2026-12-21T15:24:44Z	Bash curl	api.github.com/search/users?q=kropski	6	KropskiLab, kropski, kropskiekw, kkropski, Spazz1Maticus, CzarekKrp
+B_code	2026-12-21T15:24:44Z	Bash curl	grep.app/api/search?q=GSE250346 (and Spatial_PF, bigwarp xenium, VUILD105)	0	HTTP 429 Vercel Security Checkpoint on all four; not bypassed
+B_code	2026-12-21T15:24:44Z	Bash curl	archive.softwareheritage.org/api/1/origin/search/Spatial_PF/	200	Banovich Spatial_PF origin itself not archived (404 on origin get)
+B_code	2026-12-21T15:24:44Z	Bash curl	zenodo.org/api/records?q=Spatial_PF; ?q=Kropski Xenium lung; ?q=Vannan xenium	1; 18364; 442	Zenodo zip 14538392 downloaded
+B_code	2026-12-21T15:24:44Z	Bash curl	gitlab.com/api/v4/projects?search=Spatial_PF and =Banovich; bitbucket api	0; 2 unrelated; n/a	Bitbucket API returned 404 (endpoint not reachable)
+B_code	2026-12-21T15:24:44Z	Bash curl	raw.githubusercontent.com: spatialomics_utils, xenium_v1_prime_comparison, HEST README	None	raw fetches, no API quota
+C_portals	2026-12-21T10:21Z	curl	api.datacite.org/dois?query=Vannan Xenium; Banovich Kropski; zenodo records search	2/10/10	no study record
+C_portals	2026-12-21T10:22Z	curl	zenodo.org/api/records/10669918	1	DIC/fluorescence human lung microscopy annotation dataset; unrelated
+C_portals	2026-12-21T10:22Z	curl	figshare POST articles/search (3 queries), dryad, osf, BioStudies	mixed	no study hits
+C_portals	2026-12-21T10:22Z	curl	cellxgene curation/v1/collections	415	no DOI/author match
+C_portals	2026-12-21T10:22Z	curl	huggingface.co/api/datasets search hest, xenium lung, fibrosis, Banovich, Kropski; MahmoodLab/hest tree	various	HEST gated=auto; listing only; no terms accepted; no files downloaded
+C_portals	2026-12-21T10:24Z	curl	api.datacite.org/dois/10.1038/s41588-025-02080-x	0	404
+C_portals	2026-12-21T10:24Z	curl	zenodo records 10854568, 24003972, 12611046 (context)	3	H&E/annotation datasets from other studies
+C_portals	2026-12-21T10:24Z	curl	biostudies search Vannan, Xenium lung, GSE250346	27/1370377/2	no study hits
+C_portals	2026-12-21T10:25Z	curl	synapse repo-prod search	0	HTTP 400 malformed body; not retried
+C_portals	2026-12-21T10:25Z	curl	idr.openmicroscopy.org api	0	connection failure (000)
+C_portals	2026-12-21T10:25Z	curl	service.azul.data.humancellatlas.org index/projects	0	HTTP 404, query form not valid; not retried
+C_portals	2026-12-21T10:25Z	curl	data.mendeley.com/api/datasets?q=Xenium lung	n/a	response decode error (charmap); not re-run

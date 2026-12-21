@@ -1,0 +1,876 @@
+{
+ "centring": {
+  "anchored_rate": 0.125,
+  "displacement_fail_um": {
+   "max": 12.895551364714887,
+   "median": 7.688182370772608,
+   "min": 5.618966186052379,
+   "n": 6
+  },
+  "displacement_measured_um": {
+   "max": 12.895551364714887,
+   "median": 2.059008695817317,
+   "min": 0.0,
+   "n": 48
+  },
+  "displacement_pass_um": {
+   "max": 4.988615038264628,
+   "median": 1.9575643029029717,
+   "min": 0.0,
+   "n": 33
+  },
+  "fail_he_from_centre_um": {
+   "max": 12.831746607535546,
+   "median": 7.701312734154812,
+   "min": 6.09055005726084,
+   "n": 6
+  },
+  "fail_tx_from_centre_um": {
+   "max": 1.9130512277511025,
+   "median": 0.279452027886392,
+   "min": 0.18257053431482373,
+   "n": 6
+  },
+  "he_click_from_centre_um": {
+   "max": 12.831746607535546,
+   "median": 2.221025978251384,
+   "min": 0.0408044115262054,
+   "n": 48
+  },
+  "he_within_2um": 23,
+  "n_measured": 48,
+  "tx_click_from_centre_um": {
+   "max": 2.115018912444992,
+   "median": 0.25468686243864197,
+   "min": 0.0291547594742271,
+   "n": 48
+  },
+  "tx_within_2um": 45
+ },
+ "classes": {
+  "random": {
+   "fail": 6,
+   "n": 60,
+   "pass": 33,
+   "unresolved": 13,
+   "unusable": 8
+  },
+  "repeat": {
+   "fail": 0,
+   "n": 4,
+   "pass": 1,
+   "unresolved": 2,
+   "unusable": 1
+  },
+  "sentinel": {
+   "fail": 0,
+   "n": 4,
+   "pass": 0,
+   "unresolved": 1,
+   "unusable": 3
+  }
+ },
+ "clustering": {
+  "donors": 25,
+  "donors_with_fail": 5,
+  "samples_all_pass": 13,
+  "samples_no_measurement": 6,
+  "samples_two_fail": 0,
+  "samples_two_nonpass": 1,
+  "samples_with_fail": 6,
+  "samples_with_nonpass": 13
+ },
+ "completeness": {
+  "full": {
+   "answered": 0,
+   "items": 364
+  },
+  "reduced": {
+   "answered": 68,
+   "items": 68
+  }
+ },
+ "links": {
+  "by_array": {
+   "TMA1": {
+    "fail": 3,
+    "n": 12,
+    "pass": 7,
+    "unresolved": 2,
+    "unusable": 0
+   },
+   "TMA2": {
+    "fail": 2,
+    "n": 12,
+    "pass": 7,
+    "unresolved": 2,
+    "unusable": 1
+   },
+   "TMA3": {
+    "fail": 0,
+    "n": 8,
+    "pass": 1,
+    "unresolved": 2,
+    "unusable": 5
+   },
+   "TMA4": {
+    "fail": 1,
+    "n": 16,
+    "pass": 11,
+    "unresolved": 3,
+    "unusable": 1
+   },
+   "TMA5": {
+    "fail": 0,
+    "n": 12,
+    "pass": 7,
+    "unresolved": 4,
+    "unusable": 1
+   }
+  },
+  "by_cohort": {
+   "original": {
+    "fail": 6,
+    "n": 48,
+    "pass": 26,
+    "unresolved": 9,
+    "unusable": 7
+   },
+   "tma5": {
+    "fail": 0,
+    "n": 12,
+    "pass": 7,
+    "unresolved": 4,
+    "unusable": 1
+   }
+  },
+  "by_density_tercile": {
+   "high": {
+    "fail": 1,
+    "n": 20,
+    "pass": 13,
+    "unresolved": 3,
+    "unusable": 3
+   },
+   "low": {
+    "fail": 2,
+    "n": 21,
+    "pass": 10,
+    "unresolved": 5,
+    "unusable": 4
+   },
+   "mid": {
+    "fail": 3,
+    "n": 19,
+    "pass": 10,
+    "unresolved": 5,
+    "unusable": 1
+   }
+  },
+  "by_disease": {
+   "Control": {
+    "fail": 2,
+    "n": 18,
+    "pass": 10,
+    "unresolved": 4,
+    "unusable": 2
+   },
+   "IPF": {
+    "fail": 2,
+    "n": 24,
+    "pass": 15,
+    "unresolved": 5,
+    "unusable": 2
+   },
+   "other ILD": {
+    "fail": 2,
+    "n": 18,
+    "pass": 8,
+    "unresolved": 4,
+    "unusable": 4
+   }
+  },
+  "by_field_source": {
+   "nearest_tile": {
+    "fail": 1,
+    "n": 9,
+    "pass": 6,
+    "unresolved": 1,
+    "unusable": 1
+   },
+   "own_tile": {
+    "fail": 5,
+    "n": 51,
+    "pass": 27,
+    "unresolved": 12,
+    "unusable": 7
+   }
+  },
+  "by_local_field_mag": {
+   "2-5um": {
+    "fail": 0,
+    "n": 16,
+    "pass": 9,
+    "unresolved": 6,
+    "unusable": 1
+   },
+   "<=2um": {
+    "fail": 0,
+    "n": 28,
+    "pass": 21,
+    "unresolved": 5,
+    "unusable": 2
+   },
+   ">5um": {
+    "fail": 6,
+    "n": 16,
+    "pass": 3,
+    "unresolved": 2,
+    "unusable": 5
+   }
+  },
+  "by_machine_screen": {
+   "<=5um": {
+    "fail": 0,
+    "n": 17,
+    "pass": 12,
+    "unresolved": 3,
+    "unusable": 2
+   },
+   ">5um": {
+    "fail": 1,
+    "n": 4,
+    "pass": 0,
+    "unresolved": 3,
+    "unusable": 0
+   },
+   "abstain": {
+    "fail": 5,
+    "n": 39,
+    "pass": 21,
+    "unresolved": 7,
+    "unusable": 6
+   }
+  },
+  "by_primary": {
+   "non-primary": {
+    "fail": 2,
+    "n": 18,
+    "pass": 8,
+    "unresolved": 4,
+    "unusable": 4
+   },
+   "primary": {
+    "fail": 4,
+    "n": 42,
+    "pass": 25,
+    "unresolved": 9,
+    "unusable": 4
+   }
+  },
+  "by_sample_geometry_flag": {
+   "fail": {
+    "fail": 5,
+    "n": 32,
+    "pass": 14,
+    "unresolved": 10,
+    "unusable": 3
+   },
+   "insufficient+fail": {
+    "fail": 1,
+    "n": 10,
+    "pass": 5,
+    "unresolved": 0,
+    "unusable": 4
+   },
+   "pass": {
+    "fail": 0,
+    "n": 18,
+    "pass": 14,
+    "unresolved": 3,
+    "unusable": 1
+   }
+  },
+  "donor_samples_with_fail": {
+   "1": 4,
+   "2": 1
+  },
+  "fail_human_vs_field": {
+   "cos": {
+    "max": 0.9999935593416905,
+    "median": 0.9888035599941226,
+    "min": 0.7814367910126256,
+    "n": 6
+   },
+   "human_minus_field_um": {
+    "max": 4.568271550495626,
+    "median": 2.1867175689266776,
+    "min": 0.5940386491428683,
+    "n": 6
+   },
+   "measured_pass_human_minus_field_um": {
+    "max": 13.686921084160783,
+    "median": 1.353092026402713,
+    "min": 0.25447240613358557,
+    "n": 33
+   }
+  },
+  "fail_vs_pass": {
+   "fisher_fail_vs_geometry_flag": 0.09147609147609147,
+   "local_field_mag_um": {
+    "fail": {
+     "max": 11.051749406238,
+     "median": 8.449556904540474,
+     "min": 6.407168337123953,
+     "n": 6
+    },
+    "mannwhitney_p": 1.8390111269368236e-05,
+    "passed": {
+     "max": 11.843189511106576,
+     "median": 1.620746395537679,
+     "min": 0.4840950474868562,
+     "n": 33
+    }
+   },
+   "pairs_within_50um": {
+    "fail": {
+     "max": 28.0,
+     "median": 16.0,
+     "min": 5.0,
+     "n": 6
+    },
+    "passed": {
+     "max": 38.0,
+     "median": 17.0,
+     "min": 5.0,
+     "n": 33
+    }
+   },
+   "sample_p2_median_um": {
+    "fail": {
+     "max": 6.904135927868287,
+     "median": 4.3164333645221,
+     "min": 1.3494924765636358,
+     "n": 6
+    },
+    "passed": {
+     "max": 6.904135927868287,
+     "median": 1.900311263215459,
+     "min": 0.6219163015454356,
+     "n": 33
+    }
+   }
+  },
+  "g2_prediction": {
+   "caveat": "P2 has no null (s06 G3); landmark selection is not uniform over tiles (s06 G1)",
+   "expected_gt5": 15.598320867161206,
+   "method": "per-sample fraction of confident P2 tiles >5 um as P(landmark >5 um), summed over the 60 draws",
+   "observed_fail": 6,
+   "observed_fail_plus_unusable": 14,
+   "observed_upper_with_unresolved": 27,
+   "p_at_most_observed_fail": 0.0004206883006844242
+  },
+  "local_field_gt5": {
+   "caveat": "field computed by s06 before the review; field magnitudes are not validated TRE (no P2 null)",
+   "fail_pass_table": {
+    "fail_field_gt5": 6,
+    "fail_field_le5": 0,
+    "pass_field_gt5": 3,
+    "pass_field_le5": 30
+   },
+   "fisher_fail_vs_pass": 2.574615577711553e-05,
+   "fisher_nonpass_vs_pass": 5.955018502007768e-06,
+   "fisher_unusable_vs_rest": 0.02577231797703109,
+   "human_fail_with_field_gt5": {
+    "cp": [
+     0.5407418735600995,
+     1.0
+    ],
+    "n": 6,
+    "x": 6
+   },
+   "human_pass_given_field_le5": {
+    "cp": [
+     0.8842966917779722,
+     1.0
+    ],
+    "n": 30,
+    "x": 30
+   },
+   "pass_with_field_gt5_human_minus_field_um": {
+    "max": 13.686921084160783,
+    "median": 4.358665816491781,
+    "min": 0.3165951041745937,
+    "n": 3
+   },
+   "pass_with_field_gt5_human_um": {
+    "max": 4.988615038264628,
+    "median": 4.141640858403827,
+    "min": 2.334304393175835,
+    "n": 3
+   },
+   "unusable_table": {
+    "n_field_gt5": 16,
+    "n_field_le5": 44,
+    "unusable_field_gt5": 5,
+    "unusable_field_le5": 3
+   }
+  },
+  "note": "post hoc, exploratory; random stratum only; small cells; no multiplicity control",
+  "own_only": {
+   "above": {
+    "fail": 5,
+    "pass": 3,
+    "unresolved": 2,
+    "unusable": 5
+   },
+   "unknown": {
+    "fail": 1,
+    "pass": 6,
+    "unresolved": 1,
+    "unusable": 1
+   },
+   "within": {
+    "fail": 0,
+    "pass": 24,
+    "unresolved": 10,
+    "unusable": 2
+   }
+  },
+  "unresolved_with_clicks": {
+   "displacement_um": {
+    "max": 9.695574763777545,
+    "median": 1.9942943614221036,
+    "min": 0.487975409216489,
+    "n": 9
+   },
+   "gt5": 2,
+   "local_field_gt5": 2,
+   "n": 9
+  },
+  "vision_v1_overlap": {
+   "by_class": {
+    "linked": {
+     "fail": 0,
+     "n": 8,
+     "pass": 5,
+     "unresolved": 2,
+     "unusable": 1
+    }
+   },
+   "conditions": {
+    "C": 2,
+    "D": 1,
+    "G": 1,
+    "M": 4
+   },
+   "items": 8
+  }
+ },
+ "measurability": {
+  "by_cohort": {
+   "original": {
+    "fail": 6,
+    "n": 48,
+    "pass": 26,
+    "unresolved": 9,
+    "unusable": 7
+   },
+   "tma5": {
+    "fail": 0,
+    "n": 12,
+    "pass": 7,
+    "unresolved": 4,
+    "unusable": 1
+   }
+  },
+  "clopper_pearson": [
+   0.6766995761987096,
+   0.892158877475638
+  ],
+  "density_tercile_cuts_pairs_50um": [
+   12.0,
+   19.333333333333336
+  ],
+  "measured": 48,
+  "measured_by_density_tercile": {
+   "high": {
+    "measured": 15,
+    "n": 20
+   },
+   "low": {
+    "measured": 16,
+    "n": 21
+   },
+   "mid": {
+    "measured": 17,
+    "n": 19
+   }
+  },
+  "n": 60
+ },
+ "reliability": {
+  "active_seconds": {
+   "max": 87.447,
+   "median": 9.005500000000001,
+   "min": 2.48,
+   "n": 68
+  },
+  "active_seconds_by_third": [
+   {
+    "max": 87.447,
+    "median": 21.834,
+    "min": 2.48,
+    "n": 20
+   },
+   {
+    "max": 82.816,
+    "median": 6.558999999999999,
+    "min": 3.032,
+    "n": 20
+   },
+   {
+    "max": 60.0,
+    "median": 8.368500000000001,
+    "min": 2.486,
+    "n": 20
+   }
+  ],
+  "breaks_over_30min": 1,
+  "classes_by_third": [
+   {
+    "fail": 3,
+    "n": 20,
+    "pass": 12,
+    "unresolved": 4,
+    "unusable": 1
+   },
+   {
+    "fail": 2,
+    "n": 20,
+    "pass": 11,
+    "unresolved": 4,
+    "unusable": 3
+   },
+   {
+    "fail": 1,
+    "n": 20,
+    "pass": 10,
+    "unresolved": 5,
+    "unusable": 4
+   }
+  ],
+  "flag_reasons": {
+   "ambiguous_nucleus": 1,
+   "no_nucleus": 1,
+   "poor_image": 2
+  },
+  "repeat_transitions": {
+   "pass->pass": 1,
+   "pass->unresolved": 2,
+   "unusable->unusable": 1
+  },
+  "revised_items": 3,
+  "s06_conflicts": {
+   "followup_disagree": 0,
+   "followup_not_clean": 0,
+   "n": 3,
+   "reduced_after_census": false,
+   "repeat_disagree": 2,
+   "revised_changed_class": 1,
+   "revised_items": 3
+  },
+  "s06_reliability": {
+   "anchored_rate": 0.125,
+   "flagged": 4,
+   "reasons": [
+    "repeat disagreement",
+    "unresolved rate above 20%"
+   ],
+   "repeats": {
+    "disagree": 2,
+    "max_delta_um": 0.183015395519615,
+    "n": 4
+   },
+   "reviewer_reliable": false,
+   "sentinels": {
+    "by_kind": {
+     "displaced": [
+      2,
+      2
+     ],
+     "mismatched": [
+      2,
+      2
+     ]
+    },
+    "caught": 4,
+    "n": 4
+   },
+   "unresolved_rate": 0.21666666666666667
+  },
+  "sentinel_caught_by_measurement": 0,
+  "sentinel_classes": {
+   "displaced": {
+    "fail": 0,
+    "n": 2,
+    "pass": 0,
+    "unresolved": 1,
+    "unusable": 1
+   },
+   "mismatched": {
+    "fail": 0,
+    "n": 2,
+    "pass": 0,
+    "unresolved": 0,
+    "unusable": 2
+   }
+  },
+  "session_span_hours": 13.651724722222223
+ },
+ "s06_escalation": {
+  "cohorts_full": [
+   "original"
+  ],
+  "expert_items": 13,
+  "original_gate_counts": {
+   "NOT_EVALUATED": 30
+  },
+  "pending_full": 25,
+  "pending_plus2": 2
+ },
+ "s06_verdict": "INCONCLUSIVE: reviewer reliability checks failed; a trained second reviewer is required",
+ "schema": "s07.human_reassessment.v1",
+ "selection": {
+  "field_source": {
+   "nearest_tile": 9,
+   "own_tile": 51
+  },
+  "field_tile_dist_um": {
+   "max": 175.57599357156863,
+   "median": 46.20447610530039,
+   "min": 16.441621685916655,
+   "n": 60
+  },
+  "integrity": {
+   "answered_items_equal_key": true,
+   "draw_reproduced": true,
+   "queue_hash_in_receipt": true,
+   "queue_items_equal_key": true,
+   "seed_hash_matches_receipt": true,
+   "two_per_sample": true
+  },
+  "landmark_tile_pairs": {
+   "max": 89.0,
+   "median": 40.0,
+   "min": 15.0,
+   "n": 51
+  },
+  "pairs_within_50um": {
+   "max": 38.0,
+   "median": 15.5,
+   "min": 1.0,
+   "n": 60
+  },
+  "rule": "isolated transcript nuclei (>=20 nuclear transcripts, nearest other centroid >=15 um, >=20 um inside the extent), ordered by cell id, 12 evenly spaced per sample; the audit draws 2 of these 12 at random",
+  "sample_median_tile_pairs": {
+   "max": 68.0,
+   "median": 48.0,
+   "min": 23.0,
+   "n": 30
+  }
+ },
+ "uncertainty": {
+  "fail": {
+   "clopper_pearson": [
+    0.03759126910856603,
+    0.20505773670806393
+   ],
+   "donor_bootstrap": [
+    0.03333333333333333,
+    0.1774193548387097
+   ],
+   "frame_total_srs_exact": [
+    16,
+    70
+   ],
+   "n": 60,
+   "rate": 0.1,
+   "sample_bootstrap": [
+    0.03333333333333333,
+    0.16666666666666666
+   ],
+   "stratified_design": {
+    "est": 0.1,
+    "hi": 0.17304354504804847,
+    "lo": 0.026956454951951536,
+    "se": 0.037267799624996496
+   },
+   "wilson": [
+    0.04664283447388416,
+    0.20149464723978772
+   ],
+   "with_unknowns": {
+    "ci_high": 0.4495596877640526,
+    "ci_low": 0.03759126910856603,
+    "point_high": 0.31666666666666665,
+    "point_low": 0.1
+   },
+   "x": 6
+  },
+  "fail_among_measured": {
+   "clopper_pearson": [
+    0.04728376042117953,
+    0.2524605086419528
+   ],
+   "n": 48,
+   "wilson": [
+    0.058570514385719794,
+    0.24700458286386834
+   ],
+   "x": 6
+  },
+  "nonpass": {
+   "clopper_pearson": [
+    0.13383734388884805,
+    0.3603827871057576
+   ],
+   "donor_bootstrap": [
+    0.13793103448275862,
+    0.3382471537001898
+   ],
+   "frame_total_srs_exact": [
+    51,
+    125
+   ],
+   "n": 60,
+   "rate": 0.23333333333333334,
+   "sample_bootstrap": [
+    0.13333333333333333,
+    0.3333333333333333
+   ],
+   "stratified_design": {
+    "est": 0.23333333333333334,
+    "hi": 0.3366325053840936,
+    "lo": 0.13003416128257306,
+    "se": 0.052704627669472995
+   },
+   "wilson": [
+    0.1443956173664283,
+    0.35436270377601964
+   ],
+   "with_unknowns": {
+    "ci_high": 0.5838808543667842,
+    "ci_low": 0.13383734388884805,
+    "point_high": 0.45,
+    "point_low": 0.23333333333333334
+   },
+   "x": 14
+  },
+  "pass_": {
+   "clopper_pearson": [
+    0.41611914563321595,
+    0.6787784765366431
+   ],
+   "donor_bootstrap": [
+    0.4061899038461539,
+    0.6896551724137931
+   ],
+   "frame_total_srs_exact": [
+    154,
+    240
+   ],
+   "n": 60,
+   "rate": 0.55,
+   "sample_bootstrap": [
+    0.4,
+    0.7
+   ],
+   "stratified_design": {
+    "est": 0.55,
+    "hi": 0.628896045858146,
+    "lo": 0.47110395414185413,
+    "se": 0.040253824294970666
+   },
+   "wilson": [
+    0.4249193588533434,
+    0.6690634559324476
+   ],
+   "with_unknowns": {
+    "ci_high": 0.866162656111152,
+    "ci_low": 0.41611914563321595,
+    "point_high": 0.7666666666666667,
+    "point_low": 0.55
+   },
+   "x": 33
+  },
+  "unresolved": {
+   "clopper_pearson": [
+    0.12071602446269675,
+    0.3419561787346524
+   ],
+   "donor_bootstrap": [
+    0.1206896551724138,
+    0.3214573732718895
+   ],
+   "frame_total_srs_exact": [
+    47,
+    119
+   ],
+   "n": 60,
+   "rate": 0.21666666666666667,
+   "sample_bootstrap": [
+    0.11666666666666667,
+    0.3333333333333333
+   ],
+   "stratified_design": {
+    "est": 0.21666666666666667,
+    "hi": 0.3061263738525245,
+    "lo": 0.12720695948080882,
+    "se": 0.045643546458763846
+   },
+   "wilson": [
+    0.13123044048190308,
+    0.33620027573194783
+   ],
+   "x": 13
+  },
+  "unusable": {
+   "clopper_pearson": [
+    0.05936442270535719,
+    0.24592222113041984
+   ],
+   "donor_bootstrap": [
+    0.05172413793103448,
+    0.2333593750000001
+   ],
+   "frame_total_srs_exact": [
+    24,
+    85
+   ],
+   "n": 60,
+   "rate": 0.13333333333333333,
+   "sample_bootstrap": [
+    0.05,
+    0.23333333333333334
+   ],
+   "stratified_design": {
+    "est": 0.13333333333333333,
+    "hi": 0.2063768783813818,
+    "lo": 0.06028978828528486,
+    "se": 0.037267799624996496
+   },
+   "wilson": [
+    0.06914109480586972,
+    0.24165159676499615
+   ],
+   "with_unknowns": {
+    "ci_high": 0.4840280093705669,
+    "ci_low": 0.05936442270535719,
+    "point_high": 0.35,
+    "point_low": 0.13333333333333333
+   },
+   "x": 8
+  }
+ }
+}

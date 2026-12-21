@@ -1,0 +1,43 @@
+{
+  "screen_date": "2026-12-21",
+  "cache_root": "local/phase2/s07/reuse",
+  "citation_records": {
+    "citers_openalex": 248,
+    "citers_europepmc": 174,
+    "citers_semanticscholar": 189,
+    "citers_merged": 271
+  },
+  "candidate_pool": 320,
+  "xml_files": 273,
+  "unique_pmc_records_with_body": 154,
+  "unique_body_records_by_text_mention": {
+    "GSE250346": 10,
+    "GSE276945": 0,
+    "GSE276934": 2,
+    "IPFTMA5": 2,
+    "registered_HE": 0
+  },
+  "text_scope": "Article body, abstract and back matter sections, excluding reference lists. Match case-insensitive substrings and count one record per PMC accession.",
+  "hest_matching_rows": 20,
+  "hest_rows_between_NCBI865_and_NCBI884": 13,
+  "evidence_rows": 30,
+  "evidence_by_use": {
+    "cite_only": 1,
+    "image_demo": 1,
+    "image_overlay": 2,
+    "image_rna": 4,
+    "image_rna_catalogue": 1,
+    "image_with_xenium_reference": 1,
+    "original_release": 1,
+    "rna_only": 15,
+    "source_metadata": 2,
+    "unclear": 2
+  },
+  "search_log_rows": 108,
+  "search_log_by_cache_file": {
+    "search_log_epmc.jsonl": 11,
+    "W_FT_log.jsonl": 24,
+    "W_PP_log.jsonl": 29,
+    "W_SW_log.jsonl": 44
+  }
+}

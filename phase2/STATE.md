@@ -148,3 +148,9 @@ The paper deadline is February 25.
 See [the report](s06/REPORT_S06.md), [decision table](s06/REGISTRATION_DECISION.md) and [reviewer instructions](s06/HUMAN_INSTRUCTIONS.md). The original 13 donors remain provisional. Only 3 of 15 primary samples met the local diagnostic criteria. Five of six TMA5 candidates met them. One required control did not. Do not select samples by these flags. Do not expand to 19 donors. Keep Sweden outside model selection and scoring.
 
 The reduced audit has started. It cannot replace the 12-landmark review. Keep the current answers. Finish only the initial queue before adjudication. No automation qualifies as human evidence. Full extraction, outcome access and biological comparison remain closed. The original protocol and sealed evidence remain unchanged.
+
+## December 21, 2026 · s07 registration investigation
+
+The reduced audit finished with 68 responses. The scorer found 33 passes, 6 failures, 8 unusable and 13 unresolved evaluation items. Reliability failed. Do not request more non-expert annotation. The [report](s07/REPORT_S07.md) supersedes the earlier queue status. The [decisions](s07/REGISTRATION_DECISION.md) retain the original gates. The [amendment](s07/PROPOSED_CONTRACT_AMENDMENT.md) remains inactive.
+
+Retain the supplied registered images for technical checks. Keep TMA5 provisional. Keep Sweden external and resolve three position-file issues. Full extraction and biological work remain closed. No real outcome informed s07.

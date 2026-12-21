@@ -1,0 +1,62 @@
+[
+ {
+  "fact": "same-section post-run H&E",
+  "location": "PMC11906353 Methods > Postrun histology",
+  "source": "C1"
+ },
+ {
+  "fact": "BigWarp direction, TPS, ~200 landmarks, visual QC",
+  "location": "PMC11906353 Methods > Image registration",
+  "source": "C1"
+ },
+ {
+  "fact": "annotation scale 0.2125 um/px",
+  "location": "PMC11906353 Methods > Annotation of histological features",
+  "source": "C1"
+ },
+ {
+  "fact": "software versions TMA1-4 vs TMA5",
+  "location": "PMC11906353 Methods > Xenium data acquisition",
+  "source": "C1"
+ },
+ {
+  "fact": "registered per-sample TIFFs",
+  "location": "GEO samples/GSM.../suppl/*_registered_HE.tif(f).gz",
+  "source": "C2,C4"
+ },
+ {
+  "fact": "whole-TMA slides, HE annotations, merged output, exclusion files",
+  "location": "GEO series suppl/",
+  "source": "S12"
+ },
+ {
+  "fact": "gene-label correction",
+  "location": "GSE250346_RDS_README.txt; Peer Review File",
+  "source": "S11,S16"
+ },
+ {
+  "fact": "no landmark/transform files in code",
+  "location": "Spatial_PF main, Publication tag, tniche; 99da8d1",
+  "source": "S7,S22,S23,L2"
+ },
+ {
+  "fact": "TIFF tags per image",
+  "location": "phase2/s07/reconstruction/w2/metadata_measured.json",
+  "source": "W2"
+ },
+ {
+  "fact": "TMA5 fitted origins",
+  "location": "local/phase2/s05/coord_probe/candidate_translations.json; whole_check.json",
+  "source": "L3"
+ },
+ {
+  "fact": "B1 grid peaks and landmark surrogate",
+  "location": "local/phase2/b1-s01/run1 (criteria); summarized in w2/metadata_measured.json",
+  "source": "W2"
+ },
+ {
+  "fact": "measured registration proxies",
+  "location": "phase2/s06/AUTOMATED_VERIFICATION.md",
+  "source": "L4"
+ }
+]

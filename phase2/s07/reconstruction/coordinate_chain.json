@@ -1,0 +1,61 @@
+{
+ "schema": "s07b-coordinate-chain-v1",
+ "original_author_chain": [
+  {
+   "step": 1,
+   "what": "Xenium run (TMA1-4: xenium-1.1.0.2, per-sample region outputs; TMA5: xenium-2.0.0.10, one slide output)",
+   "evidence": "documented",
+   "src": "C1 Xenium data acquisition; C2 file names"
+  },
+  {
+   "step": 2,
+   "what": "Same slide: quencher removed, H&E stained, scanned Aperio CS2 x20 (whole-slide ~0.5029 um/px for TMA5 header)",
+   "evidence": "documented (scan); measured (0.5029, TMA5 only)",
+   "src": "C1 Postrun histology; L2"
+  },
+  {
+   "step": 3,
+   "what": "BigWarp (ImageJ 2.14.0): H&E moving, DAPI morphology target, ~200 landmarks, thin-plate spline; output in DAPI pixel space",
+   "evidence": "documented",
+   "src": "C1 Image registration"
+  },
+  {
+   "step": 4,
+   "what": "Visual review for artifacts only; no numeric accuracy, no landmark files released",
+   "evidence": "documented / not_found",
+   "src": "C1; S7; S22; S23"
+  },
+  {
+   "step": 5,
+   "what": "Export per-sample registered TIFF at 0.2125 um/px (tags), single IFD; annotations scaled by 0.2125 um/px",
+   "evidence": "measured (tags) + documented (annotation scale)",
+   "src": "w2/metadata_measured.json; C1 Annotation"
+  }
+ ],
+ "production_chain": {
+  "B1_TMA1_4": [
+   "transcript (x,y) um, qv>=20, controls removed",
+   "origin (0,0) um",
+   "px = floor(um/0.2125)",
+   "256 px tiles = 54.4 um on lattice from px 0",
+   "tile origin um = px*0.2125; half-open assignment",
+   "+/-40 um grid peak recorded only, never applied"
+  ],
+  "TMA5": [
+   "transcript slide-frame um",
+   "subtract fitted crop origin (pure translation, 1.7 um grid)",
+   "px = (um - origin)/0.2125",
+   "review crops only; no tile production for TMA5 yet"
+  ],
+  "code": [
+   "phase2/feasibility/reconstruction/single_sample.py:28-31,430-446,515-522",
+   "phase2/s05/prepare_tma5.py:35-38",
+   "phase2/s05/translation.py:45-52",
+   "phase2/production/registration/cli.py:243"
+  ]
+ },
+ "verdicts": {
+  "second_registration": "none applied in production; grid peaks and s06 field fits are diagnostics; TMA5 origin is crop-origin recovery (translation)",
+  "scale": "0.2125 um/px consistent for all 24 B1 inputs and 6 TMA5 crops; no 0.5029/0.25/0.5 on the H&E path"
+ }
+}

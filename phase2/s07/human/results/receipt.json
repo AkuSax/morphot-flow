@@ -1,0 +1,43 @@
+{
+ "schema": "s07.human_receipt.v1",
+ "run_utc": "2026-12-21T17:59:04.735159+00:00",
+ "inputs": {
+  "local/phase2/s06/audit/responses/reduced/events.jsonl": "75e7e606b7a3f70703563e9754c076411e9351e0ff811e47977fe0d86cc01381",
+  "local/phase2/s06/coordinator_keys/key_reduced.json": "9d53dd406ba044ffc692130bc5eb8827d895c602499b3901e056587885cdab97",
+  "local/phase2/s06/coordinator_keys/seed_reduced.txt": "083da979cc86f181a7cdc2b13848ce66122991e819608f5c0ddf63f8af655b30",
+  "local/phase2/s06/audit/queue_reduced.json": "6d68287d3f4bbaf3995b68f66b3cb78a546ec771709defca128fe1e1e852a3fe",
+  "phase2/s06/audit/results/build_receipt.json": "d298cdf0a509826384be671f5e8c94d7871a52eef2a2239d3a6089d1e835c815",
+  "local/phase2/b1-s01/vm/overlay_key.json": "23570dbae18186096cabe7d32521b7f9c8e8030726fe1dae0e4bec27715ee28d",
+  "local/phase2/s05/tma5_review/overlay_key.json": "ad31d121a1113236c9a3a828256f1b9f1e491d1576d897e8ec5136fd8846a585",
+  "local/phase2/b1-s01/evidence_codes_private.json": "584d3e1adaf91ebe69f34afd2ca1ae8b16faede578bc00078c6f08864d436ac3",
+  "local/phase2/s05/coord_probe/provenance.json": "5425ae9735acbf7fa3a27b80865988ef42d225c24ae8853052820fd2e5946b73",
+  "local/phase2/s06/local_screen/machine.json": "110c90bcc5b543110898afa904ec69e1bf7b31f22d73f7b441e51e39f93b8a51",
+  "local/phase2/s06/vision/pilot_key.json": "554b52619fcd3b04a212042b0a0dcdabcacc5349ffd341a9f8c0f1b7bb296429",
+  "phase2/s06/status.json": "80fe12fb2707755849f9c9de73c0825e8b0736f93b686eb1c3e84e4bbef29558",
+  "phase2/s06/audit/score.py": "f9b6905e89c1f362192aae774fd86c51221e7f40fd9e22ad5938f810d7119102",
+  "phase2/s06/audit/build.py": "b3ead7d8ccd72d0e8360f357d26b38acc3832c216c0e974efc81ceb6dcd29338",
+  "phase2/s06/audit/frame.py": "fb8177c86db3fefc460179687cf48f8fb7cd7067ef74d1de1f7e091fbe8cbc14"
+ },
+ "code": {
+  "__init__.py": "67a9bbabc30746617016578093986d26e5005e3de546f1a2061c0c26f494ebbd",
+  "reassess.py": "7cbd7dbaeff9edbd3c2cdcd29acbf329b28f0ed3dd530121dedf9ed02a15fe23",
+  "stats.py": "a08785ef5988227599b72857069b78504780b20848270a2baaa6d3615c0d3d27",
+  "test_reassess.py": "d904a17105c59b2b480ffcfd042b0146840b466bd799ed0539c4fcf9049067d8"
+ },
+ "outputs": {
+  "results/aggregate.json": "64d6653c555e4fcbdce124f1987028a2e47899f09ffed32100aa951faaa17748"
+ },
+ "private_outputs_sha256": {
+  "items.json": "a8f92dde21142b7bd3586c6422ab656b4e82be03702438c421ebeae33c290e2d",
+  "samples.json": "ad3069e47164979a544d9ff140403af17e084f60b4bdf5317fe4d305357e4c55"
+ },
+ "python": "3.12.15",
+ "numpy": "2.5.4",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "s06_score_json_untouched_by_design": true,
+ "bootstrap_reps": 4000,
+ "bootstrap_seeds": [
+  0,
+  1
+ ]
+}

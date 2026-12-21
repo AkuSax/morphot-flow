@@ -1,0 +1,274 @@
+{
+  "schema": "s07-G evidence v1",
+  "workstream": "s07 G: Swedish S-BSST1410 / E-MTAB-14121 registration review",
+  "compiled": "2026-12-21",
+  "verification_levels": {
+    "V1": "coordinator read the primary text or the machine-readable record directly (verbatim quote below)",
+    "V2": "coordinator read an archived copy of the primary page on web.archive.org (snapshot id given)",
+    "V3": "computed by the coordinator from released files (script and sha256 given)",
+    "W": "worker report only; not re-read by the coordinator"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "type": "journal_article",
+      "authors": ["Lovisa Franzén", "Martina Olsson Lindvall", "Michael Hühn", "Victoria Ptasinski", "Laura Setyo", "Benjamin P. Keith", "Astrid Collin", "Steven Oag", "Thomas Volckaert", "Annika Borde", "Joakim Lundeberg", "Julia Lindgren", "Graham Belfield", "Sonya Jackson", "Anna Ollerstam", "Marianna Stamou", "Patrik L. Ståhl", "Jorrit J. Hornberg"],
+      "title": "Mapping spatially resolved transcriptomes in human and mouse pulmonary fibrosis",
+      "venue": "Nature Genetics 56(8):1725-1736",
+      "year": 2024,
+      "published_online": "2024-07-01",
+      "doi": "10.1038/s41588-024-01819-2",
+      "pmid": "38951642",
+      "pmcid": "PMC11319205",
+      "metadata_url": "https://api.crossref.org/works/10.1038/s41588-024-01819-2",
+      "fulltext_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11319205/unicode",
+      "evidence": [
+        {"location": "Methods, Processing of Visium sequencing data", "claim": "alignment and in-tissue selection were manual (authors, Loupe v6)", "quote": "FastQ files were processed using the Space Ranger 1.2.2 (10x Genomics) pipeline. ... Manual alignment to the fiducial frame and identification of tissue-covered spots was performed using Loupe Browser (v.6, 10x Genomics)."},
+        {"location": "Methods, Generation of SRT", "claim": "section thickness and imaging", "quote": "cryosectioned at 10 µm (mouse) or 12 µm (human) ... Human lung sections were imaged using Axio Imager.Z2 (ZEISS) light microscope at 20× magnification and stitched using Vslide (MetaSystems)."},
+        {"location": "Methods, Downstream data quality control", "claim": "spot QC is expression-based only; no registration QC is described", "quote": "tissue-covered spots were selected ... Initial filtering settings were: minimum 350 UMIs per spot, 100 UMIs per gene, 10 genes per spot and five spots per gene. Additional filtering excluded spots with more than 30% mitochondria and/or hemoglobin gene expression."},
+        {"location": "Data availability", "claim": "the two accessions are the same human Space Ranger output", "quote": "S-BSST1410 for the human data and S-BSST1409 for the mouse data ... The processed data (Space Ranger output) from the human samples have also been deposited to ArrayExpress under accession number E-MTAB-14121."},
+        {"location": "Code availability", "claim": "code repository (HTTP 200 on 2026-12-21)", "quote": "https://github.com/lfranzen/spatial-lung-fibrosis, with a mirrored deposition to Zenodo under 10.5281/zenodo.11193764"},
+        {"location": "Competing interests", "claim": "two authors consult for the vendor", "quote": "P.L.S. and J. Lundeberg are scientific consultants to 10x Genomics"}
+      ],
+      "not_found": ["pixel size in µm/px", "any registration accuracy or alignment QC statement", "fold, tear or detachment exclusions"],
+      "verification": "V1 (Crossref JSON + PMC BioC full text)"
+    },
+    {
+      "id": "S2",
+      "type": "preprint",
+      "authors": "same 18 authors, same order as S1",
+      "title": "Translational mapping of spatially resolved transcriptomes in human and mouse pulmonary fibrosis",
+      "venue": "bioRxiv",
+      "year": 2023,
+      "posted": "2023-12-21",
+      "doi": "10.1101/2023.12.21.572330",
+      "metadata_url": "https://api.crossref.org/works/10.1101/2023.12.21.572330",
+      "evidence": [{"location": "Crossref relation", "quote": "is-preprint-of 10.1038/s41588-024-01819-2"}],
+      "verification": "V1 (Crossref JSON)"
+    },
+    {
+      "id": "S3",
+      "type": "data_record",
+      "accession": "S-BSST1410",
+      "authors": "same 18 authors as S1 (BioStudies contacts)",
+      "title": "Spatial transcriptomics Visium data for human IPF and control lungs",
+      "year": 2024,
+      "release_date": "2024-05-17",
+      "doi": "10.6019/S-BSST1410",
+      "license": "CC0",
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BSST1410",
+      "evidence": [
+        {"location": "file list (live API, 2026-12-21)", "quote": "cell2location_habermann2020.zip; hs_he_fullrers_images.zip; hs_image_alignment_jsons.zip; hs_visium_metadata.tsv; hs_visium_spaceranger_output.zip; hs_visium_stutility_obj.rds"},
+        {"location": "file description", "quote": "Full resolution H&E images for each sample, used as input for spaceranger"},
+        {"location": "file description", "quote": "Alignment files create in Loupe Browser for each full resolution H&E image, and use as input for spaceranger"},
+        {"location": "file description", "quote": "Space Ranger output files (\"filtered_feature_bc_matrix.h5\", \"raw_feature_bc_matrix.h5\", \"web_summary.html\", and the \"spatial/\" folder) for each individual section"},
+        {"location": "study text", "quote": "Data from a total of 25 tissue sections, from 16 unique lung tissue blocks"}
+      ],
+      "verification": "V1 (live JSON API)"
+    },
+    {
+      "id": "S4",
+      "type": "data_record",
+      "accession": "E-MTAB-14121",
+      "authors": "submitter Lovisa Franzén; publication authors as S1",
+      "title": "Spatial transcriptomics (Visium, 10x Genomics) data for human Idiopathic Pulmonary Fibrosis (IPF) and control lung tissue",
+      "year": 2024,
+      "release_date": "2024-05-28",
+      "doi": null,
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-14121",
+      "evidence": [
+        {"location": "protocol P-MTAB-143806", "quote": "FastQ files were processed using the Space Ranger 1.2.2 (10x Genomics) pipeline. ... Manual alignment to the fiducial frame and identification of tissue-covered spots was performed using Loupe Browser (v.6, 10X Genomics)."},
+        {"location": "file list (live API, 2026-12-21)", "quote": "177 files = 25 sections x {filtered/raw_feature_bc_matrix.h5, web_summary.html, spatial_tissue_positions_list.csv, spatial_scalefactors_json.json, spatial_tissue_hires_image.png, spatial_tissue_lowres_image.png} + idf + sdrf"},
+        {"location": "file V10T03-280-D1_spatial_tissue_positions_list.csv", "claim": "DEPOSITION DEFECT: declared size 14,478,025 bytes (others 184,961-185,490); the served bytes begin with the HDF5 signature. Not parsed and not kept. The S-BSST1410 copy of the same section parsed correctly in s05."}
+      ],
+      "not_in_release": ["full-resolution H&E", "Loupe alignment JSON", "aligned_fiducials.jpg", "detected_tissue_image.jpg"],
+      "verification": "V1 (live JSON API) + V3 (cross_release.py)"
+    },
+    {
+      "id": "S5",
+      "type": "vendor_documentation",
+      "authors": "10x Genomics",
+      "title": "Space Ranger Spatial Outputs (latest)",
+      "year": 2026,
+      "doi": null,
+      "url": "https://www.10xgenomics.com/support/software/space-ranger/latest/analysis/outputs/spatial-outputs",
+      "archive": "https://web.archive.org/web/20260122041818/https://www.10xgenomics.com/support/software/space-ranger/latest/analysis/outputs/spatial-outputs",
+      "evidence": [
+        {"location": "scalefactors_json.json", "quote": "spot_diameter_fullres : The number of pixels that span the diameter of a spot in the original, full-resolution image. This field is intended for visualization purposes, and can vary for different slide designs, ranging from 60-70 µm. Spot diameters and spot positions are estimates. It is better to use the known pixel dimensions of a calibrated microscope rather than trying to infer pixel dimensions from the spot diameter."},
+        {"location": "tissue_positions.csv", "quote": "From Space Ranger v2.0 onwards, this file, which was previously named tissue_positions_list.csv , is renamed and includes a header column. Excluding the header column, the file has 4,992 rows for Visium slides with a 6.5 mm Capture Area"},
+        {"location": "tissue_positions.csv", "quote": "array_row : For Visium slide (6.5 mm Capture Area), the row coordinate of the spot in the array from 0 to 77. The array has 78 rows."}
+      ],
+      "verification": "V2 (live page returned HTTP 429)"
+    },
+    {
+      "id": "S6",
+      "type": "vendor_documentation",
+      "authors": "10x Genomics",
+      "title": "Space Ranger Spatial Outputs (legacy support site)",
+      "year": 2025,
+      "doi": null,
+      "url": "https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/output/spatial",
+      "archive": "https://web.archive.org/web/20250914210135/https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/output/spatial",
+      "evidence": [
+        {"location": "scalefactors_json.json", "quote": "spot_diameter_fullres : The number of pixels that span the diameter of a theoretical 65µm spot in the original, full-resolution image."},
+        {"location": "aligned_fiducials.jpg", "quote": "Fiducial spots found by the fiducial alignment algorithm are highlighted in red. This file is useful to verify that fiducial alignment was successful."}
+      ],
+      "verification": "V2"
+    },
+    {
+      "id": "S7",
+      "type": "vendor_documentation",
+      "authors": "10x Genomics",
+      "title": "Space Ranger Glossary",
+      "year": 2025,
+      "doi": null,
+      "url": "https://www.10xgenomics.com/support/software/space-ranger/latest/getting-started/space-ranger-glossary",
+      "archive": "https://web.archive.org/web/20251212190041/https://www.10xgenomics.com/support/software/space-ranger/latest/getting-started/space-ranger-glossary",
+      "evidence": [
+        {"location": "Capture Area", "quote": "Visium v1 and v2 capture areas have an array of ~5,000 barcoded spots, 55 µm in diameter, spaced 100 µm apart."},
+        {"location": "Fiducial Frame", "quote": "A frame of specially patterned spots surrounding each capture area on a Visium slide. These spots are used by Space Ranger to determine where the capture area is in an image."},
+        {"location": "Fiducial Marker", "quote": "Fiducial markers are easily identifiable shapes (hourglass, triangle, open hexagon, and filled hexagon)."}
+      ],
+      "verification": "V2"
+    },
+    {
+      "id": "S8",
+      "type": "vendor_documentation",
+      "authors": "10x Genomics",
+      "title": "Space Ranger Imaging Algorithms (Space Ranger 2.0 legacy page)",
+      "year": 2025,
+      "doi": null,
+      "url": "https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/algorithms/imaging",
+      "archive": "https://web.archive.org/web/20250812183537/https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/algorithms/imaging",
+      "evidence": [
+        {"location": "Fiducial alignment / Tissue detection", "quote": "In most cases, the pipeline is not able to indicate that a failure has occurred and the user is encouraged to check the quality-control image in the Summary tab of the Web Summary that Space Ranger outputs."},
+        {"location": "Tissue detection", "quote": "the algorithm expects an image with a smooth, bright background and darker tissue with a complex structure. If the area drawn in red does not coincide with the tissue, you can perform manual alignment and tissue selection in Loupe Browser before running Space Ranger."}
+      ],
+      "verification": "V2"
+    },
+    {
+      "id": "S9",
+      "type": "vendor_documentation",
+      "authors": "10x Genomics",
+      "title": "Manual Fiducial Alignment for Visium",
+      "year": 2025,
+      "doi": null,
+      "url": "https://www.10xgenomics.com/support/software/space-ranger/latest/analysis/inputs/image-fiducial-alignment",
+      "archive": "https://web.archive.org/web/20251208002617/https://www.10xgenomics.com/support/software/space-ranger/latest/analysis/inputs/image-fiducial-alignment",
+      "evidence": [
+        {"location": "Step 6. Export", "quote": "This file is used in Space Ranger to override automatic fiducial and tissue detection. The internal format of this file is not fixed and modification of this file is not recommended."},
+        {"location": "Step 1. Upload images", "quote": "The image uploaded in the manual alignment wizard must match the image passed to the spaceranger count pipeline."},
+        {"location": "Step 5. Identify Tissue", "quote": "Accurate tissue boundary selection yields higher-quality data, lessens the likelihood of background-driven clusters, and provides accurate spot counts"}
+      ],
+      "verification": "V2"
+    },
+    {
+      "id": "S10",
+      "type": "preprint/conference",
+      "authors": ["Guillaume Jaume", "Paul Doucet", "Andrew H. Song", "Ming Y. Lu", "Cristina Almagro-Pérez", "Sophia J. Wagner", "Anurag J. Vaidya", "Richard J. Chen", "Drew F. K. Williamson", "Ahrong Kim", "Faisal Mahmood"],
+      "title": "HEST-1k: A Dataset for Spatial Transcriptomics and Histology Image Analysis",
+      "venue": "arXiv 2406.16192 (NeurIPS 2024 Datasets and Benchmarks)",
+      "year": 2024,
+      "doi": "10.48550/arXiv.2406.16192",
+      "url": "https://arxiv.org/html/2406.16192",
+      "evidence": [
+        {"location": "Section 3 (alignment)", "quote": "most datasets report alignment with respect to a low-resolution version of the image, (2) they are not standardized, and (3) alignment quality can be low. To address these limitations, we re-aligned all samples ... For all Visium samples, we developed an automatic alignment pipeline based on fiducial detection"},
+        {"location": "Section 4 (resolution)", "quote": "we compute the distance in pixel between two neighboring spots and leverage the known inter-spot distance in μm to estimate the pixel width in μm/px"},
+        {"location": "Section 4 (patching)", "quote": "we extracted 224 × 224-pixel patches at 20 × magnification around each spot. For Xenium samples, we generated “pseudo-Visium” spots by pooling transcripts on 55 × 55-μm patches without spacing."},
+        {"location": "HEST-Benchmark", "quote": "from 112 × 112 μm H&E regions (equivalent to 224 × 224-pixel patches at 20 × )"}
+      ],
+      "not_found": ["any reported residual alignment error for Visium", "human crop-level registration review"],
+      "verification": "V1 (arXiv HTML); author list from phase2/s06/lit/W2_visium_hest.md (W)"
+    },
+    {
+      "id": "S11",
+      "type": "dataset_metadata",
+      "authors": "Mahmood Lab (HEST-1k)",
+      "title": "HEST_v1_1_0.csv",
+      "year": 2024,
+      "doi": null,
+      "url": "https://huggingface.co/datasets/MahmoodLab/hest (gated; local cache used)",
+      "location": "local/phase2/s05/cache/HEST_v1_1_0.csv",
+      "sha256": "61367f7991591550672cd214aa9d70263a65aff751a722ccb513dcab439110c5",
+      "evidence": [
+        {"claim": "0 of 1,228 rows reference S-BSST1410, E-MTAB-14121, Franzén, 572330 or s41588-024-01819; no HEST re-alignment of this cohort exists to reuse"},
+        {"claim": "602 of 612 Visium rows record inter_spot_dist=100 and spot_diameter=55 (the other 10 are Visium HD, 2/2)"}
+      ],
+      "verification": "V3"
+    },
+    {
+      "id": "S12",
+      "type": "reuse_study",
+      "authors": ["Xin Tang", "Peiyi Bai", "Qinyang Du", "Wulin Yang", "Gaopeng Li"],
+      "author_string_as_indexed": "Tang X, Bai P, Du Q, Yang W, Li G.",
+      "title": "Integrating multi-omics and machine learning to reveal IL1R2-driven macrophage-fibroblast spatial interactions in polycyclic aromatic hydrocarbon-induced pulmonary fibrosis",
+      "venue": "Frontiers in Immunology",
+      "year": 2026,
+      "doi": "10.3389/fimmu.2026.1968775",
+      "pmcid": "PMC13730967",
+      "url": "https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2026.1968775/full",
+      "evidence": [{"location": "Methods", "quote": "Human IPF spatial transcriptomics data were obtained from ArrayExpress (accession number E-MTAB-14121) ... The Seurat package was utilized to import the standard output files from 10x Visium Space Ranger"}],
+      "registration_treatment": "released positions used as-is; no re-registration or registration QC",
+      "verification": "V1"
+    },
+    {
+      "id": "S13",
+      "type": "reuse_study",
+      "authors": ["Ganggang Li", "Xiaochuan Pan", "Yuanyuan Wang", "Peishu Lan", "Jie Li", "Xuanyu Wu", "Yanyun He", "Hongdan Wen", "Zhitian Cheng", "Quanyu Du", "Wenbin Wu"],
+      "title": "A regulatory network underlying idiopathic pulmonary fibrosis.",
+      "venue": "Frontiers in Immunology",
+      "year": 2026,
+      "doi": "10.3389/fimmu.2026.1919175",
+      "pmcid": "PMC13537991",
+      "url": "https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2026.1919175/full",
+      "evidence": [{"location": "Methods", "quote": "Spatial transcriptomic data from E-MTAB-14121 were analyzed using the spatial functions implemented in Seurat. The regional categories were adopted from the original dataset annotations and were not independently reclassified ... A total of 25 Visium sections were analyzed"}],
+      "registration_treatment": "released positions and author annotations used as-is",
+      "verification": "V1"
+    },
+    {
+      "id": "S14",
+      "type": "reuse_search",
+      "title": "Europe PMC full-text search \"S-BSST1410\" OR \"E-MTAB-14121\"",
+      "year": 2026,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22S-BSST1410%22%20OR%20%22E-MTAB-14121%22&format=json&resultType=lite&pageSize=100",
+      "evidence": [{"claim": "15 hits on 2026-12-21: the source article plus 14 citing papers (2025-2026). Two read in full by the coordinator (S12, S13) and four by a worker (W: PMC13524055, PMC12719287, PMC12224576, PMC13820064). None reports re-registration or registration QC of these sections."}],
+      "verification": "V1 (hit list); per-paper use V1 for S12/S13 only"
+    },
+    {
+      "id": "S15",
+      "type": "released_files_analysis",
+      "title": "Loupe alignment JSON geometry (25 sections)",
+      "location": "phase2/s07/sweden/release_geometry.json (script release_geometry.py)",
+      "input_sha256": "8611b76196e15dc86b18cf671e6b7511cae49a05db5e003dafa55284079c3fd9",
+      "evidence": [
+        {"claim": "JSON keys: fiducial, oligo, transform, serialNumber, area, checksum; slide coordinates are in µm (same-row neighbour = 100.000 units in 25/25)"},
+        {"claim": "oligo 'dia' = 65.000 µm and fiducial 'dia' = 105.000 µm in 25/25 (Loupe display convention, not the 55 µm capture spot)"},
+        {"claim": "4,992 oligos (78 rows x 128 interleaved cols) and 555 fiducials in 25/25; pitch 143.09-144.90 px, i.e. 0.690-0.699 µm/px from the 100 µm pitch"}
+      ],
+      "verification": "V3"
+    },
+    {
+      "id": "S16",
+      "type": "released_files_analysis",
+      "title": "E-MTAB-14121 vs S-BSST1410 cross-release check",
+      "location": "phase2/s07/sweden/cross_release.json (script cross_release.py)",
+      "evidence": "see cross_release.json aggregate",
+      "verification": "V3"
+    },
+    {
+      "id": "S17",
+      "type": "project_report",
+      "title": "S-BSST1410 Swedish Visium: geometry, tissue-mask and overlay validation (s06)",
+      "location": "phase2/s06/SWEDEN_VALIDATION.md; phase2/s06/visium/summary.json",
+      "evidence": [{"claim": "criteria and results reviewed in SWEDEN_REGISTRATION_REVIEW.md section 5; not re-run"}],
+      "verification": "V1 (repository)"
+    }
+  ],
+  "unverified": [
+    {"item": "fiducial spot physical diameter from a vendor source", "status": "not found in the pages read; the release JSON states 105 µm (S15)"},
+    {"item": "Visium v1 slide specification documents CG000239 / imaging note CG000241", "status": "not read; live 10x site returned HTTP 429"},
+    {"item": "microscope-calibrated µm/px for the Swedish JPEGs", "status": "not stated in S1; pitch-derived value only"},
+    {"item": "HEST-1k membership beyond v1.1.0", "status": "later metadata versions not checked (Hugging Face gated)"},
+    {"item": "use made of the dataset by 8 of 14 citing papers", "status": "full text unavailable or unread"}
+  ]
+}

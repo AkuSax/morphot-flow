@@ -1,0 +1,58 @@
+{
+  "schema": "s07-G search log v1",
+  "date": "2026-12-21",
+  "agents": {
+    "C": "coordinator G (Claude Opus 5.5)",
+    "W1": "worker, paper metadata (Claude Haiku 5.5, medium)",
+    "W2": "worker, 10x conventions (Claude Haiku 5.5, medium)",
+    "W3": "worker, reuse studies (Claude Haiku 5.5, medium)"
+  },
+  "fallback": "GPT 6 Luna High was not needed: no Claude quota failure. W2 was blocked by the vendor site (HTTP 429), and C recovered those sources from Wayback.",
+  "entries": [
+    {"by": "W1", "query": "https://api.crossref.org/works/10.1038/s41588-024-01819-2", "result": "ok", "used_in": "S1"},
+    {"by": "W1", "query": "Europe PMC search DOI:10.1038/s41588-024-01819-2 (core)", "result": "ok; PMID 38951642, PMC11319205", "used_in": "S1"},
+    {"by": "W1", "query": "https://api.crossref.org/works/10.1101/2023.12.21.572330", "result": "ok", "used_in": "S2"},
+    {"by": "W1", "query": "BioStudies API S-BSST1410, E-MTAB-14121", "result": "ok", "used_in": "S3,S4"},
+    {"by": "W1", "query": "https://www.nature.com/articles/s41588-024-01819-2", "result": "blocked: 303 to login; not followed"},
+    {"by": "W1", "query": "Europe PMC PMC11319205/fullTextXML", "result": "HTTP 500"},
+    {"by": "W1", "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11319205/ (WebFetch summary)", "result": "ok but summarised; one value (max_epochs) misreported. Superseded by the C BioC read"},
+    {"by": "C", "query": "PMC BioC JSON PMC11319205", "result": "ok, 161,940 bytes; verbatim methods quotes", "used_in": "S1"},
+    {"by": "C", "query": "Crossref JSON re-read from W1 scratch (cr_nat.json, cr_pre.json)", "result": "confirmed title, venue 56(8):1725-1736, 2024-07-01, 18 authors; preprint is-preprint-of relation", "used_in": "S1,S2"},
+    {"by": "C", "query": "https://github.com/lfranzen/spatial-lung-fibrosis", "result": "HTTP 200 (not cloned)"},
+    {"by": "C", "query": "BioStudies API /studies/{acc} and /studies/{acc}/info for S-BSST1410 and E-MTAB-14121", "result": "ok; 6 files / 177 files; releases 2024-05-17 / 2024-05-28", "used_in": "S3,S4"},
+    {"by": "W2", "query": "10x pages: spatial-outputs, manual-fiducial-alignment, slide-kit (WebFetch)", "result": "HTTP 429 on every page"},
+    {"by": "W2", "query": "WebSearch: scalefactors spot_diameter_fullres; Loupe manual alignment JSON; 55 µm 100 µm 4,992; tissue_positions_list header", "result": "snippets only, not used as evidence"},
+    {"by": "C", "query": "curl 10x pages directly (4 URLs)", "result": "HTTP 429"},
+    {"by": "C", "query": "web.archive.org/web/2025/<10x spatial-outputs latest>", "result": "ok, snapshot 20260122041818", "used_in": "S5"},
+    {"by": "C", "query": "web.archive.org/web/2025/<support.10xgenomics.com .../output/spatial>", "result": "ok, snapshot 20250914210135", "used_in": "S6"},
+    {"by": "C", "query": "web.archive.org/web/2025/<space-ranger-glossary>", "result": "ok, snapshot 20251212190041", "used_in": "S7"},
+    {"by": "C", "query": "web.archive.org/web/2025/<support.10xgenomics.com .../algorithms/imaging>", "result": "ok, snapshot 20250812183537", "used_in": "S8"},
+    {"by": "C", "query": "web.archive.org/web/2025/<.../analysis/inputs/image-fiducial-alignment>", "result": "ok, snapshot 20251208002617", "used_in": "S9"},
+    {"by": "C", "query": "web.archive.org: algorithms-overview/image-processing-gex; loupe-browser visium-manual-alignment", "result": "404 (no snapshot)"},
+    {"by": "W3", "query": "Europe PMC \"S-BSST1410\" OR \"E-MTAB-14121\" (lite)", "result": "ok, 15 hits"},
+    {"by": "C", "query": "same Europe PMC query, re-run independently", "result": "ok, 15 hits; all DOIs and PMCIDs match W3", "used_in": "S14"},
+    {"by": "W3", "query": "Europe PMC fullTextXML for 6 citing papers", "result": "ok; 8 others returned 190-byte responses"},
+    {"by": "C", "query": "Europe PMC fullTextXML PMC13730967, PMC13537991", "result": "ok; verbatim quotes", "used_in": "S12,S13"},
+    {"by": "C", "query": "PMC BioC PMC13730967, PMC13537991, PMC13524055", "result": "not in the BioC OA set (6,140-byte error)"},
+    {"by": "W3", "query": "HF MahmoodLab/hest HEST_v1_1_0.csv", "result": "gated, HTTP 401; terms not accepted"},
+    {"by": "C", "query": "local cache local/phase2/s05/cache/HEST_v1_1_0.csv (sha256 61367f79...)", "result": "0 Swedish rows; Visium 55/100 convention", "used_in": "S11"},
+    {"by": "W3", "query": "GitHub code search S-BSST1410 repo:mahmoodlab/HEST", "result": "HTTP 401 (auth)"},
+    {"by": "W3", "query": "arxiv.org/html/2406.16192 (HEST), arxiv.org/html/2406.06393 (STimage-1K4M)", "result": "ok; neither names this dataset"},
+    {"by": "C", "query": "arxiv.org/html/2406.16192", "result": "ok, verbatim alignment/patch quotes", "used_in": "S10"},
+    {"by": "W3", "query": "arXiv API all:SpaRED", "result": "no relevant hits; SpaRED/SpaCKLE membership UNVERIFIED"},
+    {"by": "C", "query": "E-MTAB-14121 Files/ HTTPS: 25 tissue_positions_list.csv + 25 scalefactors_json.json", "result": "see cross_release.json; 1 positions file is a mislabelled HDF5 (declared 14,478,025 bytes): discarded unread", "used_in": "S16"}
+  ],
+  "not_done": [
+    "CG000239 / CG000241 PDFs (vendor site rate-limited)",
+    "S-BSST1409 (mouse) and GSE267904 records (out of scope)",
+    "SpaRED, CELLxGENE and Zenodo reprocessings",
+    "8 citing papers without retrievable full text"
+  ],
+  "resume_2026_12_21": [
+    {"query": "S-BSST1410 E-MTAB-14121 Franzén spatial lung fibrosis methods registration 2024", "result": "Publisher and PMC indexed Data availability. Direct publisher and PMC Methods retrieval failed in the web tool. Used the earlier BioC evidence for Methods.", "used_in": "S1"},
+    {"query": "EMBL-EBI BioStudies pages for S-BSST1410 and E-MTAB-14121", "result": "Landing pages require JavaScript. The web tool could not open the S-BSST1410 API. Used earlier API evidence and the cached E-MTAB-14121 record.", "used_in": "S3,S4"},
+    {"query": "10x Visium 55 micron 100 micron; spot_diameter_fullres 65; Manual Fiducial Alignment for Visium", "result": "Live vendor pages confirmed physical diameter, pitch, display example, and manual workflow.", "used_in": "S5,S7,S9"},
+    {"query": "1968775 Tang Bai pulmonary fibrosis E-MTAB-14121 Frontiers; DOI 10.3389/fimmu.2026.1919175", "result": "Publisher pages confirmed author names, full titles, and methods for the two reuse studies.", "used_in": "S12,S13"},
+    {"query": "Offline rerun of release_geometry.py and cross_release.py", "result": "Both scripts passed. The cross-release check added coordinate residuals and skipped ordinal 06 from the declared file size alone.", "used_in": "S15,S16"}
+  ]
+}

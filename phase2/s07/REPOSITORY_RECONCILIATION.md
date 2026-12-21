@@ -1,0 +1,10 @@
+# Repository reconciliation
+
+The investigation started at 047831a. The only untracked work was phase2/s06/mobile/. Leave it intact. START.md and CONTRACT.md describe the initial synthetic scaffold. The current assignment specifies the s07 roles and permits nested delegation.
+
+- [Experiment](../EXPERIMENT.md) describes the atlas basis and paired comparators. [s04](../s04/REPORT_S04.md) qualified synthetic evaluation and a 128-tile image pilot. Neither establishes registration.
+- [December 20](../DECISIONS_2026-12-20.md) adopts B1, v2 with B19 retained, Midnight-12k and a soft loss reference. Option B remains tentative. The original 288-overlay requirement still controls extraction.
+- [s05](../s05/REPORT.md) and [data resolution](../s05/DATA_RESOLUTION.md) distinguish candidate origins from verified transforms. [s06 inventory](../s06/EXISTING_REGISTRATION_AUDIT.md) gives 28,517 primary v2 tiles, 343 measured genes and 336 shared genes. Nine other ILD samples contribute to review only.
+- [s06](../s06/REPORT_S06.md) and [decision](../s06/REGISTRATION_DECISION.md) predate completion. The read-only score now shows 68/68 reduced responses and 0/364 full responses. The full queue includes controls. No sample qualifies. The original authorizations still apply.
+- [Automated fields](../s06/AUTOMATED_VERIFICATION.md), [independent critique](../s06/ADVERSARIAL_REVIEW.md) and [response](../s06/REMEDIATION.md) limit the interpretation to diagnostics. The two estimators share inputs. The verifier abstained on 2,306/2,460 challenge cases. Neither AI pilot qualified. [Sweden](../s06/SWEDEN_VALIDATION.md) separates frame consistency from tissue identity.
+- [Prior review](../s06/LITERATURE_REVIEW.md) and [audit design](../s06/HUMAN_AUDIT_DESIGN.md) serve as historical evidence. The feasibility reconstruction at e0b91f1 and B1 report at 8a93d0c document the local threshold history. The production scorer and reduced audit have different completeness rules. No s07 document changes either scorer.

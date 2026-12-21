@@ -1,0 +1,143 @@
+{
+ "note": "Derived from w2/metadata_measured.json (fitted origins from s05). 11/12 axes are exact multiples of 400 px (85 um). extra2 x is 8 px (1.7 um) off; its whole-check x residual is -1.7 um. Hypothesis only: authors cropped on a 400 px grid.",
+ "rows": [
+  {
+   "label": "extra0",
+   "origin_um": [
+    4080.0,
+    10200.0
+   ],
+   "origin_px": [
+    19200.0,
+    48000.0
+   ],
+   "on_400px_lattice": [
+    true,
+    true
+   ],
+   "nearest_400px_um": [
+    4080.0,
+    10200.0
+   ],
+   "whole_check_residual_um": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "label": "extra1",
+   "origin_um": [
+    7650.0,
+    6800.0
+   ],
+   "origin_px": [
+    36000.0,
+    32000.0
+   ],
+   "on_400px_lattice": [
+    true,
+    true
+   ],
+   "nearest_400px_um": [
+    7650.0,
+    6800.0
+   ],
+   "whole_check_residual_um": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "label": "extra2",
+   "origin_um": [
+    7648.3,
+    0.0
+   ],
+   "origin_px": [
+    35992.0,
+    0.0
+   ],
+   "on_400px_lattice": [
+    false,
+    true
+   ],
+   "nearest_400px_um": [
+    7650.0,
+    0.0
+   ],
+   "whole_check_residual_um": [
+    -1.7,
+    0.0
+   ]
+  },
+  {
+   "label": "extra3",
+   "origin_um": [
+    4080.0,
+    13175.0
+   ],
+   "origin_px": [
+    19200.0,
+    62000.0
+   ],
+   "on_400px_lattice": [
+    true,
+    true
+   ],
+   "nearest_400px_um": [
+    4080.0,
+    13175.0
+   ],
+   "whole_check_residual_um": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "label": "extra4",
+   "origin_um": [
+    4250.0,
+    16745.0
+   ],
+   "origin_px": [
+    20000.0,
+    78800.0
+   ],
+   "on_400px_lattice": [
+    true,
+    true
+   ],
+   "nearest_400px_um": [
+    4250.0,
+    16745.0
+   ],
+   "whole_check_residual_um": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "label": "extra5",
+   "origin_um": [
+    0.0,
+    10200.0
+   ],
+   "origin_px": [
+    0.0,
+    48000.0
+   ],
+   "on_400px_lattice": [
+    true,
+    true
+   ],
+   "nearest_400px_um": [
+    0.0,
+    10200.0
+   ],
+   "whole_check_residual_um": [
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

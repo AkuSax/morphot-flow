@@ -1,0 +1,6 @@
+{
+ "protocol": "phase2/s07/GEOMETRIC_SENSITIVITY_PROTOCOL.md",
+ "sha256": "45b3e10ca6f0be57eb6e5395b117b04162f72e40548f0334e91d9e35af109c78",
+ "frozen_utc": "2026-12-21T15:25:03+00:00",
+ "note": "Frozen before any s07 real-data run. Synthetic unit tests only before this point."
+}

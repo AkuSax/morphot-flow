@@ -1,0 +1,39 @@
+{"n": 1, "tool": "curl", "query_or_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906353/", "result": "hit", "note": "PMC full text; Methods read"}
+{"n": 2, "tool": "curl", "query_or_url": "https://api.crossref.org/works/10.1038/s41588-025-02080-x", "result": "hit", "note": "no update-to/updated-by; has-preprint link"}
+{"n": 3, "tool": "curl", "query_or_url": "https://api.github.com/repos/Banovich-Lab/Spatial_PF/git/trees/HEAD?recursive=1", "result": "hit", "note": "12 root files; no registration/landmark/image files"}
+{"n": 4, "tool": "curl", "query_or_url": "https://api.github.com/repos/Banovich-Lab/Spatial_PF/commits?per_page=30", "result": "hit", "note": "30 commits; none titled registration or correction"}
+{"n": 5, "tool": "curl", "query_or_url": "https://api.github.com/repos/Banovich-Lab/Spatial_PF/branches", "result": "hit", "note": "branches main, tniche"}
+{"n": 6, "tool": "curl", "query_or_url": "https://api.github.com/repos/Banovich-Lab/Spatial_PF/tags", "result": "hit", "note": "tag Publication only"}
+{"n": 7, "tool": "curl", "query_or_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/GSE250346_RDS_README.txt", "result": "hit", "note": "README read; changes section and gene swaps"}
+{"n": 8, "tool": "curl", "query_or_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE250346", "result": "failed", "note": "reCAPTCHA interstitial, no series content (repeated later once, same result)"}
+{"n": 9, "tool": "curl", "query_or_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/filelist.txt", "result": "failed", "note": "HTTP 404"}
+{"n": 10, "tool": "curl", "query_or_url": "https://api.biorxiv.org/details/biorxiv/10.1101/2023.12.15.571954", "result": "hit", "note": "2 versions; published DOI on both"}
+{"n": 11, "tool": "curl", "query_or_url": "https://www.biorxiv.org/content/10.1101/2023.12.15.571954v1.full", "result": "hit", "note": "v1 Methods read"}
+{"n": 12, "tool": "curl", "query_or_url": "https://www.biorxiv.org/content/10.1101/2023.12.15.571954v2.full", "result": "hit", "note": "v2 Methods and Results read"}
+{"n": 13, "tool": "curl", "query_or_url": "https://www.biorxiv.org/content/10.1101/2023.12.15.571954v3.full", "result": "failed", "note": "HTTP 429; API lists no v3"}
+{"n": 14, "tool": "curl", "query_or_url": "https://www.biorxiv.org/content/10.1101/2023.12.15.571954v4.full", "result": "failed", "note": "HTTP 429; API lists no v4"}
+{"n": 15, "tool": "curl", "query_or_url": "https://www.biorxiv.org/content/10.1101/2023.12.15.571954v1.full.pdf", "result": "hit", "note": "19 MB preprint PDF fetched to scratchpad for check, deleted; not used"}
+{"n": 16, "tool": "curl", "query_or_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=GSE250346&retmode=json", "result": "hit", "note": "gds uid 200250346"}
+{"n": 17, "tool": "curl", "query_or_url": "https://raw.githubusercontent.com/mahmoodlab/HEST/main/HEST_v1_1_0.csv", "result": "miss", "note": "HTTP 404 (wrong path; corrected to assets/)"}
+{"n": 18, "tool": "curl", "query_or_url": "https://www.nature.com/articles/s41588-025-02080-x", "result": "hit", "note": "633 KB article HTML; no Correction/Erratum text; published 03 Feb 2025"}
+{"n": 19, "tool": "curl", "query_or_url": "https://static-content.springer.com/esm/.../MOESM1..4_ESM.pdf (range probe)", "result": "hit", "note": "MOESM1-3 exist (206); MOESM4 HTTP 403"}
+{"n": 20, "tool": "curl", "query_or_url": "https://api.crossref.org/works/10.1038/s41588-025-02080-x/transform", "result": "failed", "note": "HTTP 406"}
+{"n": 21, "tool": "curl", "query_or_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=PMC11906353", "result": "failed", "note": "117-byte error response"}
+{"n": 22, "tool": "curl", "query_or_url": "https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=PMC11906353", "result": "failed", "note": "HTTP 404"}
+{"n": 23, "tool": "curl", "query_or_url": "MOESM1, MOESM2, MOESM3 ESM PDFs (full download)", "result": "hit", "note": "SI 9.6 MB, Reporting Summary 0.46 MB, Peer Review File 3.3 MB; within PDF limit"}
+{"n": 24, "tool": "curl", "query_or_url": "https://zenodo.org/api/records?q=Spatial_PF OR Banovich ...", "result": "hit", "note": "Zenodo record 14538392 (Spatial_PF Publication, 2024-12-20)"}
+{"n": 25, "tool": "curl", "query_or_url": "https://zenodo.org/api/records/14538392", "result": "hit", "note": "zip Banovich-Lab/Spatial_PF-Publication.zip 468 KB; zip not downloaded"}
+{"n": 26, "tool": "curl", "query_or_url": "raw.githubusercontent.com Spatial_PF main: README.md, partition_cells_xenium.py, preprocessing_and_celltype_annotation.R, figures.R, lumen_segmentation.py, cell_niche_identification.R", "result": "hit", "note": "code read; grep for BigWarp/landmark/registr/warp/DAPI/H&E: no registration code; partition script has 0.2125 um/px"}
+{"n": 27, "tool": "curl", "query_or_url": "https://api.github.com/repos/Banovich-Lab/Spatial_PF/git/trees/tniche?recursive=1", "result": "hit", "note": "no registration files on tniche"}
+{"n": 28, "tool": "curl", "query_or_url": "https://api.github.com/repos/Banovich-Lab/Spatial_PF/git/refs/tags/Publication", "result": "hit", "note": "tag -> d02c445d4e"}
+{"n": 29, "tool": "curl", "query_or_url": "https://api.github.com/repos/Banovich-Lab/Spatial_PF/git/trees/d02c445d4e...?recursive=1", "result": "hit", "note": "9 files; no registration files"}
+{"n": 30, "tool": "curl", "query_or_url": "https://api.github.com/repos/Banovich-Lab/Spatial_PF/commits/99da8d1954", "result": "hit", "note": "latest main commit touches cellproximity files only"}
+{"n": 31, "tool": "curl", "query_or_url": "https://api.github.com/repos/Banovich-Lab/Spatial_PF/commits/d02c445d4e", "result": "hit", "note": "Update paper title; README.md only"}
+{"n": 32, "tool": "curl", "query_or_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250346/suppl/", "result": "hit", "note": "suppl listing: IPFTMA1-5.svs.tiff.gz, HE_annotations.tar.gz; no per-sample .tif.gz files"}
+{"n": 33, "tool": "curl", "query_or_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&id=200250346&retmode=json", "result": "hit", "note": "GSE title, 45 samples, pubdate 2024/06/04, PubMed IDs listed"}
+{"n": 34, "tool": "curl", "query_or_url": "https://api.github.com/repos/mahmoodlab/HEST/git/trees/main?recursive=1", "result": "hit", "note": "assets/HEST_v1_1_0.csv located"}
+{"n": 35, "tool": "curl", "query_or_url": "https://raw.githubusercontent.com/mahmoodlab/HEST/main/assets/HEST_v1_1_0.csv", "result": "hit", "note": "532 KB metadata table; 20 rows for this study (pixel 0.2125)"}
+{"n": 36, "tool": "local grep", "query_or_url": "Preprint v1 vs v2 and paper Methods text (registration, post-run, software, TMA, exclusion, correction terms)", "result": "hit", "note": "registration identical v1 vs v2; paper adds Xenium Explorer sentence"}
+{"n": 37, "tool": "local grep", "query_or_url": "Supplementary Information, Reporting Summary, Peer Review File text for registration/H&E/exclusion/correction terms", "result": "hit", "note": "peer review: gene-label JSON error; no registration accuracy text"}
+{"n": 38, "tool": "skip", "query_or_url": "Supplementary Tables xlsx (PMC 4.6 MB; Nature Supplementary Data 190 KB) and GEO RAW/tar/rds/csv.gz", "result": "miss", "note": "not downloaded: outside the allowed list (no xlsx/data files); TMA layout table (Supp Table 1) therefore not read"}
+{"n": 39, "tool": "skip", "query_or_url": "GEO per-sample .tif.gz registered H&E files named in RDS README", "result": "miss", "note": "not present in current suppl listing; not downloaded"}
