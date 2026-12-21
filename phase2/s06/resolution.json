@@ -1,0 +1,56 @@
+{
+  "challenge_native": {
+    "abstain": 2306,
+    "reject": 113,
+    "accept": 41
+  },
+  "challenge_resized": {
+    "abstain": 2317,
+    "reject": 107,
+    "accept": 36
+  },
+  "changed": 42,
+  "real_native": {
+    "abstain": 234,
+    "reject": 44,
+    "accept": 82
+  },
+  "by_kind": {
+    "flip_x": {
+      "abstain": 19,
+      "reject": 1
+    },
+    "flip_y": {
+      "reject": 2,
+      "abstain": 18
+    },
+    "identity": {
+      "abstain": 746,
+      "accept": 19,
+      "reject": 35
+    },
+    "rotate": {
+      "reject": 4,
+      "abstain": 45,
+      "accept": 1
+    },
+    "scale": {
+      "abstain": 48,
+      "accept": 1,
+      "reject": 1
+    },
+    "translate": {
+      "abstain": 1383,
+      "reject": 62,
+      "accept": 15
+    },
+    "transpose": {
+      "abstain": 19,
+      "reject": 1
+    },
+    "warp": {
+      "abstain": 39,
+      "reject": 1
+    }
+  }
+}

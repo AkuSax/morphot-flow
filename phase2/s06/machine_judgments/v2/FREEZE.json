@@ -1,0 +1,34 @@
+{
+ "frozen_utc": "2026-12-20T22:21:12.906364+00:00",
+ "seed": 20261221,
+ "n_items": 60,
+ "n_bases": 20,
+ "files": {
+  "phase2/s06/vision2/build_v2.py": "ac36b50bd4a4f5976dc8151f3c30338e06beb2cbd2dae66094e216b2da92c3e5",
+  "phase2/s06/vision2/score_v2.py": "9deb31199d4184209db6ca0878d6869f11349f52eff52a724d2ca8e906ec496a",
+  "phase2/s06/vision2/REVIEWER_PROMPT_V2.md": "d696b498d1239415cf2af94d364743706b1b46823ad2d74b7d85ef7d193c389b",
+  "phase2/s06/vision2/CRITERIA_V2.md": "0d3b6a8ca6950928406f11d4b1c89ad9c8bf68524cafd7dcb88eba201eeac6fe",
+  "phase2/s06/vision/build_pilot.py": "83a87de1988c81fbdfcf7c73c5bcd22c26011332ea8149115c789c1bd9b6ca7e"
+ },
+ "private_key_sha256": "c721a40e82bd9736c4bdb414ef9ad1b867c29d4ceda4deb60f4228f540d74ee2",
+ "private_key_location": "coordinator scratchpad until all judgments are in; then local/phase2/s06/vision2/v2_key.json",
+ "packet_manifest_sha256": {
+  "haiku-5-5": "70db95d99bdc98a9a52a4d8becc887c0bae6cb7d59b41eb828d8bc510610b48a",
+  "gpt-6-luna": "54baebfd1bd6a6d2c88bffb0e4d15c735ef2bcc58b7c87a6092c984cdb5f7eb2"
+ },
+ "source": "local/phase2/b1-s01/vm/overlays; overlay_key.json sha256=23570dbae18186096cabe7d32521b7f9c8e8030726fe1dae0e4bec27715ee28d",
+ "v1_key_sha256_read_for_exclusion": "554b52619fcd3b04a212042b0a0dcdabcacc5349ffd341a9f8c0f1b7bb296429",
+ "reviewers": {
+  "haiku-5-5": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "route": "T3 delegate_task (claudeAgent), fresh session, image Read tool"
+  },
+  "gpt-6-luna": {
+   "model": "gpt-6-luna",
+   "reasoningEffort": "high",
+   "route": "T3 delegate_task (codex), fresh session, view_image tool"
+  }
+ },
+ "note": "v1 files and verdict unchanged; no full-scale review follows from v2 under any outcome"
+}

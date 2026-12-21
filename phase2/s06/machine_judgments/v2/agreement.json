@@ -1,0 +1,10 @@
+{
+ "reviewers": [
+  "haiku-5-5",
+  "gpt-6-luna"
+ ],
+ "agree": 26,
+ "n": 60,
+ "kappa": 0.202,
+ "both_accept_M": 0
+}

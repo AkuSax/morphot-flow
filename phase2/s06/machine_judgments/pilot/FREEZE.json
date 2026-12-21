@@ -1,0 +1,17 @@
+{
+ "frozen_utc": "2026-12-20T22:11:19.966092Z",
+ "seed": 20261220,
+ "n_items": 32,
+ "files": {
+  "phase2/s06/vision/build_pilot.py": "83a87de1988c81fbdfcf7c73c5bcd22c26011332ea8149115c789c1bd9b6ca7e",
+  "phase2/s06/vision/REVIEWER_PROMPT.md": "8031dfbb4ac8121e19703f798b185c2797f9b13f88b8a250826fbe27c069b58c",
+  "phase2/s06/vision/PILOT_CRITERIA.md": "2afe844d421cb9e400b7be1db9539e3ba367f540ada81f93bca0cff07dc98254"
+ },
+ "private_key_sha256": "554b52619fcd3b04a212042b0a0dcdabcacc5349ffd341a9f8c0f1b7bb296429",
+ "private_key_location": "coordinator scratchpad until all judgments are in; then local/phase2/s06/vision/pilot_key.json",
+ "packet_manifest_sha256": {
+  "haiku-5-5": "feffda324cb9eb57642948c6d165c47f9dc9cef1f124e43843b4f97e7bf86871",
+  "gpt-6-luna": "c282146719dd7df2be84534c8fcf31be2fdfad0b237ecd56232849836e1a0ff8"
+ },
+ "source": "local/phase2/b1-s01/vm/overlays (288 B1 PNGs, sha256 of overlay_key.json=23570dbae18186096cabe7d32521b7f9c8e8030726fe1dae0e4bec27715ee28d)"
+}

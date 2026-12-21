@@ -1,0 +1,356 @@
+{
+  "B01": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      2,
+      2
+    ],
+    "human_gate": "pending",
+    "local_usable": 4,
+    "local_within5": 1,
+    "sha256": "2480d68d327e2b09ef98b38543487c33e68311dab8a408947bf3aff0673b9b0a",
+    "source": "B1 grid"
+  },
+  "B02": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 4,
+    "local_within5": 2,
+    "sha256": "7777921333249c5845ef91b48c96678bcf53f1d4f1523a815edc45d17ac4a26e",
+    "source": "B1 grid"
+  },
+  "B03": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 2,
+    "local_within5": 1,
+    "sha256": "97680c0166ac908faa3cc415af022ef5429a124030b78a6267b0fff712970e99",
+    "source": "B1 grid"
+  },
+  "B04": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 4,
+    "local_within5": 3,
+    "sha256": "981f5b3cbf0d88b2d2e683e5b9f5e1dab71a192bee4ddb8028fe8e751d0cc895",
+    "source": "B1 grid"
+  },
+  "B05": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      2,
+      2
+    ],
+    "human_gate": "pending",
+    "local_usable": 4,
+    "local_within5": 1,
+    "sha256": "aaff69ecefe3c9418a9c69c012d6aaa6796fd1d8ad6f536f21e3db89f163f161",
+    "source": "B1 grid"
+  },
+  "B06": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      2,
+      4
+    ],
+    "human_gate": "pending",
+    "local_usable": 3,
+    "local_within5": 0,
+    "sha256": "6273cb5389e255f3be3ca39c4fd99f2379130304e2ffd3ce7499b79330ba037c",
+    "source": "B1 grid"
+  },
+  "B07": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 7,
+    "local_within5": 2,
+    "sha256": "d8e9a96ff17f9ce1fb6add6ae58614645e4260cd1dbea30c1a33e4af29893f83",
+    "source": "B1 grid"
+  },
+  "B08": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 4,
+    "local_within5": 3,
+    "sha256": "a6c6651878792101bf6d78c9b0d6733e85184af78584f1c910949fec3f085541",
+    "source": "B1 grid"
+  },
+  "B09": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 5,
+    "local_within5": 3,
+    "sha256": "133613479f15be0475653445858d426aa08983f62b56399799ceade3c2e67268",
+    "source": "B1 grid"
+  },
+  "B10": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 4,
+    "local_within5": 3,
+    "sha256": "c6c1f23a459397e002bcc56446752a49663d82f7097191a0ba60f159b6aa1767",
+    "source": "B1 grid"
+  },
+  "B11": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 4,
+    "local_within5": 2,
+    "sha256": "4ccd3b4cb45438d12d5132af188649b95a8b964d2772696393bb23457e60d8c7",
+    "source": "B1 grid"
+  },
+  "B12": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 5,
+    "local_within5": 5,
+    "sha256": "c2a4bf6b04617356c399b5ecae37866861c58e98f97940700ebcff9f5dc9f865",
+    "source": "B1 grid"
+  },
+  "B13": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 5,
+    "local_within5": 3,
+    "sha256": "062862e900bcaebf4a522d5a97cbe573e10df04fbccb9295353f1e3517334cc0",
+    "source": "B1 grid"
+  },
+  "B14": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 2,
+    "local_within5": 2,
+    "sha256": "2457549d1995c7992f6b98920d679fb3b20ae40ec1e895e62fdfc6df56678648",
+    "source": "B1 grid"
+  },
+  "B15": {
+    "coarse_dependence": false,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 1,
+    "local_within5": 0,
+    "sha256": "e99f334e99ab652935070644b308d2028853f1fbae224b8bb32173039e441043",
+    "source": "B1 grid"
+  },
+  "B16": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 4,
+    "local_within5": 2,
+    "sha256": "24ee7cabdc941b468a2ddc6c6f79d42c24cc9c5f5ddf8ae24545c251bfa75da7",
+    "source": "B1 grid"
+  },
+  "B17": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 2,
+    "local_within5": 1,
+    "sha256": "0d4165035155c5337f97794b5700959cba93d4b55221999f88fd681fdad5f934",
+    "source": "B1 grid"
+  },
+  "B18": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 4,
+    "local_within5": 3,
+    "sha256": "0e0b07cce80e7bc515bcd74d2a28ae1d9ccfc8dfe5a431519a0d846373e40416",
+    "source": "B1 grid"
+  },
+  "B19": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 7,
+    "local_within5": 7,
+    "sha256": "3e4566b8e4bd75d1534f84cd43b2de0c95ce90f6c1f06dd86beffe5ceb5d7636",
+    "source": "B1 grid"
+  },
+  "B20": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 3,
+    "local_within5": 3,
+    "sha256": "f39b3c2140f30bd5a02bdc68df53662d238456a5bcdfc42f0de6af930751e360",
+    "source": "B1 grid"
+  },
+  "B21": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 6,
+    "local_within5": 4,
+    "sha256": "bb11f4d9ff23d110c10288499756704657866bef4d2f41d424ec3210673f87d0",
+    "source": "B1 grid"
+  },
+  "B22": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 4,
+    "local_within5": 3,
+    "sha256": "10a2a2e662c9dcc757b37fffc73ed3594728c5eff2870baab5932800de1cd1d6",
+    "source": "B1 grid"
+  },
+  "B23": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 3,
+    "local_within5": 3,
+    "sha256": "b1afc456e8a58ce7ea0fb918fadf9bfb117c8744f7e8e0310388d81e426b04f3",
+    "source": "B1 grid"
+  },
+  "B24": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0,
+      0
+    ],
+    "human_gate": "pending",
+    "local_usable": 6,
+    "local_within5": 1,
+    "sha256": "83dd47df64befa44f2fdf29452a78ef98f80a585f8837aaf0b82c04a4be39b06",
+    "source": "B1 grid"
+  },
+  "extra0": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0.0,
+      0.0
+    ],
+    "human_gate": "pending",
+    "local_usable": 6,
+    "local_within5": 6,
+    "source": "s05 fixed crop"
+  },
+  "extra1": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0.0,
+      0.0
+    ],
+    "human_gate": "pending",
+    "local_usable": 5,
+    "local_within5": 4,
+    "source": "s05 fixed crop"
+  },
+  "extra2": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      -1.7,
+      0.0
+    ],
+    "human_gate": "pending",
+    "local_usable": 4,
+    "local_within5": 4,
+    "source": "s05 fixed crop"
+  },
+  "extra3": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0.0,
+      0.0
+    ],
+    "human_gate": "pending",
+    "local_usable": 5,
+    "local_within5": 4,
+    "source": "s05 fixed crop"
+  },
+  "extra4": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0.0,
+      0.0
+    ],
+    "human_gate": "pending",
+    "local_usable": 4,
+    "local_within5": 1,
+    "source": "s05 fixed crop"
+  },
+  "extra5": {
+    "coarse_dependence": true,
+    "he_minus_spatial_xy_um": [
+      0.0,
+      0.0
+    ],
+    "human_gate": "pending",
+    "local_usable": 4,
+    "local_within5": 4,
+    "source": "s05 fixed crop"
+  }
+}

@@ -1,0 +1,76 @@
+{
+ "always_match_centre": {
+  "metrics": {
+   "accept": {
+    "G": 8,
+    "C": 8,
+    "D": 8,
+    "M": 8
+   },
+   "reject": {
+    "G": 0,
+    "C": 0,
+    "D": 0,
+    "M": 0
+   },
+   "abstain": {
+    "G": 0,
+    "C": 0,
+    "D": 0,
+    "M": 0
+   },
+   "false_accept_neg": 16,
+   "accept_pos": 16,
+   "g_tx_coord_n": 8,
+   "g_tx_coord_median_err_um": 3.7624162678375317,
+   "g_centre_baseline_median_err_um": 3.7624162678375317,
+   "pos_tx_coord_median_err_um": 0.41270449476592774
+  },
+  "criteria": {
+   "P1": true,
+   "P2": false,
+   "P3": true,
+   "P4": false,
+   "P5": true
+  },
+  "pilot_pass": false,
+  "coords_reliable": false
+ },
+ "always_no_match": {
+  "metrics": {
+   "accept": {
+    "G": 0,
+    "C": 0,
+    "D": 0,
+    "M": 0
+   },
+   "reject": {
+    "G": 8,
+    "C": 8,
+    "D": 8,
+    "M": 8
+   },
+   "abstain": {
+    "G": 0,
+    "C": 0,
+    "D": 0,
+    "M": 0
+   },
+   "false_accept_neg": 0,
+   "accept_pos": 0,
+   "g_tx_coord_n": 0,
+   "g_tx_coord_median_err_um": null,
+   "g_centre_baseline_median_err_um": null,
+   "pos_tx_coord_median_err_um": null
+  },
+  "criteria": {
+   "P1": true,
+   "P2": true,
+   "P3": false,
+   "P4": true,
+   "P5": false
+  },
+  "pilot_pass": false,
+  "coords_reliable": false
+ }
+}

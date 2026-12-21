@@ -1,0 +1,24 @@
+{
+ "n_cases": 2460,
+ "um_per_pixel": 0.07989495293225572,
+ "translation_left_panel_unchanged": 1.0,
+ "spatial_shift_recovery": {
+  "n": 966,
+  "median_um": 0.009553343475409558,
+  "p90_um": 0.023965472586139992,
+  "within_0_5_um": 0.9834368530020704
+ },
+ "spatial_dark_pixels_median_by_class": {
+  "acceptable_clean": 3495.0,
+  "incorrect_clear": 2931.0,
+  "borderline": 3474.5,
+  "partial": 2959.0,
+  "no_signal": 0.0,
+  "acceptable_degraded": 2341.0
+ },
+ "render_offset_um_range": [
+  -0.2998323888336927,
+  -0.08749999999997726
+ ],
+ "note": "Cross-correlation between spatial panels of the same points; confirms sign and scale of the injected shifts. Not a verifier result."
+}

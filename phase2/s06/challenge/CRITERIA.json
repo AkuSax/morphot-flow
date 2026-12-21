@@ -1,0 +1,57 @@
+{
+ "name": "s06 synthetic Xenium overlay challenge, criteria v1",
+ "frozen_before": "building cases, running any verifier or baseline, or seeing any score",
+ "scope": "Sensitivity of an overlay verifier to known, injected errors on genuine Xenium crops. It cannot establish that the original B1/TMA5 alignment is correct.",
+ "interface": {
+  "call": "phase2.s06.verify.estimate(left, right, um_per_pixel)",
+  "inputs": "left = H&E panel interior, right = nuclear-transcript panel interior; equal-shape HxWx3 uint8; cropped from the unchanged B1 overlay renderer (phase2.b1.overlays.render)",
+  "output": "(dx_um, dy_um, confidence); dx,dy = spatial minus histology, x right, y down",
+  "abstain": "confidence < 0.2, any non-finite value, or an exception"
+ },
+ "decision": {
+  "accept": "not abstained and hypot(dx, dy) <= 5.0 um",
+  "reject": "not abstained and hypot(dx, dy) > 5.0 um"
+ },
+ "truth": {
+  "displacement": "T(q) - q for the injected spatial transform T; landmark value at the spatial nucleus centroid, max value over a 61x61 grid on the 30 um panel square. Unknown residual of the original registration (e) is not included; per-sample B1 registration peak is stored for secondary analysis only.",
+  "classes": {
+   "acceptable_clean": "same tissue, truth_max <= 3 um, no stain/artifact/sparsity/low-information degradation",
+   "acceptable_degraded": "same tissue, truth_max <= 3 um, with a degradation",
+   "borderline": "same tissue, 3 < truth_max < 8 um (descriptive only)",
+   "incorrect_clear": "same tissue with truth_max >= 8 um (includes flips, transposes, large rotations/scales/warps), or right panel from another location (same sample or another slide)",
+   "partial": "half of the spatial panel replaced by another location; landmark half intact (secondary)",
+   "no_signal": "window with <= 3 nuclear transcripts, or spatial panel emptied"
+  }
+ },
+ "metrics": {
+  "differential_error": "| (est(case) - est(zero case of the same landmark, same window, same degradation)) - injected d |, translation-type cases, both non-abstained",
+  "absolute_error": "| est - (d + render_offset) |, secondary because e is unknown",
+  "FAR": "fraction of incorrect_clear accepted",
+  "FRR": "fraction of acceptable_clean rejected (abstentions reported separately)",
+  "calibration": "decision correctness vs confidence on non-abstained acceptable_* and incorrect_clear: 10 equal-width bins, ECE, Brier, AUROC",
+  "ci": "cluster bootstrap over samples, 2000 draws, seed 0, percentile 95%",
+  "near_threshold": "side-of-5um accuracy for |d| in {4, 5, 6} (descriptive; 5 um is truth-acceptable)"
+ },
+ "pass": {
+  "P1_differential": "translations with |d| <= 10 um, clean: median <= 1.0 um, P90 <= 2.5 um, pair coverage >= 0.80",
+  "P2_false_acceptance": "FAR <= 0.05 and bootstrap upper 95% <= 0.10",
+  "P3_false_rejection": "FRR <= 0.10 and abstention on acceptable_clean <= 0.20",
+  "P4_no_signal": "accept rate on no_signal <= 0.05",
+  "P6_slides": "every slide: FAR <= 0.10 and differential median <= 1.5 um",
+  "P7_centering": "differential median on jittered windows minus on legacy centred windows <= 0.5 um",
+  "verdict": "PASS only if P1, P2, P3, P4, P6 and P7 all pass; otherwise FAIL naming the failed criteria. Calibration, degraded, borderline, partial, near-threshold and TMA5 (unfamiliar slide) are reported, not gated."
+ },
+ "baselines": {
+  "center": "(0, 0, 1.0): clicking both panel centres",
+  "accept_all": "accept every overlay with confidence 1 (decision baseline)",
+  "abstain_all": "confidence 0",
+  "centroid_leak": "argmax of blurred dark-pixel density in the right panel minus panel centre (exploits the legacy centring)"
+ },
+ "design": {
+  "seed": 20261220,
+  "slides": "B1 TMA1-4: 2 samples each, seeded choice; TMA5 (provisional translations, unfamiliar slide): 2 of 6 cached samples, seeded",
+  "landmarks": "cell nuclear-transcript centroids (>= 20 nuclear transcripts), >= 60 um from the image edge, >= 20 um from every existing B1/TMA5 overlay centre",
+  "window": "30 um; centre jittered uniformly in a 6 um disc (legacy subset: no jitter)",
+  "translations": "magnitudes 1,2,3,4,5,6,8,10,15,20 um x directions +x,-x,+y,-y and 4 diagonals, plus zero"
+ }
+}

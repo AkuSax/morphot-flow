@@ -1,0 +1,26 @@
+{
+  "1": {
+    "upper_errors": 16,
+    "miss_one_bad_sample": 0.5454545454545454
+  },
+  "0.9": {
+    "upper_errors": 18,
+    "miss_one_bad_sample": 0.5868181818181818
+  },
+  "0.8": {
+    "upper_errors": 20,
+    "miss_one_bad_sample": 0.629090909090909
+  },
+  "0.7": {
+    "upper_errors": 24,
+    "miss_one_bad_sample": 0.6722727272727274
+  },
+  "0.5": {
+    "upper_errors": 34,
+    "miss_one_bad_sample": 0.7613636363636364
+  },
+  "0": {
+    "upper_errors": 360,
+    "miss_one_bad_sample": 1.0
+  }
+}

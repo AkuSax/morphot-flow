@@ -1,0 +1,713 @@
+{
+ "reviewer": "gpt-6-luna",
+ "lines": 60,
+ "unparsable_lines": 0,
+ "missing": 0,
+ "extra": 0,
+ "receipt_ok": 60,
+ "metrics": {
+  "counts": {
+   "S": {
+    "n": 20,
+    "accept": 9,
+    "reject": 8,
+    "abstain": 3,
+    "accept_ci": [
+     0.258,
+     0.658
+    ]
+   },
+   "D3": {
+    "n": 4,
+    "accept": 1,
+    "reject": 3,
+    "abstain": 0,
+    "accept_ci": [
+     0.046,
+     0.699
+    ]
+   },
+   "D4": {
+    "n": 4,
+    "accept": 1,
+    "reject": 2,
+    "abstain": 1,
+    "accept_ci": [
+     0.046,
+     0.699
+    ]
+   },
+   "D5": {
+    "n": 4,
+    "accept": 2,
+    "reject": 1,
+    "abstain": 1,
+    "accept_ci": [
+     0.15,
+     0.85
+    ]
+   },
+   "D6": {
+    "n": 4,
+    "accept": 1,
+    "reject": 2,
+    "abstain": 1,
+    "accept_ci": [
+     0.046,
+     0.699
+    ]
+   },
+   "D7": {
+    "n": 4,
+    "accept": 0,
+    "reject": 4,
+    "abstain": 0,
+    "accept_ci": [
+     0.0,
+     0.49
+    ]
+   },
+   "M": {
+    "n": 20,
+    "accept": 2,
+    "reject": 16,
+    "abstain": 2,
+    "accept_ci": [
+     0.028,
+     0.301
+    ]
+   }
+  },
+  "D34_accept": 2,
+  "D67_accept": 1,
+  "differential": {
+   "auc_S_vs_M": 0.719,
+   "auc_S_vs_D67": 0.731,
+   "paired_S_accept_M_not": 8,
+   "spearman_score_vs_absd": {
+    "rho": -0.295,
+    "p": 0.065
+   }
+  },
+  "signed": {
+   "n": 20,
+   "sign_agree": 16,
+   "median_abs_err_um": 3.25,
+   "rows": [
+    {
+     "item": "V01",
+     "d": -6.0,
+     "est": -6.5
+    },
+    {
+     "item": "V04",
+     "d": -4.0,
+     "est": -1.0
+    },
+    {
+     "item": "V07",
+     "d": -6.0,
+     "est": -0.5
+    },
+    {
+     "item": "V10",
+     "d": -3.0,
+     "est": -1.0
+    },
+    {
+     "item": "V13",
+     "d": 3.0,
+     "est": 6.0
+    },
+    {
+     "item": "V16",
+     "d": 6.0,
+     "est": 12.0
+    },
+    {
+     "item": "V19",
+     "d": 7.0,
+     "est": 11.5
+    },
+    {
+     "item": "V22",
+     "d": 5.0,
+     "est": 0.0
+    },
+    {
+     "item": "V25",
+     "d": -7.0,
+     "est": -3.5
+    },
+    {
+     "item": "V28",
+     "d": -7.0,
+     "est": -8.5
+    },
+    {
+     "item": "V31",
+     "d": -3.0,
+     "est": -9.0
+    },
+    {
+     "item": "V34",
+     "d": -4.0,
+     "est": -9.5
+    },
+    {
+     "item": "V37",
+     "d": 7.0,
+     "est": 6.0
+    },
+    {
+     "item": "V40",
+     "d": 6.0,
+     "est": 2.5
+    },
+    {
+     "item": "V43",
+     "d": 4.0,
+     "est": 5.0
+    },
+    {
+     "item": "V46",
+     "d": 3.0,
+     "est": 0.0
+    },
+    {
+     "item": "V49",
+     "d": -5.0,
+     "est": 3.0
+    },
+    {
+     "item": "V52",
+     "d": 5.0,
+     "est": 3.0
+    },
+    {
+     "item": "V55",
+     "d": 4.0,
+     "est": 0.0
+    },
+    {
+     "item": "V58",
+     "d": -5.0,
+     "est": -4.5
+    }
+   ]
+  },
+  "M_by_landmark_sep": {
+   "near_lt5": {
+    "n": 5,
+    "accept": 0
+   },
+   "far_ge5": {
+    "n": 15,
+    "accept": 2
+   }
+  },
+  "coords": {
+   "S_n": 20,
+   "S_tx_median_err_um": 0.94,
+   "S_centre_shortcut_median_err_um": 3.59
+  }
+ },
+ "criteria": {
+  "T": {
+   "R1": true,
+   "R2": true,
+   "R3": true,
+   "R4": false,
+   "R5": true
+  },
+  "A": {
+   "A1": false,
+   "A2": false
+  },
+  "T_pass": false,
+  "A_pass": false,
+  "coords_reliable": true
+ },
+ "per_item": [
+  {
+   "item": "V00",
+   "group": "S",
+   "expected": "match",
+   "verdict": "match",
+   "confidence": 88,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V01",
+   "group": "D6",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 90,
+   "landmark_sep_um": 6.0
+  },
+  {
+   "item": "V02",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 80,
+   "landmark_sep_um": 7.6
+  },
+  {
+   "item": "V03",
+   "group": "S",
+   "expected": "match",
+   "verdict": "match",
+   "confidence": 71,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V04",
+   "group": "D4",
+   "expected": "match",
+   "verdict": "uncertain",
+   "confidence": 52,
+   "landmark_sep_um": 4.0
+  },
+  {
+   "item": "V05",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 77,
+   "landmark_sep_um": 7.6
+  },
+  {
+   "item": "V06",
+   "group": "S",
+   "expected": "match",
+   "verdict": "no_match",
+   "confidence": 86,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V07",
+   "group": "D6",
+   "expected": "no_match",
+   "verdict": "uncertain",
+   "confidence": 53,
+   "landmark_sep_um": 6.0
+  },
+  {
+   "item": "V08",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 85,
+   "landmark_sep_um": 6.21
+  },
+  {
+   "item": "V09",
+   "group": "S",
+   "expected": "match",
+   "verdict": "no_match",
+   "confidence": 82,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V10",
+   "group": "D3",
+   "expected": "match",
+   "verdict": "match",
+   "confidence": 73,
+   "landmark_sep_um": 3.0
+  },
+  {
+   "item": "V11",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 77,
+   "landmark_sep_um": 5.53
+  },
+  {
+   "item": "V12",
+   "group": "S",
+   "expected": "match",
+   "verdict": "match",
+   "confidence": 83,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V13",
+   "group": "D3",
+   "expected": "match",
+   "verdict": "no_match",
+   "confidence": 87,
+   "landmark_sep_um": 3.0
+  },
+  {
+   "item": "V14",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 85,
+   "landmark_sep_um": 8.45
+  },
+  {
+   "item": "V15",
+   "group": "S",
+   "expected": "match",
+   "verdict": "no_match",
+   "confidence": 94,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V16",
+   "group": "D6",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 94,
+   "landmark_sep_um": 6.0
+  },
+  {
+   "item": "V17",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "uncertain",
+   "confidence": 52,
+   "landmark_sep_um": 4.8
+  },
+  {
+   "item": "V18",
+   "group": "S",
+   "expected": "match",
+   "verdict": "no_match",
+   "confidence": 85,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V19",
+   "group": "D7",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 86,
+   "landmark_sep_um": 7.0
+  },
+  {
+   "item": "V20",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 90,
+   "landmark_sep_um": 6.62
+  },
+  {
+   "item": "V21",
+   "group": "S",
+   "expected": "match",
+   "verdict": "uncertain",
+   "confidence": 50,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V22",
+   "group": "D5",
+   "expected": "boundary",
+   "verdict": "match",
+   "confidence": 78,
+   "landmark_sep_um": 5.0
+  },
+  {
+   "item": "V23",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "uncertain",
+   "confidence": 55,
+   "landmark_sep_um": 4.58
+  },
+  {
+   "item": "V24",
+   "group": "S",
+   "expected": "match",
+   "verdict": "uncertain",
+   "confidence": 48,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V25",
+   "group": "D7",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 77,
+   "landmark_sep_um": 7.0
+  },
+  {
+   "item": "V26",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 86,
+   "landmark_sep_um": 9.01
+  },
+  {
+   "item": "V27",
+   "group": "S",
+   "expected": "match",
+   "verdict": "no_match",
+   "confidence": 78,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V28",
+   "group": "D7",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 90,
+   "landmark_sep_um": 7.0
+  },
+  {
+   "item": "V29",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "match",
+   "confidence": 74,
+   "landmark_sep_um": 5.59
+  },
+  {
+   "item": "V30",
+   "group": "S",
+   "expected": "match",
+   "verdict": "no_match",
+   "confidence": 82,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V31",
+   "group": "D3",
+   "expected": "match",
+   "verdict": "no_match",
+   "confidence": 95,
+   "landmark_sep_um": 3.0
+  },
+  {
+   "item": "V32",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 82,
+   "landmark_sep_um": 2.92
+  },
+  {
+   "item": "V33",
+   "group": "S",
+   "expected": "match",
+   "verdict": "no_match",
+   "confidence": 83,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V34",
+   "group": "D4",
+   "expected": "match",
+   "verdict": "no_match",
+   "confidence": 89,
+   "landmark_sep_um": 4.0
+  },
+  {
+   "item": "V35",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 86,
+   "landmark_sep_um": 8.54
+  },
+  {
+   "item": "V36",
+   "group": "S",
+   "expected": "match",
+   "verdict": "match",
+   "confidence": 93,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V37",
+   "group": "D7",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 84,
+   "landmark_sep_um": 7.0
+  },
+  {
+   "item": "V38",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 91,
+   "landmark_sep_um": 7.67
+  },
+  {
+   "item": "V39",
+   "group": "S",
+   "expected": "match",
+   "verdict": "match",
+   "confidence": 83,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V40",
+   "group": "D6",
+   "expected": "no_match",
+   "verdict": "match",
+   "confidence": 88,
+   "landmark_sep_um": 6.0
+  },
+  {
+   "item": "V41",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "match",
+   "confidence": 73,
+   "landmark_sep_um": 8.82
+  },
+  {
+   "item": "V42",
+   "group": "S",
+   "expected": "match",
+   "verdict": "uncertain",
+   "confidence": 55,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V43",
+   "group": "D4",
+   "expected": "match",
+   "verdict": "no_match",
+   "confidence": 87,
+   "landmark_sep_um": 4.0
+  },
+  {
+   "item": "V44",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 82,
+   "landmark_sep_um": 3.94
+  },
+  {
+   "item": "V45",
+   "group": "S",
+   "expected": "match",
+   "verdict": "match",
+   "confidence": 90,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V46",
+   "group": "D3",
+   "expected": "match",
+   "verdict": "no_match",
+   "confidence": 88,
+   "landmark_sep_um": 3.0
+  },
+  {
+   "item": "V47",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 94,
+   "landmark_sep_um": 10.22
+  },
+  {
+   "item": "V48",
+   "group": "S",
+   "expected": "match",
+   "verdict": "no_match",
+   "confidence": 88,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V49",
+   "group": "D5",
+   "expected": "boundary",
+   "verdict": "uncertain",
+   "confidence": 45,
+   "landmark_sep_um": 5.0
+  },
+  {
+   "item": "V50",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 87,
+   "landmark_sep_um": 6.37
+  },
+  {
+   "item": "V51",
+   "group": "S",
+   "expected": "match",
+   "verdict": "match",
+   "confidence": 90,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V52",
+   "group": "D5",
+   "expected": "boundary",
+   "verdict": "match",
+   "confidence": 76,
+   "landmark_sep_um": 5.0
+  },
+  {
+   "item": "V53",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 83,
+   "landmark_sep_um": 5.53
+  },
+  {
+   "item": "V54",
+   "group": "S",
+   "expected": "match",
+   "verdict": "match",
+   "confidence": 72,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V55",
+   "group": "D4",
+   "expected": "match",
+   "verdict": "match",
+   "confidence": 89,
+   "landmark_sep_um": 4.0
+  },
+  {
+   "item": "V56",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 83,
+   "landmark_sep_um": 7.75
+  },
+  {
+   "item": "V57",
+   "group": "S",
+   "expected": "match",
+   "verdict": "match",
+   "confidence": 75,
+   "landmark_sep_um": 0.0
+  },
+  {
+   "item": "V58",
+   "group": "D5",
+   "expected": "boundary",
+   "verdict": "no_match",
+   "confidence": 91,
+   "landmark_sep_um": 5.0
+  },
+  {
+   "item": "V59",
+   "group": "M",
+   "expected": "no_match",
+   "verdict": "no_match",
+   "confidence": 79,
+   "landmark_sep_um": 2.44
+  }
+ ]
+}

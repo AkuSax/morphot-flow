@@ -1,0 +1,422 @@
+{
+  "B13": {
+    "all": {
+      "native": 0.32373,
+      "mismatch": 0.15573,
+      "wins": 106,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.15347,
+      "mismatch": -0.01106,
+      "wins": 99,
+      "pairs": 132
+    }
+  },
+  "B17": {
+    "all": {
+      "native": 0.41608,
+      "mismatch": 0.24357,
+      "wins": 105,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.32099,
+      "mismatch": 0.08898,
+      "wins": 106,
+      "pairs": 132
+    }
+  },
+  "B21": {
+    "all": {
+      "native": 0.48196,
+      "mismatch": 0.22844,
+      "wins": 126,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.39637,
+      "mismatch": -0.0091,
+      "wins": 127,
+      "pairs": 132
+    }
+  },
+  "B22": {
+    "all": {
+      "native": 0.31625,
+      "mismatch": 0.18157,
+      "wins": 107,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.20748,
+      "mismatch": 0.00698,
+      "wins": 108,
+      "pairs": 132
+    }
+  },
+  "B18": {
+    "all": {
+      "native": 0.41676,
+      "mismatch": 0.26423,
+      "wins": 99,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.25552,
+      "mismatch": -0.0052,
+      "wins": 92,
+      "pairs": 132
+    }
+  },
+  "B07": {
+    "all": {
+      "native": 0.276,
+      "mismatch": 0.18844,
+      "wins": 108,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.25649,
+      "mismatch": 0.01552,
+      "wins": 111,
+      "pairs": 132
+    }
+  },
+  "B08": {
+    "all": {
+      "native": 0.23778,
+      "mismatch": 0.10861,
+      "wins": 90,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.17188,
+      "mismatch": -0.00118,
+      "wins": 98,
+      "pairs": 132
+    }
+  },
+  "B09": {
+    "all": {
+      "native": 0.34152,
+      "mismatch": 0.24297,
+      "wins": 92,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.20064,
+      "mismatch": 0.01292,
+      "wins": 102,
+      "pairs": 132
+    }
+  },
+  "B01": {
+    "all": {
+      "native": 0.1878,
+      "mismatch": 0.10217,
+      "wins": 88,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.18103,
+      "mismatch": 0.00146,
+      "wins": 95,
+      "pairs": 132
+    }
+  },
+  "B02": {
+    "all": {
+      "native": 0.08328,
+      "mismatch": 0.01276,
+      "wins": 96,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.1159,
+      "mismatch": 0.01746,
+      "wins": 97,
+      "pairs": 132
+    }
+  },
+  "B03": {
+    "all": {
+      "native": 0.23526,
+      "mismatch": 0.14854,
+      "wins": 78,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.16912,
+      "mismatch": 0.00718,
+      "wins": 92,
+      "pairs": 132
+    }
+  },
+  "B10": {
+    "all": {
+      "native": 0.22217,
+      "mismatch": 0.13082,
+      "wins": 93,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.15716,
+      "mismatch": -0.00981,
+      "wins": 102,
+      "pairs": 132
+    }
+  },
+  "B11": {
+    "all": {
+      "native": 0.18877,
+      "mismatch": 0.17269,
+      "wins": 65,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.03566,
+      "mismatch": 0.0003,
+      "wins": 81,
+      "pairs": 132
+    }
+  },
+  "B14": {
+    "all": {
+      "native": 0.22417,
+      "mismatch": 0.11107,
+      "wins": 99,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.19304,
+      "mismatch": 0.00819,
+      "wins": 109,
+      "pairs": 132
+    }
+  },
+  "B04": {
+    "all": {
+      "native": 0.74749,
+      "mismatch": 0.39727,
+      "wins": 128,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.6196,
+      "mismatch": 0.06953,
+      "wins": 131,
+      "pairs": 132
+    }
+  },
+  "B15": {
+    "all": {
+      "native": 0.00983,
+      "mismatch": 0.01302,
+      "wins": 62,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.00201,
+      "mismatch": 0.00914,
+      "wins": 74,
+      "pairs": 132
+    }
+  },
+  "B16": {
+    "all": {
+      "native": 0.26282,
+      "mismatch": 0.16327,
+      "wins": 101,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.15082,
+      "mismatch": 0.00782,
+      "wins": 96,
+      "pairs": 132
+    }
+  },
+  "B12": {
+    "all": {
+      "native": 0.39206,
+      "mismatch": 0.25237,
+      "wins": 101,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.21976,
+      "mismatch": 0.00665,
+      "wins": 109,
+      "pairs": 132
+    }
+  },
+  "B23": {
+    "all": {
+      "native": 0.48089,
+      "mismatch": 0.22481,
+      "wins": 121,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.31637,
+      "mismatch": -0.00034,
+      "wins": 112,
+      "pairs": 132
+    }
+  },
+  "B24": {
+    "all": {
+      "native": 0.26311,
+      "mismatch": 0.06928,
+      "wins": 109,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.28442,
+      "mismatch": -0.01324,
+      "wins": 114,
+      "pairs": 132
+    }
+  },
+  "B19": {
+    "all": {
+      "native": 0.41842,
+      "mismatch": 0.355,
+      "wins": 97,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.11032,
+      "mismatch": 0.00487,
+      "wins": 88,
+      "pairs": 132
+    }
+  },
+  "B20": {
+    "all": {
+      "native": 0.35943,
+      "mismatch": 0.1955,
+      "wins": 101,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.3085,
+      "mismatch": 0.00043,
+      "wins": 108,
+      "pairs": 132
+    }
+  },
+  "B05": {
+    "all": {
+      "native": 0.14879,
+      "mismatch": 0.11811,
+      "wins": 82,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.11186,
+      "mismatch": 0.03824,
+      "wins": 83,
+      "pairs": 132
+    }
+  },
+  "B06": {
+    "all": {
+      "native": 0.01334,
+      "mismatch": 0.00882,
+      "wins": 70,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.02579,
+      "mismatch": 0.00274,
+      "wins": 77,
+      "pairs": 132
+    }
+  },
+  "extra0": {
+    "all": {
+      "native": 0.61491,
+      "mismatch": 0.43066,
+      "wins": 126,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.38925,
+      "mismatch": -0.00651,
+      "wins": 129,
+      "pairs": 132
+    }
+  },
+  "extra1": {
+    "all": {
+      "native": 0.50074,
+      "mismatch": 0.25952,
+      "wins": 129,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.35628,
+      "mismatch": -0.00071,
+      "wins": 116,
+      "pairs": 132
+    }
+  },
+  "extra2": {
+    "all": {
+      "native": 0.55952,
+      "mismatch": 0.2628,
+      "wins": 130,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.36314,
+      "mismatch": -0.01161,
+      "wins": 122,
+      "pairs": 132
+    }
+  },
+  "extra3": {
+    "all": {
+      "native": 0.62944,
+      "mismatch": 0.35803,
+      "wins": 127,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.42168,
+      "mismatch": 0.01372,
+      "wins": 121,
+      "pairs": 132
+    }
+  },
+  "extra4": {
+    "all": {
+      "native": 0.40686,
+      "mismatch": 0.23298,
+      "wins": 127,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.29062,
+      "mismatch": -0.02872,
+      "wins": 125,
+      "pairs": 132
+    }
+  },
+  "extra5": {
+    "all": {
+      "native": 0.50148,
+      "mismatch": 0.31017,
+      "wins": 126,
+      "pairs": 132
+    },
+    "outer": {
+      "native": 0.29586,
+      "mismatch": 0.02087,
+      "wins": 114,
+      "pairs": 132
+    }
+  }
+}

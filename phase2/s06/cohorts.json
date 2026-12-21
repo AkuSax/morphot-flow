@@ -1,0 +1,771 @@
+{
+  "summary": {
+    "all": {
+      "samples": 30,
+      "status": {
+        "fail": 16,
+        "insufficient+fail": 5,
+        "pass": 9
+      },
+      "over5": 7054,
+      "n": 22770,
+      "above_shuffle": 25,
+      "medians": {
+        "vote95": 8.3795,
+        "correlate95": 7.7537,
+        "agreement": 0.4427,
+        "coverage": 0.9869,
+        "area95": 0.1958
+      }
+    },
+    "primary": {
+      "samples": 15,
+      "status": {
+        "fail": 9,
+        "insufficient+fail": 3,
+        "pass": 3
+      },
+      "over5": 3404,
+      "n": 10189,
+      "above_shuffle": 14,
+      "medians": {
+        "vote95": 9.5308,
+        "correlate95": 8.1151,
+        "agreement": 0.498,
+        "coverage": 0.9873,
+        "area95": 0.2208
+      }
+    },
+    "TMA5": {
+      "samples": 6,
+      "status": {
+        "pass": 5,
+        "fail": 1
+      },
+      "over5": 36,
+      "n": 3828,
+      "above_shuffle": 2,
+      "medians": {
+        "vote95": 2.2227,
+        "correlate95": 1.9374,
+        "agreement": 0.3264,
+        "coverage": 1.0,
+        "area95": 0.0491
+      }
+    },
+    "other": {
+      "samples": 9,
+      "status": {
+        "insufficient+fail": 2,
+        "fail": 6,
+        "pass": 1
+      },
+      "over5": 3614,
+      "n": 8753,
+      "above_shuffle": 9,
+      "medians": {
+        "vote95": 8.5039,
+        "correlate95": 8.7468,
+        "agreement": 0.4375,
+        "coverage": 0.9539,
+        "area95": 0.1973
+      }
+    },
+    "primary_IPF": {
+      "samples": 8,
+      "status": {
+        "insufficient+fail": 3,
+        "pass": 3,
+        "fail": 2
+      },
+      "over5": 2346,
+      "n": 6777,
+      "above_shuffle": 7,
+      "medians": {
+        "vote95": 8.3389,
+        "correlate95": 7.3908,
+        "agreement": 0.4316,
+        "coverage": 0.9875,
+        "area95": 0.1913
+      }
+    },
+    "primary_Control": {
+      "samples": 7,
+      "status": {
+        "fail": 7
+      },
+      "over5": 1058,
+      "n": 3412,
+      "above_shuffle": 7,
+      "medians": {
+        "vote95": 9.5308,
+        "correlate95": 8.1151,
+        "agreement": 0.6984,
+        "coverage": 0.9873,
+        "area95": 0.2208
+      }
+    }
+  },
+  "samples": [
+    {
+      "code": "B01",
+      "group": "primary",
+      "diagnosis": "Control",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        2,
+        2
+      ],
+      "vote95": 9.50690226537457,
+      "correlate95": 9.333566979118448,
+      "agreement": 0.9469607391431835,
+      "over5": 156,
+      "n": 297,
+      "coverage": 0.9933110367892977,
+      "holdout95": null,
+      "component": 21,
+      "above_shuffle": true,
+      "area95": 0.22081003631493576
+    },
+    {
+      "code": "B02",
+      "group": "primary",
+      "diagnosis": "Control",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 9.914331780285218,
+      "correlate95": 10.336777921488915,
+      "agreement": 0.49795381129255434,
+      "over5": 207,
+      "n": 508,
+      "coverage": 0.9864077669902913,
+      "holdout95": null,
+      "component": 10,
+      "above_shuffle": true,
+      "area95": 0.22962278418903556
+    },
+    {
+      "code": "B03",
+      "group": "primary",
+      "diagnosis": "IPF",
+      "field_status": "insufficient+fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 10.50422085259511,
+      "correlate95": 11.118637092849122,
+      "agreement": 0.6649824088102079,
+      "over5": 435,
+      "n": 696,
+      "coverage": 0.93048128342246,
+      "holdout95": null,
+      "component": 45,
+      "above_shuffle": true,
+      "area95": 0.2473705854682973
+    },
+    {
+      "code": "B04",
+      "group": "primary",
+      "diagnosis": "IPF",
+      "field_status": "pass",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 2.3727805478224937,
+      "correlate95": 2.33187118159207,
+      "agreement": 0.10956507852677393,
+      "over5": 1,
+      "n": 1096,
+      "coverage": 1.0,
+      "holdout95": null,
+      "component": 0,
+      "above_shuffle": false,
+      "area95": 0.053716610665994785
+    },
+    {
+      "code": "B05",
+      "group": "other",
+      "diagnosis": "other",
+      "field_status": "insufficient+fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        2,
+        2
+      ],
+      "vote95": 10.855196794004845,
+      "correlate95": 11.310073125321425,
+      "agreement": 0.571858074942792,
+      "over5": 679,
+      "n": 939,
+      "coverage": 0.8734883720930232,
+      "holdout95": null,
+      "component": 174,
+      "above_shuffle": true,
+      "area95": 0.25628064668139683
+    },
+    {
+      "code": "B06",
+      "group": "other",
+      "diagnosis": "other",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        2,
+        4
+      ],
+      "vote95": 10.709309891806862,
+      "correlate95": 11.392878888169433,
+      "agreement": 0.5569181530228091,
+      "over5": 532,
+      "n": 862,
+      "coverage": 0.9535398230088495,
+      "holdout95": null,
+      "component": 87,
+      "above_shuffle": true,
+      "area95": 0.2527272345606892
+    },
+    {
+      "code": "B07",
+      "group": "primary",
+      "diagnosis": "Control",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 9.530772934823881,
+      "correlate95": 7.574304794415608,
+      "agreement": 0.6983812648173522,
+      "over5": 121,
+      "n": 417,
+      "coverage": 0.9811764705882353,
+      "holdout95": null,
+      "component": 5,
+      "above_shuffle": true,
+      "area95": 0.21598432740988385
+    },
+    {
+      "code": "B08",
+      "group": "primary",
+      "diagnosis": "Control",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 8.995972447705993,
+      "correlate95": 7.479871524568087,
+      "agreement": 0.6251779801570333,
+      "over5": 43,
+      "n": 221,
+      "coverage": 0.9954954954954955,
+      "holdout95": null,
+      "component": 4,
+      "above_shuffle": true,
+      "area95": 0.20940338451557095
+    },
+    {
+      "code": "B09",
+      "group": "primary",
+      "diagnosis": "Control",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 9.792038290210744,
+      "correlate95": 7.955332704313994,
+      "agreement": 1.1139153914880464,
+      "over5": 155,
+      "n": 389,
+      "coverage": 0.9873096446700508,
+      "holdout95": null,
+      "component": 11,
+      "above_shuffle": true,
+      "area95": 0.2257737354490245
+    },
+    {
+      "code": "B10",
+      "group": "primary",
+      "diagnosis": "IPF",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 10.098968700802434,
+      "correlate95": 11.36430452858535,
+      "agreement": 0.46440727077706273,
+      "over5": 223,
+      "n": 584,
+      "coverage": 0.9225908372827805,
+      "holdout95": null,
+      "component": 67,
+      "above_shuffle": true,
+      "area95": 0.23862723856879653
+    },
+    {
+      "code": "B11",
+      "group": "primary",
+      "diagnosis": "IPF",
+      "field_status": "insufficient+fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 9.773633574728416,
+      "correlate95": 9.160968725885223,
+      "agreement": 0.5978581955148541,
+      "over5": 192,
+      "n": 430,
+      "coverage": 0.9839816933638444,
+      "holdout95": null,
+      "component": 42,
+      "above_shuffle": true,
+      "area95": 0.22159489142889582
+    },
+    {
+      "code": "B12",
+      "group": "other",
+      "diagnosis": "other",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 6.681239140680417,
+      "correlate95": 6.619077781775394,
+      "agreement": 0.33104210920876237,
+      "over5": 58,
+      "n": 571,
+      "coverage": 0.9314845024469821,
+      "holdout95": null,
+      "component": 19,
+      "above_shuffle": true,
+      "area95": 0.15569527517710724
+    },
+    {
+      "code": "B13",
+      "group": "primary",
+      "diagnosis": "Control",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 8.253620419968845,
+      "correlate95": 8.11507938550876,
+      "agreement": 0.37336107018541165,
+      "over5": 225,
+      "n": 1053,
+      "coverage": 0.9962157048249763,
+      "holdout95": null,
+      "component": 156,
+      "above_shuffle": true,
+      "area95": 0.18798972539644637
+    },
+    {
+      "code": "B14",
+      "group": "primary",
+      "diagnosis": "IPF",
+      "field_status": "insufficient+fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 10.763093582716188,
+      "correlate95": 11.638461958878837,
+      "agreement": 0.44787309308859063,
+      "over5": 1393,
+      "n": 2162,
+      "coverage": 0.9180467091295117,
+      "holdout95": null,
+      "component": 497,
+      "above_shuffle": true,
+      "area95": 0.2531473685323615
+    },
+    {
+      "code": "B15",
+      "group": "other",
+      "diagnosis": "other",
+      "field_status": "insufficient+fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 10.80335476124002,
+      "correlate95": 12.858772358497905,
+      "agreement": 0.9239545722841056,
+      "over5": 1178,
+      "n": 1827,
+      "coverage": 0.8868932038834951,
+      "holdout95": null,
+      "component": 34,
+      "above_shuffle": true,
+      "area95": 0.2554423702676673
+    },
+    {
+      "code": "B16",
+      "group": "other",
+      "diagnosis": "other",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 10.503836473698465,
+      "correlate95": 11.647605649908908,
+      "agreement": 0.4374618988542866,
+      "over5": 783,
+      "n": 1718,
+      "coverage": 0.9539144919489173,
+      "holdout95": null,
+      "component": 274,
+      "above_shuffle": true,
+      "area95": 0.2480757809906231
+    },
+    {
+      "code": "B17",
+      "group": "primary",
+      "diagnosis": "Control",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 9.725338450404204,
+      "correlate95": 10.20222761542181,
+      "agreement": 0.9222250576866925,
+      "over5": 151,
+      "n": 527,
+      "coverage": 0.975925925925926,
+      "holdout95": null,
+      "component": 11,
+      "above_shuffle": true,
+      "area95": 0.22360903274313748
+    },
+    {
+      "code": "B18",
+      "group": "primary",
+      "diagnosis": "IPF",
+      "field_status": "pass",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 4.269011713445032,
+      "correlate95": 3.5657426705004376,
+      "agreement": 0.2862747565275176,
+      "over5": 24,
+      "n": 661,
+      "coverage": 1.0,
+      "holdout95": null,
+      "component": 11,
+      "above_shuffle": true,
+      "area95": 0.10036302129630903
+    },
+    {
+      "code": "B19",
+      "group": "primary",
+      "diagnosis": "IPF",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 6.904074195945531,
+      "correlate95": 5.620619787115026,
+      "agreement": 0.32881738360486185,
+      "over5": 62,
+      "n": 666,
+      "coverage": 0.9910714285714286,
+      "holdout95": null,
+      "component": 3,
+      "above_shuffle": true,
+      "area95": 0.16109184773490345
+    },
+    {
+      "code": "B20",
+      "group": "primary",
+      "diagnosis": "IPF",
+      "field_status": "pass",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 4.529862820323571,
+      "correlate95": 3.131826636740276,
+      "agreement": 0.41525242790795175,
+      "over5": 16,
+      "n": 482,
+      "coverage": 0.9979296066252588,
+      "holdout95": null,
+      "component": 4,
+      "above_shuffle": true,
+      "area95": 0.10701100825716107
+    },
+    {
+      "code": "B21",
+      "group": "other",
+      "diagnosis": "other",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 7.315376819789501,
+      "correlate95": 7.2966307051150165,
+      "agreement": 0.26598853687309115,
+      "over5": 99,
+      "n": 932,
+      "coverage": 0.9789915966386554,
+      "holdout95": null,
+      "component": 47,
+      "above_shuffle": true,
+      "area95": 0.16066305702431335
+    },
+    {
+      "code": "B22",
+      "group": "other",
+      "diagnosis": "other",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 8.503874634724548,
+      "correlate95": 8.74677082334831,
+      "agreement": 0.3558873341656852,
+      "over5": 155,
+      "n": 705,
+      "coverage": 0.9846368715083799,
+      "holdout95": null,
+      "component": 40,
+      "above_shuffle": true,
+      "area95": 0.19729334027932724
+    },
+    {
+      "code": "B23",
+      "group": "other",
+      "diagnosis": "other",
+      "field_status": "pass",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 4.235943078734709,
+      "correlate95": 3.916822369303294,
+      "agreement": 0.24804581162907458,
+      "over5": 27,
+      "n": 676,
+      "coverage": 1.0,
+      "holdout95": null,
+      "component": 4,
+      "above_shuffle": true,
+      "area95": 0.09835844541936467
+    },
+    {
+      "code": "B24",
+      "group": "other",
+      "diagnosis": "other",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0,
+        0
+      ],
+      "vote95": 8.255151986243064,
+      "correlate95": 7.9330872649094335,
+      "agreement": 0.6444104412949223,
+      "over5": 103,
+      "n": 523,
+      "coverage": 0.9942965779467681,
+      "holdout95": null,
+      "component": 14,
+      "above_shuffle": true,
+      "area95": 0.19440627266688917
+    },
+    {
+      "code": "extra0",
+      "group": "TMA5",
+      "diagnosis": "IPF",
+      "field_status": "pass",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0.0,
+        0.0
+      ],
+      "vote95": 2.2239599471634417,
+      "correlate95": 1.923341439218865,
+      "agreement": 0.39435365523656124,
+      "over5": 1,
+      "n": 752,
+      "coverage": 0.99867197875166,
+      "holdout95": 2.2450044046567434,
+      "component": 0,
+      "above_shuffle": false,
+      "area95": 0.05219821659334732
+    },
+    {
+      "code": "extra1",
+      "group": "TMA5",
+      "diagnosis": "IPF",
+      "field_status": "pass",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0.0,
+        0.0
+      ],
+      "vote95": 1.8585469620907686,
+      "correlate95": 1.6833919843865046,
+      "agreement": 0.25841740070221697,
+      "over5": 8,
+      "n": 778,
+      "coverage": 1.0,
+      "holdout95": 1.9321686162958096,
+      "component": 2,
+      "above_shuffle": false,
+      "area95": 0.04355279608633522
+    },
+    {
+      "code": "extra2",
+      "group": "TMA5",
+      "diagnosis": "IPF",
+      "field_status": "pass",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        -1.7,
+        0.0
+      ],
+      "vote95": 2.8299558757299823,
+      "correlate95": 2.7818425497695216,
+      "agreement": 0.2412880399330767,
+      "over5": 2,
+      "n": 705,
+      "coverage": 1.0,
+      "holdout95": 2.8299558757299823,
+      "component": 2,
+      "above_shuffle": false,
+      "area95": 0.06654155164041158
+    },
+    {
+      "code": "extra3",
+      "group": "TMA5",
+      "diagnosis": "IPF",
+      "field_status": "pass",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0.0,
+        0.0
+      ],
+      "vote95": 2.2214684934554896,
+      "correlate95": 1.9514159096763066,
+      "agreement": 0.4199970895869426,
+      "over5": 10,
+      "n": 945,
+      "coverage": 1.0,
+      "holdout95": 1.9813927442610333,
+      "component": 6,
+      "above_shuffle": true,
+      "area95": 0.046074512259467695
+    },
+    {
+      "code": "extra4",
+      "group": "TMA5",
+      "diagnosis": "Control",
+      "field_status": "fail",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0.0,
+        0.0
+      ],
+      "vote95": 6.103720971541167,
+      "correlate95": 5.273881392157246,
+      "agreement": 0.941435720319098,
+      "over5": 15,
+      "n": 164,
+      "coverage": 0.9761904761904762,
+      "holdout95": 6.253667461179777,
+      "component": 3,
+      "above_shuffle": true,
+      "area95": 0.1482390451952097
+    },
+    {
+      "code": "extra5",
+      "group": "TMA5",
+      "diagnosis": "Control",
+      "field_status": "pass",
+      "review": "pending",
+      "eligible": false,
+      "coarse": [
+        0.0,
+        0.0
+      ],
+      "vote95": 1.6660327135420685,
+      "correlate95": 1.5428386478221574,
+      "agreement": 0.1728005816105178,
+      "over5": 0,
+      "n": 484,
+      "coverage": 1.0,
+      "holdout95": 1.7342353514449613,
+      "component": 0,
+      "above_shuffle": false,
+      "area95": 0.038693289063685764
+    }
+  ]
+}

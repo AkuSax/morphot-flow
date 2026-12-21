@@ -142,3 +142,9 @@ See the [`s04` synthesis report](s04/REPORT_S04.md), [contract](s04/CONTRACT_S04
 
 [MICCAI 2027](https://miccai.org/2026/12/01/call-for-papers-for-miccai-2027/) abstract and reviewer registration deadline is February 11.
 The paper deadline is February 25.
+
+## December 21, 2026 · s06 registration
+
+See [the report](s06/REPORT_S06.md), [decision table](s06/REGISTRATION_DECISION.md) and [reviewer instructions](s06/HUMAN_INSTRUCTIONS.md). The original 13 donors remain provisional. Only 3 of 15 primary samples met the local diagnostic criteria. Five of six TMA5 candidates met them. One required control did not. Do not select samples by these flags. Do not expand to 19 donors. Keep Sweden outside model selection and scoring.
+
+The reduced audit has started. It cannot replace the 12-landmark review. Keep the current answers. Finish only the initial queue before adjudication. No automation qualifies as human evidence. Full extraction, outcome access and biological comparison remain closed. The original protocol and sealed evidence remain unchanged.

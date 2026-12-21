@@ -1,0 +1,32 @@
+{
+ "schema": "s06.audit_build_receipt.v1",
+ "design": "reduced: 2 random of 12 per sample (30 samples) + 4 blinded repeats + 4 sentinels; full: all 360 + 4 different sentinels",
+ "inputs": {
+  "local/phase2/b1-s01/vm/overlay_key.json": "23570dbae18186096cabe7d32521b7f9c8e8030726fe1dae0e4bec27715ee28d",
+  "local/phase2/s05/tma5_review/overlay_key.json": "ad31d121a1113236c9a3a828256f1b9f1e491d1576d897e8ec5136fd8846a585"
+ },
+ "frame_png_manifest_sha256": "cf7790d9f5629169d66a0ce1217fa0c1b25e34c1ca0ff21a88bf19e89d24af08",
+ "queues": [
+  {
+   "mode": "reduced",
+   "n_items": 68,
+   "roles": {
+    "random": 60,
+    "sentinel": 4,
+    "repeat": 4
+   },
+   "queue_sha256": "6d68287d3f4bbaf3995b68f66b3cb78a546ec771709defca128fe1e1e852a3fe",
+   "seed_sha256": "083da979cc86f181a7cdc2b13848ce66122991e819608f5c0ddf63f8af655b30"
+  },
+  {
+   "mode": "full",
+   "n_items": 364,
+   "roles": {
+    "census": 360,
+    "sentinel": 4
+   },
+   "queue_sha256": "73a5205225e06e88381d94e4d1021cc60991114232e0f22c567be8fda60cafa6",
+   "seed_sha256": "083da979cc86f181a7cdc2b13848ce66122991e819608f5c0ddf63f8af655b30"
+  }
+ ]
+}

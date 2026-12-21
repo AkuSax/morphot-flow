@@ -1,0 +1,121 @@
+{
+ "criteria_sha256": "46fcecc1f5a4a3c1aacd263648de85f15b9e218cfd3b1e460a1f07480c49dff3",
+ "n_cases": 2460,
+ "um_per_pixel": 0.07989495293225572,
+ "panel_shape": [
+  370,
+  370,
+  3
+ ],
+ "key_sha256": "7baaf36dc77ad02d3d2a7ac0a5ddb5c1db5ba3b789919c80c27ad0c63a4a58d6",
+ "manifest_sha256": "1521f390737f1f3f113454f3c9698d63fd76b3432221ef089f760e1489f9e19b",
+ "by_class": {
+  "acceptable_clean": 830,
+  "incorrect_clear": 936,
+  "borderline": 304,
+  "partial": 30,
+  "no_signal": 60,
+  "acceptable_degraded": 300
+ },
+ "by_slide": {
+  "TMA1": 492,
+  "TMA2": 492,
+  "TMA3": 492,
+  "TMA4": 492,
+  "TMA5": 492
+ },
+ "by_category": {
+  "adjacent": 60,
+  "adjacent_zero": 60,
+  "artifact:bubble": 30,
+  "artifact:debris": 30,
+  "artifact:fold": 30,
+  "artifact:jpeg": 30,
+  "artifact:pen": 30,
+  "artifact:spatial_noise": 30,
+  "dense": 120,
+  "dense_zero": 60,
+  "empty_window": 40,
+  "flip_x": 20,
+  "flip_y": 20,
+  "legacy_translation": 180,
+  "legacy_zero": 60,
+  "lowinfo": 40,
+  "lowinfo_zero": 40,
+  "mismatch_cross_aligned": 30,
+  "mismatch_cross_shifted": 30,
+  "mismatch_same_aligned": 30,
+  "mismatch_same_shifted": 30,
+  "partial": 30,
+  "rotation": 50,
+  "scale": 50,
+  "sparse:0.1": 30,
+  "sparse:0.25": 30,
+  "spatial_empty": 20,
+  "stain:blur": 30,
+  "stain:fade": 30,
+  "stain:low_contrast": 30,
+  "stain:uneven_illumination": 30,
+  "stain:weak_haematoxylin": 30,
+  "translation": 800,
+  "transpose": 20,
+  "warp": 40,
+  "zero": 240
+ },
+ "sources": [
+  {
+   "slide": "TMA1",
+   "n_nuclear": 1795561,
+   "geometry_sha256": "e0f7f09b3155a3459d1ed84e1f8ae44d6b2e9b6358fa2e2de003f29b61eeb649"
+  },
+  {
+   "slide": "TMA1",
+   "n_nuclear": 836998,
+   "geometry_sha256": "c5bde44bb4affe63544d23b8a6563d85604e72fb6ef22e364599970d57c03a18"
+  },
+  {
+   "slide": "TMA2",
+   "n_nuclear": 617749,
+   "geometry_sha256": "e8f66614c678b78e0398df3f4b3b9caeb31502d9e92d51032d72242a60acef1a"
+  },
+  {
+   "slide": "TMA2",
+   "n_nuclear": 1816689,
+   "geometry_sha256": "c309d2be5aa57e1277daaba630868e40f8366f18e2e98880a637a7e8e7fa8094"
+  },
+  {
+   "slide": "TMA3",
+   "n_nuclear": 7915341,
+   "geometry_sha256": "0eee0aa24af34972c24d4ee5c2f56e69d6395ac3b9c816709468af364def1980"
+  },
+  {
+   "slide": "TMA3",
+   "n_nuclear": 4835167,
+   "geometry_sha256": "9035b6c423189177879d6c94d86bf53c002c2ea44f6f2ecce6cbc2c1f9ccdda2"
+  },
+  {
+   "slide": "TMA4",
+   "n_nuclear": 2637982,
+   "geometry_sha256": "ff8582d9f6eeb4fa9f05d43fc74317504f7c0bd0a4688362e83b60fdffc16f34"
+  },
+  {
+   "slide": "TMA4",
+   "n_nuclear": 1609243,
+   "geometry_sha256": "698559ababa8cb89b24bb8a1688fc96e2d10c9a385c59ca18b45875433935b6b"
+  },
+  {
+   "slide": "TMA5",
+   "n_nuclear": 1608299,
+   "geometry_sha256": "ffbdeab107410d19a37e8570ce3e902e5d535918949dc5370f25d436f6831f9f"
+  },
+  {
+   "slide": "TMA5",
+   "n_nuclear": 719916,
+   "geometry_sha256": "8c31f37e75bde2d8ffc2640da89bd1d9ac32d312a1caa9f1548724615d891d37"
+  }
+ ],
+ "reclassified": {
+  "changed": 21,
+  "reason": "float tolerance at the 3/8 um class bounds; before scoring"
+ }
+}

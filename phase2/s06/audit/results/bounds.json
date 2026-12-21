@@ -1,0 +1,426 @@
+{
+ "schema": "s06.audit_bounds.v1",
+ "alpha": 0.05,
+ "frame": {
+  "samples": 30,
+  "per_sample": 12,
+  "overlays": 360,
+  "original": {
+   "samples": 24,
+   "overlays": 288
+  },
+  "tma5": {
+   "samples": 6,
+   "overlays": 72
+  }
+ },
+ "definition": "failure = |H&E click - transcript click| > 5 um, or no usable correspondence",
+ "sizes": {
+  "30": {
+   "per_sample": [
+    1
+   ],
+   "srs_zero_fail": {
+    "max_failures": 32,
+    "fraction": 0.08888888888888889
+   },
+   "srs_one_fail": {
+    "max_failures": 51,
+    "fraction": 0.14166666666666666
+   },
+   "binomial_zero_fail": 0.09503385285530419,
+   "stratified_zero_fail_worst": {
+    "max_failures": 34,
+    "fraction": 0.09444444444444444,
+    "p_unseen": 0.05020794344199125
+   },
+   "gate_failing_samples_min_alloc": {
+    "per_sample_miss": 0.75,
+    "max_undetected_samples": 10
+   },
+   "min_failing_landmarks_detected_95": 12,
+   "imperfect_reviewer_exact": {
+    "1.0": {
+     "srs": 32,
+     "stratified_worst": 34,
+     "miss_one_gate_failing_sample": 0.75
+    },
+    "0.9": {
+     "srs": 36,
+     "stratified_worst": 37,
+     "miss_one_gate_failing_sample": 0.775
+    },
+    "0.8": {
+     "srs": 41,
+     "stratified_worst": 42,
+     "miss_one_gate_failing_sample": 0.8
+    },
+    "0.7": {
+     "srs": 47,
+     "stratified_worst": 48,
+     "miss_one_gate_failing_sample": 0.825
+    },
+    "0.5": {
+     "srs": 67,
+     "stratified_worst": 68,
+     "miss_one_gate_failing_sample": 0.875
+    }
+   }
+  },
+  "45": {
+   "per_sample": [
+    1,
+    2
+   ],
+   "srs_zero_fail": {
+    "max_failures": 21,
+    "fraction": 0.058333333333333334
+   },
+   "srs_one_fail": {
+    "max_failures": 34,
+    "fraction": 0.09444444444444444
+   },
+   "binomial_zero_fail": 0.06440428880778348,
+   "stratified_zero_fail_worst": {
+    "max_failures": 32,
+    "fraction": 0.08888888888888889,
+    "p_unseen": 0.05257343193028832
+   },
+   "gate_failing_samples_min_alloc": {
+    "per_sample_miss": 0.75,
+    "max_undetected_samples": 10
+   },
+   "min_failing_landmarks_detected_95": 12,
+   "imperfect_reviewer_exact": {
+    "1.0": {
+     "srs": 21,
+     "stratified_worst": 32,
+     "miss_one_gate_failing_sample": 0.75
+    },
+    "0.9": {
+     "srs": 24,
+     "stratified_worst": 36,
+     "miss_one_gate_failing_sample": 0.775
+    },
+    "0.8": {
+     "srs": 27,
+     "stratified_worst": 40,
+     "miss_one_gate_failing_sample": 0.8
+    },
+    "0.7": {
+     "srs": 31,
+     "stratified_worst": 46,
+     "miss_one_gate_failing_sample": 0.825
+    },
+    "0.5": {
+     "srs": 45,
+     "stratified_worst": 65,
+     "miss_one_gate_failing_sample": 0.875
+    }
+   }
+  },
+  "60": {
+   "per_sample": [
+    2
+   ],
+   "srs_zero_fail": {
+    "max_failures": 16,
+    "fraction": 0.044444444444444446
+   },
+   "srs_one_fail": {
+    "max_failures": 25,
+    "fraction": 0.06944444444444445
+   },
+   "binomial_zero_fail": 0.04870291331009746,
+   "stratified_zero_fail_worst": {
+    "max_failures": 16,
+    "fraction": 0.044444444444444446,
+    "p_unseen": 0.05408789293239539
+   },
+   "gate_failing_samples_min_alloc": {
+    "per_sample_miss": 0.5454545454545454,
+    "max_undetected_samples": 4
+   },
+   "min_failing_landmarks_detected_95": 9,
+   "imperfect_reviewer_exact": {
+    "1.0": {
+     "srs": 16,
+     "stratified_worst": 16,
+     "miss_one_gate_failing_sample": 0.5454545454545454
+    },
+    "0.9": {
+     "srs": 18,
+     "stratified_worst": 18,
+     "miss_one_gate_failing_sample": 0.5868181818181818
+    },
+    "0.8": {
+     "srs": 20,
+     "stratified_worst": 20,
+     "miss_one_gate_failing_sample": 0.629090909090909
+    },
+    "0.7": {
+     "srs": 23,
+     "stratified_worst": 24,
+     "miss_one_gate_failing_sample": 0.6722727272727272
+    },
+    "0.5": {
+     "srs": 33,
+     "stratified_worst": 34,
+     "miss_one_gate_failing_sample": 0.7613636363636364
+    }
+   }
+  },
+  "90": {
+   "per_sample": [
+    3
+   ],
+   "srs_zero_fail": {
+    "max_failures": 10,
+    "fraction": 0.027777777777777776
+   },
+   "srs_one_fail": {
+    "max_failures": 16,
+    "fraction": 0.044444444444444446
+   },
+   "binomial_zero_fail": 0.032738033833534574,
+   "stratified_zero_fail_worst": {
+    "max_failures": 10,
+    "fraction": 0.027777777777777776,
+    "p_unseen": 0.056313514709472656
+   },
+   "gate_failing_samples_min_alloc": {
+    "per_sample_miss": 0.38181818181818183,
+    "max_undetected_samples": 3
+   },
+   "min_failing_landmarks_detected_95": 7,
+   "imperfect_reviewer_exact": {
+    "1.0": {
+     "srs": 10,
+     "stratified_worst": 10,
+     "miss_one_gate_failing_sample": 0.38181818181818183
+    },
+    "0.9": {
+     "srs": 11,
+     "stratified_worst": 11,
+     "miss_one_gate_failing_sample": 0.4321409090909091
+    },
+    "0.8": {
+     "srs": 13,
+     "stratified_worst": 13,
+     "miss_one_gate_failing_sample": 0.4849454545454545
+    },
+    "0.7": {
+     "srs": 15,
+     "stratified_worst": 15,
+     "miss_one_gate_failing_sample": 0.540259090909091
+    },
+    "0.5": {
+     "srs": 22,
+     "stratified_worst": 22,
+     "miss_one_gate_failing_sample": 0.6585227272727273
+    }
+   }
+  },
+  "120": {
+   "per_sample": [
+    4
+   ],
+   "srs_zero_fail": {
+    "max_failures": 7,
+    "fraction": 0.019444444444444445
+   },
+   "srs_one_fail": {
+    "max_failures": 12,
+    "fraction": 0.03333333333333333
+   },
+   "binomial_zero_fail": 0.024655401055656334,
+   "stratified_zero_fail_worst": {
+    "max_failures": 7,
+    "fraction": 0.019444444444444445,
+    "p_unseen": 0.05852766346593507
+   },
+   "gate_failing_samples_min_alloc": {
+    "per_sample_miss": 0.2545454545454545,
+    "max_undetected_samples": 2
+   },
+   "min_failing_landmarks_detected_95": 6,
+   "imperfect_reviewer_exact": {
+    "1.0": {
+     "srs": 7,
+     "stratified_worst": 7,
+     "miss_one_gate_failing_sample": 0.2545454545454545
+    },
+    "0.9": {
+     "srs": 8,
+     "stratified_worst": 8,
+     "miss_one_gate_failing_sample": 0.3076545454545454
+    },
+    "0.8": {
+     "srs": 9,
+     "stratified_worst": 9,
+     "miss_one_gate_failing_sample": 0.3652363636363636
+    },
+    "0.7": {
+     "srs": 11,
+     "stratified_worst": 11,
+     "miss_one_gate_failing_sample": 0.4274
+    },
+    "0.5": {
+     "srs": 16,
+     "stratified_worst": 16,
+     "miss_one_gate_failing_sample": 0.5659090909090908
+    }
+   }
+  },
+  "360": {
+   "per_sample": [
+    12
+   ],
+   "srs_zero_fail": {
+    "max_failures": 0,
+    "fraction": 0.0
+   },
+   "srs_one_fail": {
+    "max_failures": 1,
+    "fraction": 0.002777777777777778
+   },
+   "binomial_zero_fail": 0.008286950875235677,
+   "stratified_zero_fail_worst": {
+    "max_failures": 0,
+    "fraction": 0.0,
+    "p_unseen": 1.0
+   },
+   "gate_failing_samples_min_alloc": {
+    "per_sample_miss": 0.0,
+    "max_undetected_samples": 0
+   },
+   "min_failing_landmarks_detected_95": 1,
+   "imperfect_reviewer_exact": {
+    "1.0": {
+     "srs": 0,
+     "stratified_worst": 0,
+     "miss_one_gate_failing_sample": 0.0
+    },
+    "0.9": {
+     "srs": 1,
+     "stratified_worst": 1,
+     "miss_one_gate_failing_sample": 0.0009999999999999994
+    },
+    "0.8": {
+     "srs": 1,
+     "stratified_worst": 1,
+     "miss_one_gate_failing_sample": 0.007999999999999995
+    },
+    "0.7": {
+     "srs": 2,
+     "stratified_worst": 2,
+     "miss_one_gate_failing_sample": 0.027000000000000014
+    },
+    "0.5": {
+     "srs": 4,
+     "stratified_worst": 4,
+     "miss_one_gate_failing_sample": 0.125
+    }
+   }
+  }
+ },
+ "per_sample_detection": {
+  "1": {
+   "0": 0.0,
+   "1": 0.08333333333333333,
+   "2": 0.16666666666666666,
+   "3": 0.25,
+   "4": 0.3333333333333333,
+   "5": 0.4166666666666667,
+   "6": 0.5,
+   "7": 0.5833333333333334,
+   "8": 0.6666666666666666,
+   "9": 0.75,
+   "10": 0.8333333333333334,
+   "11": 0.9166666666666666,
+   "12": 1.0
+  },
+  "2": {
+   "0": 0.0,
+   "1": 0.16666666666666666,
+   "2": 0.3181818181818182,
+   "3": 0.45454545454545453,
+   "4": 0.5757575757575758,
+   "5": 0.6818181818181818,
+   "6": 0.7727272727272727,
+   "7": 0.8484848484848485,
+   "8": 0.9090909090909091,
+   "9": 0.9545454545454546,
+   "10": 0.9848484848484849,
+   "11": 1.0,
+   "12": 1.0
+  },
+  "3": {
+   "0": 0.0,
+   "1": 0.25,
+   "2": 0.45454545454545453,
+   "3": 0.6181818181818182,
+   "4": 0.7454545454545455,
+   "5": 0.8409090909090909,
+   "6": 0.9090909090909091,
+   "7": 0.9545454545454546,
+   "8": 0.9818181818181818,
+   "9": 0.9954545454545455,
+   "10": 1.0,
+   "11": 1.0,
+   "12": 1.0
+  },
+  "4": {
+   "0": 0.0,
+   "1": 0.3333333333333333,
+   "2": 0.5757575757575758,
+   "3": 0.7454545454545455,
+   "4": 0.8585858585858586,
+   "5": 0.9292929292929293,
+   "6": 0.9696969696969697,
+   "7": 0.98989898989899,
+   "8": 0.997979797979798,
+   "9": 1.0,
+   "10": 1.0,
+   "11": 1.0,
+   "12": 1.0
+  },
+  "12": {
+   "0": 0.0,
+   "1": 1.0,
+   "2": 1.0,
+   "3": 1.0,
+   "4": 1.0,
+   "5": 1.0,
+   "6": 1.0,
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 1.0,
+   "11": 1.0,
+   "12": 1.0
+  }
+ },
+ "cohort_reduced_design": {
+  "original": {
+   "frame": 288,
+   "n": 48,
+   "max_failures": 15,
+   "fraction": 0.052083333333333336
+  },
+  "tma5": {
+   "frame": 72,
+   "n": 12,
+   "max_failures": 14,
+   "fraction": 0.19444444444444445
+  }
+ },
+ "sample_level_census": {
+  "note": "with >= 1 item per sample every sample is examined; a sample with all 12 landmarks failing (global misregistration) is detected with certainty if the reviewer is correct",
+  "samples_examined": 30
+ },
+ "donor_level": {
+  "donors_in_frame": null,
+  "note": "filled by build.py from the private frame; donor clusters span 1-2 samples"
+ }
+}

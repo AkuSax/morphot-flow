@@ -1,0 +1,466 @@
+{
+ "always_match_centre": {
+  "metrics": {
+   "counts": {
+    "S": {
+     "n": 20,
+     "accept": 20,
+     "reject": 0,
+     "abstain": 0,
+     "accept_ci": [
+      0.839,
+      1.0
+     ]
+    },
+    "D3": {
+     "n": 4,
+     "accept": 4,
+     "reject": 0,
+     "abstain": 0,
+     "accept_ci": [
+      0.51,
+      1.0
+     ]
+    },
+    "D4": {
+     "n": 4,
+     "accept": 4,
+     "reject": 0,
+     "abstain": 0,
+     "accept_ci": [
+      0.51,
+      1.0
+     ]
+    },
+    "D5": {
+     "n": 4,
+     "accept": 4,
+     "reject": 0,
+     "abstain": 0,
+     "accept_ci": [
+      0.51,
+      1.0
+     ]
+    },
+    "D6": {
+     "n": 4,
+     "accept": 4,
+     "reject": 0,
+     "abstain": 0,
+     "accept_ci": [
+      0.51,
+      1.0
+     ]
+    },
+    "D7": {
+     "n": 4,
+     "accept": 4,
+     "reject": 0,
+     "abstain": 0,
+     "accept_ci": [
+      0.51,
+      1.0
+     ]
+    },
+    "M": {
+     "n": 20,
+     "accept": 20,
+     "reject": 0,
+     "abstain": 0,
+     "accept_ci": [
+      0.839,
+      1.0
+     ]
+    }
+   },
+   "D34_accept": 8,
+   "D67_accept": 8,
+   "differential": {
+    "auc_S_vs_M": 0.5,
+    "auc_S_vs_D67": 0.5,
+    "paired_S_accept_M_not": 0,
+    "spearman_score_vs_absd": null
+   },
+   "signed": {
+    "n": 20,
+    "sign_agree": 0,
+    "median_abs_err_um": 5.0,
+    "rows": [
+     {
+      "item": "V01",
+      "d": -6.0,
+      "est": 0.0
+     },
+     {
+      "item": "V04",
+      "d": -4.0,
+      "est": 0.0
+     },
+     {
+      "item": "V07",
+      "d": -6.0,
+      "est": 0.0
+     },
+     {
+      "item": "V10",
+      "d": -3.0,
+      "est": 0.0
+     },
+     {
+      "item": "V13",
+      "d": 3.0,
+      "est": 0.0
+     },
+     {
+      "item": "V16",
+      "d": 6.0,
+      "est": 0.0
+     },
+     {
+      "item": "V19",
+      "d": 7.0,
+      "est": 0.0
+     },
+     {
+      "item": "V22",
+      "d": 5.0,
+      "est": 0.0
+     },
+     {
+      "item": "V25",
+      "d": -7.0,
+      "est": 0.0
+     },
+     {
+      "item": "V28",
+      "d": -7.0,
+      "est": 0.0
+     },
+     {
+      "item": "V31",
+      "d": -3.0,
+      "est": 0.0
+     },
+     {
+      "item": "V34",
+      "d": -4.0,
+      "est": 0.0
+     },
+     {
+      "item": "V37",
+      "d": 7.0,
+      "est": 0.0
+     },
+     {
+      "item": "V40",
+      "d": 6.0,
+      "est": 0.0
+     },
+     {
+      "item": "V43",
+      "d": 4.0,
+      "est": 0.0
+     },
+     {
+      "item": "V46",
+      "d": 3.0,
+      "est": 0.0
+     },
+     {
+      "item": "V49",
+      "d": -5.0,
+      "est": 0.0
+     },
+     {
+      "item": "V52",
+      "d": 5.0,
+      "est": 0.0
+     },
+     {
+      "item": "V55",
+      "d": 4.0,
+      "est": 0.0
+     },
+     {
+      "item": "V58",
+      "d": -5.0,
+      "est": 0.0
+     }
+    ]
+   },
+   "M_by_landmark_sep": {
+    "near_lt5": {
+     "n": 5,
+     "accept": 5
+    },
+    "far_ge5": {
+     "n": 15,
+     "accept": 15
+    }
+   },
+   "coords": {
+    "S_n": 20,
+    "S_tx_median_err_um": 3.59,
+    "S_centre_shortcut_median_err_um": 3.59
+   }
+  },
+  "criteria": {
+   "T": {
+    "R1": true,
+    "R2": false,
+    "R3": false,
+    "R4": true,
+    "R5": false
+   },
+   "A": {
+    "A1": true,
+    "A2": false
+   },
+   "T_pass": false,
+   "A_pass": false,
+   "coords_reliable": false
+  }
+ },
+ "always_no_match": {
+  "metrics": {
+   "counts": {
+    "S": {
+     "n": 20,
+     "accept": 0,
+     "reject": 20,
+     "abstain": 0,
+     "accept_ci": [
+      -0.0,
+      0.161
+     ]
+    },
+    "D3": {
+     "n": 4,
+     "accept": 0,
+     "reject": 4,
+     "abstain": 0,
+     "accept_ci": [
+      0.0,
+      0.49
+     ]
+    },
+    "D4": {
+     "n": 4,
+     "accept": 0,
+     "reject": 4,
+     "abstain": 0,
+     "accept_ci": [
+      0.0,
+      0.49
+     ]
+    },
+    "D5": {
+     "n": 4,
+     "accept": 0,
+     "reject": 4,
+     "abstain": 0,
+     "accept_ci": [
+      0.0,
+      0.49
+     ]
+    },
+    "D6": {
+     "n": 4,
+     "accept": 0,
+     "reject": 4,
+     "abstain": 0,
+     "accept_ci": [
+      0.0,
+      0.49
+     ]
+    },
+    "D7": {
+     "n": 4,
+     "accept": 0,
+     "reject": 4,
+     "abstain": 0,
+     "accept_ci": [
+      0.0,
+      0.49
+     ]
+    },
+    "M": {
+     "n": 20,
+     "accept": 0,
+     "reject": 20,
+     "abstain": 0,
+     "accept_ci": [
+      -0.0,
+      0.161
+     ]
+    }
+   },
+   "D34_accept": 0,
+   "D67_accept": 0,
+   "differential": {
+    "auc_S_vs_M": 0.5,
+    "auc_S_vs_D67": 0.5,
+    "paired_S_accept_M_not": 0,
+    "spearman_score_vs_absd": null
+   },
+   "signed": {
+    "n": 0,
+    "sign_agree": 0,
+    "median_abs_err_um": null,
+    "rows": []
+   },
+   "M_by_landmark_sep": {
+    "near_lt5": {
+     "n": 5,
+     "accept": 0
+    },
+    "far_ge5": {
+     "n": 15,
+     "accept": 0
+    }
+   },
+   "coords": {
+    "S_n": 0,
+    "S_tx_median_err_um": null,
+    "S_centre_shortcut_median_err_um": null
+   }
+  },
+  "criteria": {
+   "T": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": false,
+    "R5": true
+   },
+   "A": {
+    "A1": false,
+    "A2": false
+   },
+   "T_pass": false,
+   "A_pass": false,
+   "coords_reliable": false
+  }
+ },
+ "always_uncertain": {
+  "metrics": {
+   "counts": {
+    "S": {
+     "n": 20,
+     "accept": 0,
+     "reject": 0,
+     "abstain": 20,
+     "accept_ci": [
+      -0.0,
+      0.161
+     ]
+    },
+    "D3": {
+     "n": 4,
+     "accept": 0,
+     "reject": 0,
+     "abstain": 4,
+     "accept_ci": [
+      0.0,
+      0.49
+     ]
+    },
+    "D4": {
+     "n": 4,
+     "accept": 0,
+     "reject": 0,
+     "abstain": 4,
+     "accept_ci": [
+      0.0,
+      0.49
+     ]
+    },
+    "D5": {
+     "n": 4,
+     "accept": 0,
+     "reject": 0,
+     "abstain": 4,
+     "accept_ci": [
+      0.0,
+      0.49
+     ]
+    },
+    "D6": {
+     "n": 4,
+     "accept": 0,
+     "reject": 0,
+     "abstain": 4,
+     "accept_ci": [
+      0.0,
+      0.49
+     ]
+    },
+    "D7": {
+     "n": 4,
+     "accept": 0,
+     "reject": 0,
+     "abstain": 4,
+     "accept_ci": [
+      0.0,
+      0.49
+     ]
+    },
+    "M": {
+     "n": 20,
+     "accept": 0,
+     "reject": 0,
+     "abstain": 20,
+     "accept_ci": [
+      -0.0,
+      0.161
+     ]
+    }
+   },
+   "D34_accept": 0,
+   "D67_accept": 0,
+   "differential": {
+    "auc_S_vs_M": 0.5,
+    "auc_S_vs_D67": 0.5,
+    "paired_S_accept_M_not": 0,
+    "spearman_score_vs_absd": null
+   },
+   "signed": {
+    "n": 0,
+    "sign_agree": 0,
+    "median_abs_err_um": null,
+    "rows": []
+   },
+   "M_by_landmark_sep": {
+    "near_lt5": {
+     "n": 5,
+     "accept": 0
+    },
+    "far_ge5": {
+     "n": 15,
+     "accept": 0
+    }
+   },
+   "coords": {
+    "S_n": 0,
+    "S_tx_median_err_um": null,
+    "S_centre_shortcut_median_err_um": null
+   }
+  },
+  "criteria": {
+   "T": {
+    "R1": true,
+    "R2": true,
+    "R3": false,
+    "R4": false,
+    "R5": true
+   },
+   "A": {
+    "A1": false,
+    "A2": false
+   },
+   "T_pass": false,
+   "A_pass": false,
+   "coords_reliable": false
+  }
+ }
+}
