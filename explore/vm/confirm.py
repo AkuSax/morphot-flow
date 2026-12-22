@@ -1,15 +1,20 @@
 """H19, the confirmation: new sections against the 60 HEST sections, every choice fixed on HEST. Runs at home.
 
 python confirm.py check N                     the same code on N HEST sections against the stored H12 rows
+python confirm.py numpy ID ...                the five-draw route of HEST sections, both halves, written out in plain NumPy
 python confirm.py calibrate PART [FIRST STEP] rows of all HEST sections, leaving each study out, to fix one penalty per arm
 python confirm.py project FEATURES            raw UNI2-h features of new sections -> the 512 HEST components
-python confirm.py run OUT.json                scores all sections that passed gate.py, once
+python confirm.py inputs                      lists every file and choice the test depends on, with checksums, for the card
+python confirm.py run                         scores all sections that passed gate.py, once, if the card is frozen on exactly these inputs
+python confirm.py secondary                   the analyses the card promises whatever the outcome; needs a finished run
 
 No choice sees test RNA: the public model that 300 cells correct is the one with the HEST penalty, the residual penalty is the HEST one,
 and the cells are drawn from the section name alone, five times. H12 picked the public penalty on the local cells and drew once.
 """
+import hashlib
 import json
 import sys
+import time
 import zlib
 from pathlib import Path
 
@@ -29,9 +34,12 @@ ARMS = ("within", "all_public", "diag", "coral", *(f"adapted_{n}" for n in NS))
 def penalties(rows=None):
     """Best penalty of every arm over all HEST rows, as gap.table chooses it on other studies."""
     rows = rows or sum((json.loads(p.read_text()) for p in sorted((home.HOME.parent / "paper").glob("calibrate_*.json"))), [])
-    if len({r["id"] for r in rows}) != 60:
+    if {r["id"] for r in rows} != set(home.IDS) or len({(r["id"], r["half"]) for r in rows}) != len(rows):
         raise ValueError("calibration is not complete")
-    return {a: int(np.mean([r["r"][a] for r in rows if a in r["r"]], 0).argmax()) for a in ARMS}
+    pen = {a: int(np.mean([r["r"][a] for r in rows if a in r["r"]], 0).argmax()) for a in ARMS}
+    if pen["all_public"] != START:
+        raise ValueError("the public penalty that 300 cells correct is not the best one on HEST")
+    return pen
 
 
 def root(M, power, eps=1e-2):
@@ -189,28 +197,163 @@ def project(feats):
         np.save(out / p.name, ((np.load(p).astype(np.float64) - b["mean"]) / b["sd"] @ b["V"]).astype(np.float16))
 
 
-def run(out):
-    gate, T, rows, pen = json.loads((NEW / "gate.json").read_text()), home.sums(ENC), [], penalties()
-    if len(T) != 60 or Path(out).exists():
-        raise ValueError("the pool must be the 60 HEST sections, and the test runs once")
-    empty = []
+def numpy_check(ids):
+    """Rows of calibrate_*.json again with nothing but NumPy: own normal equations per gene, np.corrcoef, loops over genes and draws."""
+    pen = penalties()
+    stored = {(r["id"], r["half"]): r for p in (home.HOME.parent / "paper").glob("calibrate_*.json") for r in json.loads(p.read_text())}
+    raw = lambda t: {k: (v.numpy() if hasattr(v, "numpy") else v) for k, v in t.items()}
+    T = {j: raw(t) for j, t in home.sums(ENC).items()}
+    c = lambda x, y: np.corrcoef(x, y)[0, 1]
+    std = lambda v: (v - v.mean(0)) / np.maximum(v.std(0), 1e-6)
+    for i in ids:
+        s = home.section(i, ENC)
+        Z, B, C, y, um = s["Z"].numpy(), s["B"].numpy().astype(float), s["C"].numpy().astype(float), s["y"].numpy().astype(float), s["um"]
+        pool = {j: t for j, t in T.items() if t["study"] != s["study"]}
+        ax = int(np.ptp(um[:, 1]) > np.ptp(um[:, 0]))
+        cut, worst = np.median(um[:, ax]), {}
+        low, high = np.flatnonzero(um[:, ax] < cut - 100), np.flatnonzero(um[:, ax] > cut + 100)
+        zc = Z - Z.mean(0)
+        spread = zc.var(0)
+        for h, (tr, te) in enumerate(((low, high), (high, low))):
+            if (i, h) not in stored:
+                continue
+            old, eye = stored[i, h], np.eye(512)
+            rng = np.random.default_rng([zlib.crc32(i.encode()), h])
+            draws = [rng.permutation(tr)[:300] for _ in range(5)]
+            rel = {g: c(B[te, k], C[te, k]) for g, k in s["col"].items() if B[te, k].std() > 0 and C[te, k].std() > 0}
+            good = [g for g in s["genes"] if rel.get(g, 0) >= .10 and any(g in t["col"] for t in pool.values())]
+            if good != old["genes"]:
+                raise ValueError("other genes")
+            got = {a: [] for a in ("within", "all_public", "diag", "adapted_300")}
+            for g in good:
+                k = s["col"][g]
+                r = lambda p: (c(p, B[te, k]) + c(p, C[te, k])) / 2 / np.sqrt(rel[g])
+                who = [t for t in pool.values() if g in t["col"]]
+                w0 = np.linalg.solve(sum(t["gram"] for t in who) + 10. ** (pen["all_public"] + 1) * eye, sum(t["cross"][:, t["col"][g]] for t in who))
+                got["all_public"].append(r(Z[te] @ w0))
+                f = [np.sqrt(spread / (np.diag(t["gram"]) / t["n"])) for t in who]
+                w = np.linalg.solve(sum(t["gram"] * np.outer(q, q) for t, q in zip(who, f)) + 10. ** (pen["diag"] + 1) * eye, sum(t["cross"][:, t["col"][g]] * q for t, q in zip(who, f)))
+                got["diag"].append(r(Z[te] @ w))
+                z = Z[tr] - Z[tr].mean(0)
+                got["within"].append(r(Z[te] @ np.linalg.solve(z.T @ z + 10. ** (pen["within"] + 1) * eye, z.T @ std(y[tr, k]))))
+                v = []
+                for q in draws:
+                    z = Z[q] - Z[q].mean(0)
+                    v.append(r(Z[te] @ (w0 + np.linalg.solve(z.T @ z + 10. ** (pen["adapted_300"] + 1) * eye, z.T @ (std(y[q, k]) - z @ w0)))))
+                got["adapted_300"].append(np.mean(v))
+            for a, v in got.items():
+                worst[a] = max(worst.get(a, 0), abs(np.mean(v) - old["r"][a][pen[a]]))
+        print(i, {a: f"{v:.1e}" for a, v in worst.items()}, flush=True)
+        if not worst or not max(worst.values()) < 1e-5:
+            raise ValueError("NumPy disagrees")
+
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def inputs():
+    """Everything the test reads: ordered sections with their weights, files, code and penalties."""
+    gate = json.loads((NEW / "gate.json").read_text())
+    man = {m["id"]: m for m in json.loads((NEW / "manifest.json").read_text())}
+    if gate["manifest"] != sha(NEW / "manifest.json"):
+        raise ValueError("gate.json was made from another manifest")
+    tree, files = {}, {}
     for i in gate["keep"]:
+        d, a = json.loads((NEW / f"x/{i}.json").read_text()), json.loads((NEW / f"align/{i}.align.json").read_text())
+        if abs(d["px"] - a["mpp"]) > 1e-6 or [str(d[k]) for k in ("patient", "study", "organ")] != [str(man[i][k]) for k in ("donor", "study", "organ")]:
+            raise ValueError(f"{i}: the crops were made with another map or label")
+        tree.setdefault(d["study"], {}).setdefault(str(d["patient"]), []).append(i)
+        for e in ("json", "cells.npz", "counts.npz"):
+            files[f"{i}.{e}"] = sha(NEW / f"x/{i}.{e}")
+        files[f"{i}.npy"] = sha(NEW / f"features/{ENC}/{i}.npy")
+    weight = {i: 1 / len(tree) / len(ps) / len(v) for ps in tree.values() for v in ps.values() for i in v}
+    here = Path(__file__).parent
+    text = lambda p: hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return dict(sections=gate["keep"], groups=tree, weights=weight, penalties=penalties(), files=files,
+                code={n: text(here / n) for n in ("confirm.py", "home.py", "ladder.py", "gate.py")}, gate=sha(NEW / "gate.json"),
+                basis=sha(home.HOME / f"features/{ENC}/basis.npz"), public={i: sha(home.HOME / f"sums/{ENC}/{i}.npz") for i in home.IDS})
+
+
+def digest(d):
+    return hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()
+
+
+def run():
+    card = json.loads((home.HOME.parents[2] / "explore/cards/H19.json").read_text(encoding="utf-8"))
+    d, note, out = inputs(), NEW / "H19.started.json", NEW / "H19.rows.json"
+    if card["stage"] != "frozen" or digest(d) not in card["probe"]:
+        raise SystemExit("the card is not frozen on these inputs")
+    if note.exists() or out.exists():
+        raise SystemExit("the test has been run")
+    note.write_text(json.dumps(dict(time=time.strftime("%Y-%m-%dT%H:%M:%S"), card=card["sha"], inputs=digest(d))))
+    T, rows, pen, few = home.sums(ENC), [], d["penalties"], []
+    for i in d["sections"]:
         got = one(new_section(i), T)
         rows += got
-        empty += [i] if len(got) < 2 else []
+        few += [i] if len(got) < 2 else []
         print("done", i, len(got), "halves", flush=True)              # no score is shown before the end
     t = table(rows, pen)
-    Path(out).write_text(json.dumps(dict(metrics=metrics(t), table=t, penalties=pen, fewer_than_two_halves=empty, rows=rows)))
+    out.write_text(json.dumps(dict(metrics=metrics(t), table=t, penalties=pen, fewer_than_two_halves=few, inputs=digest(d), rows=rows)))
+
+
+def secondary():
+    """Fixed before the run; none of it changes the verdict."""
+    from scipy.stats import spearmanr
+    main, gate, T = json.loads((NEW / "H19.rows.json").read_text()), json.loads((NEW / "gate.json").read_text()), home.sums(ENC)
+    pen, rows, line, out = main["penalties"], main["rows"], {x["id"]: x for x in gate["lines"]}, {}
+    n = {}
+    for t in T.values():
+        n[t["organ"]] = n.get(t["organ"], 0) + 1
+    sub = lambda ok: metrics(table([r for r in rows if ok(r)], pen))
+    out["organ in at least 3 HEST sections"] = sub(lambda r: n.get(r["organ"], 0) >= 3)
+    out["other organs"] = sub(lambda r: n.get(r["organ"], 0) < 3)
+    out["pixel up to 0.364 um"] = sub(lambda r: line[r["id"]]["mpp"] <= .364)
+    more = [x["id"] for x in gate["lines"] if x["reasons"] == ["pixel over 0.55 um"]]
+    extra = sum((one(new_section(i), T) for i in more), [])
+    out["with sections excluded only by the pixel rule"] = metrics(table(rows + extra, pen))
+    keep = gate["keep"]
+    S = {}
+    for i in keep:                                      # new studies join the public pool, never the one tested
+        s = new_section(i)
+        z = centre(s["Z"])
+        S[i] = dict(gram=z.T @ z, cross=z.T @ zscore(s["y"].to(F)), col=s["col"], study=s["study"], organ=s["organ"], patient=s["patient"], n=len(z))
+    big = sum((one(new_section(i), {**T, **{j: t for j, t in S.items() if t["study"] != S[i]["study"]}}) for i in keep), [])
+    out["pool with the other new studies"] = metrics(table(big, pen))
+    out["cells"] = {a: float(np.mean(list(v.values()))) for a, v in main["table"].items()}
+    out["cells_studies"] = {a: len(v) for a, v in main["table"].items()}
+    gap = {}
+    for r in rows:
+        gap.setdefault(r["id"], []).append(r["r"]["within"][pen["within"]] - r["r"]["all_public"][pen["all_public"]])
+    ids = sorted(gap)
+    for k in ("mpp", "offset", "contrast", "genes"):
+        q = spearmanr([line[i][k] for i in ids], [np.mean(gap[i]) for i in ids])
+        out[f"rank correlation of the gap with {k}"] = [float(q[0]), float(q[1])]
+    best = {a: int(np.mean([r["r"][a] for r in rows if a in r["r"]], 0).argmax()) for a in ARMS}
+    out["penalties chosen on the new sections themselves"] = dict(metrics(table(rows, best)), penalties=best)
+    (NEW / "H19.secondary.json").write_text(json.dumps(out, indent=1))
+    for k, v in out.items():
+        print(k, {a: v[a] for a in ("studies", "within_over_public", "local_300_closes", "diag_closes", "local_300_beats_public_p")} if isinstance(v, dict) and "gap" in v else v)
 
 
 if __name__ == "__main__":
     a = sys.argv
     if a[1] == "check":
         check(int(a[2]))
+    elif a[1] == "numpy":
+        numpy_check(a[2:])
     elif a[1] == "calibrate":
         first, step = (int(v) for v in a[3:5]) if len(a) > 4 else (0, 1)
         calibrate(a[2], home.IDS[first::step])
     elif a[1] == "project":
         project(a[2])
+    elif a[1] == "inputs":
+        d = inputs()
+        (NEW / "inputs.json").write_text(json.dumps(d, indent=1))
+        print(digest(d), len(d["sections"]), "sections", len(d["groups"]), "studies", d["penalties"])
+    elif a[1:] == ["run"]:
+        run()
+    elif a[1:] == ["secondary"]:
+        secondary()
     else:
-        run(a[2])
+        raise SystemExit(__doc__)

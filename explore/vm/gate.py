@@ -22,13 +22,13 @@ def judge(v, a, q, spread, segmented):
     bad, f = [], lambda x: x is not None and np.isfinite(x)
     if v["attempted"] < RULES["attempted"]:
         bad.append("fewer than 25 windows")
-    if v["matched"] < RULES["matched"] * v["attempted"] or v["within_3um"] < RULES["within_3um"]:
+    if not f(v["within_3um"]) or v["matched"] < RULES["matched"] * v["attempted"] or v["within_3um"] < RULES["within_3um"]:
         bad.append("image and nuclei do not match")
     if not f(a["mpp"]) or a["mpp"] > RULES["px"]:
         bad.append("pixel over 0.55 um")
     if not f(q["offset"]) or q["offset"] > RULES["offset"] or not f(q["contrast"]) or q["contrast"] < RULES["contrast"]:
         bad.append("nuclei not centred in the crops")
-    if q["blocks"] and q["block_median"] > RULES["block_median"]:
+    if not q["blocks"] or not f(q["block_median"]) or q["block_median"] > RULES["block_median"]:
         bad.append("tissue blocks shifted")
     if spread < RULES["spread"]:
         bad.append("fewer than 1,000 spread cells")
