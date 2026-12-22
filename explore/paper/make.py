@@ -35,7 +35,7 @@ def label_units():
 def collect():
     P = RES / "paper"
     P.mkdir(exist_ok=True)
-    put = lambda name, d: (P / f"{name}.json").write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8")
+    put = lambda name, d: (P / f"{name}.json").write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
     s = read(LOCAL / "paper/stats.json")
     put("stats", dict(units=label_units(), rows=s["rows"]))
     r = read(LOCAL / "paper/robust2.json")
@@ -68,7 +68,7 @@ class Macros:
         self.d[name] = (spec.format(value) if not isinstance(value, str) else value).replace("-", "$-$")
 
     def save(self):
-        (TEX / "numbers.tex").write_text("% written by make.py; do not edit\n" + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in self.d.items()), encoding="utf-8")
+        (TEX / "numbers.tex").write_text("% written by make.py; do not edit\n" + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in self.d.items()), encoding="utf-8", newline="\n")
 
 
 def merged(rows, cut=.10, kind="corrected", unit="merged"):
@@ -138,8 +138,17 @@ def numbers():
     rest = [v for u, v in by.items() if not any(q in u for q in rare)]
     claim(len(rest) == 5, "three rare tissues")
     m("cRareShare", 100 * sum(g for u, g in gap.items() if any(q in u for q in rare)) / sum(gap.values()), pct), m("cRestRatio", sum(v["within"] for v in rest) / sum(v["all_public"] for v in rest))
+    for name, (lo, hi) in zip(("cRatio", "cCloses"), boot(by)):
+        k, spec = (1, "{:.2f}") if name == "cRatio" else (100, pct)
+        m(name + "Lo", k * lo, spec), m(name + "Hi", k * hi, spec)
     loo = c["leave_one_study_out"]
     m("cRatioMin", loo["within_over_public"][0]), m("cRatioMax", loo["within_over_public"][1]), m("cClosesMin", 100 * loo["local_300_closes"][0], pct), m("cClosesMax", 100 * loo["local_300_closes"][1], pct)
+    q = read(RES / "paper/H19.secondary.json")
+    m("secPool", q["pool with the other new studies"]["within_over_public"]), m("secMin", min(v["within_over_public"] for v in q.values() if isinstance(v, dict) and "gap" in v))
+    m("secGenes", q["rank correlation of the gap with genes"][0]), m("secPixel", q["rank correlation of the gap with mpp"][0]), m("secOffset", q["rank correlation of the gap with offset"][0])
+    for n, w in ((30, "Thirty"), (1000, "Thousand"), (3000, "ThreeThousand")):
+        v = q["cells"]
+        m("sec" + w, 100 * (v[f"adapted_{n}"] - v["all_public"]) / (v["within"] - v["all_public"]), pct)
     # coverage
     word = {"1-2": "A", "3-5": "B", "6-10": "C", "11-15": "D", "16+": "E"}
     for kind, q in (("hest", "covH"), ("new", "covN")):
@@ -185,6 +194,14 @@ NAMES = dict(ridge=("Ridge", "Ridge on frozen features"), balanced=("Balanced", 
              reinhard=("Reinhard", "Reinhard-normalized crops"), mlp=("Network", "Small network on frozen features"), lora=("Fine-tuned encoder", "Encoder fine-tuned on public RNA"))
 
 
+def boot(by, n=10_000, seed=0):
+    """95% intervals over studies: same section over public, and the share that 300 cells close."""
+    w, p, a = (np.array([v[k] for v in by.values()]) for k in ("within", "all_public", "adapted_300"))
+    i = np.random.default_rng(seed).integers(len(w), size=(n, len(w)))
+    w, p, a = (x[i].mean(1) for x in (w, p, a))
+    return [np.percentile(x, [2.5, 97.5]) for x in (w / p, (a - p) / (w - p))]
+
+
 def signflip(t, a, b="all_public"):
     """One-sided exact p of a over b; plain loop version of the one in confirm.py."""
     d = np.array([t[a][u] - t[b][u] for u in t[a]])
@@ -215,7 +232,7 @@ def tables():
             why = {"no published cell segmentation": "no cell segmentation in the deposit", "pixel over 0.55 um": "image pixels above 0.55\\,$\\mu$m"}[v[0]["reasons"][0]]
             row = [name, acc, f"0/{len(v)}", rf"\multicolumn{{6}}{{l}}{{excluded: {why}}}"]
         out.append(" & ".join(row) + r" \\")
-    (TEX / "tab_new.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
+    (TEX / "tab_new.tex").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
     # cards
     say = {"H11": ("Same section leads", r"Same section $\ge1.25\times$ same organ and $\ge1.10\times$ all public data; wins in most titles; shuffled RNA $\le0.03$"),
            "H12": ("Images or RNA", r"Best image-only correction closes $\le25\%$; 300 spread cells $\ge50\%$ and beat it in $\ge70\%$ of titles"),
@@ -239,7 +256,7 @@ def tables():
         got["H18"] = f"{100 * h['H18']['best_gap_left']:.0f}\\%, {100 * h['H18']['best_300_closes']:.0f}\\%, {h['H18']['best_300_holm']:.4f}"
     stage = {i: json.loads((HERE.parent / f"cards/{i}.json").read_text(encoding="utf-8"))["stage"] for i in say}
     out = [f"{i} & {t} & {r} & {got.get(i, 'running')} & {dict(survived='passed', killed='failed').get(stage[i], stage[i])}" + r" \\" for i, (t, r) in say.items()]
-    (TEX / "tab_cards.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
+    (TEX / "tab_cards.tex").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
     # sensitivity
     s, rob = read(RES / "paper/stats.json")["rows"], read(RES / "paper/robust.json")
     line = lambda name, r, extra="": " & ".join([name, f"{r['r']['within']:.2f}", f"{r['r']['all_public']:.2f}", f"{r['r']['adapted_300']:.2f}", f"{r['ratio']['value']:.2f} ({r['ratio']['low']:.2f}--{r['ratio']['high']:.2f})",
@@ -248,12 +265,12 @@ def tables():
     out += [line(f"Reliability at least {c:.2f}", merged(s, cut=c)) for c in sorted({r["cut"] for r in s}) if c != .10] + [r"\midrule"]
     for k, n in (("nuclear", "Nuclear transcripts only"), ("raw", "Counts without division by depth"), ("shared", "Depth from 83 frequent genes"), ("trainrel", "Genes chosen on the training half"), ("balanced", "Equal weight per public title")):
         out.append(line(n, rob[k]))
-    (TEX / "tab_sens.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
+    (TEX / "tab_sens.tex").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
     # stronger public models
     if (RES / "H18.json").exists():
         h = read(RES / "H18.json")["metrics"]["arms"]
         out = [f"{NAMES[k][1]} & {v['public']:.3f} & {v['with_300']:.3f} & {v['own']:.3f} & {v['ratio']:.2f} & {100 * v['gap_left']:.0f} & {100 * v['closes_300']:.0f} & " + ("" if k == "ridge" else f"{v['p_over_ridge']:.3f}") + r" \\" for k, v in ((k, h[k]) for k in NAMES)]
-        (TEX / "tab_stronger.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
+        (TEX / "tab_stronger.tex").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
     # secondary analyses of the confirmation
     p = RES / "paper/H19.secondary.json"
     if p.exists():
@@ -263,7 +280,7 @@ def tables():
                  "penalties chosen on the new sections themselves": "Penalties chosen on the new sections"}
         row = lambda n, v: f"{n} & {v['studies']} & {v['within_over_public']:.2f} & {100 * v['local_300_closes']:.0f} & ${100 * v['diag_closes']:.0f}$ & {v['local_300_beats_public_p']:.3f}" + r" \\"
         out = [row("Frozen test", main), r"\midrule"] + [row(n, q[k]) for k, n in names.items()]
-        (TEX / "tab_second.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
+        (TEX / "tab_second.tex").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
 
 
 def bib():
@@ -272,7 +289,7 @@ def bib():
     for e in (HERE / "refs.bib").read_text(encoding="utf-8").split("\n\n"):
         doi = any(l.strip().startswith("doi ") for l in e.splitlines())
         out.append("\n".join(l for l in e.splitlines() if not l.strip().startswith("readlevel") and "according to the arXiv record" not in l and "asks users to cite" not in l and not (doi and l.strip().startswith("url "))))
-    (TEX / "refs.bib").write_text("\n\n".join(out) + "\n", encoding="utf-8")
+    (TEX / "refs.bib").write_text("\n\n".join(out) + "\n", encoding="utf-8", newline="\n")
 
 
 # ---------- figures ----------

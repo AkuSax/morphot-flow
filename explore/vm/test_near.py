@@ -5,11 +5,12 @@ import sys
 import numpy as np
 from scipy.spatial.distance import cdist
 
+import confirm
 import home
 import ladder as L
 
 i, rows = sys.argv[1], json.load(open(sys.argv[2]))
-s, T = home.section(i, "uni2h_56"), home.sums("uni2h_56")
+s, T = confirm.new_section(i) if i.startswith("N") and not i.startswith("NCBI") else home.section(i, "uni2h_56"), home.sums("uni2h_56")
 um, Z, y, B, C = s["um"], s["Z"].numpy(), s["y"].numpy().astype(float), s["B"].numpy().astype(float), s["C"].numpy().astype(float)
 for r in (r for r in rows if r["id"] == i):
     ax = int(np.ptp(um[:, 1]) > np.ptp(um[:, 0]))
