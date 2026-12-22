@@ -1,0 +1,32 @@
+{
+ "id": "H16",
+ "title": "Is the gap only nearness?",
+ "claim": "The same-section lead over all public data does not vanish away from the training cells, and spread cells beat one patch even when both sit at the same distance from the test cells.",
+ "payoff": "If true, the lead is a property of the slide and the spread-cells advice stands. If false, H11 and H14 mostly measure spatial closeness and the paper must say so.",
+ "prior": "H11.skeptic: with training and test cells in opposite outer thirds the lead falls to 1.09. H14 did not match patch and spread cells for distance.",
+ "probe": "HEST sections, UNI2-h 56 um, split, genes, penalties and study rule as H11 and H12, run at home. (A) Test cells binned by distance to the nearest training cell of the same section: under 500, 500 to 1000, 1000 to 2000, over 2000 um. Same-section and all-public models scored on the same cells in each bin with at least 300 cells. Noise ceiling from the whole test half, same for both models. Gap = same section minus public, study means, over studies with bins on both sides of 1000 um. (B) Patch cells as H14. Band cells: spread cells drawn only from the interval that the patch covers along the split axis, so both have the same distance to the test side. 300 of each, only where the band holds 300 cells. Share closed as H12.",
+ "pass": [
+  {
+   "metric": "gap_over_1mm_vs_under_500um",
+   "op": ">=",
+   "value": 0.5
+  },
+  {
+   "metric": "band300_minus_patch300",
+   "op": ">=",
+   "value": 0.2
+  },
+  {
+   "metric": "band300_minus_patch2000",
+   "op": ">=",
+   "value": 0.0
+  }
+ ],
+ "p": 0.6,
+ "novelty": 0.4,
+ "value": 8,
+ "ktokens": 40,
+ "venue": "Limits paper, W4",
+ "stage": "frozen",
+ "sha": "ffb6f3f9e7287755"
+}

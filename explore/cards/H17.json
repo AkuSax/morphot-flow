@@ -1,0 +1,32 @@
+{
+ "id": "H17",
+ "title": "A variance-components law for the value of cells and studies",
+ "claim": "Accuracy after training on K public studies plus n local cells follows from four variance spectra (shared, study-and-slide, region, cell noise) that are measured from cross-moments, without fitting any accuracy curve.",
+ "payoff": "If true, a lab can compute how to split a budget between local cells and more public studies before buying either. If false, the paper stays empirical.",
+ "prior": "Random-coefficient ridge (Zhang and Li 2023) and merging versus ensembling (Guan et al. 2019) give theory under random effects. No paper read applies it to price slides against studies. The n=0 row and the K=all column on all studies were already seen in H11, H12 and H15; the inside of the K by n table was not.",
+ "probe": "HEST, UNI2-h 56 um, genes in at least 16 other studies and penalties as H15. Observed table: K in 0,1,2,4,8,16,all public studies by n in 0,30,100,300,1000,3000 spread local cells, plus patches of 300, 1000 and 2000 cells. Studies are split at random (seed 0) into two folds, 10x datasets of one organ kept together. Per principal component, inner products of cross-moments between disjoint cell sets give the components: different studies (shared), opposite halves of one section (plus study-and-slide), disjoint cells of one half (plus region), disjoint cells of one patch (plus local region). The closed-form accuracy of the exact estimators used (ridge on studies, then residual ridge on local cells, best penalty) is computed from fold A components and compared with fold B curves, and the reverse. Curves are divided by the same-section score of each fold, so only the shape is tested. Rivals get the observed margins of the test fold: the larger of public(K) and local(n), and 1-(1-a^2)(1-b^2).",
+ "pass": [
+  {
+   "metric": "mae_inside",
+   "op": "<=",
+   "value": 0.05
+  },
+  {
+   "metric": "mae_over_best_rival",
+   "op": "<=",
+   "value": 0.7
+  },
+  {
+   "metric": "patch2000_share_error",
+   "op": "<=",
+   "value": 0.15
+  }
+ ],
+ "p": 0.4,
+ "novelty": 0.7,
+ "value": 9,
+ "ktokens": 80,
+ "venue": "Limits paper, W5",
+ "stage": "frozen",
+ "sha": "86ca02edd76aa4a1"
+}
