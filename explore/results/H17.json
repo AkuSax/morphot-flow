@@ -1,0 +1,397 @@
+{
+ "metrics": {
+  "mae_inside": 0.18632357043138112,
+  "mae_over_best_rival": 2.604897968280095,
+  "best_rival_mae": 0.07152816451939681,
+  "patch2000_share_error": 0.2695769869176221,
+  "folds": [
+   {
+    "mae": 0.16557975977252534,
+    "rivals": {
+     "maximum": 0.07217714643959322,
+     "independent": 0.14214528497027346,
+     "independent_as_written": 0.5264241533576273
+    },
+    "patch_share": {
+     "predicted": 0.9967177420661588,
+     "observed": 0.6885090132809897
+    },
+    "studies": 14,
+    "patch_studies": 13
+   },
+   {
+    "mae": 0.2070673810902369,
+    "rivals": {
+     "maximum": 0.0708791825992004,
+     "independent": 0.15349077910612335,
+     "independent_as_written": 0.48238227384623866
+    },
+    "patch_share": {
+     "predicted": 1.1342016136336828,
+     "observed": 1.3651468586837578
+    },
+    "studies": 17,
+    "patch_studies": 17
+   }
+  ]
+ },
+ "folds": [
+  {
+   "train": [
+    "FFPE Human Breast using the Entire Sample Area",
+    "FFPE Human Breast with Custom Add-on Panel",
+    "FFPE Human Breast with Pre-designed Panel",
+    "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on",
+    "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on",
+    "FFPE Human Ovarian Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes",
+    "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel",
+    "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery",
+    "Fresh Frozen Human Ovarian Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel",
+    "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]",
+    "Human Kidney Preview Data (Xenium Human Multi-Tissue and Cancer Panel)",
+    "Human Skin Data with Xenium Human Multi-Tissue and Cancer Panel",
+    "Human Skin Preview Data (Xenium Human Skin Gene Expression Panel with Custom Add-On)",
+    "Human Skin Preview Data (Xenium Human Skin Gene Expression Panel)",
+    "Post-Xenium Technical Note: Xenium v1 and Xenium Prime 5K for FFPE Human Lung Cancer",
+    "Preview Data: FFPE Human Lung Cancer with Xenium Multimodal Cell Segmentation",
+    "Xenium v1 Human Breast FFPE with Biomarkers & Housekeeping Genes Custom Panel"
+   ],
+   "test": [
+    "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling",
+    "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on",
+    "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes",
+    "FFPE Human Colorectal Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on",
+    "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation",
+    "FFPE Human Pancreatic Ductal Adenocarcinoma Data with Human Immuno-Oncology Profiling Panel",
+    "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel",
+    "Human Bone and Bone Marrow Data with Custom Add-on Panel",
+    "Human Colon Preview Data (Xenium Human Colon Gene Expression Panel)",
+    "Human Heart Data with Xenium Human Multi-Tissue and Cancer Panel",
+    "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel",
+    "Human Tonsil Data with Xenium Human Multi-Tissue and Cancer Panel",
+    "Pancreatic Cancer with Xenium Human Multi-Tissue and Cancer Panel",
+    "Preview Data: FFPE Human Lymph Node with 5K Pan Tissue and Pathways Panel"
+   ],
+   "studies": 14,
+   "mae": 0.16557975977252534,
+   "rivals": {
+    "maximum": 0.07217714643959322,
+    "independent": 0.14214528497027346,
+    "independent_as_written": 0.5264241533576273
+   },
+   "patch_share": {
+    "predicted": 0.9967177420661588,
+    "observed": 0.6885090132809897
+   },
+   "design": {
+    "1": [
+     13220.717802726544,
+     1.0
+    ],
+    "2": [
+     26207.723656776263,
+     1.8406422051813653
+    ],
+    "4": [
+     52349.615396952686,
+     3.339928923324771
+    ],
+    "8": [
+     104817.39077786688,
+     5.981013027803559
+    ],
+    "16": [
+     209906.6509222133,
+     10.704735986816505
+    ],
+    "all": [
+     296763.2943063352,
+     13.966171919110716
+    ]
+   },
+   "predicted": {
+    "within": 1.0,
+    "K0|n30": 0.3834889899368728,
+    "K0|n100": 0.5954828880613025,
+    "K0|n300": 0.8135259194139508,
+    "K0|n1000": 0.9618209601851482,
+    "K0|n3000": 0.9972125554666191,
+    "K0|patch300": 0.7981331257516994,
+    "K0|patch1000": 0.9545494051131599,
+    "K0|patch2000": 0.998784959920755,
+    "K1|n0": 0.17311292767254874,
+    "K1|n30": 0.38672733086339467,
+    "K1|n100": 0.595584489692013,
+    "K1|n300": 0.8135425828779572,
+    "K1|n1000": 0.9618232621253063,
+    "K1|n3000": 0.9972135187680862,
+    "K2|n0": 0.20492940502237195,
+    "K2|n30": 0.3913630194920478,
+    "K2|n100": 0.5959618070885507,
+    "K2|n300": 0.8135885088590711,
+    "K2|n1000": 0.9618275117416979,
+    "K2|n3000": 0.9972180555390092,
+    "K4|n0": 0.23248959388761517,
+    "K4|n30": 0.403124886356351,
+    "K4|n100": 0.5991329964575515,
+    "K4|n300": 0.8140241955147323,
+    "K4|n1000": 0.9618918098921714,
+    "K4|n3000": 0.9972429524936073,
+    "K8|n0": 0.2569136543903866,
+    "K8|n30": 0.41149718050394735,
+    "K8|n100": 0.6010834938548021,
+    "K8|n300": 0.8143623777582993,
+    "K8|n1000": 0.9619402914379112,
+    "K8|n3000": 0.9972640958410252,
+    "K16|n0": 0.2784075625329008,
+    "K16|n30": 0.42062193103381307,
+    "K16|n100": 0.6033223687613535,
+    "K16|n300": 0.8148176452086817,
+    "K16|n1000": 0.9620056039137039,
+    "K16|n3000": 0.9972930663664964,
+    "Kall|n0": 0.28723006192096406,
+    "Kall|n30": 0.42499358719037317,
+    "Kall|n100": 0.6047765260672033,
+    "Kall|n300": 0.8150706778407123,
+    "Kall|n1000": 0.9620418966749652,
+    "Kall|n3000": 0.9973095552064477,
+    "Kall|patch300": 0.7968904427146043,
+    "Kall|patch1000": 0.9502840395398854,
+    "Kall|patch2000": 0.9976605052157366
+   },
+   "observed": {
+    "within": 1.0,
+    "K0|n30": 0.4230789906353138,
+    "K0|n100": 0.6036567159196928,
+    "K0|n300": 0.7567993276090009,
+    "K0|n1000": 0.8793480321950429,
+    "K0|n3000": 0.9787537490338409,
+    "K1|n0": 0.6212010692890819,
+    "K1|n30": 0.6783406055986705,
+    "K1|n100": 0.7542667636172947,
+    "K1|n300": 0.8370913830408243,
+    "K1|n1000": 0.9088124113111482,
+    "K1|n3000": 1.0069651554103887,
+    "K2|n0": 0.6956415185307024,
+    "K2|n30": 0.7290700462519921,
+    "K2|n100": 0.7785988957947577,
+    "K2|n300": 0.854362644355139,
+    "K2|n1000": 0.9450221053446924,
+    "K2|n3000": 1.0218794805370084,
+    "K4|n0": 0.7670062245587301,
+    "K4|n30": 0.7901188358123177,
+    "K4|n100": 0.8451060743116031,
+    "K4|n300": 0.9031298133551903,
+    "K4|n1000": 0.9713236417069804,
+    "K4|n3000": 1.036207228574372,
+    "K8|n0": 0.8139862517307396,
+    "K8|n30": 0.8373335042973141,
+    "K8|n100": 0.8820720406278384,
+    "K8|n300": 0.9317015352993173,
+    "K8|n1000": 0.9938702483662162,
+    "K8|n3000": 1.051821416077959,
+    "K16|n0": 0.8709931091270215,
+    "K16|n30": 0.8831950654105832,
+    "K16|n100": 0.9173859609443776,
+    "K16|n300": 0.9601318167652111,
+    "K16|n1000": 1.016097654231001,
+    "K16|n3000": 1.0678966677621387,
+    "Kall|n0": 0.8921524671754036,
+    "Kall|n30": 0.9003332106433489,
+    "Kall|n100": 0.9313740205219588,
+    "Kall|n300": 0.9726694743445758,
+    "Kall|n1000": 1.0252028549319392,
+    "Kall|n3000": 1.0750469489285563
+   },
+   "observed_patch": {
+    "within": 1.0,
+    "Kall|n0": 0.9067899959046903,
+    "K0|patch300": 0.4177716853569697,
+    "K0|patch1000": 0.5179806551145432,
+    "K0|patch2000": 0.6027597665046465,
+    "Kall|patch300": 0.9263649595562287,
+    "Kall|patch1000": 0.9548759024909463,
+    "Kall|patch2000": 0.970965923852269
+   }
+  },
+  {
+   "train": [
+    "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling",
+    "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on",
+    "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes",
+    "FFPE Human Colorectal Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on",
+    "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation",
+    "FFPE Human Pancreatic Ductal Adenocarcinoma Data with Human Immuno-Oncology Profiling Panel",
+    "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel",
+    "Human Bone and Bone Marrow Data with Custom Add-on Panel",
+    "Human Colon Preview Data (Xenium Human Colon Gene Expression Panel)",
+    "Human Heart Data with Xenium Human Multi-Tissue and Cancer Panel",
+    "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel",
+    "Human Tonsil Data with Xenium Human Multi-Tissue and Cancer Panel",
+    "Pancreatic Cancer with Xenium Human Multi-Tissue and Cancer Panel",
+    "Preview Data: FFPE Human Lymph Node with 5K Pan Tissue and Pathways Panel"
+   ],
+   "test": [
+    "FFPE Human Breast using the Entire Sample Area",
+    "FFPE Human Breast with Custom Add-on Panel",
+    "FFPE Human Breast with Pre-designed Panel",
+    "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on",
+    "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on",
+    "FFPE Human Ovarian Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes",
+    "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel",
+    "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery",
+    "Fresh Frozen Human Ovarian Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel",
+    "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]",
+    "Human Kidney Preview Data (Xenium Human Multi-Tissue and Cancer Panel)",
+    "Human Skin Data with Xenium Human Multi-Tissue and Cancer Panel",
+    "Human Skin Preview Data (Xenium Human Skin Gene Expression Panel with Custom Add-On)",
+    "Human Skin Preview Data (Xenium Human Skin Gene Expression Panel)",
+    "Post-Xenium Technical Note: Xenium v1 and Xenium Prime 5K for FFPE Human Lung Cancer",
+    "Preview Data: FFPE Human Lung Cancer with Xenium Multimodal Cell Segmentation",
+    "Xenium v1 Human Breast FFPE with Biomarkers & Housekeeping Genes Custom Panel"
+   ],
+   "studies": 17,
+   "mae": 0.2070673810902369,
+   "rivals": {
+    "maximum": 0.0708791825992004,
+    "independent": 0.15349077910612335,
+    "independent_as_written": 0.48238227384623866
+   },
+   "patch_share": {
+    "predicted": 1.1342016136336828,
+    "observed": 1.3651468586837578
+   },
+   "design": {
+    "1": [
+     12874.304572649573,
+     1.0
+    ],
+    "2": [
+     25655.148974358974,
+     1.8473458244805065
+    ],
+    "4": [
+     51295.6155982906,
+     3.395543057289788
+    ],
+    "8": [
+     102476.06662393162,
+     6.234226981835576
+    ],
+    "16": [
+     205307.6211965812,
+     11.423256719318678
+    ],
+    "all": [
+     289237.7205128205,
+     15.035972149275237
+    ]
+   },
+   "predicted": {
+    "within": 1.0,
+    "K0|n30": 0.38082223626167944,
+    "K0|n100": 0.5991058864131383,
+    "K0|n300": 0.8121581016645978,
+    "K0|n1000": 0.9508094275783807,
+    "K0|n3000": 0.9951889445274871,
+    "K0|patch300": 0.8840559371043847,
+    "K0|patch1000": 1.0553401157809388,
+    "K0|patch2000": 1.1012743948766237,
+    "K1|n0": 0.13516322906903208,
+    "K1|n30": 0.38280405449073457,
+    "K1|n100": 0.599188321197291,
+    "K1|n300": 0.812173262270518,
+    "K1|n1000": 0.9508117807067356,
+    "K1|n3000": 0.9951916416446482,
+    "K2|n0": 0.16750844696059977,
+    "K2|n30": 0.38702484748236965,
+    "K2|n100": 0.5994904441471623,
+    "K2|n300": 0.8122139031244978,
+    "K2|n1000": 0.9508160670719961,
+    "K2|n3000": 0.9951981595565705,
+    "K4|n0": 0.19925963434065913,
+    "K4|n30": 0.3946741348602685,
+    "K4|n100": 0.6002021708226876,
+    "K4|n300": 0.8123089177335628,
+    "K4|n1000": 0.9508257142532732,
+    "K4|n3000": 0.9952130842331796,
+    "K8|n0": 0.2289166099426098,
+    "K8|n30": 0.4060610465983532,
+    "K8|n100": 0.6043892850762327,
+    "K8|n300": 0.8129289493710552,
+    "K8|n1000": 0.950932473283127,
+    "K8|n3000": 0.9953228674469944,
+    "K16|n0": 0.255332389818825,
+    "K16|n30": 0.4147376682500738,
+    "K16|n100": 0.6069329299897269,
+    "K16|n300": 0.8133508956495148,
+    "K16|n1000": 0.9509998213021768,
+    "K16|n3000": 0.9953964350783251,
+    "Kall|n0": 0.2659776690376445,
+    "Kall|n30": 0.41874429662030005,
+    "Kall|n100": 0.6082005822220252,
+    "Kall|n300": 0.8135858326478879,
+    "Kall|n1000": 0.9510371868193238,
+    "Kall|n3000": 0.9954371945493705,
+    "Kall|patch300": 0.8807023761050959,
+    "Kall|patch1000": 1.0509817792323324,
+    "Kall|patch2000": 1.0985069812583053
+   },
+   "observed": {
+    "within": 1.0,
+    "K0|n30": 0.47831453686518155,
+    "K0|n100": 0.6614623427909351,
+    "K0|n300": 0.7909047346650504,
+    "K0|n1000": 0.9051083058299927,
+    "K0|n3000": 0.9885163720468669,
+    "K1|n0": 0.6207157176650285,
+    "K1|n30": 0.7125245690787568,
+    "K1|n100": 0.7904428434922263,
+    "K1|n300": 0.8605316873746667,
+    "K1|n1000": 0.9349611521696725,
+    "K1|n3000": 1.0207458143311394,
+    "K2|n0": 0.7283249595669503,
+    "K2|n30": 0.7805785239387862,
+    "K2|n100": 0.8378010160743412,
+    "K2|n300": 0.8889613192036658,
+    "K2|n1000": 0.9705679218969048,
+    "K2|n3000": 1.0363589656549868,
+    "K4|n0": 0.8217223632374145,
+    "K4|n30": 0.8365119504971581,
+    "K4|n100": 0.8927649271437645,
+    "K4|n300": 0.9444119306037546,
+    "K4|n1000": 1.0013696734147137,
+    "K4|n3000": 1.0554419144137959,
+    "K8|n0": 0.8923101653744915,
+    "K8|n30": 0.9033248781126827,
+    "K8|n100": 0.9446413328769379,
+    "K8|n300": 0.984031316142214,
+    "K8|n1000": 1.0288232957976506,
+    "K8|n3000": 1.0731860297347247,
+    "K16|n0": 0.940659129811273,
+    "K16|n30": 0.9553305376405787,
+    "K16|n100": 0.9859078725499115,
+    "K16|n300": 1.0175100944359514,
+    "K16|n1000": 1.0536254194163046,
+    "K16|n3000": 1.0904136521498982,
+    "Kall|n0": 0.9633089141387511,
+    "Kall|n30": 0.9695356843745562,
+    "Kall|n100": 0.9991985754672091,
+    "Kall|n300": 1.0286429791008604,
+    "Kall|n1000": 1.0619363673248987,
+    "Kall|n3000": 1.0964318997202516
+   },
+   "observed_patch": {
+    "within": 1.0,
+    "Kall|n0": 0.9633089141387511,
+    "K0|patch300": 0.47086496931877475,
+    "K0|patch1000": 0.6529579394710624,
+    "K0|patch2000": 0.7170641371805841,
+    "Kall|patch300": 0.9749411142560053,
+    "Kall|patch1000": 1.0099990939662695,
+    "Kall|patch2000": 1.013397634743931
+   }
+  }
+ ],
+ "notes": "Failed. explore/vm/theory.py, components checked on simulated studies (test_theory.py, every part within 2 percent), closed form checked against simulated estimators (theory.py test). The curve over local cells is predicted well (error under 0.05 except at 30 cells), the value of public studies is far too low. The model gives every section the same diagonal feature covariance. A second model with each section's own covariance is a new card, tested on new sections."
+}

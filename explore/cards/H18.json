@@ -1,0 +1,32 @@
+{
+ "id": "H18",
+ "title": "Does a stronger public model close the gap?",
+ "claim": "Pixel stain normalization, balanced pooling, a small nonlinear head and an encoder fine-tuned on public RNA each leave at least half of the gap between public and same-section training, and RNA from 300 local cells still helps on top of the best of them.",
+ "payoff": "If true, the gap is not an artefact of a weak public model. If false, the paper must say which public-only method removes it, and the advice changes.",
+ "prior": "STP-BENCH reports no average cost of a new institution, and DeepSpot-M an untuned model that beat a cohort-trained one. H12 only tried alignment in feature space. Everything on ridge arms in HEST has been seen before; the networks and the normalized pixels have not.",
+ "probe": "60 HEST sections, UNI2-h 56 um; split, reliability, genes and noise correction as H11. Averages and tests run over merged units (10x datasets of one organ count as one study). Studies in 5 folds (deep.py, seed 0, units kept whole): every public arm trains on the same folds and is scored on held-out studies only. Public arms: (0) ridge on frozen features; (1) the same with every study weighted equally; (2) organ-aware: ridge on sections of the same organ, residual on top of (0), where the training folds have that organ, otherwise (0); (3, 4) ridge after Macenko or Reinhard normalization of the crops, statistics from each section's own images, Reinhard reference the mean of the 60 sections (images only); (5) a small network on frozen features; (6) UNI2-h with rank-16 adapters on every block and a linear head. Both networks start at the ridge solution; learning rate, size, dropout and length are chosen inside the training part of each fold, and zero steps is a candidate. Ridge penalties are chosen on the other units. Gap of an arm: same-section ridge on that arm's own representation (own training half) minus the public arm; the small network uses frozen features for this. Best arm: highest public accuracy over units. best_gap_left = gap of the best arm / gap of arm 0. Then 300 spread local cells, the same cells for every arm, standardized with those 300 only, 5 draws by section name: residual ridge on the arm's own representation on top of its predictions. best_300_closes = share of the best arm's remaining gap that they close. p values: one-sided exact or 1e6-draw sign flips over units for 300 cells against the arm alone; best_300_holm is that of the best arm after Holm over all 7 arms. Every score is checked against plain NumPy on 3 sections before it is read. Secondary: every arm against the frozen-feature same-section reference, results without 10x units, tuning paths.",
+ "pass": [
+  {
+   "metric": "best_gap_left",
+   "op": ">=",
+   "value": 0.5
+  },
+  {
+   "metric": "best_300_closes",
+   "op": ">=",
+   "value": 0.4
+  },
+  {
+   "metric": "best_300_holm",
+   "op": "<",
+   "value": 0.05
+  }
+ ],
+ "p": 0.7,
+ "novelty": 0.4,
+ "value": 9,
+ "ktokens": 120,
+ "venue": "Limits paper, W3",
+ "stage": "frozen",
+ "sha": "e84300a2ee39655b"
+}

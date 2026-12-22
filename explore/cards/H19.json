@@ -1,0 +1,41 @@
+{
+ "id": "H19",
+ "title": "Confirmation on new public sections",
+ "claim": "On Xenium studies that are not in HEST v1.3, a ridge trained in the section itself beats one trained on all 60 HEST sections by at least 10 percent, 300 spread local cells close at least half of that gap, and rescaling image features without RNA does not.",
+ "payoff": "If true, H11 and H12 hold on data collected after every choice was made, and the paper has a confirmed main result. If false, the paper stops and goes to the user.",
+ "prior": "HEST (H11, H12): ratio 1.18, 300 cells close 0.69, diag closes -0.05. Resampling the 31 studies says all rules pass 91 percent of the time with 6 studies and 95 percent with 8.",
+ "probe": "Sections: local/explore/w2/manifest.json, one per donor, at most 8 per study, chosen by name before any RNA accuracy. Every choice is fixed on HEST: UNI2-h at 56 um, component basis, penalties (best mean over all HEST rows of H12, one per arm), far-half split with a 200 um gap, reliability at least 0.10, at least 15 genes and 300 test cells, averages over genes, halves, sections, donors, studies. The public pool is the 60 HEST sections and never contains new sections. 300 cells: one random draw, residual ridge, as H12. Alignment: the published matrix where there is one, otherwise nuclei density against haematoxylin (search over rotation, mirror and scale, then block matching and one affine map). On sections with a published matrix the automatic map is compared with it and reported. A section is excluded, blind to accuracy, if any holds: native pixel over 0.55 um; fewer than 50 matched blocks or under 90 percent of them within 3 um of one affine map; in the crops the average haematoxylin peak is over 3 um from the centre or its contrast under 0.2; median offset over tissue blocks above 3 um; fewer than 1,000 cells after the prep.py rules; no published cell segmentation. HEST itself passes all crop rules (offset at most 1.6 um, contrast at least 0.21, block median at most 1.4 um). Scored once by confirm.py. Exact one-sided sign-flip test over studies for 300 cells against public alone. Secondary, reported but not part of the rule: other arms and cell numbers, leave-one-study-out range, sections excluded by the pixel rule, and new studies added to the pool.",
+ "pass": [
+  {
+   "metric": "studies",
+   "op": ">=",
+   "value": 6
+  },
+  {
+   "metric": "within_over_public",
+   "op": ">=",
+   "value": 1.1
+  },
+  {
+   "metric": "local_300_closes",
+   "op": ">=",
+   "value": 0.5
+  },
+  {
+   "metric": "diag_closes",
+   "op": "<=",
+   "value": 0.25
+  },
+  {
+   "metric": "local_300_beats_public_p",
+   "op": "<",
+   "value": 0.05
+  }
+ ],
+ "p": 0.75,
+ "novelty": 0.3,
+ "value": 10,
+ "ktokens": 120,
+ "venue": "Limits paper, W2",
+ "stage": "idea"
+}

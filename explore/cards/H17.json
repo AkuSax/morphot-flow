@@ -27,6 +27,7 @@
  "value": 9,
  "ktokens": 80,
  "venue": "Limits paper, W5",
- "stage": "frozen",
- "sha": "86ca02edd76aa4a1"
+ "stage": "killed",
+ "sha": "86ca02edd76aa4a1",
+ "verdict": "mae_inside <= 0.05: got 0.18632357043138112; mae_over_best_rival <= 0.7: got 2.604897968280095; patch2000_share_error <= 0.15: got 0.2695769869176221"
 }

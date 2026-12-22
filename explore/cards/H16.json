@@ -27,6 +27,7 @@
  "value": 8,
  "ktokens": 40,
  "venue": "Limits paper, W4",
- "stage": "frozen",
- "sha": "ffb6f3f9e7287755"
+ "stage": "killed",
+ "sha": "ffb6f3f9e7287755",
+ "verdict": "band300_minus_patch2000 >= 0.0: got -0.11570552068415996"
 }
