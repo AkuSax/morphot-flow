@@ -1,0 +1,42 @@
+\section{Setup}
+\label{sec:setup}
+
+\paragraph{Task.}
+A section is stained with H\&E and measured with Xenium, so every cell has an image crop $x_i$ and transcript counts $c_{ig}$ for a panel of genes. We predict $y_{ig}=\log(1+100\,c_{ig}/\sum_{g'}c_{ig'})$ from the image alone. We keep cells with at least 20 transcripts, eight of them over the nucleus, and cut a $56\,\mu$m square crop (224 pixels) around the nuclear transcripts of each cell. From every section we draw up to 8{,}000 cells at random (\emph{spread} cells) and one contiguous \emph{patch} of 2{,}000 neighbouring cells. All analyses use the spread cells unless we say otherwise.
+
+\paragraph{Development data.}
+We use the \nHest{} human Xenium sections of HEST v1.3~\citep{jaume2024hest} that remain after we set one lung study aside for other work: \nCellsHest{} cells, 14 organs, 31 dataset titles. Fifty-three of the sections are demonstration datasets of the platform's vendor. Several of these titles share an organ and may share a donor. We therefore count all vendor datasets of one organ as one unit, which leaves \nUnits{} units. Unless we say otherwise, units define what is held out, where penalties are chosen, and what is averaged and resampled. Analyses that were frozen before this decision used the 31 titles, and we report those verdicts as they were given.
+
+\paragraph{Encoder and linear probe.}
+Crops pass through UNI2-h~\citep{chen2024uni,mahmoodlab2025uni2h}, frozen. We concatenate the class token with the mean of the central patch tokens and keep 512 principal components fitted to the images of all HEST sections. Our base model is ridge regression. Features are centred and targets standardized \emph{within each section}, so a model is never charged for a constant offset between slides. For a pool $\mathcal{S}$ of sections that measured gene $g$,
+\begin{equation}
+\hat w_g=\Big(\sum_{s\in\mathcal S}\tilde Z_s^\top \tilde Z_s+\lambda I\Big)^{-1}\sum_{s\in\mathcal S}\tilde Z_s^\top\tilde y_{sg}.
+\label{eq:ridge}
+\end{equation}
+The penalty comes from a grid of eight values and is chosen on the \emph{other} units, never on the test unit. \Cref{sec:stronger} replaces this probe by stronger public models.
+
+\paragraph{Split.}
+We cut each section at the median of its longer axis and drop a $200\,\mu$m band around the cut. Training cells always come from one half, test cells from the other, and we average the two directions. The \emph{same-section} model trains on the near half. The \emph{all-public} model trains on every section of every other unit. The test cells are the same for all models.
+
+\paragraph{Noise-corrected score.}
+Counts per cell are small, so even a perfect model would correlate weakly with them. We split the counts of each test cell binomially into two halves $B$ and $C$~\citep{neufeld2024countsplitting} and score gene $g$ by
+\begin{equation}
+r_g=\frac{\operatorname{cor}(\hat y_g,B_g)+\operatorname{cor}(\hat y_g,C_g)}{2\sqrt{\operatorname{cor}(B_g,C_g)}},
+\label{eq:score}
+\end{equation}
+the usual correction for attenuation~\citep{spearman1904}. A value of one is a prediction that is perfect up to scale. We use genes with $\operatorname{cor}(B_g,C_g)\ge 0.10$ in the test half and average over genes, directions, sections, patients and units, in this order. Raw correlations are in \cref{app:stats}. Because genes are selected by test reliability, all models are compared on the same genes.
+
+\paragraph{Local cells.}
+To use $n$ cells of the target section, we keep the public weights and fit a ridge to their residual on these $n$ cells~\citep{kuzborskij2013stability}:
+$\hat w_g+\big(\tilde Z_n^\top\tilde Z_n+\mu I\big)^{-1}\tilde Z_n^\top(\tilde y_n-\tilde Z_n\hat w_g)$. The cells come from the training half, and centring and scaling use only these $n$ cells. We say that a method \emph{closes} the share
+\begin{equation}
+\kappa=\frac{r_{\text{method}}-r_{\text{public}}}{r_{\text{same}}-r_{\text{public}}}
+\label{eq:closes}
+\end{equation}
+of the gap. Spread cells are a sampling design and not an assay: they stand for labels that are already available and spread over the tissue. \Cref{sec:where} compares them with a contiguous patch, which is closer to what a small capture area would give.
+
+\paragraph{Corrections without RNA.}
+Five methods change the public model with the images of the target section only: matching the variance of every feature (\textsc{diag}), matching the full covariance (\textsc{coral})~\citep{sun2016coral}, training on the five sections with the most similar images, the last two together, and weighting public cells by how often they are neighbours of target cells.
+
+\paragraph{Frozen tests.}
+Every main analysis was written down as a card with one claim, the procedure and numeric pass rules, and hashed before its first run. A script applied the rule. \Cref{app:cards} lists all cards, including the five that failed. Every scoring function was compared with an independent plain-NumPy version before its output was read.

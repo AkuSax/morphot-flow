@@ -1,0 +1,34 @@
+\section{A Variance-Components Account}
+\label{app:theory}
+
+\paragraph{Model.}
+Let $U$ be the eigenbasis of the average within-section feature covariance. In this basis the coefficients of gene $g$ in region $\rho$ of slide $s$, which belongs to study $k$ and organ $o$, are
+\begin{equation}
+b_{gs\rho}=a_g+u_{go}+v_{gks}+w_{gs\rho},
+\end{equation}
+where the four parts are independent, with independent directions $j$ and variances $\gamma_a(j),\gamma_u(j),\gamma_v(j),\gamma_w(j)$. The first part is shared by all studies, the second by an organ, the third belongs to the study and the slide, and the last to one half of a slide. Slide $s$ has feature covariance $C_s$, known from its images, and the cross-moment of its $n_s$ cells is $n_sC_sb+\text{noise}$. The noise per cell is the variance that the coefficients leave unexplained.
+
+\paragraph{Estimating the spectra.}
+For two disjoint sets of cells $x,y$, let $\hat\beta_x=H_xM_x$ with $M_x$ the empirical cross-moment, $H_x=(\hat C_x+\kappa_0I)^{-1}$ and $\kappa_0=5$. Cell noise is independent between the sets, so
+\begin{equation}
+\mathbb E\big[\hat\beta_{x,j}\hat\beta_{y,j}\big]=\sum_i (H_x\hat C_x)_{ji}(H_y\hat C_y)_{ji}\,\gamma(i),
+\end{equation}
+where $\gamma$ sums the components that $x$ and $y$ share. Two halves of the cells of one region share all four, opposite halves of a section the first three, two studies of one organ the first two, and two studies of different organs the first. We average these products over pairs of sections with the hierarchy of the scores, take $\gamma$ constant within ten bins of $j$, and solve for it by non-negative least squares, separately for genes in four quarters of reliability. No accuracy enters.
+
+\paragraph{Public model.}
+Write $Q=\sum_sn_sC_s$ and $R=(Q+\alpha I)^{-1}$. The ridge weights $W=R\sum_sM_s$ have
+\begin{equation}
+\mathbb E[WW^\top]=R\Big(\sum_{s,t}n_sn_t\,C_s\Gamma_{st}C_t+\sigma^2Q\Big)R,\qquad
+\mathbb E[W b_\ast^\top]=R\sum_sn_sC_s\Gamma_{s\ast},
+\end{equation}
+where $\Gamma_{st}$ is the diagonal matrix of the components that $s$ and $t$ share and $\ast$ is the test slide. We use the actual covariances of the public sections.
+
+\paragraph{Local cells on top.}
+Let $\ell_j$ be the eigenvalues of the covariance of the training half, and let $k$ solve $k=\mu/n+(k/n)\sum_j\ell_j/(\ell_j+k)$. The ridge on the residual of $n$ cells behaves on average like $W+S(b_\ast-W)$ with $S=\operatorname{diag}(\ell_j/(\ell_j+k))$, plus an error with covariance
+\begin{equation}
+e_j=\frac{\ell_j}{(\ell_j+k)^2}\cdot\frac{\sigma^2+k^2\sum_i\ell_i\,\mathbb E[(b_\ast-W)_i^2]/(\ell_i+k)^2}{n-\sum_i\ell_i^2/(\ell_i+k)^2}.
+\end{equation}
+This is the standard deterministic equivalent of ridge regression. The predicted accuracy is a ratio of traces with the covariance of the \emph{test} half: the expected covariance of prediction and target over the root of the expected variance of the prediction. Penalties are the best ones under the model.
+
+\paragraph{Check on simulated slides.}
+We drew slides with different covariances and known spectra and ran the estimators themselves. The closed form reproduced accuracy as a share of the same-section score to within \thSimError{}.

@@ -13,6 +13,7 @@ import os
 import sys
 import zlib
 from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from pathlib import Path
 
 import numpy as np
@@ -196,7 +197,7 @@ def main(step, W3, out):
     ready(W3, out)
     mark = stamp(W3)
     pen = {} if step == "a" else penalties(load(out, *"ab"[: "abc".index(step)]))
-    with ProcessPoolExecutor(min(24, os.cpu_count() // 2)) as ex:
+    with ProcessPoolExecutor(min(24, os.cpu_count() // 2), mp_context=get_context("spawn")) as ex:      # a fork after torch used threads hangs
         rows = sum(ex.map(job, [(step, W3, str(out), i, pen) for i in home.IDS]), [])
     (out / f"rows_{step}.json").write_text(json.dumps(dict(stamp=mark, rows=rows)))
     print(step, len(rows), "rows of", len({r["id"] for r in rows}), "sections")

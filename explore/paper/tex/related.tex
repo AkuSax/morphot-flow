@@ -1,0 +1,17 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Expression from H\&E.}
+Many models predict spatial expression from histology, and HEST~\citep{jaume2024hest} made multi-study training and testing routine. Benchmarks compare encoders and heads on held-out patients or institutions~\citep{wang2025benchmarking,chung2026stpbench}. STP-BENCH reports that a change of institution costs nothing on average. Its internal and external test slides differ, so it does not say what the same slides would have scored with their own RNA.
+
+\paragraph{Training in the section against training elsewhere.}
+RSC~\citep{ouyang2026rsc} is closest to our first question. It trains the same ridge inside a section and on other patients of the same task, scores both on the same blocks with split-half noise correction, and finds that the section wins. HiFusion~\citep{weng2025hifusion} and GHIST+~\citep{zhang2026ghistplus} report within-patient or within-slide advantages for deep models. None of them uses \emph{all} public studies as the rival, which is what a user without local RNA would do, and none measures how much of the loss can be bought back.
+
+\paragraph{Local RNA for a pretrained model.}
+STPath~\citep{huang2025stpath}, GHIST+ and DeepSpot-M~\citep{nonchev2026deepspotm} improve a multi-study model with RNA from the target tissue. They report gains but no same-section reference on the same cells, so the share of the loss that is recovered stays unknown. DeepSpot-M prices one target sample at about eight external samples, for predicting unmeasured genes. Work on where to measure finds that random spots are hard to beat~\citep{zhu2026activespot} and that a missing region hurts more than missing scattered spots~\citep{hy2026graphpathology}.
+
+\paragraph{Image-side corrections.}
+Stain normalization~\citep{macenko2009,reinhard2001} and covariance alignment~\citep{sun2016coral} need no RNA. Stain normalization reduces but does not remove site signals in foundation-model features~\citep{komen2024batch}. We found no comparison of such corrections with a few RNA labels on the same model and the same cells.
+
+\paragraph{Transfer theory.}
+The value of target against source samples has been studied for classification~\citep{hanneke2019value}, for correcting a source hypothesis with few target points~\citep{kuzborskij2013stability} and for ridge regression with random coefficients~\citep{li2022transfer,zhang2023random,guan2019merging}. We use the last view and estimate its variance components from data. Expressing a method in data points follows \citet{lescao2021prompt}.

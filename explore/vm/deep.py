@@ -231,6 +231,8 @@ def save(out, S, test, P, **more):
 def mlp(X, feats, basis, out):
     I, out = info(X), Path(out)
     for f in range(N_FOLD):
+        if (out / f"mlp_fold{f}.json").exists():         # finished before a spot machine was lost
+            continue
         train, val = split(I, f, True)
         S, Z, names, _ = prepare(X, feats, basis, train, val)
         alpha, path = choose_alpha(S, Z, names, train, val, I)
