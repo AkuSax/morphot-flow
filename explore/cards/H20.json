@@ -1,0 +1,37 @@
+{
+ "id": "H20",
+ "title": "Variance components predict the table on new studies",
+ "claim": "With variance spectra measured on HEST and only the images and gene lists of new sections, the closed form predicts how accuracy on them depends on the number of public studies and local cells.",
+ "payoff": "If true, H17's idea works once every slide keeps its own feature covariance, and the paper has a predictive account of why public data runs out. If false, the theory stays an exploratory appendix.",
+ "prior": "H17 failed with one covariance for all slides. This version was developed on HEST after that failure, and its HEST numbers are not a test: over 15 merged units, pool without the tested unit, public over within 0.77 predicted and 0.79 observed, 300 cells close 0.61 predicted and 0.67 observed, absolute scores 8 to 11 percent too high. Simulated slides with known spectra: shares within 0.09.",
+ "probe": "Predictions are finished before any accuracy on the new sections is read: theory2new.json sha256 ebb8a559a8276fba5fc939a99a84943be1181f2edd99f82824a4f295a6591797, 39 sections of 8 studies (those of H19). Headline predictions, as share of the within score 0.341: all public 0.83, one public study 0.55, four 0.70, 300 local cells alone 0.74, 300 cells on top of all public 0.91, 1000 0.97; 300 cells close 0.47 of the gap. Observed table: surface.py new on the same sections, K in 1, 2, 4, 8, 16, all HEST studies by n in 0, 30, 100, 300, 1000, 3000 spread cells, genes in at least 16 HEST studies, 3 study orders, one draw of cells, every penalty the best one over the HEST rows of the same table (surface_0, surface_1). Averages: halves, sections, donors, studies. inside_error: mean absolute difference of the 30 cells with K and n above zero, each table divided by its own within score. over_best_rival: that error over the smaller error of two rivals that are given the observed margins of the new sections: the larger margin, and independent margins sqrt(1-(1-a^2)(1-b^2)). share_error: difference of all public over within. closes_error: difference of the share of the gap that 300 cells close. Code: theory2.py 1c673958ec72673d, surface.py ba72d5af9276757d. Runs after H19 is recorded. Absolute scores and patches are reported beside the shares and are not in the rule. No law for budgets or prices is claimed whatever the outcome.",
+ "pass": [
+  {
+   "metric": "inside_error",
+   "op": "<=",
+   "value": 0.08
+  },
+  {
+   "metric": "over_best_rival",
+   "op": "<",
+   "value": 1
+  },
+  {
+   "metric": "share_error",
+   "op": "<=",
+   "value": 0.1
+  },
+  {
+   "metric": "closes_error",
+   "op": "<=",
+   "value": 0.15
+  }
+ ],
+ "p": 0.5,
+ "novelty": 0.6,
+ "value": 7,
+ "ktokens": 60,
+ "venue": "Limits paper, W5",
+ "stage": "frozen",
+ "sha": "b5d3411adeae0c6e"
+}
