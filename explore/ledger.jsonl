@@ -22,3 +22,4 @@
 {"time": "2026-12-22T17:09:04", "kind": "freeze", "id": "H20", "sha": "b5d3411adeae0c6e"}
 {"time": "2026-12-22T17:09:04", "kind": "freeze", "id": "H19", "sha": "76c65346bc096b91"}
 {"time": "2026-12-22T17:48:19", "kind": "result", "id": "H19", "run": "H19", "passed": true, "sham": false}
+{"time": "2026-12-22T17:57:42", "kind": "result", "id": "H20", "run": "H20", "passed": false, "sham": false}

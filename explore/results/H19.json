@@ -198,5 +198,5 @@
  },
  "inputs": "1b1426d7f2c7c7577e7a1814f7c992df2a4ccced3583e0d4ff18cb209e0ba1a4",
  "fewer_than_two_halves": [],
- "notes": "Run once with explore/vm/confirm.py run on the frozen card. Raw rows: local/explore/new/H19.rows.json (private)."
+ "notes": "Run once with explore/vm/confirm.py run on the frozen card. Raw rows: local/explore/new/H19.rows.json (private). Independent recheck in plain NumPy by another model (Astra) from the raw files: largest score difference 5e-10, same verdict. It noted that the card's sentence on the first draft of the exclusion rules is ambiguous: with 50 matched verification windows instead of 50 matched fitting blocks, NE04, NE08 and NG08 would have been left out; without them the result is 1.445, 0.622, -0.035, p 0.0039."
 }

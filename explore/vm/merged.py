@@ -3,6 +3,7 @@ and in the averages. Same functions as the originals; only the study label of ev
 
 python merged.py gap OUT.json          H12: five ways to align images without RNA, and 30 to 3000 cells
 python merged.py near OUT.json PART N  H16: distance bins, patch and spread cells (join the parts with near.py join)
+python merged.py nearnew OUT.json PART N   the same on the new sections of H19, public pool from HEST (not frozen, run after H19)
 """
 import json
 import sys
@@ -42,6 +43,16 @@ if __name__ == "__main__":
         t = gap.table(rows)
         Path(sys.argv[2]).write_text(json.dumps(dict(metrics=gap.metrics(t), table=t, rows=rows)))
         print(gap.metrics(t))
+    elif sys.argv[1] == "nearnew":
+        import confirm
+        import near
+        import surface
+        T = _sums(enc)
+        home.sums, home.section = lambda e: T, lambda i, e: confirm.new_section(i, e)
+        near.patch_cells = lambda i, e: surface.patch_cells(i, e, confirm.NEW)
+        home.IDS = json.loads((confirm.NEW / "gate.json").read_text())["keep"]
+        first, step = int(sys.argv[3]), int(sys.argv[4])
+        Path(sys.argv[2]).write_text(json.dumps(near.run(enc, home.IDS[first::step], log=lambda *a, **k: print(a[0]))))
     else:
         import near
         first, step = int(sys.argv[3]), int(sys.argv[4])

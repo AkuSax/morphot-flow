@@ -32,6 +32,7 @@
  "value": 7,
  "ktokens": 60,
  "venue": "Limits paper, W5",
- "stage": "frozen",
- "sha": "b5d3411adeae0c6e"
+ "stage": "killed",
+ "sha": "b5d3411adeae0c6e",
+ "verdict": "closes_error <= 0.15: got 0.26880682293692065"
 }
