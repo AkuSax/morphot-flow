@@ -161,6 +161,7 @@ def search(um, path, mpps):
             pad = [max(0, (t.shape[k] - h.shape[k]) // 2 + t.shape[k] // 4 + 1) for k in (0, 1)]
             H = np.pad(h, [(pad[0],) * 2, (pad[1],) * 2])
             c = cv2.matchTemplate(H, np.sqrt(t), cv2.TM_CCOEFF_NORMED)
+            c = np.where(np.abs(c) < .999, c, -1)       # OpenCV gives 1 where the image is blank
             y, x = np.unravel_index(c.argmax(), c.shape)
             return float(c.max()), a, f, g, mpp, ((np.array([x - pad[1], y - pad[0]]) * res - lo) / mpp).tolist()
         r = sorted((score(a, f) for f in (0, 1) for a in range(0, 360, 8)), reverse=True)[:4]

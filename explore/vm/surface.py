@@ -1,6 +1,7 @@
 """H17, observed side: accuracy after K public studies plus n local cells, one section at a time at home.
 
 python surface.py ENCODER_FOV OUT.json [FIRST STEP]     FIRST STEP split the sections over processes
+python surface.py new OUT.json [FIRST STEP]             H20: the same table on the new sections of H19, all public studies from HEST
 K rows repeat the H15 study orders and cells exactly, so the n=0 row and the K=all column must equal its stored rows.
 """
 import json
@@ -41,24 +42,30 @@ class Scorer:
         return torch.where(v > 1e-12, r / 2, torch.zeros_like(r)) / self.root
 
 
-def patch_cells(i, enc):
+def patch_cells(i, enc, root=None):
     from scipy import sparse
-    z = np.load(home.X / f"{i}.cells.npz")
+    X, features = (root / "x", root / "features") if root else (home.X, home.HOME / "features")
+    z = np.load(X / f"{i}.cells.npz")
     d = np.flatnonzero(z["dense"])
-    Y = sparse.load_npz(home.X / f"{i}.counts.npz")[d].toarray()
-    return torch.tensor(np.load(home.HOME / f"features/{enc}/{i}.npy")[d]).to(F), torch.tensor(L.scale(Y)), z["um"][d]
+    Y = sparse.load_npz(X / f"{i}.counts.npz")[d].toarray()
+    return torch.tensor(np.load(features / f"{enc}/{i}.npy")[d]).to(F), torch.tensor(L.scale(Y)), z["um"][d]
 
 
-def run(enc, ids, log=print):
+def run(enc, ids, log=print, new=False):
     T, rows = home.sums(enc), []
     studies = sorted({t["study"] for t in T.values()})
     secs = {u: [i for i in home.IDS if T[i]["study"] == u] for u in studies}
     for i in ids:
-        s, t = home.section(i, enc), home.IDS.index(i)
+        if new:
+            import confirm
+            from zlib import crc32
+            s, t = confirm.new_section(i, enc), crc32(i.encode())
+        else:
+            s, t = home.section(i, enc), home.IDS.index(i)
         rng, own = np.random.default_rng(4000 + t), np.random.default_rng(7000 + t)
         has = {g: [u for u in studies if u != s["study"] and any(g in T[j]["col"] for j in secs[u])] for g in s["genes"]}
         orders = [rng.permutation([u for u in studies if u != s["study"]]).tolist() for _ in range(ORDERS)]
-        Zp, yp, up = patch_cells(i, enc)
+        Zp, yp, up = patch_cells(i, enc, confirm.NEW if new else None)
         for h, (tr, te) in enumerate(halves(s, "far")):
             if min(len(te), len(tr)) < L.MIN_TEST:
                 continue
@@ -116,4 +123,9 @@ def run(enc, ids, log=print):
 if __name__ == "__main__":
     first, step = (int(v) for v in sys.argv[3:5]) if len(sys.argv) > 3 else (0, 1)
     torch.set_num_threads(max(1, 16 // step // 2))
-    Path(sys.argv[2]).write_text(json.dumps(run(sys.argv[1], home.IDS[first::step])))
+    if sys.argv[1] == "new":
+        import confirm
+        ids = json.loads((confirm.NEW / "gate.json").read_text())["keep"][first::step]
+        Path(sys.argv[2]).write_text(json.dumps(run("uni2h_56", ids, lambda *a, **k: print(a[0]), new=True)))
+    else:
+        Path(sys.argv[2]).write_text(json.dumps(run(sys.argv[1], home.IDS[first::step])))

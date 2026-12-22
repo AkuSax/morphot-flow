@@ -1,12 +1,13 @@
 """H20: the value of studies and cells from variance components, with each slide's own feature covariance (H17 gave all slides the same one).
 
 python theory2.py parts OUT [FIRST STEP]              moments of halves, their split halves and patches, with covariances (HEST)
-python theory2.py parts-new OUT                       the same for new sections; expression moments are not needed to predict them
-python theory2.py gamma PARTS ROWS... OUT.npz [FOLD]  spectra of the coefficients from products between disjoint cell sets
-python theory2.py predict GAMMA PARTS OUT ID...       the K-studies by n-cells table for each section
+python theory2.py parts-new OUT                       covariances and gene lists of the new sections; their expression is not used
+python theory2.py cross PARTS OUT ROWS...             development on HEST: spectra without the unit of a section, then its table
+python theory2.py new PARTS NEW_PARTS OUT ROWS...     spectra from all of HEST, tables for the new sections
+python theory2.py compare OUT ROWS...                 predicted against observed table
 python theory2.py test                                closed form against simulated studies with different covariances
 
-Gene coefficients on a slide: b = shared + (study and slide) + region (+ patch), each with independent directions of variance g(j) in the mean
+Gene coefficients on a slide: b = shared + organ + (study and slide) + region (+ patch), each with independent directions of variance g(j) in the mean
 within-section eigenbasis. Section u has covariance C_u (images only) and moment c_u = C_u b_u + noise. Everything the estimators do is
 linear in these, so expected accuracy is a ratio of traces: ridge on the actual public covariances, then ridge on n local cells through its
 deterministic equivalent in the eigenbasis of the test slide. No accuracy is used anywhere.
@@ -20,7 +21,9 @@ import numpy as np
 ALPHAS = 10.0 ** np.arange(1, 9)
 KS, ORDERS, NS, PATCH = (1, 2, 4, 8, 16, "all"), 3, (30, 100, 300, 1000, 3000), (300, 1000, 2000)
 EDGES, KAPPA0, GROUPS = (0, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512), 5.0, 4
-SETS = ("LL", "LT", "LTr", "PD", "PT", "CC")            # one half; opposite halves (raw, and for the noise-free target); studies (same two); patch
+# LL cells of one half; LT opposite halves, target without cell noise; CC cells of one patch; V public x public, L public x local, T public x test,
+# each for two studies of one organ (s) or of two organs (d)
+SETS = ("LL", "LT", "CC", "Vs", "Vd", "Ls", "Ld", "Ts", "Td")
 
 
 def sym(M):
@@ -36,35 +39,36 @@ def kappa(l, n, a):
 
 
 # ---------- closed form ----------
-def public_stage(Q, blocks, g, sig, alphas):
-    """Weights W = (Q + alpha)^-1 (sum of n c) for Q = sum n_u C_u; blocks: sum n_u C_u of each study.
+def public_stage(blocks, organ, g, sig, alphas):
+    """Weights W = (Q + alpha)^-1 (sum of n c) of the public ridge. blocks: {study: {organ: sum n_u C_u}}; organ: that of the test slide.
 
-    For each penalty: E[W W'] and the operator HQ with E[W b'] = HQ diag(g shared).
+    For each penalty: E[W W'], E[W b_local'] and E[W b_test'].
     """
+    Q = sum(q for b in blocks.values() for q in b.values())
+    by = {}
+    for b in blocks.values():
+        for o, q in b.items():
+            by[o] = by.get(o, 0) + q
     e, E = np.linalg.eigh(Q)
-    e = np.maximum(e, 0)
-    own = np.maximum(g["LL"] - g["PD"], 0)
-    M = E.T @ (sum((q * own) @ q for q in blocks) + (Q * g["PD"]) @ Q) @ E + sig * np.diag(e)
-    out = []
-    for a in alphas:
-        h = 1 / (e + a)
-        out.append((sym(E @ (h[:, None] * M * h) @ E.T), (E * (e * h)) @ E.T))
-    return out
+    e, mine = np.maximum(e, 0), by.get(organ)
+    M = (Q * g["Vd"]) @ Q + sum((q * (g["Vs"] - g["Vd"])) @ q for q in by.values())
+    M = M + sum((q * (g["LL"] - g["Vs"])) @ q for q in (sum(b.values()) for b in blocks.values()))
+    M = E.T @ M @ E + sig * np.diag(e)
+    to = {k: E.T @ (Q * g[k + "d"] + (0 if mine is None else mine * (g[k + "s"] - g[k + "d"]))) for k in "LT"}
+    return [(sym(E @ (h[:, None] * M * h) @ E.T), (E * h) @ to["L"], (E * h) @ to["T"]) for h in (1 / (e + a) for a in alphas)]
 
 
-def curve(lu, W2, HQ, g, n, local="LL"):
-    """Accuracy over all residual penalties, with public weights (W2, HQ; None without them) and n local cells (0: none).
+def curve(lu, stage, g, n, local="LL"):
+    """Accuracy over all residual penalties, with public weights (stage; None without them) and n local cells (0: none).
 
     lu: eigenvalues and eigenvectors of the covariance of the test slide.
     """
     l, U = lu
     d = lambda M: ((U.T @ M) * U.T).sum(1)              # diagonal in the eigenbasis of the slide
     dg = lambda v: (U.T ** 2) @ v
-    zero = np.zeros_like(l)
-    ww, wt = (zero, zero) if W2 is None else (d(W2), d(HQ * g["PT"]))
+    ww, wl, wt = (np.zeros_like(l),) * 3 if stage is None else (d(M) for M in stage)
     if not n:
         return np.array([(l * wt).sum() / np.sqrt((l * ww).sum())])
-    wl = zero if W2 is None else d(HQ * g["PD"])
     bb, bt, out = dg(g[local]), dg(g["LT"]), []
     sig = max(1 - (l * bb).sum(), .05)
     for a in ALPHAS:
@@ -78,32 +82,32 @@ def curve(lu, W2, HQ, g, n, local="LL"):
     return np.array(out)
 
 
-def table(C, studies, G, orders, n_half, ks=KS):
-    """One test slide, covariance C. studies: {name: sum n_u C_u}; orders: lists of public studies; G: spectra of the gene groups.
+def table(C, organ, studies, G, orders, n_half, ks=KS):
+    """One test slide, covariance C. studies: {name: {organ: sum n_u C_u}}; orders: lists of public studies; G: spectra of the gene groups.
 
     Every K is averaged over the orders; "all" uses every study of an order (the studies that measured one gene).
     """
     l, U = np.linalg.eigh(C)
     lu, out, sig = (np.maximum(l, 1e-9), U), {}, [max(1 - g["explained"], .05) for g in G]
     mean, best = lambda x: np.mean(x, 0), lambda x: float(np.max(x))
-    out["within"] = best(mean([curve(lu, None, None, g, n_half) for g in G]))
+    out["within"] = best(mean([curve(lu, None, g, n_half) for g in G]))
     for n in NS:
-        out[f"K0|n{n}"] = best(mean([curve(lu, None, None, g, n) for g in G]))
+        out[f"K0|n{n}"] = best(mean([curve(lu, None, g, n) for g in G]))
     for n in PATCH:
-        out[f"K0|patch{n}"] = best(mean([curve(lu, None, None, g, n, "CC") for g in G]))
+        out[f"K0|patch{n}"] = best(mean([curve(lu, None, g, n, "CC") for g in G]))
     for k in ks:
         got = {}
         for o in orders:
-            blocks = [studies[u] for u in (o if k == "all" else o[:k])]
-            stage = [public_stage(sum(blocks), blocks, g, s, ALPHAS) for g, s in zip(G, sig)]
-            p = mean([[curve(lu, *st, g, 0)[0] for st in sts] for g, sts in zip(G, stage)])
+            blocks = {u: studies[u] for u in (o if k == "all" else o[:k])}
+            stage = [public_stage(blocks, organ, g, s, ALPHAS) for g, s in zip(G, sig)]
+            p = mean([[curve(lu, st, g, 0)[0] for st in sts] for g, sts in zip(G, stage)])
             a = int(np.argmax(p))
             got.setdefault("n0", []).append(p[a])
             for n in NS:
-                got.setdefault(f"n{n}", []).append(best(mean([curve(lu, *sts[a], g, n) for g, sts in zip(G, stage)])))
+                got.setdefault(f"n{n}", []).append(best(mean([curve(lu, sts[a], g, n) for g, sts in zip(G, stage)])))
             if k == "all":
                 for n in PATCH:
-                    got.setdefault(f"patch{n}", []).append(best(mean([curve(lu, *sts[a], g, n, "CC") for g, sts in zip(G, stage)])))
+                    got.setdefault(f"patch{n}", []).append(best(mean([curve(lu, sts[a], g, n, "CC") for g, sts in zip(G, stage)])))
         out.update({f"K{k}|{n}": float(np.mean(v)) for n, v in got.items()})
     return out
 
@@ -179,9 +183,10 @@ def tree_weights(paths):
     return w
 
 
-def gamma(P, rows, studies):
+def gamma(P, rows, studies, unit=None):
     """Eigenbasis of the mean covariance of these studies, and spectra per gene group (quarters of reliability inside a section).
 
+    unit: {section: unit}; if given, test and public sections must come from different units (new data share no donor with the pool).
     Every estimate is a product of two ridge coefficients from disjoint cells, so cell noise cancels; the known shrinkage is undone in solve_gamma.
     """
     from theory import tree_mean
@@ -206,7 +211,7 @@ def gamma(P, rows, studies):
         up = 1 / np.sqrt(2 * rel / (1 + rel))           # the target without cell noise has unit variance
         rank = np.argsort(np.argsort(rel)) * GROUPS // len(rel)
         half, test = (i, f"half{h}", f"Chalf{h}"), (i, f"half{1 - h}", f"Chalf{1 - h}")
-        two = {"LL": ((i, f"a{h}", f"Ca{h}"), (i, f"b{h}", f"Cb{h}"), 0), "LTr": (half, test, 0), "LT": (half, test, 1)}
+        two = {"LL": ((i, f"a{h}", f"Ca{h}"), (i, f"b{h}", f"Cb{h}"), 0), "LT": (half, test, 1)}
         if f"p{h}" in p:
             two["CC"] = ((i, f"p{h}", f"Cp{h}"), (i, f"q{h}", f"Cq{h}"), 0)
         for q in range(GROUPS):
@@ -217,15 +222,20 @@ def gamma(P, rows, studies):
                 if P[v]["study"] == p["study"]:
                     continue
                 m = [j for j in k if r["genes"][j] in P[v]["col"]]
-                if len(m) >= 5:
-                    o = np.array([P[v]["col"][r["genes"][j]] for j in m])
-                    path = (p["study"], P[v]["study"], i)
-                    items["PD", q].append((path, half, (v, "all", "cov"), col[m], o, np.ones(len(m))))
-                    items["PT", q].append((path, test, (v, "all", "cov"), col[m], o, up[m]))
+                if len(m) < 5:
+                    continue
+                o, e = np.array([P[v]["col"][r["genes"][j]] for j in m]), "s" if P[v]["organ"] == p["organ"] else "d"
+                path, one = (p["study"], P[v]["study"], i), np.ones(len(m))
+                items["V" + e, q].append((path, half, (v, "all", "cov"), col[m], o, one))
+                if unit is None or unit[v] != unit[i]:
+                    items["L" + e, q].append((path, half, (v, "all", "cov"), col[m], o, one))
+                    items["T" + e, q].append((path, test, (v, "all", "cov"), col[m], o, up[m]))
     out = []
     for q in range(GROUPS):
         g = {}
         for s in SETS:
+            if not items[s, q]:                         # no pair of units shares an organ
+                continue
             d, A = np.zeros(len(l)), np.zeros((len(l),) * 2)
             for w, (_, x, y, m, o, u) in zip(tree_weights([t[0] for t in items[s, q]]), items[s, q]):
                 x, y = coef(*x), coef(*y)
@@ -237,47 +247,120 @@ def gamma(P, rows, studies):
 
 
 def finish(g, l):
-    """The shared part can not be larger than the total it belongs to."""
+    """A shared part can not be larger than the total it belongs to. Without same-organ pairs the two kinds are equal."""
     g = dict(g)
-    g["PD"], g["explained"] = np.minimum(g["PD"], g["LL"]), float((l * g["LL"]).sum())
+    for k in "VLT":
+        g[k + "s"] = g.get(k + "s", g[k + "d"])
+    g["Vs"] = np.minimum(g["Vs"], g["LL"])
+    g["Vd"] = np.minimum(g["Vd"], g["Vs"])
+    g["explained"] = float((l * g["LL"]).sum())
     return g
 
 
 # ---------- prediction ----------
-def predict_one(i, P, G, U, genes, pool, draws=3):
+def predict_one(i, P, G, U, genes, pool, draws=3, need=16):
     """The table of section i. pool: public section names. Studies per order are those that measured one random gene; no accuracy is read."""
+    from zlib import crc32
     p, by, has = P[i], {}, {}
     for v in pool:
         if P[v]["study"] != p["study"]:
             by.setdefault(P[v]["study"], []).append(v)
     for g in genes:
         has[g] = [u for u in sorted(by) if any(g in P[v]["col"] for v in by[u])]
-    rng = np.random.default_rng(int(__import__("zlib").crc32(i.encode())))
-    ok = sorted(g for g in has if len(has[g]) >= 16)
+    rng = np.random.default_rng(crc32(i.encode()))
+    ok = sorted(g for g in has if len(has[g]) >= need)
     orders = [rng.permutation(has[g]).tolist() for g in rng.choice(ok, draws)]
     turn = lambda C: sym(U.T @ C.astype(np.float64) @ U)
-    studies = {u: sum(P[v]["n"] * turn(P[v]["cov"]) for v in vs) for u, vs in by.items()}
-    return table(turn(p["cov"]), studies, G, orders, float(np.mean(p["n_half"])))
+    studies = {}
+    for u, vs in by.items():
+        for v in vs:
+            o = studies.setdefault(u, {})
+            o[P[v]["organ"]] = o.get(P[v]["organ"], 0) + P[v]["n"] * turn(P[v]["cov"])
+    return table(turn(p["cov"]), p["organ"], studies, G, orders, float(np.mean(p["n_half"])))
 
 
-def cross(folder, surf, out, only=None):
-    """Development on HEST: spectra from one fold of studies, tables for the other, and the reverse."""
+def one_unit(a):
+    P, rows, genes, u, unit, merged = a
+    here = [i for i in genes if unit[i] == u]
+    l, U, G = gamma(P, rows, sorted({P[i]["study"] for i in P if unit[i] != u}), unit if merged else None)
+    print(u[:40], len(here), "sections; part of the variance", {s: [round(float((l * g[s]).sum()), 3) for g in G] for s in SETS}, flush=True)
+    return {i: dict(study=P[i]["study"], patient=P[i]["patient"], unit=u, table=predict_one(i, P, G, U, sorted(genes[i]), [v for v in P if not merged or unit[v] != u], need=1 if merged else 16)) for i in here}
+
+
+def cross(folder, surf, out, merged=False):
+    """Development on HEST: spectra without the unit of the test section, then its table. The pool is that of surface.py, or without the whole unit (merged)."""
     from concurrent.futures import ProcessPoolExecutor
-    from theory import folds
+    from stats import units
     P = load(folder)
     rows = sum((json.loads(Path(p).read_text()) for p in surf), [])
-    genes, A, res = {}, folds(P), {}
+    genes, res, unit = {}, {}, units(P)
     for r in rows:
         genes.setdefault(r["id"], set()).update(r["genes"])
-    for f, (train, test) in enumerate((A, A[::-1])):
-        l, U, G = gamma(P, rows, train)
-        print("fold", f, "explained", [round(g["explained"], 3) for g in G], {s: [round(float((l * g[s]).sum()), 3) for g in G] for s in SETS}, flush=True)
-        here = [i for i in genes if P[i]["study"] in test]
-        with ProcessPoolExecutor(24) as ex:
-            for i, t in zip(here, ex.map(predict_one, here, *([x] * len(here) for x in (P, G, U)), [sorted(genes[i]) for i in here], [list(P)] * len(here))):
-                res[i] = dict(study=P[i]["study"], patient=P[i]["patient"], fold=f, table=t)
-        np.savez(f"{out}.gamma{f}.npz", l=l, U=U, **{f"{s}{q}": g[s] for q, g in enumerate(G) for s in SETS})
+    us = sorted(set(unit.values()), key=lambda u: -sum(unit[i] == u for i in genes))
+    with ProcessPoolExecutor(15) as ex:
+        for t in ex.map(one_unit, [(P, rows, genes, u, unit, merged) for u in us]):
+            res.update(t)
     Path(out).write_text(json.dumps(res))
+
+
+def new(folder, fresh, surf, out):
+    """The frozen test: spectra from all HEST studies, tables for new sections from their images and gene lists alone."""
+    from concurrent.futures import ProcessPoolExecutor
+    from stats import units
+    P, Q = load(folder), load(fresh)
+    rows = sum((json.loads(Path(p).read_text()) for p in surf), [])
+    l, U, G = gamma(P, rows, sorted({p["study"] for p in P.values()}), units(P))
+    np.savez(f"{out}.gamma.npz", l=l, U=U, **{f"{s}{q}": g[s] for q, g in enumerate(G) for s in SETS})
+    ids = sorted(Q)
+    with ProcessPoolExecutor(12) as ex:
+        T = list(ex.map(predict_one, ids, *([x] * len(ids) for x in ({**P, **Q}, G, U)), [Q[i]["genes"] for i in ids], [list(P)] * len(ids)))
+    Path(out).write_text(json.dumps({i: dict(study=Q[i]["study"], patient=Q[i]["patient"], table=t) for i, t in zip(ids, T)}))
+
+
+# ---------- comparison with the observed table ----------
+def tables(pred, rows, pen=None):
+    """Study means of both tables on the same sections. pen: {arm: penalty}; without it the penalty comes from the other studies."""
+    from theory import tree_mean
+    who = [r for r in rows if r["id"] in pred]
+    arms = [a for a in pred[who[0]["id"]]["table"] if any(a in r["r"] for r in who)]
+    obs, prd = {}, {}
+    full = [a for a in arms if "patch" not in a]
+    who = [r for r in who if all(a in r["r"] for a in full)]
+    for a in arms:
+        here = [r for r in who if a in r["r"]]
+        val = [r["r"][a][pen[a] if pen else int(np.mean([q["r"][a] for q in here if q["study"] != r["study"]], 0).argmax())] for r in here]
+        obs[a] = float(tree_mean([(r["study"], r["patient"], r["id"], v) for r, v in zip(here, val)]))
+        prd[a] = float(tree_mean([(r["study"], r["patient"], r["id"], pred[r["id"]]["table"][a]) for r in here]))
+        if "patch" in a:                                # patches exist in fewer sections: their margins on the same rows
+            for m in ("within", "Kall|n0"):
+                v = [r["r"][m][pen[m] if pen else int(np.mean([q["r"][m] for q in here if q["study"] != r["study"]], 0).argmax())] for r in here]
+                obs[f"{m}@{a}"] = float(tree_mean([(r["study"], r["patient"], r["id"], x) for r, x in zip(here, v)]))
+                prd[f"{m}@{a}"] = float(tree_mean([(r["study"], r["patient"], r["id"], pred[r["id"]]["table"][m]) for r in here]))
+    return prd, obs, len({r["study"] for r in who})
+
+
+def compare(pred, rows, pen=None):
+    p, o, n = tables(pred, rows, pen)
+    sp, so = ({k: v / t["within"] for k, v in t.items()} for t in (p, o))
+    cells = [(k, m) for k in KS for m in NS]
+    err = lambda f, c=cells: float(np.mean([abs(f(k, m) - so[f"K{k}|n{m}"]) for k, m in c]))
+    a, b, w = lambda k: o[f"K{k}|n0"], lambda m: o[f"K0|n{m}"], o["within"]
+    rivals = dict(maximum=err(lambda k, m: max(a(k), b(m)) / w), independent=err(lambda k, m: np.sqrt(1 - (1 - a(k) ** 2) * (1 - b(m) ** 2)) / w))
+    share = lambda t: (t["Kall|patch2000"] - t["Kall|n0@Kall|patch2000"]) / (t["within@Kall|patch2000"] - t["Kall|n0@Kall|patch2000"])
+    out = dict(studies=n, mae_inside=err(lambda k, m: sp[f"K{k}|n{m}"]), mae_public=float(np.mean([abs(sp[f"K{k}|n0"] - so[f"K{k}|n0"]) for k in KS])),
+               mae_local=float(np.mean([abs(sp[f"K0|n{m}"] - so[f"K0|n{m}"]) for m in NS])), rivals=rivals, ratio=dict(predicted=p["within"] / p["Kall|n0"], observed=o["within"] / o["Kall|n0"]),
+               closes_300=dict(predicted=(p["Kall|n300"] - p["Kall|n0"]) / (p["within"] - p["Kall|n0"]), observed=(o["Kall|n300"] - o["Kall|n0"]) / (o["within"] - o["Kall|n0"])),
+               level=dict(predicted=p["within"], observed=o["within"]), predicted=p, observed=o)
+    if "Kall|patch2000" in o:
+        out["patch2000"] = dict(predicted=share(p), observed=share(o))
+    out["mae_over_best_rival"] = out["mae_inside"] / min(rivals.values())
+    return out
+
+
+def show(m):
+    print({k: ({a: round(b, 3) for a, b in v.items()} if isinstance(v, dict) else round(v, 3)) for k, v in m.items() if k not in ("predicted", "observed")})
+    for k in (0, *KS):
+        print(k, *(f"{m['predicted'].get(f'K{k}|n{n}', 0) / m['predicted']['within']:.2f}/{m['observed'].get(f'K{k}|n{n}', 0) / m['observed']['within']:.2f}" for n in (0, *NS)))
 
 
 # ---------- simulation ----------
@@ -287,7 +370,7 @@ def test():
     l = 60.0 * np.arange(1, D + 1) ** -1.0
     unit = np.arange(1, D + 1) ** -0.5
     unit = unit / (l * unit).sum()
-    share = dict(a=.14, t=.08, g=.05, p=.06)
+    share = dict(a=.10, o=.05, t=.07, g=.05, p=.06)      # all studies, organ, study and slide, region, patch
     draw = lambda k: rng.normal(size=(D, G)) * np.sqrt(share[k] * unit)[:, None]
 
     def cov():                                          # turn neighbouring directions into each other and rescale
@@ -303,16 +386,16 @@ def test():
     score = lambda W, b, C: ((W * (C @ b)).sum(0) / np.sqrt((W * (C @ W)).sum(0) * (b * (C @ b)).sum(0))).mean()
     arms, n_u, reps = [(k, n) for k in (0, 1, 4, 12) for n in (0, 30, 300, 3000) if k or n] + [(12, "patch")], 1500, 16
     got, want = {a: [] for a in arms}, {a: [] for a in arms}
-    g = {s: share["a"] * unit for s in ("PD", "PT")}
-    g["LL"] = sum(share[k] for k in "atg") * unit
-    g["LT"], g["CC"] = (share["a"] + share["t"]) * unit, sum(share.values()) * unit
+    g = {k + e: (share["a"] + (share["o"] if e == "s" else 0)) * unit for k in "VLT" for e in "sd"}
+    g["LL"] = sum(share[k] for k in "aotg") * unit
+    g["LT"], g["CC"] = sum(share[k] for k in "aot") * unit, sum(share.values()) * unit
     g = finish(g, l)
     for _ in range(reps):
-        a, S, c = draw("a"), [cov() for _ in range(12)], []
-        for C in S:
-            z, y = cells(a + draw("t") + draw("g"), C, n_u)
+        a, S, c, organ = draw("a"), [cov() for _ in range(12)], [], [draw("o") for _ in range(3)]
+        for j, C in enumerate(S):
+            z, y = cells(a + organ[j % 3] + draw("t") + draw("g"), C, n_u)
             c.append((z.T @ z, z.T @ y))
-        Ct, slide = cov(), a + draw("t")
+        Ct, slide = cov(), a + organ[0] + draw("t")
         near, far, patch = slide + draw("g"), slide + draw("g"), slide + draw("g") + draw("p")
         lu = np.linalg.eigh(Ct)
         norm = np.sqrt((g["LL"] * np.diag(Ct)).sum())   # accuracy against a target of unit variance
@@ -325,10 +408,10 @@ def test():
                 z, y = cells(patch if n == "patch" else near, Ct, m)
                 r0 = [score(w0 + np.linalg.solve(z.T @ z + al * np.eye(D), z.T @ (y - z @ w0)), far, Ct) for al in ALPHAS]
             got[k, n].append(r0)
-            st = public_stage(sum(n_u * C for C in S[:k]), [n_u * C for C in S[:k]], g, 1 - g["explained"], ALPHAS) if k else [(None, None)]
-            p = [curve(lu, *x, g, 0)[0] for x in st] if k else [0]
+            st = public_stage({j: {j % 3: n_u * C} for j, C in enumerate(S[:k])}, 0, g, 1 - g["explained"], ALPHAS) if k else [None]
+            p = [curve(lu, x, g, 0)[0] for x in st] if k else [0]
             x = st[int(np.argmax(p))]
-            want[k, n].append((curve(lu, *x, g, 1000 if n == "patch" else n, "CC" if n == "patch" else "LL") if n else np.array(p)) / norm)
+            want[k, n].append((curve(lu, x, g, 1000 if n == "patch" else n, "CC" if n == "patch" else "LL") if n else np.array(p)) / norm)
     o, w = {a: np.max(np.mean(got[a], 0)) for a in arms}, {a: np.max(np.mean(want[a], 0)) for a in arms}
     for a in arms:
         print(a, "closed form", round(w[a], 3), "simulated", round(o[a], 3), "| over (0, 3000):", round(w[a] / w[0, 3000], 3), round(o[a] / o[0, 3000], 3))
@@ -339,8 +422,18 @@ if __name__ == "__main__":
     a = sys.argv
     if a[1] == "test":
         test()
+    elif a[1] == "cross-merged":
+        cross(a[2], a[4:], a[3], True)
     elif a[1] == "cross":
         cross(a[2], a[4:], a[3])
+    elif a[1] == "new":
+        new(a[2], a[3], a[5:], a[4])
+    elif a[1] == "parts-new":
+        import confirm
+        parts(a[2], json.loads((confirm.NEW / "gate.json").read_text())["keep"], new=True)
+    elif a[1] == "compare":
+        rows = sum((json.loads(Path(p).read_text()) for p in a[3:]), [])
+        show(compare(json.loads(Path(a[2]).read_text()), rows))
     elif a[1] == "parts":
         import home
         first, step = (int(v) for v in a[3:5]) if len(a) > 4 else (0, 1)

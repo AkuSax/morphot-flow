@@ -360,12 +360,13 @@ class Tuner:
             v[i] = score(self.embed(i, s["keep"][k]) @ self.head, dict(s, B=s["B"][t], C=s["C"][t]))
         return study_mean(v, self.I)
 
-    def train(self, lr, epochs, plan=None, watch=0, keep=None, micro=4):
+    def train(self, lr, epochs, plan=None, watch=0, keep=None, micro=None):
         """plan: epochs of the whole schedule; training stops after `epochs`, so short trials use the start of the real schedule.
         keep: path stem of two alternating checkpoints. micro: groups per backward pass; gradients add up to those of the whole batch."""
         self.reset()
         opt = torch.optim.AdamW([dict(params=self.ad, lr=lr, weight_decay=.01), dict(params=[self.head], lr=lr * .03, weight_decay=0)])
         size = self.m * self.per
+        micro = micro or (4 if torch.cuda.get_device_properties(0).total_memory > 3e10 else 2)
         total, stop = int((plan or epochs) * self.N // size), int(epochs * self.N // size)
         sch = torch.optim.lr_scheduler.OneCycleLR(opt, [lr, lr * .03], total_steps=total, pct_start=.05)
         done = 0
@@ -450,7 +451,8 @@ def lora(X, feats, basis, out, fold):
 
 
 def test():
-    rng = np.random.default_rng(0)
+    global DEV
+    DEV, rng = "cpu", np.random.default_rng(0)
     P, Y, w = rng.normal(size=(40, 6)), rng.normal(size=(40, 6)), rng.uniform(size=6)
     s = dict(col=torch.arange(6), mine=torch.arange(6), y=torch.tensor(Y))
     e = (P - P.mean(0)) - (Y - Y.mean(0))
