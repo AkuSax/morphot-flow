@@ -1,0 +1,11 @@
+\section{What Follows}
+\label{sec:follows}
+
+\paragraph{For a laboratory with a new slide.}
+Ask first how many public studies measured the genes of interest. For widely measured genes, a public linear model reached \kObsFull\% of the accuracy that the section's own RNA gives, and local RNA adds little in absolute terms. For genes that fewer than about ten studies measured, expect to lose 30 to 45\% of what the section's own RNA would give. Do not expect image alignment to repair this. If RNA can be measured on some of the tissue, a few hundred to a few thousand cells recover most of the loss, and one contiguous region is enough if it holds about 2{,}000 cells.
+
+\paragraph{For those who build atlases.}
+A new study is worth most for the genes that few panels share. Accuracy for a fixed set of genes rose from \kObsOne\% of the same-section score with one public study to \kObsFour\% with four, and by a similar amount again with all of them.
+
+\paragraph{For benchmarks.}
+A held-out score alone does not say whether a model is limited by the image, by the noise of the counts or by the change of study. The same model trained in the test section, scored on the same cells with noise correction, separates the three. Vendor datasets that share an organ should count as one unit: treating the 31 titles as independent lowers the ratio from \hRatio{} to \tRatio{} here. The number of training studies per gene should be reported with every score, since it changes the answer more than any correction we tried.

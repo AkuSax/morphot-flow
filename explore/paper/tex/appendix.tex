@@ -1,0 +1,97 @@
+\section{Frozen Cards}
+\label{app:cards}
+
+Each card holds a claim, a procedure and pass rules. A script hashed the card before the first run, refused later edits, and applied the rules. \Cref{tab:cards} lists every card of this project that concerns the paper. H11 to H18 use the development data. H19 and H20 use the new sections and were frozen together, before any accuracy on those sections was computed. H20 was scored after H19.
+
+\begin{table}[h]
+\caption{All frozen cards. Bold: the number that missed its rule. Titles are dataset titles of HEST, the unit of the cards frozen before we merged vendor datasets.}
+\label{tab:cards}
+\centering\small
+\begin{tabular}{llp{6.9cm}p{3.4cm}l}
+\toprule
+Card & Bet & Rule & Result & Verdict\\
+\midrule
+\rows{tab_cards}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The first run of H11.} Predictions were centred over penalties instead of cells. The card failed (all five ratios were wrong). We noticed that correlations turned negative at high penalties, corrected one line, and ran again with unchanged card, thresholds, data and splits. Shuffled RNA had scored zero with the bug as well, so that control did not reveal it. From then on every scoring function was compared with a separate NumPy version before its output was read.
+
+\section{New Sections}
+\label{app:new}
+
+\paragraph{Search.}
+We searched GEO, BioStudies, Zenodo, HuBMAP and the vendor's site on 22 December 2026 for human Xenium data with H\&E of the same section. We left out two deposits that are tissue microarrays with many donors per slide (GSE290577, GSE297945), one whose images could not be matched to samples and that mixes tumours with cultures (GSE324934), deposits without H\&E or without transcripts, and newer vendor demonstrations, whose donors we could not tell from those in HEST. Eleven studies with 65 sections remained (\cref{tab:new}). From each study we took at most eight sections in the order of their names, one per donor where donors are stated. Kidney biopsies come from two groups of regions; two regions that mix all donors were not used.
+
+\begin{table}[h]
+\caption{New studies. Sections: kept of processed. Agreement: share of verification windows within $3\,\mu$m, range over sections. The last three columns are noise-corrected correlations.}
+\label{tab:new}
+\centering\footnotesize\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Tissue & Source & Sections & Genes & Pixel ($\mu$m) & Agreement (\%) & Public & +300 & Same\\
+\midrule
+\rows{tab_new}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Alignment.}
+The breast atlas provides maps from RNA to image. For the others we render nuclei from transcripts and match them to the haematoxylin image: a search over rotation, mirroring and scale at $20\,\mu$m, block matching from 8 to $2\,\mu$m, and one affine map. With the published maps of the six breast sections hidden, this procedure found maps whose median distance from the published ones is 0.4 to 0.8\,$\mu$m. We then measure displacement in windows on a shifted grid.
+
+\paragraph{Exclusion rules.}
+A section stays if it has at least 25 windows, of which 60\% match and 90\% of the matched ones agree within $3\,\mu$m; image pixels up to $0.55\,\mu$m; an average haematoxylin peak within $2\,\mu$m of the crop centre with contrast of at least 0.2; a median shift of tissue blocks up to $2\,\mu$m; and 1{,}000 spread cells. The first draft of the card asked for 50 matched blocks, allowed offsets of $3\,\mu$m and counted all cells. We changed these limits after looking at images and maps and before any accuracy was computed. Counted on fitting blocks, both versions keep the same sections. Counted on verification windows, the draft would drop three sections; without them the result is 1.45, 62\% and $p=0.004$.
+
+\paragraph{A swapped pair of images.}
+The kidney deposit names two image files after two slides. Nuclei of all four regions used match the file named after the \emph{other} slide (at least 97\% of windows within $3\,\mu$m in the three regions kept) and none matches the file with its own name. We used the matching file. One region failed the rules and stays out.
+
+\paragraph{Secondary analyses.}
+\Cref{tab:second} lists the analyses that the card promised whatever the outcome.
+\secondText
+
+\begin{table}[h]
+\caption{Secondary analyses of the confirmation. Closed shares in \%.}
+\label{tab:second}
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Analysis & Studies & Same / public & 300 cells & \textsc{diag} & $p$ (300 cells)\\
+\midrule
+\rows{tab_second}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Statistics and Sensitivity}
+\label{app:stats}
+
+\begin{table}[h]
+\caption{Development data under other targets, genes and units. Intervals: 95\% bootstrap over units (10{,}000 draws). Genes: median number per test half.}
+\label{tab:sens}
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Variant & Same & Public & +300 & Same / public & Closed by 300 cells (\%) & Genes\\
+\midrule
+\rows{tab_sens}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Units.} Fifty-three sections come from the vendor, under \nVendorTitles{} titles. Patient labels such as ``patient 1'' repeat across titles and cannot be compared. We merge all vendor titles of one organ, and organs that share a title, into one unit. Within a unit we average over directions, sections, patients.
+
+\paragraph{Variants.} In the raw-count variant targets are $\log(1+c)$. The variant with frequent genes divides by the total over 83 genes that at least 40 of the 60 sections measured; one panel has only 30 of them, and in one section 27\% of cells have none. Choosing genes on the training half changes the evaluation only. All variants keep the 300-cell step on the public model with the same penalty as in the main analysis. The sharing of penalties across units means that intervals treat units as independent although their models share training data.
+
+\section{Local Cells and Penalties}
+Ridge penalties are $10^1,\dots,10^8$. In the confirmation they are fixed at the best values over the HEST sections: $10^5$ for the same section, $10^6$ for all public data and \textsc{diag}, $10^7$ for \textsc{coral}, $10^5$ for the residual step. The 300 cells are drawn five times with seeds derived from the section name, and scores are averaged over the draws. The original frozen analysis on HEST (H12) drew once and chose the public penalty on the local cells.
+
+\section{Stronger Public Models}
+\label{app:stronger}
+\input{stronger_app}
+
+\input{theory}
+
+\section{Data and Code}
+\label{app:data}
+HEST v1.3 is distributed under CC BY-NC-SA 4.0. The two Zenodo deposits are CC BY 4.0. GEO and BioStudies records are public. We release code, frozen cards, results per study and the script that makes every number and figure, and no images, counts or features. The supplement contains the anonymized package.

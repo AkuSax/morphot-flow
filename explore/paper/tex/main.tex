@@ -1,0 +1,55 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{icml2027}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{longtable}
+\makeatletter\newcommand{\rows}[1]{\@@input #1.tex }\makeatother % rows of a table from a file
+\input{numbers}
+\graphicspath{{figs/}}
+\icmltitlerunning{What Is a Slide Worth?}
+
+\begin{document}
+\twocolumn[
+  \icmltitle{What Is a Slide Worth? Local RNA against Public Atlases\\ for Predicting Expression from H\&E}
+  \icmlsetsymbol{equal}{*}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Author}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Author}{anon@example.com}
+  \icmlkeywords{spatial transcriptomics, computational pathology, transfer, distribution shift}
+  \vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\input{intro}
+\input{related}
+\input{setup}
+\input{results}
+\input{discussion}
+\input{limits}
+
+\section*{Impact Statement}
+\input{impact}
+
+\section*{AI Disclosure Statement}
+\input{disclosure}
+
+\bibliography{refs}
+\bibliographystyle{icml2027}
+
+\newpage
+\appendix
+\onecolumn
+\input{appendix}
+\end{document}

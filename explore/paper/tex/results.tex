@@ -1,0 +1,108 @@
+\section{The Gap on Development Data}
+\label{sec:gap}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{gap}
+\caption{\textbf{The section's own RNA beats all public studies, and 300 local cells recover most of the difference.} Each row is one unit, with the number of sections in brackets. All three models are scored on the same cells and genes. (a) Development data. Asterisks mark the two studies that do not come from the platform's vendor. (b) New studies, scored once after all choices and pass rules were frozen.}
+\label{fig:gap}
+\end{figure*}
+
+\paragraph{Same section against all public data.}
+On HEST the same-section model scores \hSame{} and the all-public model \hPublic{}, a ratio of \hRatio{} (95\% interval \hRatioLo{} to \hRatioHi, bootstrap over units). The same-section model wins in all \nUnits{} units (\cref{fig:gap}a). It does so with about 3{,}900 training cells from one half of one section, where the public model has 300{,}000 to 470{,}000 cells. With the 31 dataset titles as units, as in the frozen test, the ratio is \tRatio. Titles that share donors with the test section help the public model there.
+
+\begin{table}[t]
+\caption{Accuracy kept when training moves away from the test section, in \% of the same-section score. Each source gives the same number of training cells as the section itself, except the last row, which uses everything. Frozen analysis over dataset titles.}
+\label{tab:ladder}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Training source & Kept & 95\% interval & Titles\\
+\midrule
+Same section & 100 & & 31\\
+Same patient, other section & \ladPatient & \ladPatientLo{} to \ladPatientHi & \ladPatientN\\
+Same study, other patient & \ladStudy & \ladStudyLo{} to \ladStudyHi & \ladStudyN\\
+Same organ, other study & \ladOrgan & \ladOrganLo{} to \ladOrganHi & \ladOrganN\\
+Other organ & \ladOther & \ladOtherLo{} to \ladOtherHi & \ladOtherN\\
+All public data & \ladAll & \ladAllLo{} to \ladAllHi & \ladAllN\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:ladder} orders the sources by distance from the test section. With equal numbers of cells, another section of the same patient keeps nearly everything (only four titles allow this comparison), other studies of the same organ keep \ladOrgan\%, and other organs \ladOther\%. Shuffling RNA between cells brings every score to zero.
+
+\paragraph{What buys the loss back.}
+None of the five corrections that see only the target images helps. Matching feature variances closes \fixDiag\% of the gap, matching covariances \fixCoral\%, training on the five most similar sections \fixNear\%, the last two together \fixNearCoral\%, and reweighting cells \fixReweight\%. Negative values mean harm. Labels do help: 30 spread cells close \fixThirty\% of the gap, 100 close \fixHundred\%, and 300 close \hCloses\% (\hClosesLo{} to \hClosesHi). The 300 cells improve the public model in all \nUnits{} units. Alone, without the public model, they score only \hAlone, so both sources contribute.
+
+\paragraph{Sensitivity.}
+The two headline numbers move little when we change the target or the statistics (\cref{app:stats}). Nuclear transcripts only, raw counts, a common gene set for depth, genes chosen on the training half, and equal weight for every public study give ratios from \robRatioLo{} to \robRatioHi{} and closed shares from \robClosesLo{} to \robClosesHi\%. Reliability cut-offs from 0.05 to 0.30 give \cutRatioLo{} to \cutRatioHi{} and \cutClosesLo{} to \cutClosesHi\%. Seven other combinations of encoder, field of view and number of components gave ratios from 1.18 to 1.30.
+
+\section{Confirmation on New Studies}
+\label{sec:confirm}
+
+\paragraph{Design.}
+We searched public repositories for human Xenium sections with H\&E from the same section that HEST v1.3 does not contain. We took at most eight sections per study by name, one per donor where donors are stated. Before any RNA accuracy was computed we fixed the encoder, components, penalties, split, gene filter and averaging on HEST, together with image-only exclusion rules: at least 90\% of verification windows had to place nuclei within $3\,\mu$m of the map from RNA to image, and nuclei had to sit in the centre of the crops. The rules kept \nNew{} of \nNewTried{} sections and \cStudies{} of \nNewStudies{} studies (\cref{app:new}). We hashed the card with checksums of all input files and ran the test once.
+
+\begin{table}[t]
+\caption{The frozen confirmation. All rules had to pass.}
+\label{tab:confirm}
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Rule & Needed & New studies\\
+\midrule
+Independent studies & $\ge 6$ & \cStudies\\
+Same section / all public & $\ge 1.10$ & \textbf{\cRatio}\\
+Closed by 300 spread cells & $\ge 50\%$ & \textbf{\cCloses\%}\\
+Closed by \textsc{diag} (images only) & $\le 25\%$ & \textbf{\cDiag\%}\\
+300 cells beat public, sign flip & $p<0.05$ & \textbf{\cP}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Result.}
+All rules passed (\cref{tab:confirm,fig:gap}b). The same-section model leads in \cStudies{} of \cStudies{} studies, and 300 cells improve the public model in \cStudies{} of \cStudies. Leaving out any one study keeps the ratio between \cRatioMin{} and \cRatioMax{} and the closed share between \cClosesMin{} and \cClosesMax\%. A second implementation, written from the card by a different AI model without sight of our code or scores, agreed to $10^{-9}$.
+
+The lead is larger than on HEST. Brain tumours, kidney, and head and neck, three tissues that HEST hardly covers, contribute \cRareShare\% of the mean gap, and the ratio over the other five studies is \cRestRatio. Eight studies cannot separate the effects of organ, disease, gene panel and image scale. \Cref{app:new} reports the secondary analyses that the card promised. One explanation can be tested on both data sets.
+
+\section{The Gap Depends on Gene Coverage}
+\label{sec:coverage}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{coverage}
+\caption{\textbf{Public models lose most on genes that few public studies measured.} (a, b) Genes grouped by the number of public studies that measured them; the figures at the bottom are ratios of same section to public. Groups contain different genes and, below six studies, fewer units (\covHAUnits{} of \nUnits{} and \covNAUnits{} of \cStudies). (c) The same genes, measured by at least 16 public studies, with the public pool cut to $K$ studies. Dashed: predictions frozen before the scores were read (\cref{app:theory}).}
+\label{fig:coverage}
+\end{figure*}
+
+A public model learns a gene only from the studies whose panel contains it. \Cref{fig:coverage}a groups genes by the number of such studies. The lead of the same section falls from \covHARatio{} for genes with one or two studies to \covHERatio{} for genes with at least 16. The new studies repeat the pattern, from \covNARatio{} to \covNERatio{} (\cref{fig:coverage}b). The comparison holds within sections: in those with more than 1{,}000 genes, the ratio is \covHLow{} for genes with up to ten public studies and \covHHigh{} for the others (new studies: \covNLow{} and \covNHigh).
+
+Different genes may differ in other ways, so we also hold the genes fixed and remove studies. For widely measured genes on the new sections, one public study reaches \kObsOne\% of the same-section score, four reach \kObsFour\%, 16 reach \kObsSixteen\%, and all of them \kObsFull\% (\cref{fig:coverage}c). Coverage alone can thus produce differences of the size seen between groups of genes.
+
+At the best coverage the lead is small. It holds in \covHESame{} of \nUnits{} units on HEST, but only in \covNESame{} of \cStudies{} new studies ($p=\covNEP$). Local cells still help there: 300 cells improve the public model for widely measured genes in \covNEWins{} of \cStudies{} new studies and \covHEWins{} of \nUnits{} units, and close \covHMin{} to \covHMax\% of the gap in every coverage group on HEST. We found this pattern after the confirmation was read. It is exploratory, although two data sets show it.
+
+\section{Stronger Public Models}
+\label{sec:stronger}
+\input{stronger}
+
+\section{Nearness, Placement and Budget}
+\label{sec:where}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{near}
+\caption{\textbf{Nearness explains part of the lead, and placement matters.} HEST, merged units. (a) Test cells grouped by distance to the nearest training cell. (b) Share of the gap closed by local cells from different places. The band covers the same distances to the test cells as the patch.}
+\label{fig:near}
+\end{figure}
+
+\paragraph{Nearness.}
+Training and test halves lie side by side, so the same-section model may profit from nearby tissue. In the \nearUnits{} units with enough cells at both distances, the gap is \nearShort{} for test cells within $500\,\mu$m of training cells and \nearFar{} beyond 1\,mm (\cref{fig:near}a). About \nearKept\% of the lead thus survives a millimetre. An earlier check that trained and tested on opposite outer thirds of each section gave a ratio of 1.09 over titles, just under the frozen limit of 1.10.
+
+\paragraph{Placement.}
+Three hundred cells from one contiguous patch close \plPatchThree\% of the gap, and 300 spread cells \plSpreadThree\% (\cref{fig:near}b). Part of the difference is distance, since spread cells can lie closer to the test half. Three hundred cells spread over a band at the same distances as the patch close \plBandThree\%. A patch of 2{,}000 neighbouring cells, about $0.5$\,mm wide, closes \plPatchTwo\%. We had bet that it would stay behind the band and it did not. A small region with all its cells can therefore replace scattered labels.
+
+\paragraph{More public studies.}
+We had also bet that 300 local cells would gain at least 1.5 times as much as the last doubling of public studies. On widely measured genes they gained \inDoublings{} times as much (\localGain{} against \doubleGain). Accuracy still rises with every doubling, so our results are not an argument against larger atlases. \Cref{fig:coverage}c says where they would help most: in genes that few studies have measured.
+
+\paragraph{A predictive account.}
+If the relation between image and RNA has parts that all studies share, parts specific to an organ and parts specific to a study or slide, then the value of $K$ studies and $n$ cells should follow from the size of these parts. We estimated them on HEST from products of coefficients between disjoint sets of cells, without using any accuracy (\cref{app:theory}). A first version with one feature covariance for all slides failed clearly on HEST. A second version, with the covariance of each slide, was frozen with its predictions for the new sections before they were scored. It predicted the shape of the $K\times n$ table with a mean error of \thInside{} of the same-section score, half the error of the better of two rules that were given the observed margins. It still failed its card: it said that 300 cells would close \thClosesPre\% of the gap for these genes, and they closed \thClosesObs\%. We therefore treat it as an exploratory description and derive no budget rule from it.

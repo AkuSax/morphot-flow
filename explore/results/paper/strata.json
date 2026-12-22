@@ -1,0 +1,790 @@
+{
+ "hest": {
+  "1-2": {
+   "units": 10,
+   "genes": 22.0,
+   "r": {
+    "within": 0.43050756787537015,
+    "all_public": 0.23132524736725868,
+    "adapted_300": 0.36782149567986233
+   },
+   "ratio": 1.861048773426291,
+   "gap": 0.19918232050811147,
+   "closes_300": 0.6852829506374036,
+   "wins_same": 1.0,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.4813584608664554,
+     "FFPE Human Breast using the Entire Sample Area": 0.4207416839594914,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.5888090816193513,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.41275273334225104,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.6101762435401943,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.34821502943722393,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.3101475177446278,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.36649923013712826,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.34028179016891125,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.4260939079380671
+    },
+    "all_public": {
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.2978608364317231,
+     "FFPE Human Breast using the Entire Sample Area": 0.323231247436553,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.28870326959256204,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2631076232593097,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.1333610397978499,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.17826323157290458,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.11937375726125599,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.21200990140478912,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.24143842432728976,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.25590314258834973
+    },
+    "adapted_300": {
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.41893867635628684,
+     "FFPE Human Breast using the Entire Sample Area": 0.3828225776948055,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.49076566660816345,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.3408797638388434,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.521635529613887,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.27035269706506665,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.2232713126221134,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.3062192393247587,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.3208775793432795,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.40245191433141847
+    }
+   }
+  },
+  "3-5": {
+   "units": 10,
+   "genes": 22.0,
+   "r": {
+    "within": 0.4390214535695522,
+    "all_public": 0.31272542444460094,
+    "adapted_300": 0.38226408439643605
+   },
+   "ratio": 1.40385596837626,
+   "gap": 0.12629602912495125,
+   "closes_300": 0.5506005250809342,
+   "wins_same": 1.0,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.5052375093848185,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.520362831063196,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2598622542672599,
+     "FFPE Human Breast using the Entire Sample Area": 0.501365347524992,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.5397704399118587,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.47780787280208403,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.46214462005939067,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.34464595574271345,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.32288372400349785,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.4561339809357112
+    },
+    "all_public": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.44798923880359587,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.3598821689258689,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.16440533365018353,
+     "FFPE Human Breast using the Entire Sample Area": 0.4018049499300835,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.3310921508140731,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.36327135548954403,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.2753536331715335,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.22217267683588526,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.1906979379838844,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.3705847988413571
+    },
+    "adapted_300": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.4765817190886145,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.4686745914600785,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.22147146029381895,
+     "FFPE Human Breast using the Entire Sample Area": 0.45469146478899997,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.4613082189299316,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.42253344850186925,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.4019822850094551,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.2700636109717327,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.24176966857069232,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.40356437634916786
+    }
+   }
+  },
+  "6-10": {
+   "units": 15,
+   "genes": 52.5,
+   "r": {
+    "within": 0.37929741911490383,
+    "all_public": 0.2669871443233804,
+    "adapted_300": 0.3421889647453769
+   },
+   "ratio": 1.420657987395419,
+   "gap": 0.11231027479152345,
+   "closes_300": 0.6695898533022941,
+   "wins_same": 1.0,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.5522420417040723,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.4912112980361144,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.2908734568163808,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.288943362981878,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.42365230158440653,
+     "FFPE Human Breast using the Entire Sample Area": 0.4500225719089079,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.45807130014942105,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.444527019056016,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.2621216558594432,
+     "Human Heart Data with Xenium Human Multi-Tissue and Cancer Panel": 0.3808378926876276,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.20187805682366866,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.47490004236801636,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.37506182746763117,
+     "Human Kidney Preview Data (Xenium Human Multi-Tissue and Cancer Panel)": 0.44691577333069965,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.14820268594927488
+    },
+    "all_public": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.5037366052534491,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.34415116009280877,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.12965042016529035,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.20341299051198583,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.34391439118372064,
+     "FFPE Human Breast using the Entire Sample Area": 0.35716123476022,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.2957277543982436,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.3007540428135798,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.19269771865782542,
+     "Human Heart Data with Xenium Human Multi-Tissue and Cancer Panel": 0.28570712514699126,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.15503003448684338,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.2641941159923794,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.20378321035982316,
+     "Human Kidney Preview Data (Xenium Human Multi-Tissue and Cancer Panel)": 0.2859467647263197,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.1389395963012256
+    },
+    "adapted_300": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.5365611259093234,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.4466748501667897,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.2173597058916329,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2528155521313101,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.3941780057193654,
+     "FFPE Human Breast using the Entire Sample Area": 0.4186483375847494,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.4068787231496797,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.38413429140352323,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.22334384770263846,
+     "Human Heart Data with Xenium Human Multi-Tissue and Cancer Panel": 0.34602361982093455,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.18676593179800655,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.42610880616348734,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.27582166612553893,
+     "Human Kidney Preview Data (Xenium Human Multi-Tissue and Cancer Panel)": 0.46712721348363706,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.15039279413003553
+    }
+   }
+  },
+  "11-15": {
+   "units": 15,
+   "genes": 36.0,
+   "r": {
+    "within": 0.3659079835351479,
+    "all_public": 0.2958206124068013,
+    "adapted_300": 0.34307616140656993
+   },
+   "ratio": 1.23692524519544,
+   "gap": 0.07008737112834662,
+   "closes_300": 0.6742377155683654,
+   "wins_same": 1.0,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.5274607479970063,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.4827474311554055,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.30076182440310834,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.3021306400406822,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.3971198740583278,
+     "FFPE Human Breast using the Entire Sample Area": 0.4293915331135038,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.46896633367843066,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.43929942963262336,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.25784882669496995,
+     "Human Heart Data with Xenium Human Multi-Tissue and Cancer Panel": 0.3688513533025416,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.25744068844178736,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.3504744639338758,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.28996008620061753,
+     "Human Kidney Preview Data (Xenium Human Multi-Tissue and Cancer Panel)": 0.39036302450221033,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.2258034958721285
+    },
+    "all_public": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.49150395493492427,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.39875097664780457,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.1811182629791315,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.24730362023365315,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.348833390742324,
+     "FFPE Human Breast using the Entire Sample Area": 0.3647148295747215,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.3394902054553246,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.3875923128273456,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.2163143474077473,
+     "Human Heart Data with Xenium Human Multi-Tissue and Cancer Panel": 0.28861038730927496,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.1745050121731181,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.28096790160560786,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.14425285965952517,
+     "Human Kidney Preview Data (Xenium Human Multi-Tissue and Cancer Panel)": 0.36086718927494804,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.21248393527656864
+    },
+    "adapted_300": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.5144649204050038,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.4617239805446045,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.24175279233917726,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2785979730968187,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.38365577261919903,
+     "FFPE Human Breast using the Entire Sample Area": 0.40782871106917423,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.43251577283729026,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.4279812464709549,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.23834065482251116,
+     "Human Heart Data with Xenium Human Multi-Tissue and Cancer Panel": 0.34012568909704216,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.22048398715471,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.34859122488907135,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2092172674496183,
+     "Human Kidney Preview Data (Xenium Human Multi-Tissue and Cancer Panel)": 0.40621012477240614,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.23465230353096628
+    }
+   }
+  },
+  "16+": {
+   "units": 15,
+   "genes": 86.0,
+   "r": {
+    "within": 0.34402071833965664,
+    "all_public": 0.3027743573331953,
+    "adapted_300": 0.3383905342612887
+   },
+   "ratio": 1.136228052367958,
+   "gap": 0.04124636100646134,
+   "closes_300": 0.863498647129477,
+   "wins_same": 0.9333333333333333,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.4661941818358127,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.4301890945115853,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.3016839893437631,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.28661199103243346,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.3876237928479641,
+     "FFPE Human Breast using the Entire Sample Area": 0.4337360513521401,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.4140257459922242,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.37596118850642596,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.23666336968720628,
+     "Human Heart Data with Xenium Human Multi-Tissue and Cancer Panel": 0.3483492442788344,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.28626696000183893,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.33506101879548233,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2362015210720356,
+     "Human Kidney Preview Data (Xenium Human Multi-Tissue and Cancer Panel)": 0.3769662446692546,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.24477638116784792
+    },
+    "all_public": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.45404318171161906,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.3821821116302593,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.20509273401344252,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.24885974843065975,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.35909384959749535,
+     "FFPE Human Breast using the Entire Sample Area": 0.4077531013524889,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.34134310146710367,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.3517570816568026,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.227872793880415,
+     "Human Heart Data with Xenium Human Multi-Tissue and Cancer Panel": 0.24576372999520646,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.27602644143029664,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.28684868490957,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.16020984449731218,
+     "Human Kidney Preview Data (Xenium Human Multi-Tissue and Cancer Panel)": 0.33907678108466593,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.2556921743405927
+    },
+    "adapted_300": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.4679732940782937,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.42398685157348204,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.24629258596531753,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2730518606561512,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.3846166300033359,
+     "FFPE Human Breast using the Entire Sample Area": 0.4399511148182819,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.400416568345889,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.3824099907253064,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.24367109706273973,
+     "Human Heart Data with Xenium Human Multi-Tissue and Cancer Panel": 0.3297420832648722,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.29189408841069053,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.3396379913842209,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.19721862446781807,
+     "Human Kidney Preview Data (Xenium Human Multi-Tissue and Cancer Panel)": 0.393419699417471,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.2615755337454603
+    }
+   }
+  },
+  "all": {
+   "units": 15,
+   "genes": 206.0,
+   "r": {
+    "within": 0.34941847435389817,
+    "all_public": 0.2766584652924066,
+    "adapted_300": 0.32759155571704107
+   },
+   "ratio": 1.2629957806806664,
+   "gap": 0.07276000906149155,
+   "closes_300": 0.7000148994152743,
+   "wins_same": 1.0,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.4940005718907529,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.46339696111636197,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.2961132212181528,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2832485321443968,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.3955961850959078,
+     "FFPE Human Breast using the Entire Sample Area": 0.43886582450134415,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.4325299756713202,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.41367096524695923,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.25050632689388885,
+     "Human Heart Data with Xenium Human Multi-Tissue and Cancer Panel": 0.3541478733276731,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.21523296897046254,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.35543576914999286,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2791994637409693,
+     "Human Kidney Preview Data (Xenium Human Multi-Tissue and Cancer Panel)": 0.3903336139974917,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.17899886234279805
+    },
+    "all_public": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.46597591767179414,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.36056063487657797,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.18000632390271354,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2123387578221505,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.3450790273629706,
+     "FFPE Human Breast using the Entire Sample Area": 0.3734884301335955,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.30282811121429115,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.3418608251191239,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.19740459225946883,
+     "Human Heart Data with Xenium Human Multi-Tissue and Cancer Panel": 0.25814345672969646,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.16938111309624299,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.27745920832147497,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.16143353471133093,
+     "Human Kidney Preview Data (Xenium Human Multi-Tissue and Cancer Panel)": 0.3395523430971646,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.16436470306750306
+    },
+    "adapted_300": {
+     "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]": 0.48590266722036546,
+     "Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling": 0.43583822204922495,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.2350631428558095,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2551468269003643,
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.3811936137008942,
+     "FFPE Human Breast using the Entire Sample Area": 0.42054993864622664,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.3950248388513569,
+     "FFPE Human Pancreas with Xenium Multimodal Cell Segmentation": 0.39960889937793603,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.224863920577161,
+     "Human Heart Data with Xenium Human Multi-Tissue and Cancer Panel": 0.33273318297869403,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.20051596582547143,
+     "Human Liver Data with Xenium Human Multi-Tissue and Cancer Panel": 0.3466262178846704,
+     "FFPE Human Brain Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2141769902492507,
+     "Human Kidney Preview Data (Xenium Human Multi-Tissue and Cancer Panel)": 0.40501697535571546,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.18161193328247466
+    }
+   }
+  },
+  "wide panels, 1-10": {
+   "units": 7,
+   "genes": 700.0,
+   "r": {
+    "within": 0.20977947922924803,
+    "all_public": 0.16171447662289973,
+    "adapted_300": 0.1939837821694055
+   },
+   "ratio": 1.2972213966868937,
+   "gap": 0.0480650026063483,
+   "closes_300": 0.6713680182396108,
+   "wins_same": 1.0,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.26176987401670737,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.17320182288841907,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.17480020388975154,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.20151068388185606,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.22538183482334162,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.26600181725331645,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.16579011785134412
+    },
+    "all_public": {
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.22997473995778622,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.10771894001373172,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.14237905876052964,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.15465148048548666,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.16038040389595853,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.1889927285134054,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.14790398473339988
+    },
+    "adapted_300": {
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.25189573492181744,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.13716445016550532,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.15686858221964514,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.1863424084527217,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.22040844232582474,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.23919226077451944,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.1660145963258048
+    }
+   }
+  },
+  "wide panels, 11+": {
+   "units": 7,
+   "genes": 161.0,
+   "r": {
+    "within": 0.2630661451192738,
+    "all_public": 0.2300469363969313,
+    "adapted_300": 0.25400043391700505
+   },
+   "ratio": 1.1435324861939042,
+   "gap": 0.033019208722342486,
+   "closes_300": 0.7254412945354923,
+   "wins_same": 1.0,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2878538566540958,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.25462410347609743,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.19945203203434425,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.27393851116076895,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.3037322361521816,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.28580955102185723,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.2360527253355712
+    },
+    "all_public": {
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2726058135354157,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.18123431964894188,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.18041633810796356,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.23235134728751378,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.26262694235932654,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.24567785185015847,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.235415941989199
+    },
+    "adapted_300": {
+     "FFPE Human Lung Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.28670863523122725,
+     "Human Bone and Bone Marrow Data with Custom Add-on Panel": 0.2099120723214242,
+     "Fishing with Two Lines: A Hybrid Approach to Spatial Transcriptomic Discovery": 0.1943441872711373,
+     "FFPE Human Prostate Adenocarcinoma with 5K Human Pan Tissue and Pathways Panel": 0.26112937075641596,
+     "FFPE Human Skin Primary Dermal Melanoma with 5K Human Pan Tissue and Pathways Panel": 0.3048311070613739,
+     "FFPE Human Ovarian Cancer Data with Human Immuno-Oncology Profiling Panel and Custom Add-on": 0.2720685863959478,
+     "FFPE Human Cervical Cancer with 5K Human Pan Tissue and Pathways Panel plus 100 Custom Genes": 0.24900907838150887
+    }
+   }
+  }
+ },
+ "new": {
+  "1-2": {
+   "units": 4,
+   "genes": 8.0,
+   "r": {
+    "within": 0.3673596918291071,
+    "all_public": 0.2075885882104824,
+    "adapted_300": 0.2976921121973003
+   },
+   "ratio": 1.7696526335861313,
+   "gap": 0.1597711036186247,
+   "closes_300": 0.5639538185947313,
+   "wins_same": 1.0,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "GSE351850 breast atlas": 0.37090798185684043,
+     "GSE349917 brain tumours": 0.37433316751175927,
+     "Zenodo 17508360 diabetic skin": 0.527029748960628,
+     "GSE335962 bone marrow": 0.19716786898720065
+    },
+    "all_public": {
+     "GSE351850 breast atlas": 0.2670641015311997,
+     "GSE349917 brain tumours": 0.18218871036699696,
+     "Zenodo 17508360 diabetic skin": 0.2562945483396655,
+     "GSE335962 bone marrow": 0.12480699260406747
+    },
+    "adapted_300": {
+     "GSE351850 breast atlas": 0.3062019314379845,
+     "GSE349917 brain tumours": 0.29084273294888285,
+     "Zenodo 17508360 diabetic skin": 0.43119477803747647,
+     "GSE335962 bone marrow": 0.16252900636485726
+    }
+   }
+  },
+  "3-5": {
+   "units": 4,
+   "genes": 6.0,
+   "r": {
+    "within": 0.41813045237706326,
+    "all_public": 0.28040053888242794,
+    "adapted_300": 0.3515435327286467
+   },
+   "ratio": 1.4911899029993858,
+   "gap": 0.13772991349463531,
+   "closes_300": 0.5165398862244245,
+   "wins_same": 1.0,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "GSE351850 breast atlas": 0.39839924473066407,
+     "GSE349917 brain tumours": 0.43427305433385627,
+     "Zenodo 17508360 diabetic skin": 0.6223115403755878,
+     "GSE335962 bone marrow": 0.21753797006814501
+    },
+    "all_public": {
+     "GSE351850 breast atlas": 0.26077634444095993,
+     "GSE349917 brain tumours": 0.26924312114650484,
+     "Zenodo 17508360 diabetic skin": 0.48105476284325904,
+     "GSE335962 bone marrow": 0.1105279270989878
+    },
+    "adapted_300": {
+     "GSE351850 breast atlas": 0.3442399205582763,
+     "GSE349917 brain tumours": 0.35668828949506,
+     "Zenodo 17508360 diabetic skin": 0.5547868484405509,
+     "GSE335962 bone marrow": 0.15045907242069947
+    }
+   }
+  },
+  "6-10": {
+   "units": 8,
+   "genes": 400.5,
+   "r": {
+    "within": 0.26931671431804205,
+    "all_public": 0.16780203951677708,
+    "adapted_300": 0.23341872677440567
+   },
+   "ratio": 1.6049668710439922,
+   "gap": 0.10151467480126497,
+   "closes_300": 0.6463763725400906,
+   "wins_same": 1.0,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "GSE351850 breast atlas": 0.24862608794807553,
+     "GSE349917 brain tumours": 0.3892774284346394,
+     "GSE312932 systemic sclerosis skin": 0.22004251674640127,
+     "GSE300147 head and neck": 0.2398683023424257,
+     "Zenodo 15789780 kidney": 0.2906717811703795,
+     "Zenodo 17508360 diabetic skin": 0.47934575245996547,
+     "GSE311609 lung and breast": 0.19695348506120874,
+     "GSE335962 bone marrow": 0.08974836038124041
+    },
+    "all_public": {
+     "GSE351850 breast atlas": 0.2013943053049858,
+     "GSE349917 brain tumours": 0.189478391001426,
+     "GSE312932 systemic sclerosis skin": 0.19963392663901877,
+     "GSE300147 head and neck": 0.08471166495043618,
+     "Zenodo 15789780 kidney": 0.10569920684613104,
+     "Zenodo 17508360 diabetic skin": 0.32572666730320754,
+     "GSE311609 lung and breast": 0.1793328236103439,
+     "GSE335962 bone marrow": 0.056439330478667483
+    },
+    "adapted_300": {
+     "GSE351850 breast atlas": 0.23434148172115,
+     "GSE349917 brain tumours": 0.3159659307405973,
+     "GSE312932 systemic sclerosis skin": 0.21965740511701687,
+     "GSE300147 head and neck": 0.16035202725225248,
+     "Zenodo 15789780 kidney": 0.2553133039501611,
+     "Zenodo 17508360 diabetic skin": 0.4176705378376241,
+     "GSE311609 lung and breast": 0.192474731435473,
+     "GSE335962 bone marrow": 0.0715743961409706
+    }
+   }
+  },
+  "11-15": {
+   "units": 8,
+   "genes": 45.0,
+   "r": {
+    "within": 0.29713777619261506,
+    "all_public": 0.2148321510735127,
+    "adapted_300": 0.2610667800101964
+   },
+   "ratio": 1.383115956842691,
+   "gap": 0.08230562511910236,
+   "closes_300": 0.5617432450063863,
+   "wins_same": 1.0,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "GSE351850 breast atlas": 0.3204310321380317,
+     "GSE349917 brain tumours": 0.4043963238308922,
+     "GSE312932 systemic sclerosis skin": 0.2911567225154035,
+     "GSE300147 head and neck": 0.278782972533574,
+     "Zenodo 15789780 kidney": 0.2390934542291609,
+     "Zenodo 17508360 diabetic skin": 0.4943543446149467,
+     "GSE311609 lung and breast": 0.24462339216088597,
+     "GSE335962 bone marrow": 0.10426396751802568
+    },
+    "all_public": {
+     "GSE351850 breast atlas": 0.2936891724040899,
+     "GSE349917 brain tumours": 0.2568192316307678,
+     "GSE312932 systemic sclerosis skin": 0.255527036687662,
+     "GSE300147 head and neck": 0.15084698689929052,
+     "Zenodo 15789780 kidney": 0.09949751869161953,
+     "Zenodo 17508360 diabetic skin": 0.36589430820428215,
+     "GSE311609 lung and breast": 0.22195139743114134,
+     "GSE335962 bone marrow": 0.07443155663924823
+    },
+    "adapted_300": {
+     "GSE351850 breast atlas": 0.31355137909455794,
+     "GSE349917 brain tumours": 0.3334837815547156,
+     "GSE312932 systemic sclerosis skin": 0.2895773524475539,
+     "GSE300147 head and neck": 0.20115877341383492,
+     "Zenodo 15789780 kidney": 0.18415889274077132,
+     "Zenodo 17508360 diabetic skin": 0.4404591370999385,
+     "GSE311609 lung and breast": 0.23612524821208491,
+     "GSE335962 bone marrow": 0.09001967551811418
+    }
+   }
+  },
+  "16+": {
+   "units": 8,
+   "genes": 95.5,
+   "r": {
+    "within": 0.2846092981974685,
+    "all_public": 0.25589810759945375,
+    "adapted_300": 0.2757950879885461
+   },
+   "ratio": 1.1121977449046052,
+   "gap": 0.028711190598014746,
+   "closes_300": 0.6930043643145928,
+   "wins_same": 0.75,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "GSE351850 breast atlas": 0.3149134419025139,
+     "GSE349917 brain tumours": 0.35512135059263983,
+     "GSE312932 systemic sclerosis skin": 0.2575162920409034,
+     "GSE300147 head and neck": 0.2431819521372042,
+     "Zenodo 15789780 kidney": 0.2885455384181963,
+     "Zenodo 17508360 diabetic skin": 0.41448333690821487,
+     "GSE311609 lung and breast": 0.246851585704903,
+     "GSE335962 bone marrow": 0.1562608878751728
+    },
+    "all_public": {
+     "GSE351850 breast atlas": 0.3089681433983342,
+     "GSE349917 brain tumours": 0.30449358083561073,
+     "GSE312932 systemic sclerosis skin": 0.28056378582023456,
+     "GSE300147 head and neck": 0.11298060802055582,
+     "Zenodo 15789780 kidney": 0.2897751563436734,
+     "Zenodo 17508360 diabetic skin": 0.3570825212107146,
+     "GSE311609 lung and breast": 0.24521872921840596,
+     "GSE335962 bone marrow": 0.148102335948101
+    },
+    "adapted_300": {
+     "GSE351850 breast atlas": 0.3223589986170578,
+     "GSE349917 brain tumours": 0.3335110976502359,
+     "GSE312932 systemic sclerosis skin": 0.29318806462868485,
+     "GSE300147 head and neck": 0.1626388446330425,
+     "Zenodo 15789780 kidney": 0.2986631124546752,
+     "Zenodo 17508360 diabetic skin": 0.38649294810782464,
+     "GSE311609 lung and breast": 0.254887209075486,
+     "GSE335962 bone marrow": 0.1546204287413618
+    }
+   }
+  },
+  "all": {
+   "units": 8,
+   "genes": 555.5,
+   "r": {
+    "within": 0.27452489625350796,
+    "all_public": 0.190455251988621,
+    "adapted_300": 0.24304106832518457
+   },
+   "ratio": 1.4414141557509257,
+   "gap": 0.08406964426488694,
+   "closes_300": 0.6255030195069695,
+   "wins_same": 1.0,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "GSE351850 breast atlas": 0.26784472624326533,
+     "GSE349917 brain tumours": 0.38325706398033044,
+     "GSE312932 systemic sclerosis skin": 0.22900167814807948,
+     "GSE300147 head and neck": 0.24879866552715768,
+     "Zenodo 15789780 kidney": 0.28357867228468664,
+     "Zenodo 17508360 diabetic skin": 0.47492374068850196,
+     "GSE311609 lung and breast": 0.2092227339971962,
+     "GSE335962 bone marrow": 0.0995718891588462
+    },
+    "all_public": {
+     "GSE351850 breast atlas": 0.22719112808875921,
+     "GSE349917 brain tumours": 0.23060563259534106,
+     "GSE312932 systemic sclerosis skin": 0.21178033924401368,
+     "GSE300147 head and neck": 0.11578124649432324,
+     "Zenodo 15789780 kidney": 0.12693025301173833,
+     "Zenodo 17508360 diabetic skin": 0.3502696529801772,
+     "GSE311609 lung and breast": 0.1940190446780174,
+     "GSE335962 bone marrow": 0.06706471881659808
+    },
+    "adapted_300": {
+     "GSE351850 breast atlas": 0.25648380162915946,
+     "GSE349917 brain tumours": 0.32323266589627886,
+     "GSE312932 systemic sclerosis skin": 0.23215849257592866,
+     "GSE300147 head and neck": 0.1682978311921557,
+     "Zenodo 15789780 kidney": 0.2525128644066162,
+     "Zenodo 17508360 diabetic skin": 0.42295531537731335,
+     "GSE311609 lung and breast": 0.20663813103322606,
+     "GSE335962 bone marrow": 0.08204944449079841
+    }
+   }
+  },
+  "wide panels, 1-10": {
+   "units": 5,
+   "genes": 722.5,
+   "r": {
+    "within": 0.21040957360263723,
+    "all_public": 0.14911787247731725,
+    "adapted_300": 0.19542559979710997
+   },
+   "ratio": 1.4110285380757643,
+   "gap": 0.06129170112531998,
+   "closes_300": 0.7555301365369137,
+   "wins_same": 1.0,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "GSE351850 breast atlas": 0.2520623813118453,
+     "GSE312932 systemic sclerosis skin": 0.22007358545104883,
+     "Zenodo 15789780 kidney": 0.28971155520429304,
+     "GSE311609 lung and breast": 0.19691168257554925,
+     "GSE335962 bone marrow": 0.09328866347044962
+    },
+    "all_public": {
+     "GSE351850 breast atlas": 0.20289701911112612,
+     "GSE312932 systemic sclerosis skin": 0.19986609963324298,
+     "Zenodo 15789780 kidney": 0.10545275760270974,
+     "GSE311609 lung and breast": 0.17928653463952016,
+     "GSE335962 bone marrow": 0.05808695139998721
+    },
+    "adapted_300": {
+     "GSE351850 breast atlas": 0.23643798745400635,
+     "GSE312932 systemic sclerosis skin": 0.21988858882930476,
+     "Zenodo 15789780 kidney": 0.25446234775961685,
+     "GSE311609 lung and breast": 0.19242714207083902,
+     "GSE335962 bone marrow": 0.0739119328717829
+    }
+   }
+  },
+  "wide panels, 11+": {
+   "units": 5,
+   "genes": 191.0,
+   "r": {
+    "within": 0.247293192592079,
+    "all_public": 0.22832712838028085,
+    "adapted_300": 0.24778240945340246
+   },
+   "ratio": 1.0830653122401206,
+   "gap": 0.01896606421179814,
+   "closes_300": 1.0257943269547272,
+   "wins_same": 1.0,
+   "wins_300": 1.0,
+   "by_unit": {
+    "within": {
+     "GSE351850 breast atlas": 0.3169703270875413,
+     "GSE312932 systemic sclerosis skin": 0.27217304568867984,
+     "Zenodo 15789780 kidney": 0.2661471004171133,
+     "GSE311609 lung and breast": 0.2459818892980387,
+     "GSE335962 bone marrow": 0.13519360046902165
+    },
+    "all_public": {
+     "GSE351850 breast atlas": 0.3027715684529387,
+     "GSE312932 systemic sclerosis skin": 0.26926650661363954,
+     "Zenodo 15789780 kidney": 0.21419004828060995,
+     "GSE311609 lung and breast": 0.2372637808466952,
+     "GSE335962 bone marrow": 0.11814373770752096
+    },
+    "adapted_300": {
+     "GSE351850 breast atlas": 0.31874418798151455,
+     "GSE312932 systemic sclerosis skin": 0.2914111940752361,
+     "Zenodo 15789780 kidney": 0.25209383355382403,
+     "GSE311609 lung and breast": 0.2483747120700055,
+     "GSE335962 bone marrow": 0.12828811958643213
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,855 @@
+[
+ {
+  "id": "NA01",
+  "study": "S-BIAD1600 meninges",
+  "donor": "M108",
+  "organ": "Brain",
+  "disease": "?",
+  "tx": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/Xenium/XETG00045__0014107__M108__20240508__113334/transcripts.zarr.zip",
+  "he": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/0014107_M108_HE.ome.tif",
+  "align": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/0014107_M108_HE_alignment_files/matrix.csv",
+  "note": ""
+ },
+ {
+  "id": "NA02",
+  "study": "S-BIAD1600 meninges",
+  "donor": "M46",
+  "organ": "Brain",
+  "disease": "?",
+  "tx": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/Xenium/XETG00045__0005139__M46__20230705__135418/transcripts.zarr.zip",
+  "he": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/M46_HE.ome.tif",
+  "align": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/M46_HE_imagealignment.csv",
+  "note": ""
+ },
+ {
+  "id": "NA03",
+  "study": "S-BIAD1600 meninges",
+  "donor": "M47",
+  "organ": "Brain",
+  "disease": "?",
+  "tx": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/Xenium/XETG00045__0014107__M47__20240508__113334/transcripts.zarr.zip",
+  "he": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/0014107_M47_HE.ome.tif",
+  "align": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/0014107_M47_HE_alignment_files/matrix.csv",
+  "note": ""
+ },
+ {
+  "id": "NA04",
+  "study": "S-BIAD1600 meninges",
+  "donor": "M73",
+  "organ": "Brain",
+  "disease": "?",
+  "tx": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/Xenium/XETG00045__0005488__M73a__20230705__135418/transcripts.zarr.zip",
+  "he": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/M73a_HE.ome.tif",
+  "align": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/M73a_HE_imagealignment.csv",
+  "note": ""
+ },
+ {
+  "id": "NA05",
+  "study": "S-BIAD1600 meninges",
+  "donor": "M89",
+  "organ": "Brain",
+  "disease": "?",
+  "tx": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/Xenium/XETG00045__0005488__M89a__20230705__135418/transcripts.zarr.zip",
+  "he": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/M89a_HE.ome.tif",
+  "align": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/M89a_HE_imagealignment.csv",
+  "note": ""
+ },
+ {
+  "id": "NA06",
+  "study": "S-BIAD1600 meninges",
+  "donor": "M99",
+  "organ": "Brain",
+  "disease": "?",
+  "tx": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/Xenium/XETG00045__0005139__M99__20230705__135418/transcripts.zarr.zip",
+  "he": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/M99_HE.ome.tif",
+  "align": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/M99_HE_imagealignment.csv",
+  "note": ""
+ },
+ {
+  "id": "NA07",
+  "study": "S-BIAD1600 meninges",
+  "donor": "SL114",
+  "organ": "Brain",
+  "disease": "?",
+  "tx": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/Xenium/XETG00045__0014467__SL114a__20240508__113334/transcripts.zarr.zip",
+  "he": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/0014467_SL114A_HE.ome.tif",
+  "align": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/0014467_SL114A_HE_matrix.csv",
+  "note": ""
+ },
+ {
+  "id": "NA08",
+  "study": "S-BIAD1600 meninges",
+  "donor": "SL122",
+  "organ": "Brain",
+  "disease": "?",
+  "tx": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/Xenium/XETG00045__0014467__SL122a__20240508__113334/transcripts.zarr.zip",
+  "he": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/0014467_SL122A_HE.ome.tif",
+  "align": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/600/S-BIAD1600/Files/HumanDevelopingMeninges/HE/0014467_SL122A_HE_alignment_files/matrix.csv",
+  "note": ""
+ },
+ {
+  "id": "NB01",
+  "study": "GSE351850 breast atlas",
+  "donor": "P17",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10116nnn/GSM10116352/suppl/GSM10116352_P17_Xe5k_transcripts.parquet.gz",
+  "he": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/080/S-BIAD3080/Files/images/he/aligned_images/xenium/P17_Xe5k.ome.tif",
+  "align": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/080/S-BIAD3080/Files/images/he/alignment_files/xenium/P17_Xe5k_matrix.csv",
+  "note": ""
+ },
+ {
+  "id": "NB02",
+  "study": "GSE351850 breast atlas",
+  "donor": "P22",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10116nnn/GSM10116353/suppl/GSM10116353_P22_Xe5k_transcripts.parquet.gz",
+  "he": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/080/S-BIAD3080/Files/images/he/aligned_images/xenium/P22_Xe5k.ome.tif",
+  "align": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/080/S-BIAD3080/Files/images/he/alignment_files/xenium/P22_Xe5k_matrix.csv",
+  "note": ""
+ },
+ {
+  "id": "NB03",
+  "study": "GSE351850 breast atlas",
+  "donor": "P24",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10116nnn/GSM10116354/suppl/GSM10116354_P24_Xe5k_transcripts.parquet.gz",
+  "he": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/080/S-BIAD3080/Files/images/he/aligned_images/xenium/P24_Xe5k.ome.tif",
+  "align": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/080/S-BIAD3080/Files/images/he/alignment_files/xenium/P24_Xe5k_matrix.csv",
+  "note": ""
+ },
+ {
+  "id": "NB04",
+  "study": "GSE351850 breast atlas",
+  "donor": "P26",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10116nnn/GSM10116355/suppl/GSM10116355_P26_Xe5k_transcripts.parquet.gz",
+  "he": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/080/S-BIAD3080/Files/images/he/aligned_images/xenium/P26_Xe5k.ome.tif",
+  "align": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/080/S-BIAD3080/Files/images/he/alignment_files/xenium/P26_Xe5k_matrix.csv",
+  "note": ""
+ },
+ {
+  "id": "NB05",
+  "study": "GSE351850 breast atlas",
+  "donor": "P29",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10116nnn/GSM10116356/suppl/GSM10116356_P29_Xe5k_transcripts.parquet.gz",
+  "he": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/080/S-BIAD3080/Files/images/he/aligned_images/xenium/P29_Xe5k.ome.tif",
+  "align": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/080/S-BIAD3080/Files/images/he/alignment_files/xenium/P29_Xe5k_matrix.csv",
+  "note": ""
+ },
+ {
+  "id": "NB06",
+  "study": "GSE351850 breast atlas",
+  "donor": "P32",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10116nnn/GSM10116357/suppl/GSM10116357_P32_Xe5k_transcripts.parquet.gz",
+  "he": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/080/S-BIAD3080/Files/images/he/aligned_images/xenium/P32_Xe5k.ome.tif",
+  "align": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/080/S-BIAD3080/Files/images/he/alignment_files/xenium/P32_Xe5k_matrix.csv",
+  "note": ""
+ },
+ {
+  "id": "NC01",
+  "study": "GSE311609 lung and breast",
+  "donor": "B1",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509172/suppl/GSM9509172_breast_breast_B1_B1_1_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_breast_breast_B2_B2_breast_breast_B3_B3_breast_breast_B1_B1_1.ndpi",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NC02",
+  "study": "GSE311609 lung and breast",
+  "donor": "B2",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509160/suppl/GSM9509160_breast_breast_B2_B2_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_breast_breast_B2_B2_breast_breast_B3_B3_breast_breast_B1_B1_1.ndpi",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NC03",
+  "study": "GSE311609 lung and breast",
+  "donor": "B3",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509170/suppl/GSM9509170_breast_breast_B3_B3_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_breast_breast_B2_B2_breast_breast_B3_B3_breast_breast_B1_B1_1.ndpi",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NC04",
+  "study": "GSE311609 lung and breast",
+  "donor": "B4",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509165/suppl/GSM9509165_breast_breast_B4_B4_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_breast_breast_B4_B4_breast_breast_B1_B1_2.ndpi",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NC05",
+  "study": "GSE311609 lung and breast",
+  "donor": "L1",
+  "organ": "Lung",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509134/suppl/GSM9509134_NSCLC_5k_L1_L1_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_NSCLC_5k_L1_L1_NSCLC_5k_L3_L3_NSCLC_5k_L6_L6.ndpi",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NC06",
+  "study": "GSE311609 lung and breast",
+  "donor": "L3",
+  "organ": "Lung",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509135/suppl/GSM9509135_NSCLC_5k_L3_L3_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_NSCLC_5k_L1_L1_NSCLC_5k_L3_L3_NSCLC_5k_L6_L6.ndpi",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NC07",
+  "study": "GSE311609 lung and breast",
+  "donor": "L5",
+  "organ": "Lung",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509136/suppl/GSM9509136_NSCLC_5k_L5_L5_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_NSCLC_5k_L5_L5_NSCLC_5k_L7_L7_NSCLC_5k_L8_L8.ndpi",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NC08",
+  "study": "GSE311609 lung and breast",
+  "donor": "L6",
+  "organ": "Lung",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509137/suppl/GSM9509137_NSCLC_5k_L6_L6_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_NSCLC_5k_L1_L1_NSCLC_5k_L3_L3_NSCLC_5k_L6_L6.ndpi",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "ND01",
+  "study": "GSE349917 brain tumours",
+  "donor": null,
+  "organ": "Brain",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10103nnn/GSM10103547/suppl/GSM10103547_whole_tissue_breast_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE349nnn/GSE349917/suppl/GSE349917_Breast.H_E.ome.tif.gz",
+  "align": "auto",
+  "note": "breast"
+ },
+ {
+  "id": "ND02",
+  "study": "GSE349917 brain tumours",
+  "donor": null,
+  "organ": "Brain",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10103nnn/GSM10103552/suppl/GSM10103552_whole_tissue_GBM_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE349nnn/GSE349917/suppl/GSE349917_GBM_H_E.ome.tif.gz",
+  "align": "auto",
+  "note": "GBM"
+ },
+ {
+  "id": "ND03",
+  "study": "GSE349917 brain tumours",
+  "donor": null,
+  "organ": "Brain",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10103nnn/GSM10103551/suppl/GSM10103551_whole_tissue_G3_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE349nnn/GSE349917/suppl/GSE349917_Grade3_H_E.ome.tif.gz",
+  "align": "auto",
+  "note": "G3"
+ },
+ {
+  "id": "ND04",
+  "study": "GSE349917 brain tumours",
+  "donor": null,
+  "organ": "Brain",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10103nnn/GSM10103550/suppl/GSM10103550_whole_tissue_kidney_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE349nnn/GSE349917/suppl/GSE349917_Kidney_H_E.ome.tif.gz",
+  "align": "auto",
+  "note": "kidney"
+ },
+ {
+  "id": "ND05",
+  "study": "GSE349917 brain tumours",
+  "donor": null,
+  "organ": "Brain",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10103nnn/GSM10103546/suppl/GSM10103546_whole_tissue_lung_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE349nnn/GSE349917/suppl/GSE349917_Lung.H_E.ome.tif.gz",
+  "align": "auto",
+  "note": "lung"
+ },
+ {
+  "id": "ND06",
+  "study": "GSE349917 brain tumours",
+  "donor": null,
+  "organ": "Brain",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10103nnn/GSM10103549/suppl/GSM10103549_whole_tissue_melanoma_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE349nnn/GSE349917/suppl/GSE349917_Melanoma_H_E.ome.tif.gz",
+  "align": "auto",
+  "note": "melanoma"
+ },
+ {
+  "id": "ND07",
+  "study": "GSE349917 brain tumours",
+  "donor": null,
+  "organ": "Brain",
+  "disease": "Healthy",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10103nnn/GSM10103545/suppl/GSM10103545_whole_tissue_normal_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE349nnn/GSE349917/suppl/GSE349917_Normal.H_E.ome.tif.gz",
+  "align": "auto",
+  "note": "normal"
+ },
+ {
+  "id": "ND08",
+  "study": "GSE349917 brain tumours",
+  "donor": null,
+  "organ": "Brain",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10103nnn/GSM10103548/suppl/GSM10103548_whole_tissue_thyroid_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE349nnn/GSE349917/suppl/GSE349917_Thyroid_H_E.ome.tif.gz",
+  "align": "auto",
+  "note": "thyroid"
+ },
+ {
+  "id": "NE01",
+  "study": "GSE312932 systemic sclerosis skin",
+  "donor": "SSc1",
+  "organ": "Skin",
+  "disease": "Diseased",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357155/suppl/GSM9357155_SSc1_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357155/suppl/GSM9357155_SSc1_0041183.ome.tif.gz",
+  "align": "auto",
+  "note": "",
+  "mpp": 0.252
+ },
+ {
+  "id": "NE02",
+  "study": "GSE312932 systemic sclerosis skin",
+  "donor": "SSc2",
+  "organ": "Skin",
+  "disease": "Diseased",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357156/suppl/GSM9357156_SSc2_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357156/suppl/GSM9357156_SSc2_0041183.ome.tif.gz",
+  "align": "auto",
+  "note": "",
+  "mpp": 0.252
+ },
+ {
+  "id": "NE03",
+  "study": "GSE312932 systemic sclerosis skin",
+  "donor": "SSc3",
+  "organ": "Skin",
+  "disease": "Diseased",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357157/suppl/GSM9357157_SSc3_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357157/suppl/GSM9357157_SSc3_0041183.ome.tif.gz",
+  "align": "auto",
+  "note": "",
+  "mpp": 0.252
+ },
+ {
+  "id": "NE04",
+  "study": "GSE312932 systemic sclerosis skin",
+  "donor": "SSc4",
+  "organ": "Skin",
+  "disease": "Diseased",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357158/suppl/GSM9357158_SSc4_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357158/suppl/GSM9357158_SSc4_0041183.ome.tif.gz",
+  "align": "auto",
+  "note": "",
+  "mpp": 0.252
+ },
+ {
+  "id": "NE05",
+  "study": "GSE312932 systemic sclerosis skin",
+  "donor": "SSc5",
+  "organ": "Skin",
+  "disease": "Diseased",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357159/suppl/GSM9357159_SSc5_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357159/suppl/GSM9357159_SSc5_0041183.ome.tif.gz",
+  "align": "auto",
+  "note": "",
+  "mpp": 0.252
+ },
+ {
+  "id": "NE06",
+  "study": "GSE312932 systemic sclerosis skin",
+  "donor": "SSc6",
+  "organ": "Skin",
+  "disease": "Diseased",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357160/suppl/GSM9357160_SSc6_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357160/suppl/GSM9357160_SSc6_0041181.ome.tif.gz",
+  "align": "auto",
+  "note": "",
+  "mpp": 0.252
+ },
+ {
+  "id": "NE07",
+  "study": "GSE312932 systemic sclerosis skin",
+  "donor": "SSc7",
+  "organ": "Skin",
+  "disease": "Diseased",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357161/suppl/GSM9357161_SSc7_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357161/suppl/GSM9357161_SSc7_0041181.ome.tif.gz",
+  "align": "auto",
+  "note": "",
+  "mpp": 0.252
+ },
+ {
+  "id": "NE08",
+  "study": "GSE312932 systemic sclerosis skin",
+  "donor": "SSc8",
+  "organ": "Skin",
+  "disease": "Diseased",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357162/suppl/GSM9357162_SSc8_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9357nnn/GSM9357162/suppl/GSM9357162_SSc8_0041181.ome.tif.gz",
+  "align": "auto",
+  "note": "",
+  "mpp": 0.252
+ },
+ {
+  "id": "NF01",
+  "study": "GSE335962 bone marrow",
+  "donor": "CH02",
+  "organ": "Lymphoid",
+  "disease": "Healthy",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9824nnn/GSM9824312/suppl/GSM9824312_CH02_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9824nnn/GSM9824312/suppl/GSM9824312_CH02.ome.tif.gz",
+  "align": "auto",
+  "note": "",
+  "mpp": 0.335
+ },
+ {
+  "id": "NF02",
+  "study": "GSE335962 bone marrow",
+  "donor": "CH15",
+  "organ": "Lymphoid",
+  "disease": "Healthy",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9824nnn/GSM9824313/suppl/GSM9824313_CH15_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9824nnn/GSM9824313/suppl/GSM9824313_CH15.ome.tif.gz",
+  "align": "auto",
+  "note": "",
+  "mpp": 0.335
+ },
+ {
+  "id": "NF03",
+  "study": "GSE335962 bone marrow",
+  "donor": "NC03",
+  "organ": "Lymphoid",
+  "disease": "Healthy",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9824nnn/GSM9824314/suppl/GSM9824314_NC03_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9824nnn/GSM9824314/suppl/GSM9824314_NC03.ome.tif.gz",
+  "align": "auto",
+  "note": "",
+  "mpp": [
+   0.21,
+   0.2194,
+   0.2293,
+   0.2396,
+   0.2504,
+   0.2617,
+   0.2735,
+   0.2858,
+   0.2986,
+   0.3121,
+   0.3261,
+   0.3408,
+   0.3561,
+   0.3722,
+   0.3889,
+   0.4064,
+   0.4247,
+   0.4438,
+   0.4638,
+   0.4847
+  ]
+ },
+ {
+  "id": "NF04",
+  "study": "GSE335962 bone marrow",
+  "donor": "NC05",
+  "organ": "Lymphoid",
+  "disease": "Healthy",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9824nnn/GSM9824316/suppl/GSM9824316_NC05_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9824nnn/GSM9824316/suppl/GSM9824316_NC05.ome.tif.gz",
+  "align": "auto",
+  "note": "",
+  "mpp": [
+   0.21,
+   0.2194,
+   0.2293,
+   0.2396,
+   0.2504,
+   0.2617,
+   0.2735,
+   0.2858,
+   0.2986,
+   0.3121,
+   0.3261,
+   0.3408,
+   0.3561,
+   0.3722,
+   0.3889,
+   0.4064,
+   0.4247,
+   0.4438,
+   0.4638,
+   0.4847
+  ]
+ },
+ {
+  "id": "NG01",
+  "study": "GSE300147 head and neck",
+  "donor": "1",
+  "organ": "Head and neck",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054471/suppl/GSM9054471_Nov_21_24_230322_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054471/suppl/GSM9054471_Nov_21_24_230322.tif.gz",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NG02",
+  "study": "GSE300147 head and neck",
+  "donor": "9",
+  "organ": "Head and neck",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054473/suppl/GSM9054473_May_6_24_2309132_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054473/suppl/GSM9054473_May_6_24_230913-2.tif.gz",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NG03",
+  "study": "GSE300147 head and neck",
+  "donor": "12",
+  "organ": "Head and neck",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054474/suppl/GSM9054474_Sept_11_24_231004B2_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054474/suppl/GSM9054474_Sept_11_24_231004B-2.tif.gz",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NG04",
+  "study": "GSE300147 head and neck",
+  "donor": "13",
+  "organ": "Head and neck",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054477/suppl/GSM9054477_May_6_24_231101_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054477/suppl/GSM9054477_May_6_24_231101.tif.gz",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NG05",
+  "study": "GSE300147 head and neck",
+  "donor": "15",
+  "organ": "Head and neck",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054478/suppl/GSM9054478_Sept_11_24_231110_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054478/suppl/GSM9054478_Sept_11_24_231110.tif.gz",
+  "align": "auto",
+  "note": "",
+  "mpp": [
+   0.33,
+   0.345,
+   0.36,
+   0.379,
+   0.395,
+   0.41
+  ]
+ },
+ {
+  "id": "NG06",
+  "study": "GSE300147 head and neck",
+  "donor": "17",
+  "organ": "Head and neck",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054480/suppl/GSM9054480_May_6_24_231120_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054480/suppl/GSM9054480_May_6_24_231120.tif.gz",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NG07",
+  "study": "GSE300147 head and neck",
+  "donor": "19",
+  "organ": "Head and neck",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054481/suppl/GSM9054481_Sept_11_24_240103_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054481/suppl/GSM9054481_Sept_11_24_240103.tif.gz",
+  "align": "auto",
+  "note": "",
+  "mpp": [
+   0.33,
+   0.345,
+   0.36,
+   0.379,
+   0.395,
+   0.41
+  ]
+ },
+ {
+  "id": "NG08",
+  "study": "GSE300147 head and neck",
+  "donor": "20",
+  "organ": "Head and neck",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054483/suppl/GSM9054483_Sept_11_24_240109_transcripts.parquet.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9054nnn/GSM9054483/suppl/GSM9054483_Sept_11_24_240109.tif.gz",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NH01",
+  "study": "Zenodo 15789780 kidney",
+  "donor": "biopsies of regions 1 and 3",
+  "organ": "Kidney",
+  "disease": "Diseased",
+  "tx": [
+   "zip",
+   "https://zenodo.org/api/records/15789780/files/20250514__090010__AG_Kann_KOELN_12052025.zip/content",
+   "20250514__090010__AG_Kann_KOELN_12052025/output-XETG00229__0060370__Region_1__20250514__090126/transcripts.parquet"
+  ],
+  "he": [
+   "zip",
+   "https://zenodo.org/api/records/15789780/files/Xenium_HE.staining.zip/content",
+   "0060390.tiff"
+  ],
+  "align": "auto",
+  "note": "pixel size from the OME header; the two image files of the deposit are swapped (tissue outlines match 0060390.tiff only)",
+  "mpp": 0.172714248
+ },
+ {
+  "id": "NH02",
+  "study": "Zenodo 15789780 kidney",
+  "donor": "biopsies of regions 2 and 4",
+  "organ": "Kidney",
+  "disease": "Diseased",
+  "tx": [
+   "zip",
+   "https://zenodo.org/api/records/15789780/files/20250514__090010__AG_Kann_KOELN_12052025.zip/content",
+   "20250514__090010__AG_Kann_KOELN_12052025/output-XETG00229__0060370__Region_2__20250514__090126/transcripts.parquet"
+  ],
+  "he": [
+   "zip",
+   "https://zenodo.org/api/records/15789780/files/Xenium_HE.staining.zip/content",
+   "0060390.tiff"
+  ],
+  "align": "auto",
+  "note": "pixel size from the OME header; the two image files of the deposit are swapped (tissue outlines match 0060390.tiff only)",
+  "mpp": 0.172714248
+ },
+ {
+  "id": "NH03",
+  "study": "Zenodo 15789780 kidney",
+  "donor": "biopsies of regions 1 and 3",
+  "organ": "Kidney",
+  "disease": "Diseased",
+  "tx": [
+   "zip",
+   "https://zenodo.org/api/records/15789780/files/20250514__090010__AG_Kann_KOELN_12052025.zip/content",
+   "20250514__090010__AG_Kann_KOELN_12052025/output-XETG00229__0060370__Region_3__20250514__090126/transcripts.parquet"
+  ],
+  "he": [
+   "zip",
+   "https://zenodo.org/api/records/15789780/files/Xenium_HE.staining.zip/content",
+   "0060390.tiff"
+  ],
+  "align": "auto",
+  "note": "pixel size from the OME header; the two image files of the deposit are swapped (tissue outlines match 0060390.tiff only)",
+  "mpp": 0.172714248
+ },
+ {
+  "id": "NH04",
+  "study": "Zenodo 15789780 kidney",
+  "donor": "biopsies of regions 2 and 4",
+  "organ": "Kidney",
+  "disease": "Diseased",
+  "tx": [
+   "zip",
+   "https://zenodo.org/api/records/15789780/files/20250514__090010__AG_Kann_KOELN_12052025.zip/content",
+   "20250514__090010__AG_Kann_KOELN_12052025/output-XETG00229__0060370__Region_4__20250514__090126/transcripts.parquet"
+  ],
+  "he": [
+   "zip",
+   "https://zenodo.org/api/records/15789780/files/Xenium_HE.staining.zip/content",
+   "0060390.tiff"
+  ],
+  "align": "auto",
+  "note": "pixel size from the OME header; the two image files of the deposit are swapped (tissue outlines match 0060390.tiff only)",
+  "mpp": 0.172714248
+ },
+ {
+  "id": "NI01",
+  "study": "Zenodo 17508360 diabetic skin",
+  "donor": null,
+  "organ": "Skin",
+  "disease": "?",
+  "tx": [
+   "zip",
+   "https://zenodo.org/api/records/17508360/files/ROI_A1.zip/content",
+   "transcripts.parquet"
+  ],
+  "he": [
+   "zip",
+   "https://zenodo.org/api/records/17508360/files/Post-Xenium_HE.zip/content",
+   "Post-Xenium HE_10392-JF/20x_24-709_0020742.ome.tif"
+  ],
+  "align": "auto",
+  "note": "A1"
+ },
+ {
+  "id": "NI02",
+  "study": "Zenodo 17508360 diabetic skin",
+  "donor": null,
+  "organ": "Skin",
+  "disease": "?",
+  "tx": [
+   "zip",
+   "https://zenodo.org/api/records/17508360/files/ROI_A2.zip/content",
+   "transcripts.parquet"
+  ],
+  "he": [
+   "zip",
+   "https://zenodo.org/api/records/17508360/files/Post-Xenium_HE.zip/content",
+   "Post-Xenium HE_10392-JF/20x_24-709_0020742.ome.tif"
+  ],
+  "align": "auto",
+  "note": "A2"
+ },
+ {
+  "id": "NI03",
+  "study": "Zenodo 17508360 diabetic skin",
+  "donor": null,
+  "organ": "Skin",
+  "disease": "?",
+  "tx": [
+   "zip",
+   "https://zenodo.org/api/records/17508360/files/ROI_B1.zip/content",
+   "transcripts.parquet"
+  ],
+  "he": [
+   "zip",
+   "https://zenodo.org/api/records/17508360/files/Post-Xenium_HE.zip/content",
+   "Post-Xenium HE_10392-JF/20x_24-709_0020742.ome.tif"
+  ],
+  "align": "auto",
+  "note": "B1"
+ },
+ {
+  "id": "NI04",
+  "study": "Zenodo 17508360 diabetic skin",
+  "donor": null,
+  "organ": "Skin",
+  "disease": "?",
+  "tx": [
+   "zip",
+   "https://zenodo.org/api/records/17508360/files/ROI_C1.zip/content",
+   "transcripts.parquet"
+  ],
+  "he": [
+   "zip",
+   "https://zenodo.org/api/records/17508360/files/Post-Xenium_HE.zip/content",
+   "Post-Xenium HE_10392-JF/20x_24-709_0020742.ome.tif"
+  ],
+  "align": "auto",
+  "note": "C1"
+ },
+ {
+  "id": "NJ01",
+  "study": "GSE319940 breast fresh frozen",
+  "donor": "097",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9529nnn/GSM9529928/suppl/GSM9529928_097_transcripts.csv.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9529nnn/GSM9529928/suppl/GSM9529928_HE_Slide097.ome.tif.gz",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NJ02",
+  "study": "GSE319940 breast fresh frozen",
+  "donor": "089",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9529nnn/GSM9529930/suppl/GSM9529930_089_transcripts.csv.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9529nnn/GSM9529930/suppl/GSM9529930_HE_Slide089.ome.tif.gz",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NJ03",
+  "study": "GSE319940 breast fresh frozen",
+  "donor": "100",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9529nnn/GSM9529931/suppl/GSM9529931_100_transcripts.csv.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9529nnn/GSM9529931/suppl/GSM9529931_HE_Slide100.ome.tif.gz",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NJ04",
+  "study": "GSE319940 breast fresh frozen",
+  "donor": "046",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9529nnn/GSM9529932/suppl/GSM9529932_046_transcripts.csv.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9529nnn/GSM9529932/suppl/GSM9529932_HE_Slide046.ome.tif.gz",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NJ05",
+  "study": "GSE319940 breast fresh frozen",
+  "donor": "049",
+  "organ": "Breast",
+  "disease": "Cancer",
+  "tx": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9529nnn/GSM9529933/suppl/GSM9529933_049_transcripts.csv.gz",
+  "he": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9529nnn/GSM9529933/suppl/GSM9529933_HE_Slide049.ome.tif.gz",
+  "align": "auto",
+  "note": ""
+ },
+ {
+  "id": "NK01",
+  "study": "S-BIAD2339 liver cancer recurrence",
+  "donor": null,
+  "organ": "Liver",
+  "disease": "Cancer",
+  "tx": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/339/S-BIAD2339/Files/Primary_tumor/A_transcripts.csv.gz",
+  "he": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/339/S-BIAD2339/Files/Primary_tumor/A_HE_x10.tif",
+  "align": "auto",
+  "note": "Primary"
+ },
+ {
+  "id": "NK02",
+  "study": "S-BIAD2339 liver cancer recurrence",
+  "donor": null,
+  "organ": "Liver",
+  "disease": "Cancer",
+  "tx": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/339/S-BIAD2339/Files/Recurrent_tumor/B_transcripts.csv.gz",
+  "he": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/339/S-BIAD2339/Files/Recurrent_tumor/B_HE_x10.tif",
+  "align": "auto",
+  "note": "Recurrent"
+ }
+]

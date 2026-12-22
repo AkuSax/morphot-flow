@@ -1,0 +1,16 @@
+\section{Introduction}
+
+Spatial transcriptomics measures RNA where it sits in the tissue. It costs far more than the H\&E stain that every pathology laboratory already makes. Models that predict expression from H\&E promise to carry what public atlases teach to slides without RNA~\citep{jaume2024hest,huang2025stpath,nonchev2026deepspotm}. A laboratory with a new slide has three options: trust a model trained on public data, correct that model with the images at hand, or measure some RNA on its own tissue. How much does each option cost in accuracy?
+
+Parts of the answer are known. Training inside a section beats training on other patients~\citep{ouyang2026rsc}. A little local RNA improves a pretrained model~\citep{huang2025stpath,zhang2026ghistplus}. These results come from different cells, different scores and different training sets. They do not say how much is lost when the public model uses \emph{all} available studies, what sets the size of the loss, or which share of it can be bought back, and by what.
+
+We put these quantities on one scale (\cref{fig:gap}). The test cells, the frozen encoder, the linear probe and the noise-corrected score are the same for every option. Only the source of training RNA changes. We developed the comparison on \nHest{} public Xenium sections, froze the claims with numeric pass rules, and then tested them once on \nNew{} sections from \cStudies{} independent studies that the development data did not contain. We find:
+
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{The section's own RNA beats all public data.} The lead is \hLead\% on the development data and \cLead\% on the new studies. It has the same sign in every unit and in every new study (\cref{sec:gap,sec:confirm}).
+\item \textbf{The lead depends on how often a gene was measured.} It is \covHARatio{}-fold for genes that one or two public studies measured and \covHERatio{}-fold for genes with at least 16. The new studies repeat this (\covNARatio{} and \covNERatio). For the same genes, removing public studies has the same effect (\cref{sec:coverage}).
+\item \textbf{Images do not buy the loss back, a little RNA does.} Five corrections that use the images of the target section recover nothing. RNA from 300 cells spread over the section recovers about two thirds, and helps in every unit and every new study.
+\item \textbf{Stronger public models do not remove it.} \strongSentence{} (\cref{sec:stronger}).
+\end{itemize}
+
+We also report what did not hold. \nFailed{} of our \nCards{} frozen cards failed, all of them about \emph{why} the lead exists or \emph{how} to spend a budget. Two of them were attempts at a predictive theory. The failures narrow the claim: part of the lead is nearness, one contiguous patch of 2{,}000 cells does as well as 300 spread cells, and more public data still helps.
