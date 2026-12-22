@@ -1,0 +1,33 @@
+{
+ "id": "H14",
+ "title": "One small patch is not enough: calibrating cells must be spread over the slide",
+ "claim": "Correcting the public model with one contiguous patch of up to 2,000 cells closes under half of the gap to the section itself, and at least 0.3 of the gap less than the same number of spread cells.",
+ "payoff": "If true, the design rule is many tiny spots, not one field of view, and that is a concrete assay recipe. If false, a single small field is enough, which is even simpler.",
+ "prior": "H12 used scattered cells. H01 found cells from one place add little. Active sampling papers (SCR2-ST, ACT-ST) choose spots but do not compare with all public data on one scale.",
+ "probe": "Same sections, encoder (UNI2-h 56 um), split and penalty rule as H12. Patch: the block of 2,000 neighbouring cells kept in every section, used only when at least 1,000 fall on the training side of the 200 um gap; test on the other half. Same residual ridge from the public weights. Compared with equal numbers of spread cells, and of cells in 8 clumps. Share closed as in H12.",
+ "pass": [
+  {
+   "metric": "gap",
+   "op": ">=",
+   "value": 0.02
+  },
+  {
+   "metric": "patch_closes",
+   "op": "<",
+   "value": 0.5
+  },
+  {
+   "metric": "spread_minus_patch",
+   "op": ">=",
+   "value": 0.3
+  }
+ ],
+ "p": 0.55,
+ "novelty": 0.6,
+ "value": 8,
+ "stage": "killed",
+ "ktokens": 40,
+ "venue": "Limits paper: the recipe",
+ "sha": "68ac19e08299c07f",
+ "verdict": "patch_closes < 0.5: got 0.547174495475594"
+}

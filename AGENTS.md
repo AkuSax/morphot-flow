@@ -2,6 +2,14 @@
 
 The active task is the partially paired lung benchmark. Coordinators start at START.md. Workers read phase2/CONTRACT.md and only their assigned phase2/briefs/<role>.md. Use the existing environment from the repository root. Keep data and credentials private. No new license acceptance, cloud spend, uploads, full downloads or real training in the scaffolding task. Never open Phase 1 replication outcomes. Only the coordinator owns shared files, Git and integration. Preserve unrelated work.
 
+## Hypothesis funnel
+
+If the task is `/swarm`, or a brief that starts with "Card H", follow explore/README.md and that brief only. The Phase 1 and Phase 2 instructions do not apply, except: keep data and credentials private, no cloud spend or sealed donors without the user's yes.
+
+## The limits paper
+
+If the task is the limits paper ("What is a slide worth?"), follow explore/PAPER.md. The Phase 1 and Phase 2 instructions do not apply, except: keep data and credentials private, and leave sealed donors sealed without the user's yes. The user's prompt sets the cloud budget.
+
 ## Phase 1 only
 
 The remaining instructions apply only when the user explicitly requests the archived feasibility workflow. They do not apply to Phase 2.

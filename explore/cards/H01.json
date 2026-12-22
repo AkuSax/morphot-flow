@@ -1,0 +1,39 @@
+{
+ "id": "H01",
+ "title": "What limits virtual spatial transcriptomics? An error budget",
+ "claim": "H&E-to-RNA models sit far below the measurement ceiling, and at current sizes they are short of donors more than cells.",
+ "payoff": "Tells the field what to buy next: more patients, more cells, a better encoder, cleaner labels, or nothing because the image does not carry it.",
+ "prior": "SEAL (arXiv 2602.14177) reports mostly flat data scaling without explaining it. Octave (bioRxiv 2026.09.25.754484) scores by spatial band. STP-BENCH (2609.05956) ranks models. None read so far splits the gap into causes.",
+ "probe": "Nine exploration donors, frozen Phikon, ridge, 100 genes. Noise-corrected r on a held-out donor for 2, 4, 8 donors by 188 to 1500 cells each. Compare 8 x 375 with 2 x 1500 at equal total cells. CPU, no cloud.",
+ "pass": [
+  {
+   "metric": "true_r_hi",
+   "op": "<=",
+   "value": 0.7
+  },
+  {
+   "metric": "last_doubling_donors_up",
+   "op": ">=",
+   "value": 8
+  },
+  {
+   "metric": "spread_gain_lo",
+   "op": ">",
+   "value": 0
+  },
+  {
+   "metric": "permuted_r",
+   "op": "<=",
+   "value": 0.02
+  }
+ ],
+ "p": 0.6,
+ "novelty": 0.7,
+ "value": 9,
+ "ktokens": 120,
+ "venue": "MICCAI 2027 if the dense run lands by Jan 31, else NeurIPS 2027 or Nature Methods",
+ "stage": "survived",
+ "sha": "b8bff53b0c3122ba",
+ "verdict": "gap holds; donors over cells NOT established (shared slide)",
+ "skeptic": "Weaker. Gap to ceiling holds. Donor advantage at equal cells is +0.022 with penalty tuning removed and +0.010 (-0.003 to 0.024) when training donors come from other slides. Needs many studies."
+}

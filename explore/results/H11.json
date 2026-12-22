@@ -1,0 +1,212 @@
+{
+ "encoder": "uni2h_56",
+ "metrics": {
+  "within_over_organ": 1.2845999258525183,
+  "within_over_all_public": 1.1825003575711797,
+  "studies_up_frac_organ": 1.0,
+  "studies_up_frac_public": 0.9354838709677419,
+  "permuted_r": 0.0041319439948347665
+ },
+ "table": {
+  "adapted_100": {
+   "studies": 31,
+   "within": 0.3747079900014111,
+   "arm": 0.3410654083972639,
+   "genes": 356.8346774193549,
+   "ratio": 1.0986396766597954,
+   "ratio_ci": [
+    1.065,
+    1.14
+   ],
+   "within_better_frac": 0.8709677419354839
+  },
+  "adapted_1000": {
+   "studies": 31,
+   "within": 0.3747079900014111,
+   "arm": 0.3776239465290353,
+   "genes": 356.8346774193549,
+   "ratio": 0.992278147203252,
+   "ratio_ci": [
+    0.977,
+    1.009
+   ],
+   "within_better_frac": 0.41935483870967744
+  },
+  "adapted_300": {
+   "studies": 31,
+   "within": 0.3747079900014111,
+   "arm": 0.357478997197524,
+   "genes": 356.8346774193549,
+   "ratio": 1.0481958183248659,
+   "ratio_ci": [
+    1.023,
+    1.078
+   ],
+   "within_better_frac": 0.7741935483870968
+  },
+  "adapted_3000": {
+   "studies": 31,
+   "within": 0.37502386158066153,
+   "arm": 0.3951211558158507,
+   "genes": 355.5389784946237,
+   "ratio": 0.9491363751614563,
+   "ratio_ci": [
+    0.938,
+    0.96
+   ],
+   "within_better_frac": 0.06451612903225806
+  },
+  "all_public": {
+   "studies": 31,
+   "within": 0.3747079900014111,
+   "arm": 0.3168776969937244,
+   "genes": 356.8346774193549,
+   "ratio": 1.1825003575711797,
+   "ratio_ci": [
+    1.133,
+    1.24
+   ],
+   "within_better_frac": 0.9354838709677419
+  },
+  "local_100": {
+   "studies": 31,
+   "within": 0.37489772695567386,
+   "arm": 0.24437262165610996,
+   "genes": 361.247311827957,
+   "ratio": 1.534123276228724,
+   "ratio_ci": [
+    1.476,
+    1.61
+   ],
+   "within_better_frac": 1.0
+  },
+  "local_1000": {
+   "studies": 31,
+   "within": 0.37489772695567386,
+   "arm": 0.33364615368221984,
+   "genes": 361.247311827957,
+   "ratio": 1.123638689726194,
+   "ratio_ci": [
+    1.113,
+    1.136
+   ],
+   "within_better_frac": 1.0
+  },
+  "local_300": {
+   "studies": 31,
+   "within": 0.37489772695567386,
+   "arm": 0.2936485572672083,
+   "genes": 361.247311827957,
+   "ratio": 1.2766884688438367,
+   "ratio_ci": [
+    1.249,
+    1.311
+   ],
+   "within_better_frac": 1.0
+  },
+  "local_3000": {
+   "studies": 31,
+   "within": 0.37522150531064197,
+   "arm": 0.36815188537602916,
+   "genes": 359.88172043010746,
+   "ratio": 1.0192029980435708,
+   "ratio_ci": [
+    1.017,
+    1.021
+   ],
+   "within_better_frac": 1.0
+  },
+  "organ": {
+   "studies": 25,
+   "within": 0.3964258499471453,
+   "arm": 0.30859868661759365,
+   "genes": 266.2316666666667,
+   "ratio": 1.2845999258525183,
+   "ratio_ci": [
+    1.198,
+    1.408
+   ],
+   "within_better_frac": 1.0
+  },
+  "other_organ": {
+   "studies": 31,
+   "within": 0.373309768681862,
+   "arm": 0.2393651029939821,
+   "genes": 348.27688172043014,
+   "ratio": 1.5595830971703817,
+   "ratio_ci": [
+    1.488,
+    1.645
+   ],
+   "within_better_frac": 1.0
+  },
+  "patient": {
+   "studies": 4,
+   "within": 0.4538021639418678,
+   "arm": 0.4358502200042698,
+   "genes": 242.02083333333331,
+   "ratio": 1.041188332857609,
+   "ratio_ci": [
+    0.96,
+    1.197
+   ],
+   "within_better_frac": 0.5
+  },
+  "permuted": {
+   "studies": 31,
+   "within": 0.37489772695567386,
+   "arm": 0.0041319439948347665,
+   "genes": 361.247311827957,
+   "ratio": 90.73156059818902,
+   "ratio_ci": [
+    NaN,
+    NaN
+   ],
+   "within_better_frac": 1.0
+  },
+  "study": {
+   "studies": 5,
+   "within": 0.45017429342630244,
+   "arm": 0.393560116970042,
+   "genes": 222.25,
+   "ratio": 1.1438514067231307,
+   "ratio_ci": [
+    1.129,
+    1.164
+   ],
+   "within_better_frac": 1.0
+  },
+  "within": {
+   "studies": 31,
+   "within": 0.37489772695567386,
+   "arm": 0.37489772695567386,
+   "genes": 361.247311827957,
+   "ratio": 1.0,
+   "ratio_ci": [
+    1.0,
+    1.0
+   ],
+   "within_better_frac": 0.0
+  },
+  "within_block": {
+   "studies": 31,
+   "within": 0.37489772695567386,
+   "arm": 0.4226094369504429,
+   "genes": 361.247311827957,
+   "ratio": 0.8871021188285393,
+   "ratio_ci": [
+    0.861,
+    0.911
+   ],
+   "within_better_frac": 0.03225806451612903
+  }
+ },
+ "notes": "A first run was scored with a bug: predictions were centred over penalties instead of cells. It was found because correlations turned negative at high penalties, after its verdict (fail) had been seen. Those numbers are kept under invalid_first_run. The fix is checked against plain NumPy in explore/vm/test_ladder.py. Card, thresholds, data and splits did not change.",
+ "invalid_first_run": {
+  "within_over_organ": 1.4842232353902216,
+  "within_over_all_public": 1.0584896528792505,
+  "studies_up_frac_organ": 0.92,
+  "studies_up_frac_public": 0.6451612903225806,
+  "permuted_r": -0.002540643886359292
+ }
+}

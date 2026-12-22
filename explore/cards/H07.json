@@ -1,0 +1,26 @@
+{
+ "id": "H07",
+ "title": "Can tissue mechanics be read from H&E in fibrosis?",
+ "claim": "Forces inferred from nuclear shape and packing predict mechanosensitive genes in fibroblasts beyond cell type and neighbours.",
+ "payoff": "A physical variable that no pathology encoder reports, in a disease defined by stiffness.",
+ "prior": "STITCH links cell shape to expression. Force inference is standard in developmental biology. Not searched properly yet.",
+ "probe": "Fibroblasts in the nine donors. Nuclear elongation, alignment and local stress proxy against a fixed mechanosensitive gene list, scored on s10 residuals against equal-size random lists.",
+ "pass": [
+  {
+   "metric": "list_over_random_r",
+   "op": ">=",
+   "value": 0.02
+  },
+  {
+   "metric": "donors_up",
+   "op": ">=",
+   "value": 8
+  }
+ ],
+ "p": 0.2,
+ "novelty": 0.75,
+ "value": 7,
+ "ktokens": 130,
+ "venue": "Medical Image Analysis or PRX Life",
+ "stage": "idea"
+}

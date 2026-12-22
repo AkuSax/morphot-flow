@@ -1,0 +1,22 @@
+{
+ "id": "H08",
+ "title": "At what distance can a model tell two cells apart?",
+ "claim": "Noise-corrected discrimination between cell pairs falls sharply below about 50 um.",
+ "payoff": "One number in um per gene and model.",
+ "prior": "MOSTLY TAKEN by Octave (bioRxiv 2026.09.25.754484): scale bands on 16 um bins, 57 encoders, split-half band reliability in its code. UTOPIA reports reliable inference mainly at coarse scales. Left over: individual cells, own-cell against neighbour.",
+ "probe": "Keep as one figure inside H01.",
+ "pass": [
+  {
+   "metric": "near_far_ratio",
+   "op": "<=",
+   "value": 0.5
+  }
+ ],
+ "p": 0.6,
+ "novelty": 0.25,
+ "value": 5,
+ "ktokens": 120,
+ "venue": "Figure in H01",
+ "stage": "parked",
+ "verdict": "headline taken by Octave; keep as a figure in H01"
+}

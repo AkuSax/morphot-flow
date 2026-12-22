@@ -1,0 +1,31 @@
+{
+ "id": "H04",
+ "title": "Is virtual RNA partly learning the assay's segmentation errors?",
+ "claim": "Within a cell type, part of what H&E predicts is RNA leaked from touching cells, not the state of the cell.",
+ "payoff": "A warning with a fix: retrain on nuclear or corrected counts. Would change how single-cell results are read, including ours.",
+ "prior": "Xenium contamination is documented (Nature Methods 2026, s41592-026-03089-8). arXiv 2611.13649 names the risk. One search found no direct test.",
+ "probe": "Recount the nine donors as nuclear-only and outside-nucleus RNA. Repeat the s10 residual test on each. Leakage predicts a much larger image signal outside the nucleus, concentrated in other lineages' markers.",
+ "pass": [
+  {
+   "metric": "outside_over_nuclear",
+   "op": ">=",
+   "value": 1.5
+  },
+  {
+   "metric": "donors_up",
+   "op": ">=",
+   "value": 8
+  },
+  {
+   "metric": "foreign_marker_excess",
+   "op": ">",
+   "value": 0
+  }
+ ],
+ "p": 0.45,
+ "novelty": 0.65,
+ "value": 6,
+ "ktokens": 130,
+ "venue": "Section of H01, or a short Nature Methods correspondence",
+ "stage": "scouted"
+}

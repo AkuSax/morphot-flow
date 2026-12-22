@@ -1,0 +1,38 @@
+{
+ "id": "H12",
+ "title": "Is the transfer gap in the pictures or in the link?",
+ "claim": "Aligning images without any RNA closes under a quarter of the gap between all public data and the section itself, while 300 local RNA cells close at least half.",
+ "payoff": "If true, stain and scanner tricks are not the answer and a small measured region per slide is. If false, unsupervised alignment is a free gain for everyone.",
+ "prior": "CORAL, importance weighting and residual adaptation are standard. Nearest papers (searched Dec 22): Genentech single-cell benchmark (2611.13649) splits by tissue block only; SCR2-ST and ACT-ST choose spots but report no comparison with all public data in the parts read.",
+ "probe": "Same sections, split, encoder (UNI2-h 56 um), genes and penalty rule as H11. Image-only arms from all public data: per-section scaling of components, CORAL, five nearest sections by image distance, both together, and cell weights by nearest neighbours. The best of the five on test counts, which favours the images. Local arm: ridge towards the public weights using 300 cells from the far half. Share closed = (arm - public) / (within - public), study means.",
+ "pass": [
+  {
+   "metric": "gap",
+   "op": ">=",
+   "value": 0.02
+  },
+  {
+   "metric": "image_only_closes",
+   "op": "<=",
+   "value": 0.25
+  },
+  {
+   "metric": "local_300_closes",
+   "op": ">=",
+   "value": 0.5
+  },
+  {
+   "metric": "local_beats_image_frac",
+   "op": ">=",
+   "value": 0.7
+  }
+ ],
+ "p": 0.5,
+ "novelty": 0.6,
+ "value": 8,
+ "stage": "survived",
+ "ktokens": 60,
+ "venue": "Limits paper",
+ "sha": "21bc5219c70f69d9",
+ "verdict": "all rules met"
+}

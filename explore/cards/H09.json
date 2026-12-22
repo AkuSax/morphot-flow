@@ -1,0 +1,22 @@
+{
+ "id": "H09",
+ "title": "Atlas-assisted lung model with fewer paired donors",
+ "claim": "Unpaired single-cell data reduces the paired donors needed.",
+ "payoff": "Cheaper training sets.",
+ "prior": "Crowded: SEAL, STP-BENCH, STORM and others. Our design has 13 donors, no untouched final test, and unknown donor overlap with the atlas.",
+ "probe": "The existing Phase 2 plan.",
+ "pass": [
+  {
+   "metric": "donor_saving",
+   "op": ">",
+   "value": 0
+  }
+ ],
+ "p": 0.25,
+ "novelty": 0.35,
+ "value": 5,
+ "ktokens": 600,
+ "venue": "MICCAI 2027",
+ "stage": "parked",
+ "verdict": "13 donors cannot confirm the claim (Phase 2 gates I and J)"
+}

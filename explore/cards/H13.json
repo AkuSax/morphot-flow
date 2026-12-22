@@ -1,0 +1,28 @@
+{
+ "id": "H13",
+ "title": "Cell type or cell state: what does H&E predict, and which part travels?",
+ "claim": "Inside a cell type, noise-corrected accuracy is at most half of overall accuracy even with training in the same section, and it survives transfer worse than the overall signal.",
+ "payoff": "If true, headline correlations mostly restate cell typing, and state needs new data or methods. If false, H&E carries real state information that is worth modelling.",
+ "prior": "H01 saw a weak within-type signal in lung (raw r 0.037). Octave separates scales, not type and state. Needs a scout before any novelty claim.",
+ "probe": "Same sections, split and encoder as H11. Counts split in three: 15 types by k-means on the first third, scores on the other two after removing type means over test cells. Genes with split reliability at least 0.10 overall and inside types. Types from sparse counts are imperfect, so the inside-type score is an upper bound.",
+ "pass": [
+  {
+   "metric": "inside_over_all_within",
+   "op": "<=",
+   "value": 0.5
+  },
+  {
+   "metric": "state_minus_type_retained",
+   "op": "<=",
+   "value": -0.05
+  }
+ ],
+ "p": 0.5,
+ "novelty": 0.6,
+ "value": 8,
+ "stage": "killed",
+ "ktokens": 60,
+ "venue": "Limits paper",
+ "sha": "2263821333f9b852",
+ "verdict": "inside_over_all_within <= 0.5: got 0.6222758282406287; state_minus_type_retained <= -0.05: got 0.0035255682755984674"
+}

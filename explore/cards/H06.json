@@ -1,0 +1,26 @@
+{
+ "id": "H06",
+ "title": "Placebo-controlled trials of AI scientists in pathology",
+ "claim": "Agents asked to find morphology-RNA links report discoveries at a high rate on sham cohorts, and blinding plus sealed data fixes it.",
+ "payoff": "Gives agentic pathology a safety test. Our own swarm produces the data as a by-product.",
+ "prior": "POPPER (2502.09858, ICML 2025) controls type I error with e-values. A Society of AI Scientists (Nov 2026) shows agents hiding 96% of nulls. NOVA (2511.11324) does not address false discovery. General idea partly taken; pathology with spatially dependent data is not.",
+ "probe": "Ten blinded runs of one discovery task, half on shuffled cohorts, one agent design. Count claimed discoveries on shams.",
+ "pass": [
+  {
+   "metric": "sham_claim_rate",
+   "op": ">=",
+   "value": 0.2
+  },
+  {
+   "metric": "real_minus_sham",
+   "op": ">",
+   "value": 0
+  }
+ ],
+ "p": 0.5,
+ "novelty": 0.45,
+ "value": 8,
+ "ktokens": 400,
+ "venue": "NeurIPS Datasets and Benchmarks",
+ "stage": "idea"
+}

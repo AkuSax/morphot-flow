@@ -1,0 +1,31 @@
+{
+ "id": "H03",
+ "title": "Do not sequence what you can already see: H&E-aware gene panels",
+ "claim": "Choosing a panel by information given the H&E image recovers more of the transcriptome than the same-size panel chosen from RNA alone.",
+ "payoff": "A usable tool: smaller or better Xenium panels for any lab that has the slide. Links pathology encoders to assay design.",
+ "prior": "scGPD, gpsFISH and ReconST choose panels from single-cell RNA. One search found none that conditions on the image.",
+ "probe": "Nine donors, 343 genes. Greedy selection of 20, 40, 80 genes with and without image features as free inputs. Score noise-corrected recovery of the unselected genes on held-out donors, both arms given the image at test time.",
+ "pass": [
+  {
+   "metric": "gain_at_40",
+   "op": ">=",
+   "value": 0.02
+  },
+  {
+   "metric": "donors_up",
+   "op": ">=",
+   "value": 8
+  },
+  {
+   "metric": "panel_overlap_40",
+   "op": "<=",
+   "value": 0.8
+  }
+ ],
+ "p": 0.35,
+ "novelty": 0.8,
+ "value": 8,
+ "ktokens": 120,
+ "venue": "RECOMB, ISMB or Nature Methods; ML version for NeurIPS",
+ "stage": "scouted"
+}

@@ -1,0 +1,43 @@
+{
+ "id": "H11",
+ "title": "The transfer ladder on public data: section, patient, study, organ",
+ "claim": "At equal training cells, a model trained on the far half of the same section clearly beats one trained on other studies of the same organ, and also beats one trained on every other public section.",
+ "payoff": "If true, the field is limited by shift between patients and labs, not by the image: measure a small region of each new slide and adapt. If false, encoders and data scale are the right investment.",
+ "prior": "Same as H10. Octave trains and tests inside a section. SEAL and STP-BENCH test across patients. No paper read puts both on one scale with a noise ceiling.",
+ "probe": "60 human Xenium sections in HEST (GSE250346 excluded), up to 8,000 random cells each. Primary: UNI2-h, 56 um crops, 512 components, ridge, targets standardized within section. Test on one half of a section split across its long axis with a 200 um gap, both ways. Arms at equal cells: far half of the same section, same patient, other patient same study, other study same organ, other organ; plus all sections outside the study at full size. Same genes in each comparison (split-half reliability at least 0.10). Penalty chosen on other studies. Noise-corrected r. Sections averaged within patient, then study; the study is the unit. Unlabelled patients are never counted as different patients.",
+ "pass": [
+  {
+   "metric": "within_over_organ",
+   "op": ">=",
+   "value": 1.25
+  },
+  {
+   "metric": "within_over_all_public",
+   "op": ">=",
+   "value": 1.1
+  },
+  {
+   "metric": "studies_up_frac_organ",
+   "op": ">=",
+   "value": 0.8
+  },
+  {
+   "metric": "studies_up_frac_public",
+   "op": ">=",
+   "value": 0.7
+  },
+  {
+   "metric": "permuted_r",
+   "op": "<=",
+   "value": 0.03
+  }
+ ],
+ "p": 0.6,
+ "novelty": 0.7,
+ "value": 9,
+ "ktokens": 150,
+ "venue": "Main result of the limits paper",
+ "stage": "survived",
+ "sha": "59742ead6d2fb310",
+ "verdict": "all rules met"
+}

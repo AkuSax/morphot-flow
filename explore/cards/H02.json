@@ -1,0 +1,31 @@
+{
+ "id": "H02",
+ "title": "How many sequenced patients is an H&E model worth?",
+ "claim": "Combining a few sequenced patients with many H&E-only patients gives valid, narrower intervals, and the gain is set by patient-level accuracy, not the spot-level correlation papers report.",
+ "payoff": "Replaces PCC with effective patients gained, a number that changes study budgets. Model rankings may flip.",
+ "prior": "Prediction-powered inference (arXiv 2301.09633) and its power analysis (2603.16041). Two searches found no use in spatial omics. TISSUE and UTOPIA give per-prediction confidence, not study-level inference.",
+ "probe": "HEST Visium cohorts with at least 8 patients. Leave-patient-out predictions, then compare interval width and coverage for a program mean and a group difference with and without H&E-only patients. Coverage by patient resampling.",
+ "pass": [
+  {
+   "metric": "coverage",
+   "op": ">=",
+   "value": 0.9
+  },
+  {
+   "metric": "effective_patient_gain",
+   "op": ">=",
+   "value": 1.15
+  },
+  {
+   "metric": "rank_corr_pcc_vs_gain",
+   "op": "<=",
+   "value": 0.7
+  }
+ ],
+ "p": 0.4,
+ "novelty": 0.8,
+ "value": 9,
+ "ktokens": 200,
+ "venue": "NeurIPS or ICML main track; clinical version for Nature Biomedical Engineering",
+ "stage": "scouted"
+}

@@ -1,0 +1,28 @@
+{
+ "id": "H15",
+ "title": "How many public studies are 300 local cells worth?",
+ "claim": "Measuring 300 spread cells on the slide raises accuracy at least 1.5 times as much as the last doubling of public studies, from 8 to 16.",
+ "payoff": "If true, collecting more atlases of the same kind is a slow road and a little local measurement is the better buy. If false, keep adding public data.",
+ "prior": "LIMIT and HEST-1k ask for more data. H11 shows all public data still trails the section itself.",
+ "probe": "Same sections, encoder (UNI2-h 56 um), split and penalty rule as H11. Genes measured in at least 16 other studies. Ridge on 1, 2, 4, 8 and 16 studies (three random orders) and on all; then the residual ridge with 300 spread cells on top of all. Study means.",
+ "pass": [
+  {
+   "metric": "local_300_in_doublings",
+   "op": ">=",
+   "value": 1.5
+  },
+  {
+   "metric": "local_wins_frac",
+   "op": ">=",
+   "value": 0.7
+  }
+ ],
+ "p": 0.6,
+ "novelty": 0.6,
+ "value": 8,
+ "stage": "killed",
+ "ktokens": 30,
+ "venue": "Limits paper: scaling figure",
+ "sha": "8cc80f817bc1c289",
+ "verdict": "local_300_in_doublings >= 1.5: got 1.2739949975731413; local_wins_frac >= 0.7: got 0.6129032258064516"
+}

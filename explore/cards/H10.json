@@ -1,0 +1,33 @@
+{
+ "id": "H10",
+ "title": "The transfer ladder: is the gap in the image, or in moving to a new patient?",
+ "claim": "At equal training cells, a model trained in the same section beats one trained on other patients by a wide margin, so much of the gap is transfer and not missing image information.",
+ "payoff": "Splits the error budget into image limit and shift (section, slide, patient, study, organ). If shift dominates, a few measured cells per new slide beat a bigger encoder.",
+ "prior": "Octave (bioRxiv 2026.09.25.754484, full text read) trains and tests its Xenium results inside one section and names no transfer test there. SEAL and STP-BENCH report cross-patient scores without the within-section reference.",
+ "probe": "Nine exploration donors. Spatial 300 um checkerboard halves; test nuclei with a training nucleus within 50 um are dropped. Arms: same section (about 750 cells), other donors at the same cell count, other donors at full size. Oracle penalty for every arm. Noise-corrected r, 100 genes.",
+ "pass": [
+  {
+   "metric": "within_over_cross_equal",
+   "op": ">=",
+   "value": 1.25
+  },
+  {
+   "metric": "donors_up_equal",
+   "op": ">=",
+   "value": 8
+  },
+  {
+   "metric": "permuted_r",
+   "op": "<=",
+   "value": 0.04
+  }
+ ],
+ "p": 0.55,
+ "novelty": 0.7,
+ "value": 9,
+ "ktokens": 100,
+ "venue": "Core figure of the limits paper",
+ "stage": "survived",
+ "sha": "d834374930091c3d",
+ "verdict": "all rules met"
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Transfer ladder</title><style>
+body{font-family:var(--font-sans);color:var(--foreground);margin:0;font-size:13px;line-height:1.4}
+h2{font-size:15px;font-weight:600;margin:0 0 2px}.s{color:var(--muted-foreground);margin:0 0 10px}
+section{margin-bottom:26px}.wrap{position:relative}svg{display:block;width:100%;overflow:visible}
+text{fill:var(--foreground);font-family:var(--font-sans);font-size:12px}.m{fill:var(--muted-foreground)}
+.g{stroke:var(--border);stroke-width:1}.ref{stroke:var(--muted-foreground);stroke-width:1.5;stroke-dasharray:4 3}
+#tip{position:fixed;pointer-events:none;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius);padding:6px 9px;font-size:12px;opacity:0;max-width:240px;z-index:2}
+.hit{fill:transparent}.hit:focus{outline:2px solid var(--ring)}
+</style></head><body>
+<section><h2>Accuracy fades with each step away from the slide</h2><p class="s">Percent of same-section accuracy kept, same genes and equal training cells except the last row. Lines: 95% intervals over studies.</p><div class="wrap" id="a"></div></section>
+<section><h2>Spread-out cells close the gap; one patch closes about half</h2><p class="s">Share of the gap closed after measuring RNA in a few cells of the new slide. 0% = all public data alone, 100% = trained in the section itself.</p><div class="wrap" id="b"></div></section>
+<div id="tip" role="status"></div>
+<script>
+const NS="http://www.w3.org/2000/svg",tip=document.getElementById("tip");
+const el=(p,n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e};
+const hover=(e,t)=>{e.setAttribute("tabindex",0);e.setAttribute("aria-label",t);const f=v=>{tip.textContent=t;tip.style.opacity=1;const r=e.getBoundingClientRect(),x=v.clientX??r.x+r.width/2,y=v.clientY??r.y;tip.style.left=Math.max(4,Math.min(x+12,innerWidth-tip.offsetWidth-6))+"px";tip.style.top=Math.max(4,y-tip.offsetHeight-10)+"px"};e.onpointermove=f;e.onfocus=f;e.onpointerleave=e.onblur=()=>tip.style.opacity=0};
+const A=[["Same patient, other section",96,84,104,4],["Same study, other patient",87,86,89,5],["Same organ, other study",78,71,83,25],["Other organ",64,61,67,31],["All public data, full size",85,81,88,31]];
+const B=[["Spread out",[70,103,123],"--chart-1"],["8 small spots",[60,99,119],"--chart-2"],["One patch",[27,43,55],"--chart-3"]],N=[300,1000,2000];
+function draw(){
+ {const w=document.getElementById("a"),W=w.clientWidth;w.innerHTML="";const nar=W<520,L=nar?0:205,rh=nar?46:34,H=A.length*rh+26,s=el(w,"svg",{height:H,viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Bar chart of accuracy kept"}),x=v=>L+v/110*(W-L-44);
+  for(const v of[0,25,50,75,100]){el(s,"line",{x1:x(v),x2:x(v),y1:0,y2:H-22,class:v==100?"ref":"g"});el(s,"text",{x:x(v),y:H-6,"text-anchor":v?"middle":"start",class:"m"},v+"%")}
+  A.forEach((d,i)=>{const y=i*rh+(nar?20:8),h=16;el(s,"text",nar?{x:2,y:y-5}:{x:L-10,y:y+12,"text-anchor":"end"},d[0]);
+   el(s,"path",{d:`M${x(0)},${y}H${x(d[1])-4}q4,0 4,4v${h-8}q0,4 -4,4H${x(0)}z`,fill:"var(--chart-1)",opacity:i==4?1:.75});
+   el(s,"line",{x1:x(d[2]),x2:x(d[3]),y1:y+8,y2:y+8,stroke:"var(--foreground)","stroke-width":1.5});
+   el(s,"text",{x:Math.max(x(d[3]),x(d[1]))+7,y:y+12,"font-weight":600},d[1]+"%");
+   hover(el(s,"rect",{x:0,y:y-6,width:W,height:rh-4,class:"hit"}),`${d[0]}: keeps ${d[1]}% (95% interval ${d[2]} to ${d[3]}%), ${d[4]} studies`)})}
+ {const w=document.getElementById("b"),W=w.clientWidth;w.innerHTML="";const H=270,L=44,R=104,s=el(w,"svg",{height:H,viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Line chart of gap closed"}),x=n=>L+18+(n-300)/1700*(W-L-R-26),y=v=>14+(140-v)/160*(H-56);
+  for(const v of[0,50,100]){el(s,"line",{x1:L,x2:W-R,y1:y(v),y2:y(v),class:v==100?"ref":"g"});el(s,"text",{x:L-8,y:y(v)+4,"text-anchor":"end",class:"m"},v+"%")}
+  el(s,"text",{x:L+4,y:y(100)-6,class:"m"},W<520?"same section":"trained in the section itself");
+  el(s,"line",{x1:L,x2:W-R,y1:y(-5),y2:y(-5),stroke:"var(--muted-foreground)","stroke-width":2});el(s,"text",{x:W-R+8,y:y(-5)+4},"Images only");
+  hover(el(s,"rect",{x:L,y:y(-5)-7,width:W-R-L,height:14,class:"hit"}),"Best of five ways to align images without RNA: closes -5% of the gap");
+  N.forEach(n=>el(s,"text",{x:x(n),y:H-22,"text-anchor":"middle",class:"m"},n.toLocaleString("en-US")));el(s,"text",{x:(L+W-R)/2,y:H-4,"text-anchor":"middle",class:"m"},"cells measured on the new slide");
+  B.forEach((d,k)=>{el(s,"path",{d:d[1].map((v,i)=>(i?"L":"M")+x(N[i])+","+y(v)).join(""),fill:"none",stroke:`var(${d[2]})`,"stroke-width":2});
+   d[1].forEach((v,i)=>{el(s,"circle",{cx:x(N[i]),cy:y(v),r:4.5,fill:`var(${d[2]})`,stroke:"var(--background)","stroke-width":2});hover(el(s,"circle",{cx:x(N[i]),cy:y(v),r:9,class:"hit"}),`${d[0]}, ${N[i].toLocaleString("en-US")} cells: closes ${v}% of the gap`)});
+   el(s,"text",{x:W-R+8,y:y(d[1][2])+(k==0?-1:k==1?10:4)},d[0]);})}
+}
+draw();addEventListener("resize",draw);
+</script></body></html>

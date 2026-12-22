@@ -1,0 +1,26 @@
+{
+ "id": "H05",
+ "title": "Do H&E-to-RNA links survive an intervention?",
+ "claim": "Links learned from natural variation fail to predict the direction of expression change after a gene knockout or treatment.",
+ "payoff": "Separates models that read biology from models that read co-occurrence. A causal test set does not exist for this task.",
+ "prior": "One search found no H&E-to-RNA model tested under perturbation. Perturb-map, Perturb-DBiT and pre/post-treatment cohorts are possible sources. VISTA (bioRxiv 2026.08.04.742671) covers treatment response, not intervention.",
+ "probe": "First find data: count public samples with H&E, spatial RNA and an intervention, with at least 3 animals or patients per arm. Only then score sign agreement of predicted and measured changes.",
+ "pass": [
+  {
+   "metric": "usable_interventions",
+   "op": ">=",
+   "value": 3
+  },
+  {
+   "metric": "sign_agreement_hi",
+   "op": "<=",
+   "value": 0.65
+  }
+ ],
+ "p": 0.25,
+ "novelty": 0.85,
+ "value": 10,
+ "ktokens": 180,
+ "venue": "Nature Methods or NeurIPS Datasets and Benchmarks",
+ "stage": "idea"
+}

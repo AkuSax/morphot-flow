@@ -1,0 +1,45 @@
+{
+ "metrics": {
+  "studies": 31,
+  "gap": 0.057830468359598985,
+  "image_only_closes": -0.05149916484919007,
+  "image_only_best": "diag",
+  "local_300_closes": 0.6923428701809204,
+  "local_beats_image_frac": 1.0,
+  "closes": {
+   "adapted_30": 0.15864143070906145,
+   "adapted_100": 0.3936339457075879,
+   "adapted_300": 0.6923428701809204,
+   "diag": -0.05149916484919007,
+   "coral": -0.23634225958300115,
+   "near": -0.1918541589645136,
+   "near_coral": -0.3065915733803889,
+   "reweight": -0.8785666966396807
+  },
+  "r": {
+   "within": 0.3747081379241284,
+   "all_public": 0.3168776695645294,
+   "adapted_30": 0.3260519778036713,
+   "adapted_100": 0.33964170500703617,
+   "adapted_300": 0.35691618201252107,
+   "diag": 0.31389944874117254,
+   "coral": 0.3032098859996785,
+   "near": 0.3057826536948746,
+   "near_coral": 0.29914733528083515,
+   "reweight": 0.26606974601271094
+  },
+  "type_studies": 31,
+  "inside_over_all_within": 0.6222758282406287,
+  "inside_over_all_public": 0.6248363906119554,
+  "type_r": {
+   "within|all": 0.3505085743131652,
+   "within|inside": 0.21811301338616682,
+   "all_public|all": 0.3003138408579526,
+   "all_public|inside": 0.18764701637249628
+  },
+  "retained_all": 0.8567945632897254,
+  "retained_inside": 0.8603201315653238,
+  "state_minus_type_retained": 0.0035255682755984674
+ },
+ "notes": "Same run as H12. Types come from a third of the counts, so some type signal is left inside types and the inside score is an upper bound."
+}
