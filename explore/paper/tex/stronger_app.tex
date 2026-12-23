@@ -6,14 +6,14 @@ The five folds are the same for all seven public models. Units stay whole, so no
 
 \paragraph{Small network.} Two hidden layers (256 or 1{,}024 units, GELU, dropout 0.2 or 0.5) are added to the ridge prediction, with the last layer initialized at zero. All genes are predicted at once. Missing genes are masked, and each gene is weighted by its mean split-half reliability in training. Width, dropout, learning rate ($3\times10^{-4}$ or $10^{-3}$) and length (3, 10 or 25 epochs) are chosen on at least four units inside the training part of the fold. Zero epochs, which is the ridge regression, is always a candidate.
 
-\paragraph{Fine-tuned encoder.} Rank-16 adapters~\citep{hu2022lora} on the attention and feed-forward layers of every block of UNI2-h are trained with a linear head that starts at the ridge solution. Batches hold eight groups of 16 cells of one section, with flips, turns and small stain changes per group, and the loss compares predictions and targets after centring within the group. The learning rate ($3\times10^{-5}$, $10^{-4}$ or $3\times10^{-4}$) is chosen on inner units after half an epoch of a two-epoch schedule. The final model trains for two epochs. The features of the adapted encoder then serve for its in-section model and for the correction with 300 cells.
+\paragraph{Fine-tuned encoder.} Rank-16 adapters~\citep{hu2022lora} on the attention and feed-forward layers of every block of UNI2-h are trained with a linear head that starts at the ridge solution. Batches hold eight groups of 16 cells of one section, with flips, turns and small stain changes per group, and the loss compares predictions and targets after centering within the group. The learning rate ($3\times10^{-5}$, $10^{-4}$ or $3\times10^{-4}$) is chosen on inner units after half an epoch of a two-epoch schedule. The final model trains for two epochs. The features of the adapted encoder then serve for its in-section model and for the correction with 300 cells.
 
-\paragraph{Labelled cells.} Each arm receives the same 300 cells, five draws per section. A ridge regression on the representation of the arm fits the residual of its predictions.
+\paragraph{Labeled cells.} Each arm receives the same 300 cells, five draws per section. A ridge regression on the representation of the arm fits the residual of its predictions.
 
 \begin{table}[h]
 \caption{All public models on held-out units (15 units). Gap left: gap to the in-section model on the features of the arm, in \% of the gap of the frozen ridge. Closed: share of the arm's own gap closed by 300 cells. $p$: one-sided sign flip over units, arm above frozen ridge, not corrected for the number of arms.}
 \label{tab:stronger}
-\centering\small
+\centering\small\setlength{\tabcolsep}{5pt}
 \begin{tabular}{lrrrrrrr}
 \toprule
 Public model & Public & +300 cells & In-section & In-section / public & Gap left (\%) & Closed (\%) & $p$\\

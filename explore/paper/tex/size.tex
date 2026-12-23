@@ -5,7 +5,7 @@
 \label{sec:stronger}
 
 \begin{table}[t]
-\caption{Stronger public models on HEST, five folds over the \nUnits{} units. In-section: the linear model of the target section on the features of the same row. Closed: share of the row's gap that 300 cells close.}
+\caption{Stronger public models on HEST, five folds over the \nUnits{} units. In-section: the linear model of the target section on the features of the same row. Closed: share of the row's gap that 300 cells close. With five folds the public models see four fifths of the units, which is why the first ratio is above the \hRatio{} of \cref{sec:gap}.}
 \label{tab:stronger_main}
 \centering\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrr}
@@ -38,4 +38,4 @@ Genes that everybody puts on a panel may also be easier to predict across studie
 \subsection{Spatial Proximity Explains Part of It}
 \label{sec:proximity}
 
-The two halves of a section are neighbours, and the in-section model may benefit from tissue that is simply close by. We grouped test cells by their distance to the nearest training cell. In the units that have enough cells at both ends, the gap shrinks from \nearShort{} within $500\,\mu$m to \nearFar{} beyond 1\,mm, so about \nearKept\% of it remains at a distance where neighbourhoods no longer overlap. On the new studies, \newNearKept\% remains (\cref{app:near}). If we train and test on opposite outer thirds of a section, the ratio falls to \outHRatio{} on HEST and \outNRatio{} on the new studies. The gap is therefore not an artefact of adjacent cells, but its size does depend on what one calls the same slide.
+The two halves of a section are neighbors, and the in-section model may benefit from tissue that is simply close by. We grouped test cells by their distance to the nearest training cell. In the units that have enough cells at both ends, the gap shrinks from \nearShort{} within $500\,\mu$m to \nearFar{} beyond 1\,mm, so about \nearKept\% of it remains at a distance where neighborhoods no longer overlap. On the new studies, \newNearKept\% remains (\cref{app:near}). If we train and test on opposite outer thirds of a section, the ratio falls to \outHRatio{} on HEST and \outNRatio{} on the new studies. The gap is therefore not an artifact of adjacent cells, but its size does depend on what one calls the same slide.

@@ -1,0 +1,115 @@
+"""The method of the paper in plain NumPy: correct public weights with a few labeled cells, and choose the regions to label from the image.
+
+    gamma = feature_prior(shifts, spread)                      once, from past studies
+    W     = correct(W0, Z, counts, gamma)                      weights for the new slide
+    picks = choose(Z_candidates, regions, Z_target, gamma)     before any RNA is measured
+
+Rows are cells, columns features or genes. W0 holds the public ridge weights, one column per gene, for features centered and targets standardized within a slide.
+python method.py runs all three steps on simulated slides and compares the correction with a direct solver.
+"""
+import numpy as np
+
+SCALE, GAIN, MIX_FEATURES, MIX_GENES, RANK, MU = 1.4e-5, 1e-4, .5, .1, 10, 1e4
+
+
+def normalize(counts):
+    return np.log1p(100 * counts / np.maximum(counts.sum(1, keepdims=True), 1))
+
+
+def standardize(Y):
+    return (Y - Y.mean(0)) / np.maximum(Y.std(0), 1e-6)
+
+
+def shift(Z, Y, W0):
+    """The shift of one half of a past slide relative to public weights that were fitted without its study."""
+    Z = Z - Z.mean(0)
+    return np.linalg.solve(Z.T @ Z + MU * np.eye(Z.shape[1]), Z.T @ (standardize(Y) - Z @ W0))
+
+
+def feature_prior(shifts, spread):
+    """Gamma from the shifts of past slides. shifts: one list per study of pairs (D1, D2), the shifts in two halves of a slide; spread: feature covariance of public slides."""
+    G = np.mean([np.mean([a @ b.T / a.shape[1] for a, b in study], 0) for study in shifts], 0)
+    w, E = np.linalg.eigh((G + G.T) / 2)
+    G = (E * np.maximum(w, 0)) @ E.T
+    return (1 - MIX_FEATURES) * np.eye(len(G)) + MIX_FEATURES * G * np.trace(spread) / (G * spread).sum()
+
+
+def thin(counts, seed=0):
+    """Two halves of the counts with independent noise, each normalized."""
+    half = np.random.default_rng(seed).binomial(counts, .5)
+    return normalize(half), normalize(counts - half)
+
+
+def gene_prior(B, C):
+    """Leading eigenvectors of Sigma and their eigenvalues, from the two halves of the labeled cells. All other eigenvalues are 1 - MIX_GENES."""
+    B, C = standardize(B), standardize(C)
+    Q, R = np.linalg.qr(np.vstack([B, C]).T)                                  # genes x 2n: B'C + C'B lies in this space
+    M = R[:, :len(B)] @ R[:, len(B):].T
+    w, E = np.linalg.eigh((M + M.T) / 2)
+    w = np.maximum(w[-RANK:], 0)
+    return Q @ E[:, -RANK:], MIX_GENES * w * B.shape[1] / w.sum() + 1 - MIX_GENES
+
+
+def correct(W0, Z, counts, gamma, scale=SCALE, halves=None):
+    """W0 plus the posterior mean of the shift, given features and counts of the labeled cells."""
+    Z = Z - Z.mean(0)
+    R, (V, l) = standardize(normalize(counts)) - Z @ W0, gene_prior(*(halves or thin(counts)))
+    s, U = np.linalg.eigh(Z @ gamma @ Z.T)
+    s, P = np.maximum(s, 0)[:, None], U.T @ R
+    PV, rest = P @ V, 1 - MIX_GENES
+    M = (P - PV @ V.T) * scale * rest / (scale * rest * s + 1) + (PV * scale * l / (scale * s * l + 1)) @ V.T
+    return W0 + gamma @ (Z.T @ (U @ M))
+
+
+def gain(Z, target, gamma, scale=GAIN):
+    """Expected drop of the squared error on tissue with feature covariance `target` when the cells Z are labeled."""
+    Z = Z - Z.mean(0)
+    K = scale * gamma @ Z.T
+    return float((np.linalg.solve(Z @ K + np.eye(len(Z)), K.T) * (K.T @ target)).sum())
+
+
+def choose(Z, regions, Z_target, gamma, count=4):
+    """Greedy choice of `count` regions. regions: lists of row numbers of Z."""
+    T = Z_target - Z_target.mean(0)
+    target, picks = T.T @ T / len(T), []
+    for _ in range(count):
+        rows = lambda r: np.unique(np.concatenate([regions[k] for k in picks + [r]]))
+        left = [r for r in range(len(regions)) if r not in picks]
+        picks.append(left[int(np.argmax([gain(Z[rows(r)], target, gamma) for r in left]))])
+    return picks
+
+
+if __name__ == "__main__":
+    rng = np.random.default_rng(0)
+    p, g, n = 40, 120, 300
+    F = np.diag(np.linspace(3, .2, p))                                        # features differ in spread
+    G = rng.normal(size=(p, 5)) @ rng.normal(size=(5, p)); G = G @ G.T; G *= p / np.trace(G)          # shifts live in few directions
+    A = rng.normal(size=(g, 4)); S = A @ A.T; S *= g / np.trace(S)                                       # and genes move in modules
+    root = lambda M: (lambda w, E: (E * np.sqrt(np.maximum(w, 0))) @ E.T)(*np.linalg.eigh(M))
+    base = .05 * rng.normal(size=(p, g))
+    slide = lambda: base + .06 * root(G) @ rng.normal(size=(p, g)) @ root(S)
+    def cells(W, m):
+        Z = rng.normal(size=(m, p)) @ F
+        return Z, rng.poisson(3 * np.exp(Z @ W * .3))
+    past = []
+    for _ in range(12):
+        W = slide()
+        past.append([tuple(shift(Z, normalize(y), base * 0) - 0 for Z, y in (cells(W, 1500), cells(W, 1500)))])
+    public = np.mean([a for study in past for pair in study for a in pair], 0)
+    past = [[(a - public, b - public) for a, b in study] for study in past]
+    gamma, W = feature_prior(past, F @ F), slide()
+    Z, y = cells(W, n)
+    test, truth = cells(W, 4000)
+    score = lambda w: np.mean([np.corrcoef(test @ w[:, k], normalize(truth)[:, k])[0, 1] for k in range(g)])
+    from scipy.linalg import solve_sylvester
+    a = .02
+    V, l = gene_prior(*thin(y))
+    full = (1 - MIX_GENES) * np.eye(g) + (V * (l - 1 + MIX_GENES)) @ V.T
+    z = Z - Z.mean(0)
+    direct = public + solve_sylvester(a * gamma @ z.T @ z, np.linalg.inv(full), a * gamma @ z.T @ (standardize(normalize(y)) - z @ public))
+    assert np.abs(direct - correct(public, Z, y, gamma, a)).max() < 1e-9
+    ridge = public + np.linalg.solve(z.T @ z + np.eye(p) / a, z.T @ (standardize(normalize(y)) - z @ public))
+    print(f"public {score(public):.3f}   ridge correction {score(ridge):.3f}   learned prior {score(correct(public, Z, y, gamma, a)):.3f}")
+    regions = [np.flatnonzero(np.abs(Z[:, rng.integers(5)] - c) < 1)[:75] for c in rng.normal(size=20) * 2]
+    regions = [r for r in regions if len(r) > 20]
+    print("regions", choose(Z, regions, test, gamma, 3))

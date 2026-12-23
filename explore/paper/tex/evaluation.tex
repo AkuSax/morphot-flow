@@ -1,0 +1,27 @@
+\section{Evaluation of the Method}
+\label{sec:evaluation}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{method}
+\caption{\textbf{A learned prior makes few labels worth more, and the image tells where to take them.} (a) A skin section from one of the new studies. The circles are the four regions that our criterion chose in the upper half to predict expression in the lower half. (b) Share of the transfer gap closed by the ridge correction and by the correction with the learned prior. (c) Share closed by the learned prior with 300 cells from four regions, for different rules that choose the regions among the same candidates. The method was developed on HEST (open markers) and tested once on the \cStudies{} new studies (filled markers). Image in (a): Zenodo 17508360, CC BY 4.0.}
+\label{fig:method}
+\end{figure*}
+
+We developed both parts of the method on HEST, always leaving out the unit under test, and compared alternatives there. We then froze the method with numeric criteria and evaluated it once on the \nNew{} new sections. The scores of the public model, the in-section model and the ridge correction on these sections were known from \cref{sec:confirm}. The new method had not been run on them.
+
+\paragraph{Correction.}
+All methods receive the same 300 cells. The ridge correction is \cref{eq:residual} with a penalty chosen on the same fine grid as the scale of our prior, which makes it slightly better than in \cref{sec:gap}. On HEST the learned prior closes \pHBothThree\% of the gap and the ridge correction \pHRidgeThree\%. We required a gain of at least 5 points on the new studies with $p<0.05$. The prior closed \pNBothThree\% against \pNRidgeThree\%, a gain of \pNGain{} points that is positive in \pNWins{} of \cStudies{} studies ($p=\pNP$; \cref{fig:method}b). With 1{,}000 cells it closes \pNBothThousand\% against \pNRidgeThousand\% and is better in all \cStudies{} studies. With 100 cells the difference is small and not consistent (\pNBothHundred{} against \pNRidgeHundred\%).
+
+Both covariances contribute. The feature covariance alone, which is what past studies teach us, raises the share from \pNRidgeThree{} to \pNFeaturesThree\%, and the gene covariance alone to \pNGenesThree\%. The first gain is small but steady: adding the feature covariance to the gene covariance helps in \abFeaturesWins{} of \cStudies{} studies. The second is larger and varies more between studies (\cref{app:method}). A simpler rival adds the 300 cells to the public data and gives them a higher weight, which was chosen on HEST. It closes \yNThree\% on the new studies (exploratory), slightly less than the ridge correction.
+
+\paragraph{Regions.}
+We then compared rules for choosing four regions of 75 cells among 100 candidates, all with the learned prior. Regions chosen by \cref{eq:gain} close \gNChosen\% of the gap on the new studies and random regions \gNRandom\%. The choice is better than random in all \cStudies{} studies ($p=\gNP$), and all criteria of this test were met. One might suspect that the rule simply selects regions close to the tissue to be predicted. Random regions at the same distance close \gNMatched\%, and the nearest regions \gNNearest\%, so distance explains a small part of the advantage. Rules that aim at a balanced or representative sample of image clusters are better than random but do not reach ours: the coverage score of S2-omics~\citep{yuan2025s2omics} closes \gNStwo\%, a match of the cluster mix \gNMix\% and $k$-means \gNKmeans\%. A single region of 300 cells is worth less than four small ones (\oNChosen\% if chosen by our criterion, \oNRandom\% at random).
+
+For this choice the learned covariance is not essential. The same criterion with $\Gamma=I$ closes \gNIdentity\%, so what matters is that regions are judged by the expected error on the tissue to be predicted and not by the clusters that they cover.
+
+\paragraph{Both parts together.}
+A laboratory that measured four random regions and used the ridge correction would close \gNRandomRidge\% of the gap. With the same number of cells our method closes \gNChosen\%, more than 300 cells scattered over the whole training half (\gNSpread\%), which would be hard to collect in practice. With other encoders the picture is the same (exploratory): the two shares are \xVirNRandomRidge{} and \xVirNChosen\% with Virchow2 and \xHopNRandomRidge{} and \xHopNChosen\% with H-optimus-1.
+
+\paragraph{Labels from another slide.}
+So far the labels came from the slide itself. Many laboratories would rather measure one slide and predict the others of their study. We froze a last test for this case, in which the only RNA comes from other sections of the same study, excluding those that are known to share the donor. All cells of one other section close \zNOne\% of the gap on the new studies (required: 25\%; $p=\zNP$), but the average hides a contrast. In the four studies without cancer (kidney, bone marrow and two of skin) one other section closes the gap completely. In the four cancer studies it closes \zCancerOne\%, although 300 cells of the section itself close \zCancerOwn\% there. We noticed this split after the test. A plausible reading is that tumors of different patients differ too much in how their expression relates to their morphology, and that each needs labels of its own (\cref{app:sibling}).

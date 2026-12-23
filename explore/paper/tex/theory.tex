@@ -1,7 +1,7 @@
 \section{A Variance-Components Account}
 \label{app:theory}
 
-This section describes the theory behind H17 and H20. It predicts the accuracy of every combination of public datasets and labelled cells from covariances and second moments, without looking at any accuracy.
+This section describes the theory behind H17 and H20. It predicts the accuracy of every combination of public datasets and labeled cells from covariances and second moments, without looking at any accuracy.
 
 \paragraph{Model.}
 Let $U$ be the eigenbasis of the average within-section feature covariance. In this basis the coefficients of gene $g$ in one half $\rho$ of slide $s$, which belongs to study $k$ and organ $o$, are
@@ -25,7 +25,7 @@ Write $n_s$ for the number of cells of slide $s$, $Q=\sum_sn_sC_s$ and $R=(Q+\al
 \end{equation}
 where $\Gamma_{st}$ and $\Gamma_s$ are the diagonal matrices of the spectra for the pair $(s,t)$ and for the pair of $s$ with the slide of interest, whose coefficients are $b$. Sections of one study are treated as one slide.
 
-\paragraph{Labelled cells on top.}
+\paragraph{Labeled cells on top.}
 Let $\ell_j$ be the eigenvalues of the covariance of the training half, and let $k$ solve $k=\mu/n+(k/n)\sum_j\ell_j/(\ell_j+k)$. The ridge regression on the residual of $n$ cells behaves on average like $W+S(b-W)$ with $S=\operatorname{diag}(\ell_j/(\ell_j+k))$, plus an error with covariance
 \begin{equation}
 e_j=\frac{\ell_j}{(\ell_j+k)^2}\cdot\frac{\sigma^2+k^2\sum_i\ell_i\,\mathbb E[(b-W)_i^2]/(\ell_i+k)^2}{n-\sum_i\ell_i^2/(\ell_i+k)^2}.

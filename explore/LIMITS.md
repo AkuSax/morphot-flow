@@ -15,20 +15,33 @@
 | H15 | 300 cells gain 1.5 times the last doubling of studies | 1.27 | failed |
 | H16 | Spread cells beat a large patch at equal distance | they do not (−12 points); 65% of the gap survives 1 mm | failed on 1 of 3 |
 | H17 | Variance components predict the studies-by-cells table | error 0.19, worse than simple rules | failed |
-| H18 | The gap survives stronger public models | see `results/H18.json` | see the card |
+| H18 | The gap survives stronger public models (fine-tuned encoder, stain normalization, small network) | the best, a fine-tuned encoder, leaves 106% of the gap; 300 cells still close 69% | passed |
 | **H19** | **The confirmation: 1.10, 50%, 25%, p < 0.05 on new studies** | **1.44, 63%, −3%, p = 0.004** | **passed** |
 | H20 | The theory with each slide's own covariance | 3 of 4 rules met; closed share off by 0.27 | failed |
+| **H21** | **A prior learned from past studies beats ridge by 5 points with 300 cells on the new studies** | **78% against 67% of the gap closed, p = 0.027, 7 of 8 studies** | **passed** |
+| **H22** | **Four regions chosen from the H&E image beat random ones, and other rules, on the new studies** | **84% against 62%, p = 0.004, 8 of 8 studies; S2-omics 76%** | **passed** |
+| **H23** | **RNA of one other slide of the study closes 25% of the gap on the new studies** | **53%, p = 0.031, 5 of 8 studies** | **passed** |
 
-Same numbers with 15 units on HEST: ratio 1.26 (1.19 to 1.35), 300 cells close 67% (58 to 79).
+Six of thirteen failed. Same numbers with 15 units on HEST: ratio 1.26 (1.19 to 1.35), 300 cells close 70% (60 to 81).
+
+## The method
+
+`vm/shift.py` (prior), `vm/region.py` (choice of regions), [method.py](method.py) (100 lines of NumPy with a demo). Developed on HEST, frozen, run once on the 39 new sections.
+
+- With 100 cells the prior is not reliably better (49 against 46%, 3 of 8 studies). With 1,000 it is (107 against 91%, 8 of 8).
+- The choice of regions works as well with Gamma = I (84%). What helps is judging regions by the expected error on the tissue to be predicted.
+- Four random regions with ridge close 55%, four chosen ones with the prior 84%, 300 spread cells with the prior 77%.
 
 ## Found later, not frozen
 
+- **Cancer and other tissue differ in H23.** One other slide closes the whole gap in kidney, marrow and the two skin studies, and 3% of it in the four cancer studies. There 300 own cells close 79%.
+- Weighted pooling, other encoders: `results/paper/pooling.json`, `method_encoders.json`.
 - **Gene coverage.** The gap depends on how many public studies measured a gene: 1.86 for 1 or 2 studies, 1.14 for 16 or more. New sections: 1.77 and 1.11 (the last with p = 0.07). For the same genes, fewer public studies lower accuracy in the same way.
 - Nearness on the new sections: 82% of the gap survives 1 mm, and a patch of 2,000 cells does as well as 300 spread ones.
 
 ## Do not claim
 
-That more public data stops helping. That the gap is all biology. That 300 spread cells can be bought: they are a way to sample labels, not an assay. That the theory gives a budget rule.
+That more public data stops helping. That the gap is all biology. That 300 spread cells can be bought: they are a way to sample labels, not an assay. That the theory gives a budget rule. That the learned prior is needed for the choice of regions, or helps with 100 cells.
 
 ## Known problems
 

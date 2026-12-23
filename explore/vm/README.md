@@ -1,6 +1,6 @@
 # GPU runbook
 
-Used on 22 December 2026 in project `agrosbio`, about 3 hours, roughly $20 to $25 (estimate, not read from billing). The user's 17 other VMs are off limits. Name every machine and disk `morphot-*`, so a filter finds them all.
+Used on 22 and 23 December 2026 in project `agrosbio`: about 40 GPU hours and one 64-core CPU machine for half a day. All costs are estimates and not read from billing. The user's 17 other VMs are off limits. Name every machine and disk `morphot-*`, so a filter finds them all.
 
 ## Steps
 
@@ -17,6 +17,19 @@ gcloud compute instances create morphot-gpu --project=agrosbio --zone=us-central
 4. **Extra encoders** on spot `a2-highgpu-1g` machines: add `--provisioning-model=SPOT --instance-termination-action=DELETE --local-ssd=interface=NVME` and metadata `src=MAIN_IP`, `jobs=hopt1:56 dinov2l:56`, startup script `spot_start.sh`. Run `mirror.sh HOSTS` on the main machine, so a lost machine costs one section.
 5. `python3 embed.py /ssd/x /ssd/f uni2h:56 ...`, `qc.py`, then `ladder.py`, `gap.py`, `patch.py`, `scaling.py`, `skeptic.py`. Real run and `--sham`. `summary.py DIR` prints one table.
 6. `export.py` shrinks features for home. Copy, compare checksums, delete every machine and disk, and list what is left.
+
+## The method (CPU only)
+
+On `n2d-standard-64`, with `explore/` and `local/explore/` in one folder, features of all sections and `OMP_NUM_THREADS=2`. PART runs from 0 to N-1, all in parallel.
+
+```
+python shift.py halves HALVES PART 30;  python shift.py learn HALVES LEARNED/uK.npz UNIT        one file per unit; NEW/new.npz with "none"
+python shift.py run hest LEARNED OUT PART 30;  python shift.py test LEARNED OUT TENX111 NCBI886;  python shift.py report OUT NEW_OUT/scales.json
+python region.py ...;  python sibling.py ...        same order: run hest, test, report, freeze the card, run new, test, verdict
+python other_encoders.py ...;  python pooling.py ...
+```
+
+About 15 minutes per script and encoder. Panels of 5,000 genes need 5 to 10 GB per process in `sibling.py`: at most 12 at once.
 
 ## Good to know
 

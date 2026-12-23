@@ -13,10 +13,10 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CARDS = [f"H{k}" for k in range(11, 21)]
-FILES = ["explore/__init__.py", "explore/swarm.py", "explore/paper/make.py", "explore/paper/refs.bib", *(f"explore/cards/{i}.json" for i in CARDS)]
+CARDS = [f"H{k}" for k in range(11, 24)]
+FILES = ["explore/__init__.py", "explore/swarm.py", "explore/method.py", "explore/results/paper/slide.npz", "explore/paper/make.py", "explore/paper/refs.bib", *(f"explore/cards/{i}.json" for i in CARDS)]
 GLOBS = ["explore/results/paper/*.json", "explore/vm/*.py", "explore/vm/new_manifest.json"]
-GENERATED = "numbers.tex tab_new.tex tab_cards.tex tab_sens.tex tab_second.tex tab_stronger.tex".split()
+GENERATED = [f"{n}.tex" for n in "numbers tab_new tab_cards tab_sens tab_second tab_stronger tab_stronger_main tab_prior tab_regions tab_sibling".split()]
 
 
 def git(key):
@@ -34,7 +34,7 @@ def main(out, words):
             shutil.copyfile(ROOT / f, t / f)
         shutil.copyfile(ROOT / "explore/paper/PACKAGE.md", t / "README.md")
         shutil.copyfile(ROOT / "explore/paper/requirements.txt", t / "requirements.txt")
-        hits = [(p.relative_to(t).as_posix(), m.group(0)) for p in t.rglob("*") if p.is_file() for m in bad.finditer(p.read_text(encoding="utf-8"))]
+        hits = [(p.relative_to(t).as_posix(), m.group(0)) for p in t.rglob("*") if p.is_file() for m in bad.finditer(p.read_bytes().decode("utf-8", "ignore"))]
         if hits:
             raise SystemExit(f"not anonymous: {hits[:20]}")
         (t / "explore/paper/tex").mkdir()

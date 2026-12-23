@@ -28,3 +28,4 @@ __pycache__/
 *.onnx
 mlruns/
 wandb/
+explore/paper/supplement.zip

@@ -58,9 +58,15 @@ def collect():
     if (LOCAL / "new/H19.secondary.json").exists():
         put("H19.secondary", read(LOCAL / "new/H19.secondary.json"))
     put("final", read(LOCAL / "paper/final.json")), put("encoders", read(LOCAL / "paper/enc.json"))
+    q = read(LOCAL / "paper/regions.json")
+    put("regions", {k: dict(radius_um=v["4x75 radius um"], chosen_um=v["4x75 distance um"][0], all_um=v["4x75 distance um"][1], halves=v["halves"]) for k, v in q.items()})
+    (P / "slide.npz").write_bytes((LOCAL / "paper/slide.npz").read_bytes())                 # H&E of one section at 3 um per pixel, Zenodo 17508360, CC BY 4.0
     for name in ("shift_hest", "region_hest"):
         if (LOCAL / f"paper/{name}.json").exists():
             put(name, read(LOCAL / f"paper/{name}.json"))
+    for name, source in (("method_encoders", "method_enc"), ("pooling", "pooling"), ("sibling_hest", "sibling_hest")):
+        if (LOCAL / f"paper/{source}.json").exists():
+            put(name, read(LOCAL / f"paper/{source}.json"))
     print("collected")
 
 
@@ -84,8 +90,8 @@ def merged(rows, cut=.10, kind="corrected", unit="merged"):
     return next(r for r in rows if (r["unit"], r["cut"], r["kind"]) == (unit, cut, kind))
 
 
-WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
-CARDS = [f"H{k}" for k in range(11, 23)]
+WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen".split()
+CARDS = [f"H{k}" for k in range(11, 24)]
 
 
 def claim(ok, what):
@@ -202,6 +208,9 @@ def numbers():
         m("spot" + w, f"{fin[kind]['spot radius um']['spots_300'] / 1000:.2f}\\,mm")
     n = read(RES / "paper/near_new.json")["metrics"]
     m("newNearKept", 100 * n["gap_over_1mm_vs_under_500um"], pct), m("newNearUnits", n["studies"], pct)
+    q = read(RES / "paper/regions.json")
+    for kind, w in (("hest", "H"), ("new", "N")):
+        m("rad" + w, f"{q[kind]['radius_um'] / 1000:.2f}\\,mm"), m("disC" + w, f"{q[kind]['chosen_um'] / 1000:.1f}"), m("disA" + w, f"{q[kind]['all_um'] / 1000:.1f}")
     # stronger public models
     if (RES / "H18.json").exists():
         h = read(RES / "H18.json")["metrics"]
@@ -222,6 +231,10 @@ def numbers():
             m(f"p{k}Gain", v["gain_points"], pct), m(f"p{k}P", v["gain_p"], "{:.3f}"), m(f"p{k}Wins", v["wins"], pct), m(f"p{k}Studies", v["studies"], pct), m(f"p{k}R", v["r"]["both_300"]), m(f"p{k}RidgeR", v["r"]["ridge_300"])
             for n, w in ((100, "Hundred"), (1000, "Thousand")):
                 m(f"p{k}Wins{w}", v["wins_at"][str(n)], pct), m(f"p{k}P{w}", v["p"][str(n)], "{:.3f}")
+    b = read(RES / "H21.json")["metrics"]["by_study"]
+    win = lambda x, y: sum(b[x][u] > b[y][u] for u in b[x])
+    m("abFeaturesWins", win("both_300", "genes_300"), pct), m("abFeaturesAlone", win("features_300", "ridge_300"), pct), m("abGenesAlone", win("genes_300", "ridge_300"), pct), m("abGenesWins", win("both_300", "features_300"), pct)
+    m("cWord", WORDS[c["studies"]])
     for k, path in (("H", RES / "paper/region_hest.json"), ("N", RES / "H22.json")):
         if path.exists():
             v = read(path)["metrics"]
@@ -233,6 +246,36 @@ def numbers():
                 if a in v["over"]:
                     m(f"d{k}{w}", v["over"][a], pct), m(f"w{k}{w}", v["wins"][a], pct)
             m(f"g{k}Spread", 100 * v["closes"]["spread|both"], pct), m(f"g{k}P", v["over_random_p"], "{:.3f}"), m(f"g{k}MatchedP", v["over_matched_p"], "{:.3f}"), m(f"g{k}Rule", v["over_best_rule_points"], pct), m(f"g{k}Steps", v["both_steps_points"], pct)
+    # the method with other encoders, and weighted pooling, both after the frozen tests
+    q = read(RES / "paper/method_encoders.json")
+    for e, n in (("virchow2", "Vir"), ("hopt1", "Hop")):
+        for kind, w in (("hest", "H"), ("new", "N")):
+            v = q[e][kind]
+            for a in ("ridge", "both"):
+                m(f"x{n}{w}{a.capitalize()}", 100 * v["closes"][f"{a}_300"], pct)
+            m(f"x{n}{w}Wins", v["wins"], pct), m(f"x{n}{w}P", v["p"], "{:.3f}"), m(f"x{n}{w}RegionWins", v["region_wins"], pct)
+            for a, b in (("Chosen", "chosen|both"), ("Random", "random|both"), ("RandomRidge", "random|ridge")):
+                m(f"x{n}{w}{a}", 100 * v["regions"][f"4x75|{b}"], pct)
+    q = read(RES / "paper/pooling.json")
+    for kind, w in (("hest", "H"), ("new", "N")):
+        for n, c in ((100, "Hundred"), (300, "Three"), (1000, "Thousand")):
+            m(f"y{w}{c}", 100 * q[kind]["closes"][f"pool_{n}"], pct)
+        m(f"y{w}Wins", q[kind]["wins_prior"], pct), m(f"y{w}P", q[kind]["p_prior"], "{:.3f}"), m(f"y{w}Weight", q[kind]["weights"]["pool_300"], pct)
+    # labels of other slides of the study
+    for k, path in (("H", RES / "paper/sibling_hest.json"), ("N", RES / "H23.json")):
+        v = read(path)["metrics"]
+        m(f"z{k}Units", v["studies"], pct)
+        for a, w in (("one_300", "OneThree"), ("one_all", "One"), ("many_300", "ManyThree"), ("many_all", "Many"), ("own_300", "Own"), ("own_300+many", "Plus")):
+            m(f"z{k}{w}", 100 * v["closes"][f"both|{a}"], pct), m(f"z{k}{w}Ridge", 100 * v["closes"][f"ridge|{a}"], pct), m(f"z{k}{w}Wins", v["wins"][f"both|{a}"], pct)
+        m(f"z{k}P", v["p"]["both|one_all"], "{:.3f}"), m(f"z{k}OwnBeats", sum(v["by_study"]["both|own_300"][u] > v["by_study"]["both|one_all"][u] for u in v["by_study"]["public"]), pct)
+    b, group = v["by_study"], lambda a, us: 100 * sum(b[a][u] - b["public"][u] for u in us) / sum(b["within"][u] - b["public"][u] for u in us)
+    claim(set(CANCER) < set(b["public"]) and len(CANCER) == 4, "four cancer studies")
+    other = [u for u in b["public"] if u not in CANCER]
+    for w, us in (("Cancer", CANCER), ("Other", other)):
+        for a, x in (("one_all", "One"), ("many_all", "Many"), ("own_300", "Own")):
+            m(f"z{w}{x}", group(f"both|{a}", us), pct)
+    claim(all(b["both|one_all"][u] > b["public"][u] for u in other), "one other slide helps in the four studies without cancer")
+    m("gpuHours", "40")                                              # estimated from the logs of the machines
     return m
 
 
@@ -266,6 +309,9 @@ SOURCE = {"GSE351850 breast atlas": ("Breast cancer", "GSE351850, S-BIAD3080"), 
           "GSE319940 breast fresh frozen": ("Breast, fresh frozen", "GSE319940"), "S-BIAD2339 liver cancer recurrence": ("Liver cancer", "S-BIAD2339")}
 
 
+CANCER = ("GSE300147 head and neck", "GSE311609 lung and breast", "GSE349917 brain tumours", "GSE351850 breast atlas")
+
+
 def tables():
     span = lambda v, f="{:.2f}": f.format(min(v)) if f.format(min(v)) == f.format(max(v)) else f"{f.format(min(v))}--{f.format(max(v))}"
     new, h19 = read(RES / "paper/new_sections.json")["sections"], read(RES / "H19.json")["by_study"]
@@ -297,7 +343,8 @@ def tables():
            "H19": ("Prospective test of the gap", "8 studies", (("studies", "studies", ">=", 6, 1, ".0f"), ("within_over_public", "in-section / all public", ">=", 1.10, 1, ".2f"), ("local_300_closes", "300 cells close", ">=", .5, 100, ".0f"), ("diag_closes", "feature rescaling closes", "<=", .25, 100, ".0f"), ("local_300_beats_public_p", "$p$", "<", .05, 1, ".3f"))),
            "H20": ("Theory, own covariances", "8 studies", (("inside_error", "error inside the table", "<=", .08, 1, ".2f"), ("over_best_rival", "error / best rival", "<", 1, 1, ".2f"), ("share_error", "error for all public data", "<=", .10, 1, ".2f"), ("closes_error", "error for 300 cells", "<=", .15, 1, ".2f"))),
            "H21": ("Learned prior", "8 studies", (("gain_points", "300 cells with prior minus ridge, points", ">=", 5, 1, ".0f"), ("gain_p", "$p$", "<", .05, 1, ".3f"))),
-           "H22": ("Choice of regions", "8 studies", (("over_random_points", "chosen minus random regions, points", ">=", 10, 1, ".0f"), ("over_random_p", "$p$", "<", .05, 1, ".3f"), ("over_matched_p", "$p$ against random ones at equal distance", "<", .05, 1, ".3f"), ("over_best_rule_points", "chosen minus best cluster rule, points", ">", 0, 1, ".0f")))}
+           "H22": ("Choice of regions", "8 studies", (("over_random_points", "chosen minus random regions, points", ">=", 10, 1, ".0f"), ("over_random_p", "$p$", "<", .05, 1, ".3f"), ("over_matched_p", "$p$ against random ones at equal distance", "<", .05, 1, ".3f"), ("over_best_rule_points", "chosen minus best cluster rule, points", ">", 0, 1, ".0f"))),
+           "H23": ("Labels of another slide", "8 studies", (("one_slide_closes", "all cells of one other slide close", ">=", .25, 100, ".0f"), ("one_slide_p", "$p$", "<", .05, 1, ".3f")))}
     out = []
     for i, (title, where, rules) in say.items():
         card = read(HERE.parent / f"cards/{i}.json")
@@ -329,12 +376,33 @@ def tables():
         out.append(line(n, rob[k]))
     out += [r"\midrule", line("Opposite outer thirds of the section", fin["outer"])]
     (TEX / "tab_sens.tex").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+    put = lambda name, rows: (TEX / f"{name}.tex").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
     # stronger public models
     if (RES / "H18.json").exists():
         h = read(RES / "H18.json")["metrics"]["arms"]
-        put = lambda name, rows: (TEX / f"{name}.tex").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
-        put("tab_stronger", [f"{NAMES[k][1]} & {v['public']:.3f} & {v['with_300']:.3f} & {v['own']:.3f} & {v['ratio']:.2f} & {100 * v['gap_left']:.0f} & {100 * v['closes_300']:.0f} & " + ("" if k == "ridge" else f"{v['p_over_ridge']:.3f}") + r" \\" for k, v in ((k, h[k]) for k in NAMES)])
+        put("tab_stronger", [f"{NAMES[k][1]} & {v['public']:.3f} & {v['with_300']:.3f} & {v['own']:.3f} & {v['ratio']:.2f} & {100 * v['gap_left']:.0f} & {100 * v['closes_300']:.0f} & " + ("" if k == "ridge" else "$<$0.001" if v["p_over_ridge"] < .001 else f"{v['p_over_ridge']:.3f}") + r" \\" for k, v in ((k, h[k]) for k in NAMES)])
         put("tab_stronger_main", [f"{NAMES[k][0]} & {v['public']:.2f} & {v['own']:.2f} & {v['ratio']:.2f} & {100 * v['closes_300']:.0f}\\%" + r" \\" for k, v in ((k, h[k]) for k in NAMES)])
+    # learned prior and rules for regions
+    S, R = ([read(p)["metrics"] for p in q] for q in ((RES / "paper/shift_hest.json", RES / "H21.json"), (RES / "paper/region_hest.json", RES / "H22.json")))
+    q = read(RES / "paper/pooling.json")
+    out = [" & ".join(["Pooling with weights", *(x for k in ("hest", "new") for x in (*(f"{100 * q[k]['closes'][f'pool_{n}']:.0f}" for n in (100, 300, 1000)), "", str(q[k]["wins_ridge"])))]) + r" \\"]
+    for a, name in (("ridge", "None (ridge correction)"), ("features", "Features only"), ("genes", "Genes only"), ("both", "Features and genes")):
+        cells = [name]
+        for v in S:
+            b = v["by_study"]
+            cells += [f"{100 * v['closes'][f'{a}_{n}']:.0f}" for n in (100, 300, 1000, "all")] + ["" if a == "ridge" else str(sum(b[f"{a}_300"][u] > b["ridge_300"][u] for u in b["public"]))]
+        out.append(" & ".join(cells) + r" \\")
+    put("tab_prior", out)
+    b = read(RES / "H23.json")["metrics"]["by_study"]
+    row = lambda name, get: " & ".join([name, *(f"{get(a):.2f}" for a in ("public", "both|one_300", "both|one_all", "both|many_all", "both|own_300", "both|own_300+many", "within"))]) + r" \\"
+    rest = [u for u in sorted(b["public"]) if u not in CANCER]
+    out = [row(SOURCE[u][0], lambda a: b[a][u]) for u in CANCER] + [r"\addlinespace[2pt]"] + [row(SOURCE[u][0], lambda a: b[a][u]) for u in rest] + [r"\midrule", row("Mean", lambda a: np.mean(list(b[a].values())))]
+    put("tab_sibling", out)
+    out = []
+    for a, name in (("random", "Random"), ("kmeans", "$k$-means"), ("matched", "Random, same distance"), ("nearest", "Nearest"), ("mix", "Cluster mix"), ("s2omics", "S2-omics score"), ("identity", r"Expected error, $\Gamma=I$"), ("chosen", "Expected error (ours)")):
+        out.append(" & ".join([name] + [f"{100 * v['closes'][f'{d}|{a}|{c}']:.0f}" if f"{d}|{a}|{c}" in v["closes"] else "" for v in R for d in ("4x75", "1x300") for c in ("both", "ridge")]) + r" \\")
+    out += [r"\midrule", " & ".join(["Spread cells"] + [f"{100 * v['closes'][f'spread|{c}']:.0f}" if d else "" for v in R for d in (1, 0) for c in ("both", "ridge")]) + r" \\"]
+    put("tab_regions", out)
     # secondary analyses of the confirmation
     p = RES / "paper/H19.secondary.json"
     if p.exists():
@@ -374,7 +442,7 @@ def save(fig, name):
     fig.savefig(TEX / f"figs/{name}.png", dpi=200)
 
 
-SHORT = {"GSE351850 breast atlas": "Breast (6)", "GSE311609 lung and breast": "Lung (4)", "GSE349917 brain tumours": "Brain tumours (8)", "GSE312932 systemic sclerosis skin": "Skin, sclerosis (8)",
+SHORT = {"GSE351850 breast atlas": "Breast (6)", "GSE311609 lung and breast": "Lung (4)", "GSE349917 brain tumours": "Brain tumors (8)", "GSE312932 systemic sclerosis skin": "Skin, sclerosis (8)",
          "GSE335962 bone marrow": "Bone marrow (3)", "GSE300147 head and neck": "Head and neck (3)", "Zenodo 15789780 kidney": "Kidney (3)", "Zenodo 17508360 diabetic skin": "Skin, diabetes (4)"}
 
 
@@ -448,31 +516,45 @@ def fig_coverage(plt):
 
 
 def fig_method(plt):
-    """(a) share of the gap closed against the number of labelled cells; (b) by the rule that picks the regions."""
+    """(a) one slide with the chosen regions; (b) share of the gap closed against the number of labeled cells; (c) by the rule that picks the regions."""
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Circle
     S, R = ([read(p)["metrics"] for p in q] for q in ((RES / "paper/shift_hest.json", RES / "H21.json"), (RES / "paper/region_hest.json", RES / "H22.json")))
-    fig, ax = plt.subplots(1, 2, figsize=(6.75, 1.95), gridspec_kw=dict(wspace=.5, width_ratios=[1, 1.25]))
+    fig = plt.figure(figsize=(6.75, 2.0))
+    at = lambda *b: fig.add_axes(b)
+    ax = [at(0, 0, .25, .9), at(.33, .14, .24, .72), at(.76, .14, .24, .72)]
+    z = np.load(RES / "paper/slide.npz")
+    to = lambda u: (u - z["lo"]) / z["px"]
+    ax[0].imshow(z["img"], interpolation="lanczos")
+    cut = (max(z["train0"][:, 1].max(), z["test1"][:, 1].max()) + min(z["test0"][:, 1].min(), z["train1"][:, 1].min())) / 2
+    ax[0].axhline(to(np.array([0, cut]))[1], color=INK, lw=.8, ls=(0, (4, 3)))
+    for c, r in zip(to(z["centres0"]), z["radius0"] / z["px"]):
+        ax[0].add_patch(Circle(c, r, fill=False, ec=INK, lw=1.3))
+    h, w = z["img"].shape[:2]
+    ax[0].plot([w * .04, w * .04 + 1000 / z["px"]], [h * .965] * 2, color=INK, lw=1.5), ax[0].text(w * .04, h * .945, "1 mm", fontsize=6)
+    ax[0].text(w * .02, h * .10, "regions to measure", fontsize=6.5), ax[0].text(w * .36, h * .90, "tissue to predict", fontsize=6.5, bbox=dict(fc="white", ec="none", alpha=.8, pad=1))
+    ax[0].axis("off"), ax[0].set_title("(a) Regions chosen from H&E", loc="left")
     ns = (100, 300, 1000)
     for v, ls, fill in zip(S, ((0, (3, 2)), "-"), (False, True)):
         for arm, c, m in (("both", AQUA, "D"), ("ridge", MUTED, "o")):
-            ax[0].plot(ns, [100 * v["closes"][f"{arm}_{n}"] for n in ns], color=c, ls=ls, marker=m, ms=4.5, lw=1.4 if fill else 1, mfc=c if fill else "white", mec="white" if fill else c, mew=.6 if fill else .9, zorder=3 if fill else 2)
-    ax[0].axhline(100, color=ORANGE, lw=1)
-    ax[0].text(100, 103, "in-section model", fontsize=6.5, color=MUTED)
-    ax[0].set_xscale("log"), ax[0].set_xticks(ns, ["100", "300", "1,000"]), ax[0].minorticks_off(), ax[0].set_ylim(0, 130), ax[0].set_xlim(85, 1200)
-    ax[0].set_xlabel("Labelled cells of the new slide"), ax[0].set_ylabel("% of gap closed"), ax[0].set_title("(a) Correction", loc="left")
-    rows = (("random", "Random"), ("kmeans", "k-means"), ("matched", "Random, same distance"), ("nearest", "Nearest"), ("mix", "Cluster mix"), ("s2omics", "S2-omics score"), ("chosen", "Expected error (ours)"))
+            ax[1].plot(ns, [100 * v["closes"][f"{arm}_{n}"] for n in ns], color=c, ls=ls, marker=m, ms=4.5, lw=1.4 if fill else 1, mfc=c if fill else "white", mec="white" if fill else c, mew=.6 if fill else .9, zorder=3 if fill else 2)
+    ax[1].axhline(100, color=ORANGE, lw=1)
+    ax[1].text(88, 104, "in-section model", fontsize=6.5, color=MUTED)
+    ax[1].set_xscale("log"), ax[1].set_xticks(ns, ["100", "300", "1,000"]), ax[1].minorticks_off(), ax[1].set_ylim(0, 130), ax[1].set_xlim(85, 1200)
+    ax[1].set_xlabel("Labeled cells, spread"), ax[1].set_ylabel("% of gap closed", labelpad=1), ax[1].set_title("(b) Correction", loc="left")
+    rows = (("random", "Random"), ("kmeans", "k-means"), ("nearest", "Nearest"), ("matched", "Random, same distance"), ("mix", "Cluster mix"), ("s2omics", "S2-omics score"), ("chosen", "Expected error (ours)"))
     for y, (k, _) in enumerate(rows):
         h, n = (100 * v["closes"][f"4x75|{k}|both"] for v in R)
         c = AQUA if k == "chosen" else MUTED
-        ax[1].plot([h, n], [-y, -y], color="#d2d2d2", lw=1.6, zorder=1)
-        ax[1].scatter(h, -y, s=20, facecolor="white", edgecolor=c, linewidth=.9, zorder=2)
-        ax[1].scatter(n, -y, s=24, color=c, edgecolor="white", linewidth=.6, zorder=3)
-    ax[1].set_yticks(-np.arange(len(rows)), [l for _, l in rows]), ax[1].get_yticklabels()[-1].set_fontweight("bold")
-    ax[1].set_xlim(40, 105), ax[1].set_xlabel("% of gap closed by four regions of 75 cells"), ax[1].set_title("(b) Choice of regions", loc="left")
-    for a, g in zip(ax, "yx"):
+        ax[2].plot([h, n], [-y, -y], color="#d2d2d2", lw=1.6, zorder=1)
+        ax[2].scatter(h, -y, s=20, facecolor="white", edgecolor=c, linewidth=.9, zorder=2)
+        ax[2].scatter(n, -y, s=24, color=c, edgecolor="white", linewidth=.6, zorder=3)
+    ax[2].set_yticks(-np.arange(len(rows)), [l for _, l in rows]), ax[2].get_yticklabels()[-1].set_fontweight("bold")
+    ax[2].set_xlim(50, 102), ax[2].set_xlabel("% of gap closed, four regions"), ax[2].set_title("(c) Choice of regions", loc="left")
+    for a, g in zip(ax[1:], "yx"):
         a.grid(axis=g, color=GRID, lw=.5), a.set_axisbelow(True), a.spines["left"].set_visible(False)
-    from matplotlib.lines import Line2D
     L = lambda c, m, l, fill=True, ls="": Line2D([], [], color=c, marker=m, ls=ls, lw=1.4, ms=4.5, mfc=c if fill else "white", mec="white" if fill else c, mew=.6 if fill else .9, label=l)
-    fig.legend(handles=[L(AQUA, "D", "Learned prior", ls="-"), L(MUTED, "o", "Ridge correction", ls="-"), L(MUTED, "o", "Filled: new studies, tested once"), L(MUTED, "o", "Open: development data", False)], loc="upper center", ncol=4, bbox_to_anchor=(.5, 1.1), handletextpad=.4, columnspacing=1.4)
+    fig.legend(handles=[L(AQUA, "D", "Learned prior", ls="-"), L(MUTED, "o", "Ridge correction", ls="-"), L(MUTED, "o", "Filled: new studies"), L(MUTED, "o", "Open: development data", False)], loc="upper center", ncol=4, bbox_to_anchor=(.66, 1.12), handletextpad=.4, columnspacing=1.2)
     save(fig, "method")
 
 

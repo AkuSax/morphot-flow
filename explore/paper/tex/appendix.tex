@@ -1,7 +1,7 @@
 \section{Frozen Tests}
 \label{app:cards}
 
-For each test we wrote down a claim, a procedure and numeric criteria. A script stored a hash of this text before the first run, refused later edits, and compared the result with the criteria. \Cref{tab:cards} lists every such test that concerns this paper (H1 to H10 belong to earlier work on the same data and do not enter). H11 to H18 use the development data. H19 and H20 use the new sections and were frozen together before any accuracy on them had been computed; H20 was scored after H19. H21 and H22 were developed on the development data, after H19 had been read, and frozen together before any score of the new method had been computed on the new sections.
+For each test we wrote down a claim, a procedure and numeric criteria. A script stored a hash of this text before the first run, refused later edits, and compared the result with the criteria. \Cref{tab:cards} lists every such test that concerns this paper (H1 to H10 belong to earlier work on the same data and do not enter). H11 to H18 use the development data. H19 and H20 use the new sections and were frozen together before any accuracy on them had been computed; H20 was scored after H19. H21 and H22 were developed on the development data, after H19 had been read, and frozen together before any score of the new method had been computed on the new sections. H23 was developed on the development data after H21 and H22 had been read, and frozen before any score with labels from another section had been computed.
 
 \begin{table}[p]
 \caption{All frozen tests. A test passes if every criterion holds; values in bold missed theirs. Shares and frequencies are given in per cent. Titles are dataset titles of HEST, the unit of the tests that we froze before we merged the vendor's datasets by organ. H16 uses 19 titles for the first criterion and 23 for the others. The smallest $p$ value that a sign-flip test can give with eight studies is $2^{-8}=0.004$.}
@@ -20,10 +20,10 @@ For each test we wrote down a claim, a procedure and numeric criteria. A script 
 H13 expected that the models predict little beyond cell types, but accuracy inside a type is above half of the total. H14 and H16 expected that a contiguous region of 2{,}000 cells is a poor substitute for scattered ones, and it is not. In H15, 300 cells gain more than the last doubling of the number of datasets, by a factor of \inDoublings{} and not 1.5. H17 and H20 are two versions of the theory in \cref{app:theory}. The first gave all slides the same feature covariance and failed clearly. The second uses the covariance of every slide and predicts how accuracy grows with the number of datasets, but it underestimates what local cells add. After H17 was frozen we noticed that the card gave the formula of one rival without a square root; both forms were computed and the better one counted.
 
 \paragraph{The first run of H11.}
-The first run failed. Its ratio of in-section to public scores was 1.06 against the required 1.10, and the in-section model won in 65\% of titles against the required 70\%. We then noticed that correlations turned negative at high penalties, and found that predictions had been centred over penalties and not over cells. We corrected one line and ran again with the same criteria, data and splits. Shuffled RNA had scored zero with the error as well, so this control had not revealed it. From then on we compared every scoring function with a separate implementation in NumPy before we read its output. Because the correction came after the first outcome was known, we rely on the new studies and not on H11 for the claim.
+The first run failed. Its ratio of in-section to public scores was 1.06 against the required 1.10, and the in-section model won in 65\% of titles against the required 70\%. We then noticed that correlations turned negative at high penalties, and found that predictions had been centered over penalties and not over cells. We corrected one line and ran again with the same criteria, data and splits. Shuffled RNA had scored zero with the error as well, so this control had not revealed it. From then on we compared every scoring function with a separate implementation in NumPy before we read its output. Because the correction came after the first outcome was known, we rely on the new studies and not on H11 for the claim.
 
 \paragraph{Differences in protocol.}
-The numbers in the main text all come from one protocol (\cref{app:protocol}). The tests H12, H14 to H17 and H20 were run before it was fixed. They average over dataset titles, choose the penalty of the public model under the residual step on the labelled cells themselves, and, except for H16, draw these cells once.
+The numbers in the main text all come from one protocol (\cref{app:protocol}). The tests H12, H14 to H17 and H20 were run before it was fixed. They average over dataset titles, choose the penalty of the public model under the residual step on the labeled cells themselves, and, except for H16, draw these cells once.
 
 \section{Protocol}
 \label{app:protocol}
@@ -80,18 +80,18 @@ Variant & In-section & Public & +300 cells & In-section / public & Closed by 300
 \end{tabular}
 \end{table}
 
-\Cref{tab:sens} repeats the main comparison. Without division by depth the targets are $\log(1+c)$. The common depth is the total over 83 genes that at least 40 of the 60 sections measured. Genes chosen on the training half change the evaluation only. The last row trains and tests on opposite outer thirds of each section. There the gap is about half as large, and 300 cells close all of it. In an earlier comparison with seven other combinations of encoder, field of view and number of components, the ratio lay between 1.18 and 1.30.
+\Cref{tab:sens} repeats the main comparison. Without division by depth the targets are $\log(1+c)$. The common depth is the total over 83 genes that at least 40 of the 60 sections measured. Genes chosen on the training half change the evaluation only. The last row trains and tests on opposite outer thirds of each section. There the gap is about half as large, and 300 cells close all of it. In an earlier comparison over dataset titles with seven other combinations of encoder, field of view and number of components, the ratio lay between 1.18 and 1.30.
 
 \section{New Studies}
 \label{app:new}
 
 \paragraph{Search.}
-On 22 December 2026 we searched GEO, BioStudies, Zenodo, HuBMAP and the vendor's site for human Xenium data with H\&E of the same section. We left out two deposits of tissue microarrays with many donors per slide (GSE290577, GSE297945), one that mixes tumours with cultures and whose images we could not match to samples (GSE324934), deposits without H\&E or without transcripts, and newer demonstrations of the vendor, whose donors we could not tell from those in HEST. Eleven studies with 65 sections remained (\cref{tab:new}). From each study we took at most eight sections in the order of their names, one per donor where donors are stated. Kidney biopsies come from two groups of regions; two regions that mix all donors were not used.
+On 22 December 2026 we searched GEO, BioStudies, Zenodo, HuBMAP and the vendor's site for human Xenium data with H\&E of the same section. We left out two deposits of tissue microarrays with many donors per slide (GSE290577, GSE297945), one that mixes tumors with cultures and whose images we could not match to samples (GSE324934), deposits without H\&E or without transcripts, and newer demonstrations of the vendor, whose donors we could not tell from those in HEST. Eleven studies with 65 sections remained (\cref{tab:new}). From each study we took at most eight sections in the order of their names, one per donor where donors are stated. Kidney biopsies come from two groups of regions; two regions that mix all donors were not used.
 
 \begin{table}[h]
 \caption{New studies. Sections: kept of processed. Agreement: share of verification windows within $3\,\mu$m, range over sections. The last three columns are noise-corrected correlations. Donors are not stated for GSE312932 and GSE335962, and all breast sections of GSE311609 failed the alignment rules.}
 \label{tab:new}
-\centering\footnotesize\setlength{\tabcolsep}{2.8pt}
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
 \begin{tabular}{llrrrrrrr}
 \toprule
 Tissue & Source & Sections & Genes & Pixel ($\mu$m) & Agreement (\%) & Public & +300 & In-section\\
@@ -102,10 +102,10 @@ Tissue & Source & Sections & Genes & Pixel ($\mu$m) & Agreement (\%) & Public & 
 \end{table}
 
 \paragraph{Alignment.}
-The breast atlas publishes maps from RNA to image. For the other studies we render nuclei from transcripts and match them to the haematoxylin image: a search over rotation, mirroring and scale at $20\,\mu$m, block matching from 8 to $2\,\mu$m, and one affine map. When we hid the published maps of the six breast sections, this procedure found maps whose median distance from the published ones was between 0.4 and 0.8\,$\mu$m. We then measure displacement in windows on a shifted grid.
+The breast atlas publishes maps from RNA to image. For the other studies we render nuclei from transcripts and match them to the hematoxylin image: a search over rotation, mirroring and scale at $20\,\mu$m, block matching from 8 to $2\,\mu$m, and one affine map. When we hid the published maps of the six breast sections, this procedure found maps whose median distance from the published ones was between 0.4 and 0.8\,$\mu$m. We then measure displacement in windows on a shifted grid.
 
 \paragraph{Exclusion rules.}
-A section stays if it has at least 25 windows, of which 60\% match and 90\% of the matched ones agree within $3\,\mu$m; image pixels up to $0.55\,\mu$m; an average haematoxylin peak within $2\,\mu$m of the crop centre with contrast of at least 0.2; a median shift of tissue blocks up to $2\,\mu$m; and 1{,}000 cells. The first draft asked for 50 matched blocks, allowed offsets of $3\,\mu$m and counted cells before the filter. We changed these limits after looking at images and maps and before any accuracy had been computed. If matches are counted on the blocks that were used for fitting, both versions keep the same sections. If they are counted on verification windows, the draft would drop three sections; without them the ratio is 1.45, 300 cells close 62\%, and $p=0.004$.
+A section stays if it has at least 25 windows, of which 60\% match and 90\% of the matched ones agree within $3\,\mu$m; image pixels up to $0.55\,\mu$m; an average hematoxylin peak within $2\,\mu$m of the crop center with contrast of at least 0.2; a median shift of tissue blocks up to $2\,\mu$m; and 1{,}000 cells. The first draft asked for 50 matched blocks, allowed offsets of $3\,\mu$m and counted cells before the filter. We changed these limits after looking at images and maps and before any accuracy had been computed. If matches are counted on the blocks that were used for fitting, both versions keep the same sections. If they are counted on verification windows, the draft would drop three sections; without them the ratio is 1.45, 300 cells close 62\%, and $p=0.004$.
 
 \paragraph{A swapped pair of images.}
 The kidney deposit names two image files after two slides. Nuclei of all four regions that we used match the file named after the \emph{other} slide (at least 97\% of windows within $3\,\mu$m in the three regions kept), and none matches the file with its own name. We used the matching file. One region failed the rules.
@@ -136,11 +136,11 @@ Analysis & Studies & In-section / public & 300 cells & Feature rescaling & $p$ (
 \begin{figure}[h]
 \centering
 \includegraphics[width=.75\textwidth]{near}
-\caption{\textbf{Distance and placement on the development data.} (a) Scores by distance of the test cell to the nearest training cell, averaged over the units that have at least 300 test cells in the bin (11 to 15 units). Correlations are corrected with the reliability of the whole test half. (b) Share of the gap closed by the ridge correction when the labelled cells are spread over the training half, lie in a band parallel to the cut, or fill one contiguous region.}
+\caption{\textbf{Distance and placement on the development data.} (a) Scores by distance of the test cell to the nearest training cell, averaged over the units that have at least 300 test cells in the bin (11 to 15 units). Correlations are corrected with the reliability of the whole test half. (b) Share of the gap closed by the ridge correction when the labeled cells are spread over the training half, lie in a band parallel to the cut, or fill one contiguous region.}
 \label{fig:near}
 \end{figure}
 
-\Cref{fig:near}a shows the scores by distance. In the \nearUnits{} units with enough cells at both ends, the gap is \nearShort{} within 0.5\,mm and \nearFar{} beyond 1\,mm. For \cref{fig:near}b we compare labelled cells at the same distance from the test half. On HEST, 300 cells in a band close \placeHBand\% of the gap, 300 neighbouring cells in one region \placeHRegion\%, and 2{,}000 cells in one region \placeHRegionTwo\%. On the new studies the values are \placeNBand, \placeNRegion{} and \placeNRegionTwo\%. A single random region is thus worth less per cell than scattered cells, and a larger region makes up for it. Groups of cells around eight random centres (median radius \spotH{} and \spotN) close \placeHSpots{} and \placeNSpots\%.
+\Cref{fig:near}a shows the scores by distance. In the \nearUnits{} units with enough cells at both ends, the gap is \nearShort{} within 0.5\,mm and \nearFar{} beyond 1\,mm. For \cref{fig:near}b we compare labeled cells at the same distance from the test half. On HEST, 300 cells in a band close \placeHBand\% of the gap, 300 neighboring cells in one region \placeHRegion\%, and 2{,}000 cells in one region \placeHRegionTwo\%. On the new studies the values are \placeNBand, \placeNRegion{} and \placeNRegionTwo\%. A single random region is thus worth less per cell than scattered cells, and a larger region makes up for it. Groups of cells around eight random centers (median radius \spotH{} and \spotN) close \placeHSpots{} and \placeNSpots\%.
 
 \section{Details of the Method}
 \label{app:method}
@@ -150,22 +150,78 @@ Targets are standardized, so the noise of every gene has a variance close to one
 \begin{equation}
 \exp\Big(-\tfrac12\lVert R-ZD\rVert_F^2-\tfrac1{2a}\operatorname{tr}\big[\Gamma^{-1}D\Sigma^{-1}D^\top\big]\Big),
 \end{equation}
-and its mode, which is also its mean, solves the Sylvester equation $a\,\Gamma Z^\top Z\,D+D\,\Sigma^{-1}=a\,\Gamma Z^\top R$. Writing $D=\Gamma Z^\top U M V^\top$ with the eigenvectors of $Z\Gamma Z^\top=U\operatorname{diag}(s)U^\top$ and $\Sigma=V\operatorname{diag}(\ell)V^\top$ gives $M_{jk}(a\,s_j+1/\ell_k)=a\,(U^\top RV)_{jk}$, which is \cref{eq:posterior}. Since $\Sigma$ is a multiple of the identity outside ten directions, the correction needs no $G\times G$ matrix, and a panel of 5{,}000 genes takes seconds on a CPU. Features and targets of the labelled cells are centred with their own means.
+and its mode, which is also its mean, solves the Sylvester equation $a\,\Gamma Z^\top Z\,D+D\,\Sigma^{-1}=a\,\Gamma Z^\top R$. Writing $D=\Gamma Z^\top U M V^\top$ with the eigenvectors of $Z\Gamma Z^\top=U\operatorname{diag}(s)U^\top$ and $\Sigma=V\operatorname{diag}(\ell)V^\top$ gives $M_{jk}(a\,s_j+1/\ell_k)=a\,(U^\top RV)_{jk}$, which is \cref{eq:posterior}. Since $\Sigma$ is a multiple of the identity outside ten directions, the correction needs no $G\times G$ matrix, and a panel of 5{,}000 genes takes seconds on a CPU. Features and targets of the labeled cells are centered with their own means.
 
 \paragraph{Learning $\Gamma$.}
 We use $\mu_0=10^4$. For a section that serves as an example of a shift, public weights are fitted without its unit. When we evaluate on HEST, the unit under test takes part neither in the average of \cref{eq:gamma} nor in any of these public weights. The average over genes uses those with a reliability of at least 0.10 in both halves. Negative eigenvalues of the average are set to zero, and the matrix is scaled so that $\operatorname{tr}(\hat\Gamma\bar C)=\operatorname{tr}(\bar C)$ for the average covariance $\bar C$ of the public sections.
 
 \paragraph{Learning $\Sigma$.}
-The ten leading eigenvalues of $(B^\top C+C^\top B)/2n$ are kept, negative ones set to zero, and scaled to an average variance of one per gene. The thinned counts $B$ and $C$ are the same that we use for scoring, but of the labelled cells and not of the test cells.
+The ten leading eigenvalues of $(B^\top C+C^\top B)/2n$ are kept, negative ones set to zero, and scaled to an average variance of one per gene. The thinned counts $B$ and $C$ are the same that we use for scoring, but of the labeled cells and not of the test cells.
 
 \paragraph{What was chosen on HEST.}
 The scale $a$ is the best of eleven values between $3\times10^{-6}$ and $1.1\times10^{-4}$, for every method and number of cells separately and also for the ridge correction, for which $1/a$ is the penalty. It is $1.4\times10^{-5}$ for the full prior and $2\times10^{-5}$ for the ridge correction with 300 cells. The mixing weights, the number of components, $\mu_0$ and the scale $10^{-4}$ in \cref{eq:gain} were set during development. We also tried a diagonal $\Gamma$, a power law for its spectrum, a scale that depends on how many datasets measured a gene, co-expression in public data, and similarity of genes in past shifts as sources for $\Sigma$. None of them improved on the version that we describe, and all of them were judged on HEST only.
 
 \paragraph{Regions.}
-In each training half we draw 100 cells and take the discs around them. A disc holds the 75 (or 300) nearest sampled cells that no earlier disc of the design has taken, so every design has 300 different cells. The median radius of a disc with 75 cells is \radH{} on HEST and \radN{} on the new studies. We compare the following rules with the same candidates. \emph{Random}: average over ten random designs. \emph{Random, same distance}: average over six designs in which every chosen disc is replaced by a random one among the eight that are most similar in distance to the test half. \emph{Nearest}: the discs closest to the test half. \emph{$k$-means}: four clusters of the cells of the training half on 64 components, and the disc whose centre is closest to each cluster centre. \emph{Cluster mix}: twelve clusters of all cells of the section, and greedy choice of the disc that brings the cluster proportions of the design closest to those of the section. \emph{S2-omics score}: greedy choice by the published score, the cosine similarity between the cluster proportions of the design and a uniform distribution~\citep{yuan2025s2omics}. The two other factors of that score depend on the amount of tissue in a region and are equal for discs with equal numbers of cells. We use our clusters and not the segmentation of the original software.
+In each training half we draw 100 cells and take the discs around them. A disc holds the 75 (or 300) nearest sampled cells that no earlier disc of the design has taken, so every design has 300 different cells. The median radius of a disc with 75 cells is \radH{} on HEST and \radN{} on the new studies. We compare the following rules with the same candidates. \emph{Random}: average over ten random designs. \emph{Random, same distance}: average over six designs in which every chosen disc is replaced by a random one among the eight that are most similar in distance to the test half. \emph{Nearest}: the discs closest to the test half. \emph{$k$-means}: four clusters of the cells of the training half on 64 components, and the disc whose center is closest to each cluster center. \emph{Cluster mix}: twelve clusters of all cells of the section, and greedy choice of the disc that brings the cluster proportions of the design closest to those of the section. \emph{S2-omics score}: greedy choice by the published score, the cosine similarity between the cluster proportions of the design and a uniform distribution~\citep{yuan2025s2omics}. We leave out the two other factors of that score, which reward regions with more tissue, because every disc holds the same number of cells, and we use our clusters and not the segmentation of the original software. This is therefore an adaptation and not a test of that software.
 
-\paragraph{Ties to test images.}
-The gain in \cref{eq:gain} uses the feature covariance of the test half. This is information that a user has, since the H\&E image of the slide exists before the assay. RNA of the test half enters nowhere.
+\paragraph{Pooling with weights.}
+As a baseline we fit \cref{eq:ridge} to the public sections and the labeled cells together, with weight one for a public cell and weight $w$ for a labeled one. This is \cref{eq:posterior} with $\Sigma=I$, $a=w$ and $\Gamma=(\sum_sZ_s^\top Z_s+\lambda I)^{-1}$, so it assumes that weights shift most where the public images vary least. We chose $w$ from seven values between 1 and 1{,}000 on HEST; the best is \yNWeight{} for each number of cells. This comparison was made after the frozen tests.
+
+\begin{table}[h]
+\caption{Share of the transfer gap closed by the correction with each part of the prior, in per cent, for cells spread over the training half. All cells: the whole training half, about 3{,}900 cells. Wins: units or studies in which 300 cells with this prior are better than with the ridge correction.}
+\label{tab:prior}
+\centering\small
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+ & \multicolumn{5}{c}{Development data (15 units)} & \multicolumn{5}{c}{New studies (8)}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Prior & 100 & 300 & 1{,}000 & All cells & Wins & 100 & 300 & 1{,}000 & All cells & Wins\\
+\midrule
+\rows{tab_prior}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{Share of the transfer gap closed with 300 cells from regions, in per cent, with the learned prior and with the ridge correction. Spread cells are listed for comparison.}
+\label{tab:regions}
+\centering\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Development data} & \multicolumn{4}{c}{New studies}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & \multicolumn{2}{c}{4 regions of 75} & \multicolumn{2}{c}{1 region of 300} & \multicolumn{2}{c}{4 regions of 75} & \multicolumn{2}{c}{1 region of 300}\\
+Rule & Prior & Ridge & Prior & Ridge & Prior & Ridge & Prior & Ridge\\
+\midrule
+\rows{tab_regions}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results in full.}
+\Cref{tab:prior} lists the correction with each part of the prior and \cref{tab:regions} all rules. On the new studies, the gain of the full prior over the ridge correction is negative in one study (systemic sclerosis, where the gap itself is small). Leaving out one study at a time keeps the gain positive, but with seven studies and one of them negative the $p$ value can rise to 0.055. The median distance of the chosen regions from the test half is \disCH\,mm on HEST and \disCN\,mm on the new studies, that of all candidates \disAH{} and \disAN\,mm, which is why we compare with random regions at about the same distance.
+
+\paragraph{Labels from another slide.}
+\phantomsection\label{app:sibling}
+Every section of a new study serves as the target once, and every other section of its study as the source, unless both are known to come from the same donor. The public model is corrected with up to 8{,}000 cells of the source by \cref{eq:posterior}. Features are centered and targets standardized within the source. Genes that the source did not measure keep their public weights. \Cref{tab:sibling} gives the scores. In development on HEST, one other section of the same dataset closed \zHOne\% and 300 cells of the section itself \zHOwn\%. On the new studies all other sections together (one to seven) close \zNMany\% and help in all \cStudies{} studies. If the 300 cells of the target are added to them, the result is better than with these 300 cells alone in six studies. In the studies of brain and of head and neck tumors it is worse, because the many foreign cells outweigh the own ones. A model with one shift per study and one per slide would be the natural next step.
+
+\begin{table}[h]
+\caption{Labels from other sections of the same study. Noise-corrected correlation on the new studies. Upper four rows: cancer. 300 and all: cells of one other section, averaged over sections. Others: all cells of all other sections. Own: 300 cells of the section itself.}
+\label{tab:sibling}
+\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{One other section} & & & & \\
+\cmidrule(lr){3-4}
+Study & Public & 300 & All & Others & Own & Own and others & In-section\\
+\midrule
+\rows{tab_sibling}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Use of the test images.}
+The gain in \cref{eq:gain} uses the feature covariance of the test half. This is information that a user has, since the H\&E image of the slide exists before the assay. RNA of the test half enters neither the correction nor the choice of regions. It decides which genes are reliable enough to be scored, and it is what the predictions are compared with.
 
 \input{theory}
 

@@ -7,7 +7,7 @@ Xenium is an assay that locates single RNA molecules in a thin tissue \emph{sect
 For development we use the \nHest{} human Xenium sections of HEST v1.3~\citep{jaume2024hest} that remain after one lung study was set aside for other work: \nCellsHest{} cells from 14 organs. Fifty-three of them are demonstration datasets of the vendor, 10x Genomics, and several of those come from the same organ and perhaps from the same donor. We therefore treat all vendor datasets of one organ as a single unit. This leaves \nUnits{} units, which are what we hold out, average over and resample. \Cref{sec:confirm} adds \nNew{} sections from \cStudies{} studies that are not in HEST.
 
 \paragraph{Encoder and linear model.}
-Crops pass through UNI2-h~\citep{chen2024uni,mahmoodlab2025uni2h}, which stays frozen, and we keep 512 principal components of its features. Within each section, features are centred and targets standardized, so that no model is charged for a constant offset between slides. Our base model is ridge regression. For a set $\mathcal S$ of sections that measured gene $g$,
+Crops pass through UNI2-h~\citep{chen2024uni,mahmoodlab2025uni2h}, which stays frozen, and we keep 512 principal components of its features. Within each section, features are centered and targets standardized, so that no model is charged for a constant offset between slides. Our base model is ridge regression. For a set $\mathcal S$ of sections that measured gene $g$,
 \begin{equation}
 \hat w_g=\Big(\sum_{s\in\mathcal S} Z_s^\top Z_s+\lambda I\Big)^{-1}\sum_{s\in\mathcal S} Z_s^\top y_{sg}.
 \label{eq:ridge}
@@ -25,7 +25,7 @@ r_g=\frac{\operatorname{cor}(\hat y_g,B_g)+\operatorname{cor}(\hat y_g,C_g)}{2\s
 \end{equation}
 Spearman's correction for attenuation~\citep{spearman1904}. A score of one means that the prediction is perfect up to scale. We use genes with $\operatorname{cor}(B_g,C_g)\ge 0.10$ in the test half, the same genes for every model, and average over genes, directions, sections, donors and units, in that order. Ratios are ratios of these averages. Raw correlations lead to the same conclusions (\cref{app:stats}).
 
-\paragraph{A few labelled cells.}
+\paragraph{A few labeled cells.}
 Between the two models lies the case in which RNA is known for $n$ cells of the target slide. The simplest way to use it keeps the public weights and fits a second ridge to what they leave unexplained~\citep{kuzborskij2013stability},
 \begin{equation}
 \hat w_g+\big(Z_n^\top Z_n+\mu I\big)^{-1}Z_n^\top\big(y_{ng}-Z_n\hat w_g\big).
