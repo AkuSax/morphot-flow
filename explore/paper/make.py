@@ -67,7 +67,7 @@ def collect():
     for name in ("shift_hest", "region_hest"):
         if (LOCAL / f"paper/{name}.json").exists():
             put(name, read(LOCAL / f"paper/{name}.json"))
-    for name, source in (("method_encoders", "method_enc"), ("pooling", "pooling"), ("sibling_hest", "sibling_hest")):
+    for name, source in (("method_encoders", "method_enc"), ("pooling", "pooling"), ("sibling_hest", "sibling_hest"), ("followup", "followup"), ("grid", "grid")):
         if (LOCAL / f"paper/{source}.json").exists():
             put(name, read(LOCAL / f"paper/{source}.json"))
     print("collected")
@@ -271,6 +271,19 @@ def numbers():
         for n, c in ((100, "Hundred"), (300, "Three"), (1000, "Thousand")):
             m(f"y{w}{c}", 100 * q[kind]["closes"][f"pool_{n}"], pct)
         m(f"y{w}Wins", q[kind]["wins_prior"], pct), m(f"y{w}P", q[kind]["p_prior"], "{:.3f}"), m(f"y{w}Weight", q[kind]["weights"]["pool_300"], pct)
+    # after the reviews: size of the gene covariance, more rules for regions, pairs of sections on one glass slide
+    q = read(RES / "paper/followup.json")
+    for kind, w in (("hest", "H"), ("new", "N")):
+        for a, x in (("sigma frozen", "Frozen"), ("sigma capped", "Capped"), ("sigma share", "Share"), ("sigma sqrt", "Root"), ("sigma reliable", "Reliable"), ("rules mix_target", "MixTarget"), ("rules chosen_apart", "Apart"), ("rules random_apart", "RandomApart")):
+            m("f" + w + x, 100 * q[kind]["closes"][a], pct)
+        t = q[kind]["by_study"]
+        for a, b, x in (("sigma capped", "ridge_300", "CappedRidge"), ("sigma capped", "sigma frozen", "CappedFrozen"), ("rules chosen_apart", "rules random_apart", "Apart")):
+            m("fw" + w + x, sum(t[a][u] > t[b][u] for u in t[a]), pct)
+    claim(max(v for k, v in q["hest"]["closes"].items() if k.startswith("sigma")) == q["hest"]["closes"]["sigma capped"], "the limited gene covariance is the best variant on HEST")
+    claim(all(abs(q[k]["closes"]["sigma frozen"] - read(p)["metrics"]["closes"]["both_300"]) < 1e-9 for k, p in (("hest", RES / "paper/shift_hest.json"), ("new", RES / "H21.json"))), "the follow-up repeats the frozen correction")
+    f = q["pairs"]
+    m("pairSame", 100 * f["GSE312932 systemic sclerosis skin|same slide"]["closes"], pct), m("pairOther", 100 * f["GSE312932 systemic sclerosis skin|other slide"]["closes"], pct)
+    m("pairSameR", f["GSE312932 systemic sclerosis skin|same slide"]["both"]), m("pairOtherR", f["GSE312932 systemic sclerosis skin|other slide"]["both"])
     # labels of other slides of the study
     for k, path in (("H", RES / "paper/sibling_hest.json"), ("N", RES / "H23.json")):
         v = read(path)["metrics"]

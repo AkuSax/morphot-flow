@@ -20,6 +20,7 @@ def image(i):
     if i.startswith("N") and not i.startswith("NCBI"):
         import fetch
         import newsec
+        sys.argv = ["", "", i]                                            # newsec.py names its temporary files after the third word
         fetch.D.mkdir(parents=True, exist_ok=True)
         fetch.get(newsec.M[i]["he"])
         return newsec.image(i)

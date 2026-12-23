@@ -40,20 +40,22 @@ def thin(counts, seed=0):
     return normalize(half), normalize(counts - half)
 
 
-def gene_prior(B, C):
-    """Leading eigenvectors of Sigma and their eigenvalues, from the two halves of the labeled cells. All other eigenvalues are 1 - MIX_GENES."""
+def gene_prior(B, C, limit=None):
+    """Leading eigenvectors of Sigma and their eigenvalues, from the two halves of the labeled cells. All other eigenvalues are 1 - MIX_GENES.
+
+    limit=None is the frozen version of the paper. limit=400 keeps the prior from growing with the panel and was better on panels of 5,000 genes (exploratory)."""
     B, C = standardize(B), standardize(C)
     Q, R = np.linalg.qr(np.vstack([B, C]).T)                                  # genes x 2n: B'C + C'B lies in this space
     M = R[:, :len(B)] @ R[:, len(B):].T
     w, E = np.linalg.eigh((M + M.T) / 2)
     w = np.maximum(w[-RANK:], 0)
-    return Q @ E[:, -RANK:], MIX_GENES * w * B.shape[1] / w.sum() + 1 - MIX_GENES
+    return Q @ E[:, -RANK:], MIX_GENES * w * min(B.shape[1], limit or B.shape[1]) / w.sum() + 1 - MIX_GENES
 
 
-def correct(W0, Z, counts, gamma, scale=SCALE, halves=None):
+def correct(W0, Z, counts, gamma, scale=SCALE, halves=None, limit=None):
     """W0 plus the posterior mean of the shift, given features and counts of the labeled cells."""
     Z = Z - Z.mean(0)
-    R, (V, l) = standardize(normalize(counts)) - Z @ W0, gene_prior(*(halves or thin(counts)))
+    R, (V, l) = standardize(normalize(counts)) - Z @ W0, gene_prior(*(halves or thin(counts)), limit)
     s, U = np.linalg.eigh(Z @ gamma @ Z.T)
     s, P = np.maximum(s, 0)[:, None], U.T @ R
     PV, rest = P @ V, 1 - MIX_GENES
