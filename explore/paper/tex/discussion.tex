@@ -2,7 +2,7 @@
 \label{sec:discussion}
 
 \paragraph{For users of public models.}
-The number of public datasets that contain a gene is a useful first indicator of how far a public model can be trusted for it. For genes on most panels the public model comes close to what RNA from the same slide would give. For genes on at most five panels it loses between \lossLo{} and \lossHi\% of the accuracy, and none of the image corrections or larger models that we tried repairs this. RNA from four small regions recovers most of the loss, averaged over genes, if the regions are chosen by expected error and the public model is corrected and not replaced. Whether RNA from one section can serve the other sections of a study varied so much between our eight studies that we would not rely on it without a check.
+The number of public datasets that contain a gene is a useful first indicator of how far a public model can be trusted for it. For genes on most panels the public model comes close to what RNA from the same slide would give. For genes on at most five panels it loses between \lossLo{} and \lossHi\% of the accuracy. None of the image corrections and stronger models that we tried closes the gap, averaged over genes. RNA from four small regions recovers most of it if the regions are chosen by expected error and the public model is corrected and not replaced. Whether RNA from one section can serve the other sections of a study varied so much between our eight studies that we would not rely on it without a check.
 
 \paragraph{For training and evaluation.}
 Accuracy on held-out slides does not show whether a model is limited by the image, by noisy counts or by the change of study. An in-section model that is scored on the same cells helps to tell these apart at little cost.

@@ -13,7 +13,7 @@ Dates are from icml.cc, read on 22 December 2026. All deadlines are 11:59 PM AoE
 ## Decisions that are yours
 
 1. **Authors and order.** An AI cannot be an author. If a mentor or colleague joins, they must read the paper and answer for it.
-2. **Your own check of the paper.** The disclosure says that the authors are responsible for all content. Before you sign that, read the paper, Appendix A (the fourteen frozen tests, seven of them failed) and `results/H19.json`, `H21.json`, `H22.json`, `H23.json`, `H24.json`. Be ready to explain the method (Section 6) in your own words: reviewers will ask.
+2. **Your own check of the paper.** The disclosure says that the authors are responsible for all content. Before you sign that, read the paper, Appendix A (the fourteen frozen tests, seven of them failed) and `H19.json` and `H21.json` to `H24.json` in `../results/`. Be ready to explain the method (Section 6) in your own words: reviewers will ask.
 3. **AI disclosure.** The text says what I did. Correct it if you change the paper by hand or with other tools. ICML asks for a true account, and a false one is a reason for rejection.
 4. **Contribution type.** I suggest "Application-driven". "General" also fits now that there is a method, but it invites comparison with theory and large-scale methods papers.
 5. **Reciprocal reviewer.** Each submission names one author with at least one accepted paper at a listed venue. If nobody qualifies, you may submit this one paper without a reviewer.
@@ -35,6 +35,7 @@ gcloud compute instances delete morphot-cpu --project=agrosbio --zone=us-central
 gcloud compute instances delete morphot-h24 --project=agrosbio --zone=us-central1-b
 gcloud compute disks delete morphot-data --project=agrosbio --zone=us-central1-c
 gcloud compute instances list --project=agrosbio --filter="name~morphot"
+gcloud compute disks list --project=agrosbio --filter="name~morphot"
 ```
 
-The last line must list nothing. Your 17 other machines are not touched by any of this. All results are at home in `local/explore/runs23dec/`, compared file by file.
+The last two lines must list nothing. Your 17 other machines are not touched by any of this. All results are at home in `local/explore/runs23dec/`, compared file by file.
