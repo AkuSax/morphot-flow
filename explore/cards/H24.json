@@ -37,7 +37,7 @@
  "value": 8,
  "ktokens": 40,
  "venue": "Limits paper, robustness",
- "stage": "frozen",
+ "stage": "killed",
  "sha": "4706c6f2f3940a5c",
- "verdict": ""
+ "verdict": "ridge_p < 0.05: got 0.05078125"
 }

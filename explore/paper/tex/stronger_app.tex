@@ -22,3 +22,21 @@ Public model & Public & +300 cells & In-section & In-section / public & Gap left
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{New studies.}
+For H24 we trained one encoder and one small network on all \nHest{} HEST sections, with the settings that most folds had chosen (for the encoder, a learning rate of $3\times10^{-4}$ and two epochs). The trained head is the public model, the learned $\Gamma$ is that of the frozen features, and all scales are those of H21 and H22. \Cref{tab:tuned} shows both models. The fine-tuned encoder leaves a gap in \ftGapWins{} of \cStudies{} studies. The exception is systemic sclerosis, where its public model is slightly better than its in-section model. The small network, which works on frozen features, leaves \ftMlpLeft\% of the gap, and here the shift prior keeps its advantage. This comparison was part of the plan of H24 but not of its criteria.
+
+\begin{table}[h]
+\caption{Stronger public models on the new studies, with the frozen scales. Columns as in \cref{tab:stronger}; the correction with 300 spread cells is the ridge correction or the one with the shift prior.}
+\label{tab:tuned}
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{+300 cells} & & & \multicolumn{2}{c}{Closed (\%)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){7-8}
+Public model & Public & Ridge & Prior & In-section & Gap left (\%) & Ridge & Prior\\
+\midrule
+\rows{tab_tuned}
+\bottomrule
+\end{tabular}
+\end{table}

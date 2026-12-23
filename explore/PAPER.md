@@ -1,4 +1,4 @@
-# Paper status | 22 December 2026
+# Paper status | 23 December 2026
 
 "What Is a Slide Worth? Measuring and Closing the Transfer Gap in Predicting Expression from H&E", for ICML 2027. Results: [LIMITS.md](LIMITS.md). Machines and scripts: [vm/README.md](vm/README.md). What only the user can do: [paper/SUBMIT.md](paper/SUBMIT.md). Yes or no on ICML: [paper/DECISION.md](paper/DECISION.md).
 
@@ -12,9 +12,10 @@
 | W5 | Theory (H17, H20) | both failed, in the appendix |
 | W6 | Statistics, one protocol for every number | done (`vm/final.py`) |
 | New | Learned prior (H21), choice of regions (H22), labels from another slide (H23) | all passed on the new studies; H21 and H22 recomputed by another AI system |
+| New | Fine-tuned public model on the new studies (H24) | failed on 1 of 5 criteria (p = 0.051 for 300 cells with ridge); the gap remains (89%) |
 | W7, W8 | Figures, tables, text | `paper/make.py`, `paper/tex` |
 | W9 | Anonymous package | `paper/pack.py` |
-| W10 | Hostile review | see DECISION.md |
+| W10 | Hostile review, two reviewers | both said reject as written; all their main points are answered in the text or by new analyses. See DECISION.md |
 
 ## Dates
 
@@ -27,6 +28,8 @@ ICML 2027, read on icml.cc on 22 December: site opens 8 January, abstract 14 Jan
 - That the learned prior is needed to choose regions. With Gamma = I the choice is as good on the new studies.
 - That the prior helps with 100 cells. On the new studies it does not do so reliably.
 - That labeled cells or regions are a protocol for an instrument.
+- That the prior helps on top of a fine-tuned encoder at the frozen scale. It does not (54% with and without it).
+- That one other section of a study is enough, or that cancer differs from other tissue in this respect.
 - That the theory works.
 
 ## Rebuild

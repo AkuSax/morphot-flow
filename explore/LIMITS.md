@@ -1,4 +1,4 @@
-# The limits paper: what a slide is worth | updated 22 December 2026
+# The limits paper: what a slide is worth | updated 23 December 2026
 
 **Question.** H&E models predict RNA. How much accuracy is lost on a new slide, what sets the loss, and what buys it back?
 
@@ -21,8 +21,9 @@
 | **H21** | **A prior learned from past studies beats ridge by 5 points with 300 cells on the new studies** | **78% against 67% of the gap closed, p = 0.027, 7 of 8 studies** | **passed** |
 | **H22** | **Four regions chosen from the H&E image beat random ones, and other rules, on the new studies** | **84% against 62%, p = 0.004, 8 of 8 studies; S2-omics 76%** | **passed** |
 | **H23** | **RNA of one other slide of the study closes 25% of the gap on the new studies** | **53%, p = 0.031, 5 of 8 studies** | **passed** |
+| H24 | A fine-tuned public model leaves half of the gap on the new studies, 300 cells help on top of it, and the method beats random regions with ridge by 10 points | 89% of the gap is left; 300 cells close 54%, but p = 0.051; the method is 18 points better (p = 0.016) | failed on 1 of 5 |
 
-Six of thirteen failed. Same numbers with 15 units on HEST: ratio 1.26 (1.19 to 1.35), 300 cells close 70% (60 to 81).
+Seven of fourteen failed. Same numbers with 15 units on HEST: ratio 1.26 (1.19 to 1.35), 300 cells close 70% (60 to 81).
 
 ## The method
 
@@ -34,14 +35,17 @@ Six of thirteen failed. Same numbers with 15 units on HEST: ratio 1.26 (1.19 to 
 
 ## Found later, not frozen
 
-- **Cancer and other tissue differ in H23.** One other slide closes the whole gap in kidney, marrow and the two skin studies, and 3% of it in the four cancer studies. There 300 own cells close 79%.
+- **H23 is weaker than it looks.** Kidney gives half of the gain. In four studies some sections share a glass slide. Without kidney 34% (p = 0.062), without the three studies that share an image 37% (p = 0.125). An earlier version of this file claimed a split between cancer and other tissue. That was read off eight studies after the test, and we no longer claim it.
+- **The strength of the correction does not carry over.** The gene covariance is too strong on panels of 5,000 genes; a limit of 400 on its sum closes 84% instead of 78% and beats ridge in 8 of 8 studies. In H24 the scale came from frozen features and was too strong for the fine-tuned model. See `results/paper/followup.json` and `scales.json`.
+- **Regions from the image alone** (tissue tiles, no cell positions) work: 78% against 62% for random tiles, 8 of 8 studies (`results/paper/grid.json`).
+- On top of the small network, 300 cells close 77% with ridge and 89% with the prior.
 - Weighted pooling, other encoders: `results/paper/pooling.json`, `method_encoders.json`.
 - **Gene coverage.** The gap depends on how many public studies measured a gene: 1.86 for 1 or 2 studies, 1.14 for 16 or more. New sections: 1.77 and 1.11 (the last with p = 0.07). For the same genes, fewer public studies lower accuracy in the same way.
 - Nearness on the new sections: 82% of the gap survives 1 mm, and a patch of 2,000 cells does as well as 300 spread ones.
 
 ## Do not claim
 
-That more public data stops helping. That the gap is all biology. That 300 spread cells can be bought: they are a way to sample labels, not an assay. That the theory gives a budget rule. That the learned prior is needed for the choice of regions, or helps with 100 cells.
+That more public data stops helping. That the gap is all biology. That 300 spread cells can be bought: they are a way to sample labels, not an assay. That the theory gives a budget rule. That the learned prior is needed for the choice of regions, or helps with 100 cells, or helps on top of a fine-tuned encoder with the frozen scale. That one other section is enough. Any rule about cancer.
 
 ## Known problems
 

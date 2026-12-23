@@ -1,22 +1,26 @@
 # Submit to ICML 2027? | 23 December 2026
 
-**Yes.** The main result held up in a test that could have failed, the method held up in two more, and another AI system reproduced the gap and both parts of the method from the raw counts. I found no published paper with the main result. My estimate of acceptance is about one in three. The average at ICML is about one in four, so this is a fair chance and not a safe one.
+**Yes, submit.** The main result held in a test that could have failed. The choice of regions held in every variant I tried. I found no published paper with the main result. I put the chance of acceptance at about one in four, which is close to the ICML average. It is a fair try and not a safe one.
 
 ## Why yes
 
-- **The gap is real.** 1.44 times on 39 new sections from 8 studies, same direction in all 8 (p = 0.004, the smallest value that 8 studies allow). Rules were fixed before.
-- **Obvious objections were tested.** Stain normalization, feature alignment, a fine-tuned encoder, a small network and two other encoders all leave the gap in place.
-- **There is a method, not only a measurement.** 300 cells from four regions chosen on the H&E image close 84% of the gap. Random regions with the usual correction close 55%. Two other encoders give the same picture (81 against 43%, 84 against 52%).
-- **One finding is new to me and useful in practice.** RNA from one other slide of the study closes the gap in kidney, marrow and skin, and almost nothing of it in four cancer studies. The split was noticed after the test and needs a second look in new data.
-- **The paper is honest about what failed.** All frozen tests are listed, including the failed ones.
+- **The gap is real.** The section's own model scores 1.44 times as high as the public one on 39 new sections from 8 studies, in all 8 (p = 0.004, the smallest value that 8 studies allow). The rules were fixed before, and another AI system got the same numbers from its own code.
+- **Better public models do not remove it.** The strongest one, an encoder fine-tuned on all 60 public sections, leaves 89% of the gap on the new studies.
+- **Choosing regions works.** 300 cells from four chosen regions close 84% of the gap, from random regions 62% (8 of 8 studies). It also works when only the image is used to choose (78 against 62%), with two other encoders, and with the fine-tuned encoder.
+- **The paper reports what failed.** Seven of the fourteen frozen tests failed, and all are listed.
 
-## What reviewers will attack
+## What is weak
 
-1. **Novelty of the parts.** Learned ridge priors and V-optimal design are known. New are the object (the shift of a slide), how its covariance is estimated without noise, and the prospective test. RSC (2026) already showed that a model from the same section wins against other patients.
-2. **Size.** Eight new studies, one assay (Xenium). Without one of three studies, the p value of the learned prior rises to 0.055.
-3. **Simple models.** The method corrects a linear model on frozen features. Fine-tuning gives higher scores overall.
-4. **Fit.** Some reviewers will see an application paper. "Application-driven" as contribution type helps.
-5. **AI use.** The disclosure is long because it is true. Some reviewers may dislike it.
+1. **The correction (shift prior) helps only on frozen features.** There it beats ridge (78 against 67%, p = 0.027). On the fine-tuned encoder it adds nothing. The abstract says so.
+2. **The last frozen test, H24, failed** on one of five criteria: 300 cells closed 54% of the fine-tuned model's gap, but p was 0.051 and not below 0.05. The likely reason is that the correction was too strong for a better model. When the labeled cells choose the strength, it closes 71%, in 8 of 8 studies. That fix came after the test, so it is exploratory.
+3. **Eight studies are few.** With Holm's correction over all five claims on new studies, the gap and the regions stay at 0.020, and the correction, labels from another section and H24 rise to 0.082.
+4. **Labels from another section.** That test passed (53%), but kidney gives half of the gain and some sections share a glass slide. I had told you that cancer behaves differently here. That claim was too strong and is out of the paper.
+5. **One assay** (Xenium), and simple models at the core.
+6. **Novelty of the parts.** Learned priors and optimal design are known. New are the controlled measurement, how the prior is learned without noise, and the frozen tests. RSC (2026) already showed that a model from the same section beats other patients.
+
+## What the hostile reviews said
+
+Two AI reviewers read the last draft and both said reject as written. Their main points were claims stronger than the data, missing comparisons, regions that depended on RNA positions, and no strong model on new data. Each led to a change in the text or a new analysis. Neither has scored the current version.
 
 ## What would change my mind before 14 January
 
@@ -25,4 +29,4 @@
 
 ## If it is rejected
 
-The paper then fits a journal such as Nature Machine Intelligence or a computational pathology venue. A second assay (Visium HD) and a prior on fine-tuned features would be the first additions.
+The paper then fits a journal such as Nature Machine Intelligence or a computational pathology venue. First additions: a second assay (Visium HD), a prior learned on fine-tuned features, and a frozen test of the automatic strength on new studies.

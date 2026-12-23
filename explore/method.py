@@ -1,7 +1,8 @@
 """The method of the paper in plain NumPy: correct public weights with a few labeled cells, and choose the regions to label from the image.
 
     gamma = feature_prior(shifts, spread)                      once, from past studies
-    W     = correct(W0, Z, counts, gamma)                      weights for the new slide
+    a     = pick_scale(W0, Z, counts, gamma, folds)            how strong the correction should be, from the labeled cells
+    W     = correct(W0, Z, counts, gamma, a)                   weights for the new slide
     picks = choose(Z_candidates, regions, Z_target, gamma)     before any RNA is measured
 
 Rows are cells, columns features or genes. W0 holds the public ridge weights, one column per gene, for features centered and targets standardized within a slide.
@@ -10,6 +11,7 @@ python method.py runs all three steps on simulated slides and compares the corre
 import numpy as np
 
 SCALE, GAIN, MIX_FEATURES, MIX_GENES, RANK, MU = 1.4e-5, 1e-4, .5, .1, 10, 1e4
+SCALES = (0., 5e-7, 1e-6, 2e-6, 3.5e-6, 5e-6, 7e-6, 1e-5, 1.4e-5, 2e-5, 2.8e-5, 4e-5, 5.7e-5, 8e-5, 1.1e-4)
 
 
 def normalize(counts):
@@ -52,15 +54,33 @@ def gene_prior(B, C, limit=None):
     return Q @ E[:, -RANK:], MIX_GENES * w * min(B.shape[1], limit or B.shape[1]) / w.sum() + 1 - MIX_GENES
 
 
-def correct(W0, Z, counts, gamma, scale=SCALE, halves=None, limit=None):
-    """W0 plus the posterior mean of the shift, given features and counts of the labeled cells."""
-    Z = Z - Z.mean(0)
-    R, (V, l) = standardize(normalize(counts)) - Z @ W0, gene_prior(*(halves or thin(counts)), limit)
+def posterior(Z, R, halves, gamma, scales, limit=None):
+    """Posterior means of the shift, one per scale, from centered features Z and what the public weights leave."""
+    V, l = gene_prior(*halves, limit)
     s, U = np.linalg.eigh(Z @ gamma @ Z.T)
     s, P = np.maximum(s, 0)[:, None], U.T @ R
-    PV, rest = P @ V, 1 - MIX_GENES
-    M = (P - PV @ V.T) * scale * rest / (scale * rest * s + 1) + (PV * scale * l / (scale * s * l + 1)) @ V.T
-    return W0 + gamma @ (Z.T @ (U @ M))
+    PV, rest, K = P @ V, 1 - MIX_GENES, gamma @ (Z.T @ U)
+    for a in scales:
+        yield K @ ((P - PV @ V.T) * a * rest / (a * rest * s + 1) + (PV * a * l / (a * s * l + 1)) @ V.T)
+
+
+def correct(W0, Z, counts, gamma, scale=SCALE, halves=None, limit=None):
+    """W0 plus the posterior mean of the shift, given features and counts of the labeled cells. The default scale is the frozen one of the paper."""
+    Z = Z - Z.mean(0)
+    return W0 + next(posterior(Z, standardize(normalize(counts)) - Z @ W0, halves or thin(counts), gamma, [scale], limit))
+
+
+def pick_scale(W0, Z, counts, gamma, folds, scales=SCALES, halves=None, limit=None):
+    """The scale with the smallest squared error on labeled cells that were left out. folds: row numbers, one region per fold or random fifths of spread cells.
+
+    Exploratory in the paper, and needed when the public model is stronger than a ridge on frozen features."""
+    Z, (B, C), loss = Z - Z.mean(0), halves or thin(counts), 0
+    R = standardize(normalize(counts)) - Z @ W0
+    for out in folds:
+        t = np.setdiff1d(np.arange(len(Z)), out)
+        z, r = Z[t].mean(0), R[t].mean(0)
+        loss = loss + np.array([((R[out] - r - (Z[out] - z) @ D) ** 2).sum() for D in posterior(Z[t] - z, R[t] - r, (B[t], C[t]), gamma, scales, limit)])
+    return scales[int(np.argmin(loss))]
 
 
 def gain(Z, target, gamma, scale=GAIN):
@@ -120,6 +140,8 @@ if __name__ == "__main__":
     assert np.abs(direct - correct(public, Z, y, gamma, a)).max() < 1e-9
     ridge = public + np.linalg.solve(z.T @ z + np.eye(p) / a, z.T @ (standardize(normalize(y)) - z @ public))
     print(f"public {score(public):.3f}   ridge correction {score(ridge):.3f}   shift prior {score(correct(public, Z, y, gamma, a)):.3f}")
+    a = pick_scale(public, Z, y, gamma, np.array_split(rng.permutation(n), 5), np.geomspace(1e-4, 1, 13))
+    print(f"scale from the labeled cells {a:.4f}, shift prior {score(correct(public, Z, y, gamma, a)):.3f}")
     regions = [np.argsort(np.abs(Z[:, rng.integers(5)] - c), kind="stable") for c in rng.normal(size=20) * 2]
     picks = choose(Z, regions, test, gamma, 3)
     print("regions", picks, "with", len(cells_of(picks, regions, 75)), "cells")

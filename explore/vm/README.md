@@ -1,6 +1,6 @@
 # GPU runbook
 
-Used on 22 and 23 December 2026 in project `agrosbio`: about 40 GPU hours and one 64-core CPU machine for half a day. All costs are estimates and not read from billing. The user's 17 other VMs are off limits. Name every machine and disk `morphot-*`, so a filter finds them all.
+Used on 22 and 23 December 2026 in project `agrosbio`: about 45 GPU hours and one 64-core CPU machine for most of a day. All costs are estimates and not read from billing. The user's 17 other VMs are off limits. Name every machine and disk `morphot-*`, so a filter finds them all.
 
 ## Steps
 
@@ -31,6 +31,13 @@ python other_encoders.py ...;  python pooling.py ...
 
 About 15 minutes per script and encoder. Panels of 5,000 genes need 5 to 10 GB per process in `sibling.py`: at most 12 at once.
 
+## The fine-tuned model and the image-only regions (H24, grid)
+
+1. CPU machine: `recrop.py` cuts the 56 um crops again from the public images, `grid.py tiles` the tissue tiles.
+2. GPU: `deep_all.py` (one encoder on all 60 HEST sections, 2.1 hours on an A100 40 GB; features of 99 sections, one hour), then `grid.py embed`.
+3. CPU machine: `finetuned.py sums`, `digest`, freeze the card, `run`, `test`, `verdict`; `grid.py run`, `test`, `report`. Ten minutes each with 20 processes.
+4. Exploratory: `followup.py` after H23, `scales.py` after H24. Panels of 5,000 genes take 14 minutes per section in `scales.py`.
+
 ## Good to know
 
 - Quota: one on-demand A100 40 GB, one 80 GB, 16 spot 40 GB. On 22 December only us-central1-c had any.
@@ -40,3 +47,8 @@ About 15 minutes per script and encoder. Panels of 5,000 genes need 5 to 10 GB p
 - Always set `shutdown -h` in the startup script.
 - From Windows, `gcloud compute scp` takes one remote file at a time. `pkill -f NAME` over SSH kills its own shell if the command line contains NAME, so put it in a script file.
 - `prep.py` refuses the sealed lung study.
+- **Do not restart the CPU machine without reading `cpu_start.sh`.** An older version formatted the data disk at every start. Copy results home before a stop.
+- `gcloud` asks for a new login after some hours, and only the user can give it. Then no machine can be created, started or deleted. SSH with `~/.ssh/google_compute_engine` still works on running machines, and through the CPU machine (`ssh -W`) also to internal addresses. Stop a machine from inside with `sudo shutdown -h now`; its disks still cost money until they are deleted.
+- `newsec.py` reads its third argument as a temporary file suffix. Scripts that import it must set `sys.argv`.
+- `http.server` marks symbolic links with "@" in its listing, so a list of files read from it can miss them.
+- Two processes that convert the same image write the same temporary file. Convert first, then start the rest.

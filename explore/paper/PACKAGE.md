@@ -13,7 +13,7 @@ This reads `explore/results` and writes the figures, the tables and the numbers 
 
 ## Use the method
 
-`explore/method.py` is the method in about 110 lines of NumPy: learn the feature prior from past studies, correct public weights with a few labeled cells, choose regions from the image. `python explore/method.py` runs it on simulated slides.
+`explore/method.py` is the method in about 130 lines of NumPy: learn the feature prior from past studies, correct public weights with a few labeled cells, choose the strength of the correction, choose regions from the image. `python explore/method.py` runs it on simulated slides.
 
 ## What is where
 
@@ -32,6 +32,7 @@ This reads `explore/results` and writes the figures, the tables and the numbers 
 | `explore/vm/sibling.py` | H23, labels from other sections of the same study. |
 | `explore/vm/recrop.py`, `deep_all.py`, `finetuned.py` | H24, the fine-tuned encoder on the new studies. |
 | `explore/vm/followup.py`, `grid.py` | Exploratory analyses after H21 to H23: other gene covariances, other rules for regions, shared glass slides, regions chosen on image tiles. |
+| `explore/vm/scales.py` | Exploratory analysis after H24: the scale of the correction chosen by cross-validation on the labeled cells. |
 | `explore/vm/encoders.py`, `other_encoders.py`, `pooling.py` | Two other encoders, and weighted pooling as a rival of the correction. |
 | `explore/vm/deep.py`, `baselines.py` | H18, stronger public models. |
 | `explore/vm/theory.py`, `theory2.py`, `surface.py` | H17 and H20, the variance-components account. |

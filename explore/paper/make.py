@@ -67,7 +67,7 @@ def collect():
     for name in ("shift_hest", "region_hest"):
         if (LOCAL / f"paper/{name}.json").exists():
             put(name, read(LOCAL / f"paper/{name}.json"))
-    for name, source in (("method_encoders", "method_enc"), ("pooling", "pooling"), ("sibling_hest", "sibling_hest"), ("followup", "followup"), ("grid", "grid")):
+    for name, source in (("method_encoders", "method_enc"), ("pooling", "pooling"), ("sibling_hest", "sibling_hest"), ("followup", "followup"), ("grid", "grid"), ("scales", "scales"), ("h18_curve", "h18_curve")):
         if (LOCAL / f"paper/{source}.json").exists():
             put(name, read(LOCAL / f"paper/{source}.json"))
     print("collected")
@@ -307,21 +307,44 @@ def numbers():
     b, r = v["by_study"], v["r"]
     claim(abs(r["frozen|public"] - h19["metrics"]["r"]["all_public"]) < 1e-6 and abs(r["frozen|within"] - h19["metrics"]["r"]["within"]) < 1e-6, "H24 repeats the frozen models")
     for a, x in (("lora|public", "Public"), ("lora|within", "Own"), ("lora|ridge_300", "RidgeR"), ("lora|both_300", "PriorR"), ("mlp|public", "MlpPublic")):
-        m("t" + x, r[a])
-    m("tRatio", v["ratio"]), m("tLeft", 100 * v["gap_left"], pct), m("tP", v["ridge_p"], "{:.3f}"), m("tRegionP", v["method_p"], "{:.3f}"), m("tPoints", v["method_points"], pct), m("tRegionWins", v["method_wins"], pct), m("tGapWins", v["wins_gap"], pct)
-    m("tFixed", 100 * (r["lora|public"] - r["frozen|public"]) / (r["frozen|within"] - r["frozen|public"]), pct), m("tBetterWins", v["better_public"]["wins"], pct), m("tBetterP", v["better_public"]["p"], "{:.3f}")
-    m("tMlpLeft", 100 * v["mlp"]["gap_left"], pct), m("tMlpWins", v["mlp"]["wins"], pct), m("tMlpRidge", 100 * v["mlp"]["closes"]["ridge_300"], pct), m("tMlpPrior", 100 * v["mlp"]["closes"]["both_300"], pct)
-    m("tPriorPoints", v["prior"]["points"], pct), m("tPriorWins", v["prior"]["wins"], pct), m("tPriorP", v["prior"]["p"], "{:.3f}")
+        m("ft" + x, r[a])
+    m("ftRatio", v["ratio"]), m("ftLeft", 100 * v["gap_left"], pct), m("ftP", v["ridge_p"], "{:.3f}"), m("ftRegionP", v["method_p"], "{:.3f}"), m("ftPoints", v["method_points"], pct), m("ftRegionWins", v["method_wins"], pct), m("ftGapWins", v["wins_gap"], pct)
+    m("ftFixed", 100 * (r["lora|public"] - r["frozen|public"]) / (r["frozen|within"] - r["frozen|public"]), pct), m("ftBetterWins", v["better_public"]["wins"], pct), m("ftBetterP", v["better_public"]["p"], "{:.3f}")
+    m("ftMlpLeft", 100 * v["mlp"]["gap_left"], pct), m("ftMlpWins", v["mlp"]["wins"], pct), m("ftMlpRidge", 100 * v["mlp"]["closes"]["ridge_300"], pct), m("ftMlpPrior", 100 * v["mlp"]["closes"]["both_300"], pct)
+    m("ftPriorPoints", v["prior"]["points"], pct), m("ftPriorWins", v["prior"]["wins"], pct), m("ftPriorP", v["prior"]["p"], "{:.3f}")
     for a, x in (("ridge_300", "Ridge"), ("both_300", "Prior"), *((f"4x75|{k}|{c}", w + y) for k, w in RULES.items() for c, y in (("both", ""), ("ridge", "Ridge")))):
         if f"lora|{a}" in v["closes"]:
-            m("t" + x, 100 * v["closes"][f"lora|{a}"], pct)
+            m("ft" + x, 100 * v["closes"][f"lora|{a}"], pct)
+    claim([u for u in b["lora|within"] if b["lora|within"][u] < b["lora|public"][u]] == ["GSE312932 systemic sclerosis skin"], "the fine-tuned public model is ahead in systemic sclerosis only")
+    m("ftRidgeWins", sum(b["lora|ridge_300"][u] > b["lora|public"][u] for u in b["lora|public"]), pct)
+    # Holm's procedure over the claims about the new studies
+    ps = dict(H19=h19["metrics"]["local_300_beats_public_p"], H21=read(RES / "H21.json")["metrics"]["gain_p"], H22=max(read(RES / "H22.json")["metrics"][k] for k in ("over_random_p", "over_matched_p")), H23=read(RES / "H23.json")["metrics"]["one_slide_p"], H24=max(v["ridge_p"], v["method_p"]))
+    adj, top = {}, 0
+    for n, k in enumerate(sorted(ps, key=ps.get)):
+        top = adj[k] = max(top, min(1, ps[k] * (len(ps) - n)))
+    claim(abs(adj["H19"] - adj["H22"]) < 1e-9 and max(adj.values()) - min(adj[k] for k in ("H21", "H23", "H24")) < 1e-9, "two groups of adjusted p values")
+    m("holmLow", adj["H19"], "{:.3f}"), m("holmHigh", adj["H21"], "{:.3f}")
     # regions chosen from the image alone, on a regular grid of tiles
     v, old = read(RES / "paper/grid.json"), read(RES / "H22.json")["metrics"]
     claim(all(abs(v["closes"][f"4x75|{a}"] - old["closes"][f"4x75|{a}|both"]) < 1e-9 for a in ("chosen", "random")), "the tile analysis compares with the regions of H22")
     for a in ("chosen", "identity", "random"):
         m("i" + RULES[a], 100 * v["closes"][f"tiles {a}|both"], pct), m("i" + RULES[a] + "Ridge", 100 * v["closes"][f"tiles {a}|ridge"], pct)
     m("iWins", v["wins"], pct), m("iP", v["p"], "{:.3f}")
-    m("gpuHours", "40")                                              # estimated from the logs of the machines
+    # the scale of the correction, chosen on the labeled cells of the section
+    v, at = read(RES / "paper/scales.json"), lambda a: v["grid"].index(a)
+    claim(abs(v["new"]["spread|both"]["curve"][at(1.4e-5)] - read(RES / "H21.json")["metrics"]["closes"]["both_300"]) < 1e-9 and abs(v["tuned"]["spread|ridge"]["curve"][at(2e-5)] - read(RES / "H24.json")["metrics"]["closes"]["lora|ridge_300"]) < 1e-9, "the list of scales contains the frozen ones")
+    for k, w in (("hest", "H"), ("new", "N"), ("tuned", "T")):
+        b = {a: v[k][a] for a in v[k]}
+        for where, x in (("spread", "Spread"), ("chosen", "Chosen"), ("random", "Random")):
+            for c, y in (("both", ""), ("ridge", "Ridge")):
+                m(f"v{w}{x}{y}", 100 * b[f"{where}|{c}"]["cv"], pct), m(f"v{w}{x}{y}Wins", b[f"{where}|{c}"]["cv_wins"], pct), m(f"v{w}{x}{y}Best", 100 * max(b[f"{where}|{c}"]["curve"]), pct)
+        for x, a, c in (("Prior", "spread|both", "spread|ridge"), ("Regions", "chosen|both", "random|both"), ("RegionsRidge", "chosen|ridge", "random|ridge")):
+            d = [b[a]["by_study"][u] - b[c]["by_study"][u] for u in b[a]["by_study"]]
+            m(f"v{w}{x}Over", sum(q > 0 for q in d), pct), len(d) < 13 and m(f"v{w}{x}P", signs(d), "{:.3f}")
+
+    q = read(RES / "paper/h18_curve.json")
+    claim(q["lora+300"][5] > q["lora+300"][3] and q["ridge+300"][5] < q["ridge+300"][3] and max(q["lora+300"]) == q["lora+300"][4] and max(q["ridge+300"]) == q["ridge+300"][4], "the folds of H18 point to a weaker correction for the fine-tuned encoder")
+    m("gpuHours", "45")                                              # estimated from the logs of the machines
     return m
 
 
@@ -460,6 +483,18 @@ def tables():
     for a, name in (("random", "4 regions, random"), ("s2omics", "4 regions, S2-omics score"), ("identity", r"4 regions, expected error, $\Gamma=I$"), ("chosen", "4 regions, expected error")):
         out.append(" & ".join([name] + [f"{100 * v['closes'][f'4x75|{a}|{c}']:.0f}" for v in R for c in ("ridge", "both")]) + r" \\")
     put("tab_steps", out + [" & ".join(["Spread over the half"] + [f"{100 * v['closes'][f'spread|{c}']:.0f}" for v in R for c in ("ridge", "both")]) + r" \\"])
+    q, out = read(RES / "paper/scales.json"), []
+    for where, name in (("spread", "Spread"), ("random", "4 regions, random"), ("chosen", "4 regions, expected error")):
+        for c, how, scale in (("ridge", "Ridge", 2e-5), ("both", "Shift prior", 1.4e-5)):
+            out.append(" & ".join([name if c == "ridge" else "", how] + [f"{100 * x:.0f}" for k in ("hest", "new", "tuned") for x in (q[k][f"{where}|{c}"]["curve"][q["grid"].index(scale)], q[k][f"{where}|{c}"]["cv"])]) + r" \\")
+    put("tab_scale", out)
+    r = read(RES / "H24.json")["metrics"]["r"]
+    out = []
+    for a, own, name in (("frozen", "frozen", "Ridge on frozen features"), ("mlp", "frozen", "Small network on frozen features"), ("lora", "lora", "Encoder fine-tuned on public RNA")):
+        lo, hi = r[f"{a}|public"], r[f"{own}|within"]
+        q = [r[f"{a}|{c}_300"] for c in ("ridge", "both")]
+        out.append(f"{name} & {lo:.3f} & {q[0]:.3f} & {q[1]:.3f} & {hi:.3f} & {100 * (hi - lo) / (r['frozen|within'] - r['frozen|public']):.0f} & " + " & ".join(f"{100 * (x - lo) / (hi - lo):.0f}" for x in q) + r" \\")
+    put("tab_tuned", out)
     # secondary analyses of the confirmation
     p = RES / "paper/H19.secondary.json"
     if p.exists():

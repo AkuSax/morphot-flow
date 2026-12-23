@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CARDS = [f"H{k}" for k in range(11, 25) if (ROOT / f"explore/cards/H{k}.json").exists()]
 FILES = ["explore/__init__.py", "explore/swarm.py", "explore/method.py", "explore/results/paper/slide.npz", "explore/paper/make.py", "explore/paper/refs.bib", *(f"explore/cards/{i}.json" for i in CARDS)]
 GLOBS = ["explore/results/paper/*.json", "explore/vm/*.py", "explore/vm/new_manifest.json"]
-GENERATED = [f"{n}.tex" for n in "numbers tab_new tab_cards tab_sens tab_second tab_stronger tab_stronger_main tab_prior tab_regions tab_sibling tab_steps".split()]
+GENERATED = [f"{n}.tex" for n in "numbers tab_new tab_cards tab_sens tab_second tab_stronger tab_stronger_main tab_prior tab_regions tab_sibling tab_steps tab_scale tab_tuned".split()]
 
 
 def git(key):
