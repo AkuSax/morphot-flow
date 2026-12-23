@@ -61,7 +61,9 @@ def collect():
     put("final", read(LOCAL / "paper/final.json")), put("encoders", read(LOCAL / "paper/enc.json"))
     q = read(LOCAL / "paper/regions.json")
     put("regions", {k: dict(radius_um=v["4x75 radius um"], chosen_um=v["4x75 distance um"][0], all_um=v["4x75 distance um"][1], halves=v["halves"]) for k, v in q.items()})
-    (P / "slide.npz").write_bytes((LOCAL / "paper/slide.npz").read_bytes())                 # H&E of one section at 3 um per pixel, Zenodo 17508360, CC BY 4.0
+    z = np.load(LOCAL / "paper/slide.npz")                                                   # H&E of one section at 3 um per pixel, Zenodo 17508360, CC BY 4.0
+    cut = (max(z["train0"][:, 1].max(), z["test1"][:, 1].max()) + min(z["test0"][:, 1].min(), z["train1"][:, 1].min())) / 2
+    np.savez_compressed(P / "slide.npz", cut=cut, **{k: z[k] for k in ("img", "lo", "px", "centres0", "radius0")})
     for name in ("shift_hest", "region_hest"):
         if (LOCAL / f"paper/{name}.json").exists():
             put(name, read(LOCAL / f"paper/{name}.json"))
@@ -553,8 +555,7 @@ def fig_method(plt):
     z = np.load(RES / "paper/slide.npz")
     to = lambda u: (u - z["lo"]) / z["px"]
     ax[0].imshow(z["img"], interpolation="lanczos")
-    cut = (max(z["train0"][:, 1].max(), z["test1"][:, 1].max()) + min(z["test0"][:, 1].min(), z["train1"][:, 1].min())) / 2
-    ax[0].axhline(to(np.array([0, cut]))[1], color=INK, lw=.8, ls=(0, (4, 3)))
+    ax[0].axhline(to(np.array([0, float(z["cut"])]))[1], color=INK, lw=.8, ls=(0, (4, 3)))
     for c, r in zip(to(z["centres0"]), z["radius0"] / z["px"]):
         ax[0].add_patch(Circle(c, r, fill=False, ec=INK, lw=1.3))
     h, w = z["img"].shape[:2]
