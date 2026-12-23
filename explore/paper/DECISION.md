@@ -1,12 +1,13 @@
 # Submit to ICML 2027? | 23 December 2026
 
-**Yes.** The main result held up in a test that could have failed, the method held up in a second one, and another AI system reproduced both from the raw counts. I found no published paper with the main result. My estimate of acceptance is about one in three. The average at ICML is about one in four, so this is a fair chance and not a safe one.
+**Yes.** The main result held up in a test that could have failed, the method held up in two more, and another AI system reproduced the gap and both parts of the method from the raw counts. I found no published paper with the main result. My estimate of acceptance is about one in three. The average at ICML is about one in four, so this is a fair chance and not a safe one.
 
 ## Why yes
 
 - **The gap is real.** 1.44 times on 39 new sections from 8 studies, same direction in all 8 (p = 0.004, the smallest value that 8 studies allow). Rules were fixed before.
 - **Obvious objections were tested.** Stain normalization, feature alignment, a fine-tuned encoder, a small network and two other encoders all leave the gap in place.
-- **There is a method, not only a measurement.** 300 cells from four regions chosen on the H&E image close 84% of the gap. Random regions with the usual correction close 55%.
+- **There is a method, not only a measurement.** 300 cells from four regions chosen on the H&E image close 84% of the gap. Random regions with the usual correction close 55%. Two other encoders give the same picture (81 against 43%, 84 against 52%).
+- **One finding is new to me and useful in practice.** RNA from one other slide of the study closes the gap in kidney, marrow and skin, and almost nothing of it in four cancer studies. The split was noticed after the test and needs a second look in new data.
 - **The paper is honest about what failed.** All frozen tests are listed, including the failed ones.
 
 ## What reviewers will attack
