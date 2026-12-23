@@ -23,7 +23,7 @@ for r in (r for r in rows if r["id"] == i):
     z = Z[tr] - Z[tr].mean(0)
     v = (y[tr] - y[tr].mean(0)) / np.maximum(y[tr].std(0), 1e-6)
     d = np.concatenate([cdist(um[te[k:k + 500]], um[tr]).min(1) for k in range(0, len(te), 500)])
-    diff = 0
+    diff, n = 0, 0
     for a in (0, 3, 5):                                  # three of the penalties
         W1 = np.linalg.solve(z.T @ z + L.ALPHAS[a] * np.eye(512), z.T @ v[:, good])
         W0 = np.zeros_like(W1)
@@ -38,6 +38,8 @@ for r in (r for r in rows if r["id"] == i):
             for name, W in (("within", W1), ("all_public", W0)):
                 if name + b in r["r"]:
                     P = Z[q] @ W
-                    m = np.mean([(np.corrcoef(P[:, k], B[q, g])[0, 1] + np.corrcoef(P[:, k], C[q, g])[0, 1]) / 2 / np.sqrt(rel[g]) for k, g in enumerate(good)])
-                    diff = max(diff, abs(m - r["r"][name + b][a]))
-    print(i, "half", r["half"], "genes", len(good), "largest difference", f"{diff:.1e}", flush=True)
+                    cc = lambda u, v: np.corrcoef(u, v)[0, 1] if u.std() * v.std() > 0 else 0.   # as ladder.corr
+                    m = np.mean([(cc(P[:, k], B[q, g]) + cc(P[:, k], C[q, g])) / 2 / np.sqrt(rel[g]) for k, g in enumerate(good)])
+                    n += 1
+                    diff = max(diff, abs(m - r["r"][name + b][a])) if np.isfinite(m) else np.inf
+    print(i, "half", r["half"], "genes", len(good), n, "numbers, largest difference", f"{diff:.1e}", flush=True)

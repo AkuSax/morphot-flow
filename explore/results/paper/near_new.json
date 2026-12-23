@@ -1,0 +1,224 @@
+{
+ "metrics": {
+  "studies": 8,
+  "gap_under_500um": 0.09100538222968729,
+  "gap_over_1mm": 0.07483366011646712,
+  "gap_over_1mm_vs_under_500um": 0.8222992781635203,
+  "bins": {
+   "0-500": {
+    "studies": 8,
+    "within": 0.27713145651189103,
+    "all_public": 0.18612607428220374
+   },
+   "500-1000": {
+    "studies": 8,
+    "within": 0.27032463467008694,
+    "all_public": 0.18471125115045933
+   },
+   "1000-2000": {
+    "studies": 8,
+    "within": 0.2607876160836198,
+    "all_public": 0.18288409102722725
+   },
+   "2000+": {
+    "studies": 7,
+    "within": 0.242803517137084,
+    "all_public": 0.1814039848944668
+   },
+   "1000+": {
+    "studies": 8,
+    "within": 0.2608167066365102,
+    "all_public": 0.18598304652004305
+   }
+  },
+  "patch_studies": 8,
+  "closes": {
+   "spread_300": 0.5632822427624858,
+   "band_300": 0.48909338320437346,
+   "patch_300": 0.22404946048120955,
+   "patch_1000": 0.4661878610700864,
+   "patch_2000": 0.5751667257846468
+  },
+  "r": {
+   "within": 0.274524896253508,
+   "all_public": 0.190455251988621,
+   "spread_300": 0.2378101897583909,
+   "band_300": 0.23157315872692275,
+   "patch_300": 0.20929101042901616,
+   "patch_1000": 0.22964749962939174,
+   "patch_2000": 0.23880931401833608
+  },
+  "band300_minus_patch300": 0.2650439227231639,
+  "band300_minus_patch2000": -0.08607334258027333
+ },
+ "table": {
+  "all_public": {
+   "GSE351850 breast atlas": 0.22719112808875921,
+   "GSE349917 brain tumours": 0.23060563259534106,
+   "GSE335962 bone marrow": 0.06706471881659808,
+   "GSE312932 systemic sclerosis skin": 0.2117803392440137,
+   "Zenodo 17508360 diabetic skin": 0.3502696529801772,
+   "GSE300147 head and neck": 0.11578124649432324,
+   "GSE311609 lung and breast": 0.1940190446780174,
+   "Zenodo 15789780 kidney": 0.12693025301173833
+  },
+  "all_public|0-500": {
+   "GSE349917 brain tumours": 0.2364152986194732,
+   "GSE335962 bone marrow": 0.05123686429633747,
+   "GSE351850 breast atlas": 0.20868374939718645,
+   "GSE312932 systemic sclerosis skin": 0.22180762862363976,
+   "Zenodo 17508360 diabetic skin": 0.36177980764740425,
+   "GSE300147 head and neck": 0.11444456499649913,
+   "GSE311609 lung and breast": 0.18450711180142154,
+   "Zenodo 15789780 kidney": 0.11013356887566805
+  },
+  "all_public|1000+": {
+   "GSE351850 breast atlas": 0.22809528524765163,
+   "GSE349917 brain tumours": 0.2297186246838217,
+   "GSE335962 bone marrow": 0.06921017775671914,
+   "GSE312932 systemic sclerosis skin": 0.18339204492735145,
+   "Zenodo 17508360 diabetic skin": 0.3401181684919684,
+   "GSE300147 head and neck": 0.12336341958941414,
+   "GSE311609 lung and breast": 0.1872104913531446,
+   "Zenodo 15789780 kidney": 0.1267561601102732
+  },
+  "all_public|1000-2000": {
+   "GSE351850 breast atlas": 0.22688671141533037,
+   "GSE349917 brain tumours": 0.22127146848023954,
+   "GSE335962 bone marrow": 0.062420358250082915,
+   "GSE312932 systemic sclerosis skin": 0.19170212218621652,
+   "Zenodo 17508360 diabetic skin": 0.3362365746376036,
+   "GSE300147 head and neck": 0.12336341958941414,
+   "GSE311609 lung and breast": 0.18969948640443782,
+   "Zenodo 15789780 kidney": 0.11149258725449286
+  },
+  "all_public|2000+": {
+   "GSE351850 breast atlas": 0.22726912426671844,
+   "GSE349917 brain tumours": 0.23673816484686366,
+   "GSE335962 bone marrow": 0.07675253161139857,
+   "GSE312932 systemic sclerosis skin": 0.0794243796894468,
+   "Zenodo 17508360 diabetic skin": 0.3402067138791975,
+   "Zenodo 15789780 kidney": 0.12846049986171915,
+   "GSE311609 lung and breast": 0.18097648010592315
+  },
+  "all_public|500-1000": {
+   "GSE351850 breast atlas": 0.22100359937537103,
+   "GSE349917 brain tumours": 0.22722460949318193,
+   "GSE335962 bone marrow": 0.05860459004533364,
+   "GSE312932 systemic sclerosis skin": 0.2019490655829083,
+   "Zenodo 17508360 diabetic skin": 0.34650485510544693,
+   "GSE300147 head and neck": 0.10185015396911128,
+   "GSE311609 lung and breast": 0.19726260278009797,
+   "Zenodo 15789780 kidney": 0.1232905328522235
+  },
+  "band_300": {
+   "GSE351850 breast atlas": 0.2443290069519314,
+   "GSE349917 brain tumours": 0.3083800093321598,
+   "GSE335962 bone marrow": 0.08379246683630925,
+   "GSE312932 systemic sclerosis skin": 0.2108638913344087,
+   "Zenodo 17508360 diabetic skin": 0.40607244924476704,
+   "GSE300147 head and neck": 0.15377821880867001,
+   "GSE311609 lung and breast": 0.20556570450348804,
+   "Zenodo 15789780 kidney": 0.2398035228036478
+  },
+  "patch_1000": {
+   "GSE351850 breast atlas": 0.22803672184719215,
+   "GSE349917 brain tumours": 0.3165824921380344,
+   "GSE335962 bone marrow": 0.08377887934527034,
+   "GSE312932 systemic sclerosis skin": 0.21493565028875594,
+   "Zenodo 17508360 diabetic skin": 0.3872825356846783,
+   "GSE300147 head and neck": 0.1576188467204521,
+   "GSE311609 lung and breast": 0.2037248637305501,
+   "Zenodo 15789780 kidney": 0.24522000728020057
+  },
+  "patch_2000": {
+   "GSE351850 breast atlas": 0.22953389996584456,
+   "GSE349917 brain tumours": 0.33392467831092265,
+   "GSE335962 bone marrow": 0.08722208515479674,
+   "GSE312932 systemic sclerosis skin": 0.21692132383258034,
+   "Zenodo 17508360 diabetic skin": 0.3983812159828137,
+   "GSE300147 head and neck": 0.1726397860722233,
+   "GSE311609 lung and breast": 0.2117608856010364,
+   "Zenodo 15789780 kidney": 0.26009063722647086
+  },
+  "patch_300": {
+   "GSE351850 breast atlas": 0.22385527249724416,
+   "GSE349917 brain tumours": 0.2822476776668349,
+   "GSE335962 bone marrow": 0.07894389638791545,
+   "GSE312932 systemic sclerosis skin": 0.19811527557557151,
+   "Zenodo 17508360 diabetic skin": 0.37452613488378184,
+   "GSE300147 head and neck": 0.11866109208567727,
+   "GSE311609 lung and breast": 0.19690684551964072,
+   "Zenodo 15789780 kidney": 0.20107188881546356
+  },
+  "spread_300": {
+   "GSE351850 breast atlas": 0.2536007174141226,
+   "GSE349917 brain tumours": 0.3235524642870257,
+   "GSE335962 bone marrow": 0.08439289516379476,
+   "GSE312932 systemic sclerosis skin": 0.2123841262870837,
+   "Zenodo 17508360 diabetic skin": 0.40837941245062054,
+   "GSE300147 head and neck": 0.16674020712947465,
+   "GSE311609 lung and breast": 0.20664879930714036,
+   "Zenodo 15789780 kidney": 0.24678289602786482
+  },
+  "within": {
+   "GSE351850 breast atlas": 0.26784472624326533,
+   "GSE349917 brain tumours": 0.38325706398033044,
+   "GSE335962 bone marrow": 0.0995718891588462,
+   "GSE312932 systemic sclerosis skin": 0.22900167814807948,
+   "Zenodo 17508360 diabetic skin": 0.47492374068850196,
+   "GSE300147 head and neck": 0.24879866552715765,
+   "GSE311609 lung and breast": 0.20922273399719624,
+   "Zenodo 15789780 kidney": 0.2835786722846867
+  },
+  "within|0-500": {
+   "GSE349917 brain tumours": 0.38059565367842163,
+   "GSE335962 bone marrow": 0.09015580289227537,
+   "GSE351850 breast atlas": 0.26097447634400567,
+   "GSE312932 systemic sclerosis skin": 0.2618497592193111,
+   "Zenodo 17508360 diabetic skin": 0.4836611228677427,
+   "GSE300147 head and neck": 0.264446621426965,
+   "GSE311609 lung and breast": 0.20989532276615488,
+   "Zenodo 15789780 kidney": 0.2654728929002519
+  },
+  "within|1000+": {
+   "GSE351850 breast atlas": 0.26747315117756204,
+   "GSE349917 brain tumours": 0.375691179871471,
+   "GSE335962 bone marrow": 0.09723466812342128,
+   "GSE312932 systemic sclerosis skin": 0.19199931971870046,
+   "Zenodo 17508360 diabetic skin": 0.46012664443308815,
+   "GSE300147 head and neck": 0.21982861252568328,
+   "GSE311609 lung and breast": 0.1938560591762365,
+   "Zenodo 15789780 kidney": 0.28032401806591856
+  },
+  "within|1000-2000": {
+   "GSE351850 breast atlas": 0.267220805028459,
+   "GSE349917 brain tumours": 0.3711238341335742,
+   "GSE335962 bone marrow": 0.09050454118645677,
+   "GSE312932 systemic sclerosis skin": 0.2005984581761128,
+   "Zenodo 17508360 diabetic skin": 0.45726863572079834,
+   "GSE300147 head and neck": 0.21982861252568328,
+   "GSE311609 lung and breast": 0.1970858991399877,
+   "Zenodo 15789780 kidney": 0.28267014275788593
+  },
+  "within|2000+": {
+   "GSE351850 breast atlas": 0.26562366290790973,
+   "GSE349917 brain tumours": 0.3734213495883614,
+   "GSE335962 bone marrow": 0.09338012413981556,
+   "GSE312932 systemic sclerosis skin": 0.06165825680308572,
+   "Zenodo 17508360 diabetic skin": 0.46041816479692704,
+   "Zenodo 15789780 kidney": 0.2715852804377641,
+   "GSE311609 lung and breast": 0.1735377812857246
+  },
+  "within|500-1000": {
+   "GSE351850 breast atlas": 0.26137236101318134,
+   "GSE349917 brain tumours": 0.3897592892508468,
+   "GSE335962 bone marrow": 0.09214429001575904,
+   "GSE312932 systemic sclerosis skin": 0.20776719770327107,
+   "Zenodo 17508360 diabetic skin": 0.4695257397259104,
+   "GSE300147 head and neck": 0.23546979466714743,
+   "GSE311609 lung and breast": 0.21613646622547866,
+   "Zenodo 15789780 kidney": 0.2904219387591007
+  }
+ }
+}
