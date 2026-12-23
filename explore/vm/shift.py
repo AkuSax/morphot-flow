@@ -6,16 +6,16 @@ python shift.py run hest|new LEARNED OUT PART N      one npz per section: raw co
 python shift.py test LEARNED OUT ID ...          one half of some sections in plain NumPy, learning included, prints differences only
 python shift.py report OUT [SCALES.json]             HEST only, chooses the scale of every arm
 python shift.py digest LEARNED                       checksum of code and data for the cards
-python shift.py verdict OUT RESULT.json              H21 on the new sections; `run new` refuses to start unless the card is frozen on these files
+python shift.py verdict hest|new OUT RESULT.json     H21 on the new sections; `run new` refuses to start unless the card is frozen on these files
 
 The link of a new slide is the public one plus a shift, W0 + D. The ridge correction of H19 takes the entries of D as independent and equally
 large. Here Cov(D) = a * Gamma x Sigma: Gamma over the 512 image components, Sigma over the genes.
 
 Gamma: for each HEST section, public weights are fitted without its unit and the shift is estimated twice, in the two halves of the section.
 Products across the halves carry no cell noise, and their average over genes gives Gamma. Every unit counts once.
-Sigma: genes that vary together are taken to shift together. Co-expression comes from products of two thinned halves of the counts, which carry
-no counting noise either: 100 components of the average over the public units and 10 components of the labelled cells of the slide itself.
-Both matrices are mixed with the identity. The posterior mean is a ridge regression again: with Z Gamma Z' = U s U' and Sigma = V l V',
+Sigma: genes that vary together are taken to shift together. Their co-expression is read off the labelled cells of the slide itself, from products
+of two thinned halves of the counts, which carry no counting noise either, and cut to 10 components. (Co-expression in the public studies and
+products of the shifts over the image components were tried on HEST and added nothing to this.) Both matrices are mixed with the identity. The posterior mean is a ridge regression again: with Z Gamma Z' = U s U' and Sigma = V l V',
 D = a Gamma Z' U [ (U' R V) * l / (a s l' + 1) ] V'.
 """
 import hashlib
@@ -36,8 +36,8 @@ from stats import units
 
 ENC, DRAWS, NS, MU, LOW = "uni2h_56", 5, (100, 300, 1000), 1e4, .10
 SCALES = (3e-6, 5e-6, 7e-6, 1e-5, 1.4e-5, 2e-5, 2.8e-5, 4e-5, 5.7e-5, 8e-5, 1.1e-4)          # a; the noise variance of a standardized gene is 1
-G_MIX, PUBLIC, OWN, RANKS = .5, .2, .1, (100, 10)                                             # shares of Gamma and of the two co-expression parts, and their ranks
-MIX = dict(ridge=(0, 0, 0), features=(G_MIX, 0, 0), genes=(0, PUBLIC, OWN), both=(G_MIX, PUBLIC, OWN), no_own=(G_MIX, PUBLIC, 0), no_public=(G_MIX, 0, OWN))
+G_MIX, OWN, RANK = .5, .1, 10                                                                # shares of Gamma and of the co-expression, and its rank
+MIX = dict(ridge=(0, 0), features=(G_MIX, 0), genes=(0, OWN), both=(G_MIX, OWN))
 EYE = torch.eye(512, dtype=F)
 
 
@@ -53,43 +53,26 @@ def half_sums(out, first=0, step=1):
         np.savez(Path(out) / f"{i}.npz", genes=s["genes"], **d)
 
 
-def unit_mean(t):
-    return sum(sum(v) / len(v) for v in t.values()) / len(t)
-
-
 def learn(folder, out, leave):
-    """Gamma and the co-expression without the unit `leave`: neither its sections nor any public model that saw them take part."""
+    """Gamma without the unit `leave`: neither its sections nor any public model that saw them take part."""
     T = home.sums(ENC)
-    U = units(T)
-    new = leave == "none"
-    genes = sorted({str(g) for i in new_ids() for g in np.load(confirm.NEW / f"x/{i}.cells.npz")["genes"]} if new else {g for i, t in T.items() if U[i] == leave for g in t["col"]})
-    at = {g: k for k, g in enumerate(genes)}
-    gam, num, cnt = {}, 0, 0
-    for u in sorted(set(U.values()) - {leave}):
-        S, N = torch.zeros(len(genes), len(genes), dtype=F), torch.zeros(len(genes), len(genes), dtype=F)
-        for j in [j for j in T if U[j] == u]:
-            s = home.section(j, ENC)
-            k = [c for g, c in s["col"].items() if g in at]
-            q = torch.tensor([at[s["genes"][c]] for c in k])
-            m = zscore(s["B"][:, k].to(F)).T @ zscore(s["C"][:, k].to(F)) / len(s["B"])
-            S[q[:, None], q] += (m + m.T) / 2
-            N[q[:, None], q] += 1
-            z = np.load(Path(folder) / f"{j}.npz")
-            if "gram0" not in z or "gram1" not in z:
-                continue
-            pool = {k: t for k, t in T.items() if U[k] not in (u, leave)}
-            measured = {g for t in pool.values() for g in t["col"]}
-            gs = [str(g) for g in z["genes"] if g in measured]
-            c, D = [T[j]["col"][g] for g in gs], []
-            W0 = pooled_one(pool, gs)
-            for h in "01":
-                G, X = torch.tensor(z[f"gram{h}"]), torch.tensor(z[f"cross{h}"][:, c])
-                D.append(torch.linalg.solve(G + MU * EYE, X - G @ W0))
-            good = np.flatnonzero(np.minimum(z["rel0"][c], z["rel1"][c]) >= LOW)
-            m = D[0][:, good] @ D[1][:, good].T / len(good)
-            gam.setdefault(u, []).append((m + m.T) / 2)
-        num, cnt = num + S / N.clamp_min(1), cnt + (N > 0)
-    np.savez(out, genes=genes, gamma=unit_mean(gam).numpy(), sigma=(num / (cnt + 2)).numpy().astype(np.float32), unit=leave)
+    U, gam = units(T), {}
+    for j in T:
+        u, z = U[j], np.load(Path(folder) / f"{j}.npz")
+        if u == leave or "gram0" not in z or "gram1" not in z:
+            continue
+        pool = {k: t for k, t in T.items() if U[k] not in (u, leave)}
+        measured = {g for t in pool.values() for g in t["col"]}
+        gs = [str(g) for g in z["genes"] if g in measured]
+        c, D = [T[j]["col"][g] for g in gs], []
+        W0 = pooled_one(pool, gs)
+        for h in "01":
+            G, X = torch.tensor(z[f"gram{h}"]), torch.tensor(z[f"cross{h}"][:, c])
+            D.append(torch.linalg.solve(G + MU * EYE, X - G @ W0))
+        good = np.flatnonzero(np.minimum(z["rel0"][c], z["rel1"][c]) >= LOW)
+        m = D[0][:, good] @ D[1][:, good].T / len(good)
+        gam.setdefault(u, []).append((m + m.T) / 2)
+    np.savez(out, gamma=(sum(sum(v) / len(v) for v in gam.values()) / len(gam)).numpy(), unit=leave)
 
 
 def pooled_one(pool, genes, k=5):
@@ -103,45 +86,30 @@ def pooled_one(pool, genes, k=5):
     return W
 
 
-def factor(M, rank):
-    """The leading part of a covariance as F F', scaled to a mean variance of one."""
-    w, E = torch.linalg.eigh((M + M.T) / 2)
-    w, E = w[-rank:].clamp_min(0), E[:, -rank:]
-    return E * (w * len(M) / w.sum()).sqrt()
-
-
-def prior(learned, genes, spread):
-    """Factor of the mixed Gamma, which is first scaled to the identity in the units of the public images (spread: their covariance), and of the public co-expression."""
-    at = {str(g): k for k, g in enumerate(learned["genes"])}
-    k = [at[g] for g in genes]
+def prior(learned, spread):
+    """Factor of the mixed Gamma, which is first scaled to the identity in the units of the public images (spread: their covariance)."""
     G = torch.tensor(learned["gamma"])
     w, E = torch.linalg.eigh((G + G.T) / 2)
     G = (E * w.clamp_min(0)) @ E.T
-    G = G * spread.diagonal().sum() / (G * spread).sum()
-    return torch.linalg.cholesky((1 - G_MIX) * EYE + G_MIX * G), factor(torch.tensor(learned["sigma"][np.ix_(k, k)]).to(F), RANKS[0])
+    return torch.linalg.cholesky((1 - G_MIX) * EYE + G_MIX * G * spread.diagonal().sum() / (G * spread).sum())
 
 
 def spread(T):
     return sum(t["gram"] / t["n"] for t in T.values()) / len(T)
 
 
-def own_factor(B, C):
-    """factor() of the co-expression of a few labelled cells, through the 2n x 2n matrix that has the same leading part."""
+def genes_of(B, C, share=OWN):
+    """Eigenvectors and eigenvalues of Sigma = (1 - share) I + share O O', and the value outside of them. B, C: thinned halves of the labelled cells.
+
+    O O' is the leading part of their co-expression, scaled to a mean variance of one, found through the 2n x 2n matrix that has the same leading part."""
+    if not share:
+        return None, None, 1.
     B, C, n = zscore(B), zscore(C), len(B)
     Q, R = torch.linalg.qr(torch.cat([B, C]).T)
     M = R[:, :n] @ R[:, n:].T
     w, E = torch.linalg.eigh((M + M.T) / 2)
-    w, E = w[-RANKS[1]:].clamp_min(0), E[:, -RANKS[1]:]
-    return Q @ E * (w * B.shape[1] / w.sum()).sqrt()
-
-
-def genes_of(public, own, p, o):
-    """Eigenvectors and eigenvalues of Sigma = (1 - p - o) I + p P P' + o O O', and the value outside of them."""
-    parts = [M * w ** .5 for M, w in ((public, p), (own, o)) if w]
-    if not parts:
-        return None, None, 1.
-    V, s, _ = torch.linalg.svd(torch.cat(parts, 1), full_matrices=False)
-    return V, s.pow(2) + 1 - p - o, 1. - p - o
+    w = w[-RANK:].clamp_min(0)
+    return Q @ E[:, -RANK:], share * w * B.shape[1] / w.sum() + 1 - share, 1. - share
 
 
 def correction(z, R, f, sigma, scales, k):
@@ -166,7 +134,7 @@ def correction(z, R, f, sigma, scales, k):
 def one(i, s, T, learned, C):
     pub = [g for g in s["genes"] if any(g in t["col"] for t in T.values())]              # every gene that the public studies know, whatever its quality
     W0, col = pooled_one(T, pub), [s["col"][g] for g in pub]
-    f, P = prior(learned, pub, C)
+    f = prior(learned, C)
     out = {}
     for h, (tr, te) in enumerate(halves(s, "far")):
         if min(len(te), len(tr)) < L.MIN_TEST:
@@ -185,9 +153,9 @@ def one(i, s, T, learned, C):
             got, sets = {}, [p[:n] for p in (draws if n < len(tr) else draws[:1])]
             for p in sets:
                 z, B, G = centre(s["Z"][p]), s["B"][p][:, col].to(F), s["C"][p][:, col].to(F)
-                R, O = zscore(s["y"][p][:, col].to(F)) - z @ W0, own_factor(B, G)
-                for name, (g, a, o) in MIX.items():
-                    got[name] = got.get(name, 0) + score(W0[:, k] + correction(z, R, f if g else EYE, genes_of(P, O, a, o), SCALES, k))
+                R, sigma = zscore(s["y"][p][:, col].to(F)) - z @ W0, {o: genes_of(B, G, o) for o in (0, OWN)}
+                for name, (g, o) in MIX.items():
+                    got[name] = got.get(name, 0) + score(W0[:, k] + correction(z, R, f if g else EYE, sigma[o], SCALES, k))
             r.update({f"{name}_{n if n < len(tr) else 'all'}": v / len(sets) for name, v in got.items()})
         out.update({f"{h}|genes": np.array([pub[a] for a in k]), f"{h}|rel": rel[k].numpy(), **{f"{h}|r|{a}": v.numpy() for a, v in r.items()}})
     return out
@@ -199,7 +167,7 @@ def digest(learned):
     for n in ("shift.py", "region.py", "final.py", "confirm.py", "home.py", "ladder.py", "stats.py"):
         h.update((here / n).read_bytes().replace(b"\r\n", b"\n"))
     z = np.load(Path(learned) / "new.npz")
-    h.update(z["gamma"].tobytes() + z["sigma"].tobytes() + "|".join(z["genes"].tolist()).encode())
+    h.update(z["gamma"].tobytes())
     for i in new_ids():
         for f in (f"x/{i}.json", f"x/{i}.cells.npz", f"x/{i}.counts.npz", f"features/{ENC}/{i}.npy"):
             h.update((confirm.NEW / f).read_bytes())
@@ -261,16 +229,12 @@ def test(learned, out, ids):
     for i in ids:
         s, me = load(i)[0], U.get(i, "none")
         pub = [g for g in s["genes"] if any(g in t["col"] for j, t in T.items() if U[j] != me)]
-        gam, sig = {}, {}
+        gam = {}
         for j in T:
             u = U[j]
             if u == me:
                 continue
             o = home.section(j, ENC)
-            M, at = np.full((len(pub), len(pub)), np.nan), [(pub.index(g), b) for b, g in enumerate(o["genes"]) if g in set(pub)]
-            a_, b_ = np.array([x for x, _ in at]), np.array([x for _, x in at])
-            M[np.ix_(a_, a_)] = np.cov(std(o["B"].numpy().astype(float)[:, b_]).T, std(o["C"].numpy().astype(float)[:, b_]).T, bias=True)[:len(at), len(at):]
-            sig.setdefault(u, []).append((M + M.T) / 2)
             Z, y, B, C, sd = o["Z"].numpy(), o["y"].numpy().astype(float), o["B"].numpy().astype(float), o["C"].numpy().astype(float), sides(o["um"])
             if min(map(len, sd)) < 300:
                 continue
@@ -284,11 +248,6 @@ def test(learned, out, ids):
             m = sum(np.outer(D[0][:, b], D[1][:, b]) for b in ok) / len(ok)
             gam.setdefault(u, []).append((m + m.T) / 2)
         G = np.mean([np.mean(v, 0) for v in gam.values()], 0)
-        import warnings
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            per = np.array([np.nanmean(v, 0) for v in sig.values()])
-        S = np.nansum(per, 0) / (np.isfinite(per).sum(0) + 2)
         shape = sum(t["gram"] / t["n"] for t in T.values()) / len(T)
 
         def lead(M, rank):
@@ -296,7 +255,7 @@ def test(learned, out, ids):
             M = sum(max(w[-a], 0) * np.outer(E[:, -a], E[:, -a]) for a in range(1, rank + 1))
             return M * len(M) / np.trace(M)
         G = clip(G)
-        G, S = G * np.trace(shape) / (G * shape).sum(), lead(S, 100)
+        G = G * np.trace(shape) / (G * shape).sum()
         z0, worst = np.load(Path(out) / f"{i}.npz"), {}
         W0, sd = public((me,), pub), sides(s["um"])
         Z, y, B, C = s["Z"].numpy(), *(s[k][:, [s["col"][g] for g in pub]].numpy().astype(float) for k in "yBC")
@@ -310,7 +269,7 @@ def test(learned, out, ids):
             draws, r = (lambda q: [q.permutation(tr) for _ in range(5)])(np.random.default_rng([zlib.crc32(i.encode()), h])), lambda W: np.array([(c(Z[te] @ W[:, k], B[te, k]) + c(Z[te] @ W[:, k], C[te, k])) / 2 for k in keep])
             diff = lambda a, k, v: worst.__setitem__(a, max(worst.get(a, 0), float(np.nan_to_num(np.abs(v - z0[f"{h}|r|{a}"][k]), nan=np.inf).max())))
             diff("public", 0, r(W0))
-            for name, g, q, o, n, k in (("ridge", 0, 0, 0, 300, 5), ("features", .5, 0, 0, 300, 5), ("genes", 0, .2, .1, 300, 3), ("both", .5, .2, .1, 100, 3), ("both", .5, .2, .1, 300, 3), ("both", .5, .2, .1, 1000, 3)):
+            for name, g, o, n, k in (("ridge", 0, 0, 300, 5), ("features", .5, 0, 300, 5), ("genes", 0, .1, 300, 4), ("both", .5, .1, 100, 4), ("both", .5, .1, 300, 4), ("both", .5, .1, 1000, 4)):
                 if f"{h}|r|{name}_{n}" not in z0:
                     continue
                 got = 0
@@ -318,7 +277,7 @@ def test(learned, out, ids):
                     x = Z[p[:n]] - Z[p[:n]].mean(0)
                     R, g_ = std(y[p[:n]]) - x @ W0, SCALES[k] * ((1 - g) * eye + g * G)
                     own = lead(std(B[p[:n]]).T @ std(C[p[:n]]) / n, 10)
-                    got = got + r(W0 + solve_sylvester(g_ @ x.T @ x, np.linalg.inv((1 - q - o) * np.eye(len(pub)) + q * S + o * own), g_ @ x.T @ R)) / 5
+                    got = got + r(W0 + solve_sylvester(g_ @ x.T @ x, np.linalg.inv((1 - o) * np.eye(len(pub)) + o * own), g_ @ x.T @ R)) / 5
                 diff(f"{name}_{n}", k, got)
         print(i, {a: f"{v:.1e}" for a, v in worst.items()}, flush=True)
         if not worst or not max(worst.values()) < 1e-6:
@@ -356,21 +315,27 @@ def report(folder):
     return best
 
 
-def verdict(folder, result):
-    """H21 on the new sections: scales from HEST, one number per study."""
-    seen = [json.loads(p.read_text()) for p in Path(folder).glob("tested_*.json")]
-    if sum(map(len, seen)) < 2:
+def verdict(kind, folder, result):
+    """H21: one number per study on the new sections, with the scales of HEST. On HEST each unit gets the scales that are best on the others."""
+    if sum(len(json.loads(p.read_text())) for p in Path(folder).glob("tested_*.json")) < 2:
         raise SystemExit("not checked against NumPy yet")
-    pen = json.loads((Path(folder) / "scales.json").read_text())
-    t = {a: means(rows(folder, new_ids()), a, k) for a, k in pen.items()}
+    if kind == "new":
+        pen = json.loads((Path(folder) / "scales.json").read_text())
+        t = {a: means(rows(folder, new_ids()), a, k) for a, k in pen.items()}
+    else:
+        R, t = rows(folder, home.IDS), {}
+        pen = {a: {u: int(np.mean([r[3][a] for r in R if a in r[3] and r[0] != u], 0).argmax()) for u in {r[0] for r in R}} for a in sorted({a for r in R for a in r[3]})}
+        for a, k in pen.items():
+            t[a] = average([(u, p, i, float(v[a][k[u]])) for u, p, i, v in R if a in v])
     us = sorted(t["within"])
     v = {a: np.array([x[u] for u in us]) for a, x in t.items() if set(x) == set(us)}
-    gap, closes = (v["within"] - v["public"]).mean(), {a: float((x - v["public"]).mean() / (v["within"] - v["public"]).mean()) for a, x in v.items()}
+    closes = {a: float((x - v["public"]).mean() / (v["within"] - v["public"]).mean()) for a, x in v.items()}
     d = {n: v[f"both_{n}"] - v[f"ridge_{n}"] for n in NS}
-    m = dict(studies=len(us), gap=float(gap), gain_points=100 * (closes["both_300"] - closes["ridge_300"]), gain_p=signflip(d[300]), wins=int((d[300] > 0).sum()),
-             closes=closes, r={a: float(x.mean()) for a, x in v.items()}, p={n: signflip(x) for n, x in d.items()}, by_study={a: dict(zip(us, x.tolist())) for a, x in v.items()}, scales=pen)
-    Path(result).write_text(json.dumps(dict(metrics=m, notes="H21, see the card"), indent=1))
-    print(json.dumps({k: x for k, x in m.items() if k not in ("by_study",)}, indent=1))
+    m = dict(studies=len(us), gap=float((v["within"] - v["public"]).mean()), gain_points=100 * (closes["both_300"] - closes["ridge_300"]), gain_p=signflip(d[300]), wins=int((d[300] > 0).sum()),
+             closes=closes, r={a: float(x.mean()) for a, x in v.items()}, p={n: signflip(x) for n, x in d.items()}, wins_at={n: int((x > 0).sum()) for n, x in d.items()},
+             by_study={a: dict(zip(us, x.tolist())) for a, x in v.items()}, scales=pen)
+    Path(result).write_text(json.dumps(dict(metrics=m, notes=f"shift.py verdict {kind}"), indent=1))
+    print(json.dumps({k: x for k, x in m.items() if k not in ("by_study", "scales")}, indent=1))
 
 
 if __name__ == "__main__":
@@ -390,4 +355,4 @@ if __name__ == "__main__":
     elif a[1] == "digest":
         print(digest(a[2]))
     elif a[1] == "verdict":
-        verdict(a[2], a[3])
+        verdict(*a[2:5])

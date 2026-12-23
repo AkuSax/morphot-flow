@@ -2,8 +2,8 @@
 
 python region.py run hest|new LEARNED OUT PART N     one npz per section: raw correlation of every rule, design and correction, per gene
 python region.py test LEARNED OUT ID ...             the choice and the scores again in plain NumPy, prints differences only
-python region.py report hest|new OUT [RESULT.json]
-python region.py verdict OUT RESULT.json             H22 on the new sections
+python region.py report hest|new OUT
+python region.py verdict hest|new OUT RESULT.json    H22 on the new sections
 
 A candidate region is a disc around a random training cell that holds a fixed number of sampled cells (those of an earlier region do not count). A design takes R of 100 candidates, one after
 the other, with 300 cells in total. The rule of the paper takes the candidate that lowers the expected squared error on the tissue to predict most,
@@ -30,7 +30,7 @@ from stats import units
 DESIGNS = ((1, 300), (4, 75))
 CANDIDATES, RANDOM, MATCHED, K = 100, 10, 6, 12
 GAIN = 1e-4                                                             # scale of the prior in the rule
-SCALE = dict(both=1e-5, ridge=2e-5)                                     # scale of the prior in the correction
+SCALE = dict(both=1.4e-5, ridge=2e-5)                                     # scale of the prior in the correction
 
 
 def kmeans(X, k, rng, steps=20):
@@ -44,7 +44,7 @@ def kmeans(X, k, rng, steps=20):
 def one(i, s, T, learned, C):
     pub = [g for g in s["genes"] if any(g in t["col"] for t in T.values())]
     W0, col = shift.pooled_one(T, pub), [s["col"][g] for g in pub]
-    f, P = shift.prior(learned, pub, C)
+    f = shift.prior(learned, C)
     out = {}
     for h, (tr, te) in enumerate(halves(s, "far")):
         if min(len(te), len(tr)) < L.MIN_TEST:
@@ -66,9 +66,9 @@ def one(i, s, T, learned, C):
         score = Scorer(s["Z"][te], s["B"][te][:, col][:, k].to(F), s["C"][te][:, col][:, k].to(F))
 
         def fit(rows):
-            z, own = centre(Z[rows]), shift.own_factor(*(s[c][tr[rows]][:, col].to(F) for c in "BC"))
+            z, sigma = centre(Z[rows]), shift.genes_of(*(s[c][tr[rows]][:, col].to(F) for c in "BC"))
             R = zscore(y[rows]) - z @ W0
-            return score(W0[:, k] + torch.cat([shift.correction(z, R, f, shift.genes_of(P, own, shift.PUBLIC, shift.OWN), [SCALE["both"]], k),
+            return score(W0[:, k] + torch.cat([shift.correction(z, R, f, sigma, [SCALE["both"]], k),
                                                shift.correction(z, R, shift.EYE, (None, None, 1.), [SCALE["ridge"]], k)]))          # both, ridge
 
         def gain(rows, base=(f, A)):
@@ -141,13 +141,12 @@ def test(learned, out, ids):
         s, me, z0, worst = load(i)[0], U.get(i, "none"), np.load(Path(out) / f"{i}.npz"), {}
         q = next(np.load(p) for p in Path(learned).glob("*.npz") if str(np.load(p)["unit"]) == me)
         pub = [g for g in s["genes"] if any(g in t["col"] for j, t in T.items() if U[j] != me)]
-        k = [q["genes"].tolist().index(g) for g in pub]
 
         def lead(M, rank):
             w, E = np.linalg.eigh((M + M.T) / 2)
             M = sum(max(w[-a], 0) * np.outer(E[:, -a], E[:, -a]) for a in range(1, rank + 1))
             return M * len(M) / np.trace(M)
-        G, S = clip(q["gamma"]), lead(q["sigma"][np.ix_(k, k)].astype(float), 100)
+        G = clip(q["gamma"])
         G = .5 * eye + .5 * G * np.trace(shape) / (G * shape).sum()
         W0 = np.zeros((512, len(pub)))
         for b, g in enumerate(pub):
@@ -190,7 +189,7 @@ def test(learned, out, ids):
                         for one_ in ch:
                             x = cells(one_, m)
                             z, X = Z[x] - Z[x].mean(0), std(y[x])
-                            A, N = SCALE[arm] * (G if arm == "both" else eye), .7 * np.eye(len(k)) + .2 * S + .1 * lead(std(B[x]).T @ std(C[x]) / len(x), 10)
+                            A, N = SCALE[arm] * (G if arm == "both" else eye), .9 * np.eye(len(pub)) + .1 * lead(std(B[x]).T @ std(C[x]) / len(x), 10)
                             got = got + r(W0 + (solve_sylvester(A @ z.T @ z, np.linalg.inv(N), A @ z.T @ (X - z @ W0)) if arm == "both" else np.linalg.solve(eye + A @ z.T @ z, A @ z.T @ (X - z @ W0)))) / len(ch)
                         worst[f"{name}|{arm}"] = max(worst.get(f"{name}|{arm}", 0), float(np.nan_to_num(np.abs(got - z0[f"{h}|r|{R}x{m}|{name}"][j]), nan=np.inf).max()))
         print(i, "same choices", {a: f"{v:.1e}" for a, v in worst.items()}, flush=True)
@@ -206,11 +205,11 @@ def table(folder, ids):
     return {f"{a}|{c}": shift.average([(u, p, i, float(v[a][j])) for u, p, i, v in R]) for a in sorted(R[0][3]) for j, c in enumerate(("both", "ridge"))}
 
 
-def verdict(folder, result):
-    """H22 on the new sections, main design 4 x 75 with the learned correction."""
+def verdict(kind, folder, result):
+    """H22, main design 4 x 75 with the learned correction. The scales are those of HEST."""
     if sum(len(json.loads(p.read_text())) for p in Path(folder).glob("tested_*.json")) < 2:
         raise SystemExit("not checked against NumPy yet")
-    t = table(folder, new_ids())
+    t = table(folder, home.IDS if kind == "hest" else new_ids())
     us = sorted(t["within|both"])
     v = {a: np.array([x[u] for u in us]) for a, x in t.items()}
     w, p = v["within|both"], v["public|both"]
@@ -220,11 +219,11 @@ def verdict(folder, result):
     m = dict(studies=len(us), over_random_points=rivals["random"], over_random_p=shift.signflip(arm("chosen") - arm("random")), over_matched_p=shift.signflip(arm("chosen") - arm("matched")),
              over_best_rule_points=min(rivals[n] for n in ("s2omics", "mix", "kmeans")), over=rivals, wins={n: int((arm("chosen") > arm(n)).sum()) for n in rivals},
              both_steps_points=100 * (closes["4x75|chosen|both"] - closes["4x75|random|ridge"]), closes=closes, r={a: float(x.mean()) for a, x in v.items()}, by_study={a: dict(zip(us, x.tolist())) for a, x in v.items()})
-    Path(result).write_text(json.dumps(dict(metrics=m, notes="H22, see the card"), indent=1))
+    Path(result).write_text(json.dumps(dict(metrics=m, notes=f"region.py verdict {kind}"), indent=1))
     print(json.dumps({k: x for k, x in m.items() if k != "by_study"}, indent=1))
 
 
-def report(kind, folder, result=None):
+def report(kind, folder):
     t = table(folder, home.IDS if kind == "hest" else new_ids())
     m = {a: float(np.mean(list(v.values()))) for a, v in t.items()}
     w, p = m["within|both"], m["public|both"]
@@ -232,8 +231,6 @@ def report(kind, folder, result=None):
         rival = t[a.replace(a.split("|")[1], "random")] if a[1] == "x" else t["public|both"]
         d = np.array([t[a][u] - rival[u] for u in t[a]])
         print(f"{a:28s} {v:.4f} closes {(v - p) / (w - p):.3f} above {'random' if a[1] == 'x' else 'public'} in {(d > 0).sum()} of {len(d)}")
-    if result:
-        Path(result).write_text(json.dumps(dict(table=t, mean=m)))
 
 
 if __name__ == "__main__":
@@ -243,6 +240,6 @@ if __name__ == "__main__":
     elif a[1] == "test":
         test(a[2], a[3], a[4:])
     elif a[1] == "verdict":
-        verdict(a[2], a[3])
+        verdict(*a[2:5])
     else:
         report(*a[2:])

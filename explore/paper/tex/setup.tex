@@ -1,42 +1,42 @@
-\section{Setup}
+\section{Problem and Setup}
 \label{sec:setup}
 
-\paragraph{Task.}
-A \emph{section} is a thin slice of tissue from one patient. It is measured with Xenium, an assay that locates single RNA molecules of a chosen \emph{panel} of a few hundred to 5{,}000 genes, and stained with H\&E, the routine stain of pathology. Every cell $i$ then has an image crop $x_i$ and transcript counts $c_{ig}$ for the genes $g$ of the panel. Panels differ between studies. We predict $y_{ig}=\log(1+100\,c_{ig}/\sum_{g'}c_{ig'})$ from the image alone. We keep cells with at least 20 transcripts, eight of them over the nucleus, and cut a $56\,\mu$m square crop (224 pixels) around the nuclear transcripts of each cell. From every section we draw up to 8{,}000 cells at random (\emph{spread} cells) and one contiguous \emph{patch} of 2{,}000 neighbouring cells. All analyses use the spread cells unless we say otherwise.
+\paragraph{Data.}
+Xenium is an assay that locates single RNA molecules in a thin tissue \emph{section}. It reads a \emph{panel} of genes chosen before the experiment, from a few hundred to 5{,}000, and the section is stained with H\&E afterwards, so every cell has an image and a vector of transcript counts. Panels differ between studies. We predict $y_{ig}=\log(1+100\,c_{ig}/\sum_{g'}c_{ig'})$, the normalized count of gene $g$ in cell $i$, from a $56\,\mu$m square crop around the cell. We keep cells with at least 20 transcripts, eight of them over the nucleus, and draw up to 8{,}000 of them at random per section.
 
-\paragraph{Development data.}
-We use the \nHest{} human Xenium sections of HEST v1.3~\citep{jaume2024hest} that remain after we set one lung study aside for other work: \nCellsHest{} cells, 14 organs, 31 dataset titles. Fifty-three of the sections are demonstration datasets of the platform's vendor, 10x Genomics. Several of these titles share an organ and may share a donor. We therefore count all vendor datasets of one organ as one unit, which leaves \nUnits{} units. Unless we say otherwise, units define what is held out, where penalties are chosen, and what is averaged and resampled. Analyses that were frozen before this decision used the 31 titles, and we report those verdicts as they were given.
+For development we use the \nHest{} human Xenium sections of HEST v1.3~\citep{jaume2024hest} that remain after one lung study was set aside for other work: \nCellsHest{} cells from 14 organs. Fifty-three of them are demonstration datasets of the vendor, 10x Genomics, and several of those come from the same organ and perhaps from the same donor. We therefore treat all vendor datasets of one organ as a single unit. This leaves \nUnits{} units, which are what we hold out, average over and resample. \Cref{sec:confirm} adds \nNew{} sections from \cStudies{} studies that are not in HEST.
 
-\paragraph{Encoder and linear probe.}
-Crops pass through UNI2-h~\citep{chen2024uni,mahmoodlab2025uni2h}, frozen. We concatenate the class token with the mean of the central patch tokens and keep 512 principal components fitted to the images of all HEST sections. Our base model is ridge regression. Features are centred and targets standardized \emph{within each section}, so a model is never charged for a constant offset between slides. For a pool $\mathcal{S}$ of sections that measured gene $g$,
+\paragraph{Encoder and linear model.}
+Crops pass through UNI2-h~\citep{chen2024uni,mahmoodlab2025uni2h}, which stays frozen, and we keep 512 principal components of its features. Within each section, features are centred and targets standardized, so that no model is charged for a constant offset between slides. Our base model is ridge regression. For a set $\mathcal S$ of sections that measured gene $g$,
 \begin{equation}
-\hat w_g=\Big(\sum_{s\in\mathcal S}\tilde Z_s^\top \tilde Z_s+\lambda I\Big)^{-1}\sum_{s\in\mathcal S}\tilde Z_s^\top\tilde y_{sg}.
+\hat w_g=\Big(\sum_{s\in\mathcal S} Z_s^\top Z_s+\lambda I\Big)^{-1}\sum_{s\in\mathcal S} Z_s^\top y_{sg}.
 \label{eq:ridge}
 \end{equation}
-The penalty comes from a grid of eight values and is chosen on the \emph{other} units, never on the test unit. \Cref{sec:stronger} replaces this probe by stronger public models.
+Penalties come from a grid of eight powers of ten and are chosen on units other than the test unit. We repeat the main comparison with two other encoders and with stronger models in \cref{sec:stronger}.
 
-\paragraph{Split.}
-We cut each section at the median of its longer axis and drop a $200\,\mu$m band around the cut. Training cells always come from one half, test cells from the other, and we average the two directions. The \emph{same-section} model trains on the near half. The \emph{all-public} model trains on every section of every other unit. The test cells are the same for all models.
+\paragraph{Two models, one test set.}
+We cut every section at the median of its longer axis and drop a band of $200\,\mu$m around the cut. The \emph{in-section} model is trained on one half and tested on the other. The \emph{public} model is trained on all sections of all other units and tested on the same cells of the same half. We average over the two directions. The in-section model sees about 3{,}900 cells of one slide, the public model 300{,}000 to 470{,}000 cells of other slides. The difference between their scores is the \emph{transfer gap}. It contains everything that a slide shares with itself and not with other studies, whether biological or technical, and we return to one such component, spatial proximity, in \cref{sec:proximity}.
 
-\paragraph{Noise-corrected score.}
-Counts per cell are small, so even a perfect model would correlate weakly with them. We split the counts of each test cell binomially into two halves $B$ and $C$~\citep{neufeld2024countsplitting} and score gene $g$ by
+\paragraph{Score.}
+Counts in single cells are small, and even a perfect model would correlate weakly with them. We therefore split the counts of every test cell binomially into two halves $B$ and $C$~\citep{neufeld2024countsplitting}, normalize each, and score gene $g$ by
 \begin{equation}
 r_g=\frac{\operatorname{cor}(\hat y_g,B_g)+\operatorname{cor}(\hat y_g,C_g)}{2\sqrt{\operatorname{cor}(B_g,C_g)}},
 \label{eq:score}
 \end{equation}
-the usual correction for attenuation~\citep{spearman1904}. A value of one is a prediction that is perfect up to scale. We use genes with $\operatorname{cor}(B_g,C_g)\ge 0.10$ in the test half and average over genes, directions, sections, patients and units, in this order. Raw correlations are in \cref{app:stats}. Because genes are selected by test reliability, all models are compared on the same genes.
+Spearman's correction for attenuation~\citep{spearman1904}. A score of one means that the prediction is perfect up to scale. We use genes with $\operatorname{cor}(B_g,C_g)\ge 0.10$ in the test half, the same genes for every model, and average over genes, directions, sections, donors and units, in that order. Ratios are ratios of these averages. Raw correlations lead to the same conclusions (\cref{app:stats}).
 
-\paragraph{Local cells.}
-To use $n$ cells of the target section, we keep the public weights and fit a ridge to their residual on these $n$ cells~\citep{kuzborskij2013stability}:
-$\hat w_g+\big(\tilde Z_n^\top\tilde Z_n+\mu I\big)^{-1}\tilde Z_n^\top(\tilde y_n-\tilde Z_n\hat w_g)$. The cells come from the training half, and centring and scaling use only these $n$ cells. We say that a method \emph{closes} the share
+\paragraph{A few labelled cells.}
+Between the two models lies the case in which RNA is known for $n$ cells of the target slide. The simplest way to use it keeps the public weights and fits a second ridge to what they leave unexplained~\citep{kuzborskij2013stability},
 \begin{equation}
-\kappa=\frac{r_{\text{method}}-r_{\text{public}}}{r_{\text{same}}-r_{\text{public}}}
+\hat w_g+\big(Z_n^\top Z_n+\mu I\big)^{-1}Z_n^\top\big(y_{ng}-Z_n\hat w_g\big).
+\label{eq:residual}
+\end{equation}
+The $n$ cells come from the training half. We average over five random draws, and we fix the public penalty that is corrected and the penalty $\mu$ on other units, so that no choice uses the RNA of the target slide. We measure such a method by the share of the transfer gap that it closes,
+\begin{equation}
+\kappa=(\bar r_{\text{method}}-\bar r_{\text{public}})/(\bar r_{\text{in-section}}-\bar r_{\text{public}}),
 \label{eq:closes}
 \end{equation}
-of the gap. Spread cells are a sampling design and not an assay: they stand for labels that are already available and spread over the tissue. \Cref{sec:where} compares them with a contiguous patch, which is closer to what a small capture area would give.
-
-\paragraph{Corrections without RNA.}
-Five methods change the public model with the images of the target section only: matching the variance of every feature (\textsc{diag}), matching the full covariance (\textsc{coral})~\citep{sun2016coral}, training on the five sections with the most similar images, the last two together, and weighting public cells by how often they are neighbours of target cells.
+where $\bar r$ is the average over units. A value of 100\% is what the in-section model reaches with all its cells, and it is not an upper limit.
 
 \paragraph{Frozen tests.}
-The main claims were written down as cards with one claim, the procedure and numeric pass rules, and hashed before the first run. A script applied the rules. \Cref{app:cards} lists all \nCards{} cards, including those that failed. We call an analysis exploratory when no card covers it. Every scoring function was compared with an independent plain-NumPy version before its output was read.
+We wrote down each main hypothesis with numeric criteria before we ran it, and a script compared the result with the criteria. \Cref{app:cards} lists all \nCards{} of these tests with their outcomes, including those that failed. Results without such a test are marked as exploratory.

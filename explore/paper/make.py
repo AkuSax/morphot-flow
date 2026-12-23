@@ -37,7 +37,12 @@ def collect():
     P.mkdir(exist_ok=True)
     put = lambda name, d: (P / f"{name}.json").write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
     s = read(LOCAL / "paper/stats.json")
-    put("stats", dict(units=label_units(), rows=s["rows"]))
+    sys.path.insert(0, str(HERE.parent / "vm"))
+    import home
+    from stats import units
+    n, U = {i: int((~np.load(home.X / f"{i}.cells.npz")["dense"]).sum()) for i in home.IDS}, units({i: read(home.X / f"{i}.json") for i in home.IDS})
+    pool = [sum(n.values()) - sum(n[i] for i in n if U[i] == u) for u in set(U.values())]
+    put("stats", dict(units=label_units(), rows=s["rows"], spread_cells=sum(n.values()), training_cells=float(np.mean(list(n.values()))) / 2, public_cells=[min(pool), max(pool)]))
     r = read(LOCAL / "paper/robust2.json")
     put("robust", {k: {a: b for a, b in v.items() if a != "rows"} for k, v in r.items()})
     n = read(LOCAL / "paper/nearm.json")
@@ -52,6 +57,10 @@ def collect():
         put("near_new", dict(metrics=n["metrics"], table=n["table"]))
     if (LOCAL / "new/H19.secondary.json").exists():
         put("H19.secondary", read(LOCAL / "new/H19.secondary.json"))
+    put("final", read(LOCAL / "paper/final.json")), put("encoders", read(LOCAL / "paper/enc.json"))
+    for name in ("shift_hest", "region_hest"):
+        if (LOCAL / f"paper/{name}.json").exists():
+            put(name, read(LOCAL / f"paper/{name}.json"))
     print("collected")
 
 
@@ -75,8 +84,8 @@ def merged(rows, cut=.10, kind="corrected", unit="merged"):
     return next(r for r in rows if (r["unit"], r["cut"], r["kind"]) == (unit, cut, kind))
 
 
-WORDS = "zero one two three four five six seven eight nine ten".split()
-CARDS = [f"H{k}" for k in range(11, 21)]
+WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
+CARDS = [f"H{k}" for k in range(11, 23)]
 
 
 def claim(ok, what):
@@ -98,24 +107,37 @@ def numbers():
     s, h11, h12, h15, h17, h19, h20, st = (read(RES / f"{n}.json") for n in ("paper/stats", "H11", "H12", "H15", "H17", "H19", "H20", "paper/strata"))
     rob, near, gapm = (read(RES / f"paper/{n}.json") for n in ("robust", "near_merged", "gap_merged"))
     ci = lambda name, d, spec="{:.2f}", k=1: (m(name, k * d["value"], spec), m(name + "Lo", k * d["low"], spec), m(name + "Hi", k * d["high"], spec))
-    # HEST, merged units
-    b = merged(s["rows"])
-    m("nUnits", b["units"], pct), m("nHest", b["sections"], pct), m("nCellsHest", "595{,}086")
-    ci("hRatio", b["ratio"]), ci("hCloses", b["closes_300"], pct, 100), ci("hDiag", b["closes_diag"], pct, 100)
-    m("hLead", 100 * (b["ratio"]["value"] - 1), pct), m("hSame", b["r"]["within"]), m("hPublic", b["r"]["all_public"]), m("hPlus", b["r"]["adapted_300"]), m("hAlone", b["r"]["alone_300"])
-    claim(all(b["table"]["within"][u] > b["table"]["all_public"][u] for u in U), "same section wins in all units")
-    claim(all(b["table"]["adapted_300"][u] > b["table"]["all_public"][u] for u in U), "300 cells help in all units")
-    t = merged(s["rows"], unit="title")
-    m("tRatio", t["ratio"]["value"]), m("tCloses", 100 * t["closes_300"]["value"], pct)
-    f = merged(s["rows"], kind="full")
-    m("rawSame", f["r"]["within"]), m("rawPublic", f["r"]["all_public"]), m("rawPlus", f["r"]["adapted_300"]), m("rawRatio", f["ratio"]["value"]), m("rawCloses", 100 * f["closes_300"]["value"], pct)
-    cuts = [r for r in s["rows"] if r["unit"] == "merged" and r["kind"] == "corrected"]
-    m("cutRatioLo", min(r["ratio"]["value"] for r in cuts)), m("cutRatioHi", max(r["ratio"]["value"] for r in cuts))
-    m("cutClosesLo", 100 * min(r["closes_300"]["value"] for r in cuts), pct), m("cutClosesHi", 100 * max(r["closes_300"]["value"] for r in cuts), pct)
+    comma = lambda x: f"{x:,}".replace(",", "{,}")
+    q = read(RES / "paper/stats.json")
+    m("nTrainCells", comma(int(round(q["training_cells"], -2)))), m("nPublicLo", comma(int(round(q["public_cells"][0], -4)))), m("nPublicHi", comma(int(round(q["public_cells"][1], -4))))
+    # HEST, merged units, one protocol for everything
+    fin = read(RES / "paper/final.json")
+    b, bn = fin["hest"]["main"], fin["new"]["main"]
+    claim(set(b["by_unit"]["within"]) == set(U) and abs(bn["ratio"] - h19["metrics"]["within_over_public"]) < 1e-9 and abs(bn["closes_300"] - h19["metrics"]["local_300_closes"]) < 1e-9, "the one-protocol run repeats the confirmation")
+    m("nUnits", b["units"], pct), m("nHest", sum(u["sections"] for u in U.values()), pct), m("nCellsHest", f"{read(RES / 'paper/stats.json')['spread_cells']:,}".replace(",", "{,}"))
+    pair = lambda name, d, w, k=1, spec="{:.2f}": (m(name, k * d[w], spec), m(name + "Lo", k * d["ci"][w.split("_")[0]][0], spec), m(name + "Hi", k * d["ci"][w.split("_")[0]][1], spec))
+    pair("hRatio", b, "ratio"), pair("hCloses", b, "closes_300", 100, pct)
+    m("hSame", b["r"]["within"]), m("hPublic", b["r"]["all_public"]), m("hPlus", b["r"]["adapted_300"]), m("hAlone", b["r"]["alone_300"])
+    claim(b["wins_same"] == b["wins_300"] == b["units"], "in-section and 300 cells win in all units"), claim(b["r"]["alone_300"] < b["r"]["all_public"], "300 cells alone are below the public model on HEST")
+    for n, w in ((30, "Thirty"), (100, "Hundred"), (1000, "Thousand")):
+        m("a" + w, 100 * b["closes"][f"adapted_{n}"], pct), m("c" + w, 100 * bn["closes"][f"adapted_{n}"], pct)
+    m("tRatio", fin["hest"]["titles"]["ratio"]), m("tCloses", 100 * fin["hest"]["titles"]["closes_300"], pct)
+    f = fin["hest"]["raw"]
+    m("rawSame", f["r"]["within"]), m("rawPublic", f["r"]["all_public"]), m("rawPlus", f["r"]["adapted_300"]), m("rawRatio", f["ratio"]), m("rawCloses", 100 * f["closes_300"], pct)
+    cuts = [b] + [v for k, v in fin["hest"].items() if k.startswith("cut ")]
+    m("cutRatioLo", min(r["ratio"] for r in cuts)), m("cutRatioHi", max(r["ratio"] for r in cuts)), m("cutClosesLo", 100 * min(r["closes_300"] for r in cuts), pct), m("cutClosesHi", 100 * max(r["closes_300"] for r in cuts), pct)
+    m("outHRatio", fin["hest"]["outer"]["ratio"]), m("outNRatio", fin["new"]["outer"]["ratio"]), m("outNWins", fin["new"]["outer"]["wins_same"], pct), m("relH", fin["hest"]["reliability"][0]), m("relN", fin["new"]["reliability"][0])
     for k, v in rob.items():
         m("rob" + k.capitalize() + "Ratio", v["ratio"]["value"]), m("rob" + k.capitalize() + "Closes", 100 * v["closes_300"]["value"], pct)
     m("robRatioLo", min(v["ratio"]["value"] for v in rob.values())), m("robRatioHi", max(v["ratio"]["value"] for v in rob.values()))
     m("robClosesLo", 100 * min(v["closes_300"]["value"] for v in rob.values()), pct), m("robClosesHi", 100 * max(v["closes_300"]["value"] for v in rob.values()), pct)
+    claim(abs(rob["base"]["ratio"]["value"] - b["ratio"]) < 2e-3 and abs(rob["base"]["closes_300"]["value"] - b["closes_300"]) < 5e-3, "the sensitivity runs use the main protocol")
+    # other encoders
+    enc = read(RES / "paper/encoders.json")
+    claim(abs(enc["uni2h"]["hest"]["ratio"] - b["ratio"]) < 1e-6 and all(e[k]["wins_same"] == e[k]["wins_300"] == 1 for e in enc.values() for k in ("hest", "new")), "every encoder shows the gap in every unit")
+    for e, n in (("virchow2", "Vir"), ("hopt1", "Hop")):
+        for k, w in (("hest", "H"), ("new", "N")):
+            m(f"e{n}{w}Ratio", enc[e][k]["ratio"]), m(f"e{n}{w}Closes", 100 * enc[e][k]["closes_300"], pct)
     # ladder, titles
     for k, n in (("patient", "Patient"), ("study", "Study"), ("organ", "Organ"), ("other_organ", "Other"), ("all_public", "All")):
         v = h11["table"][k]
@@ -153,12 +175,13 @@ def numbers():
     word = {"1-2": "A", "3-5": "B", "6-10": "C", "11-15": "D", "16+": "E"}
     for kind, q in (("hest", "covH"), ("new", "covN")):
         for k, w in word.items():
-            v = st[kind][k]
-            m(q + w + "Ratio", v["ratio"]), m(q + w + "Closes", 100 * v["closes_300"], pct), m(q + w + "Units", v["units"], pct), m(q + w + "Genes", v["genes"], pct), m(q + w + "Wins", v["wins_300"] * v["units"], pct), m(q + w + "Same", v["wins_same"] * v["units"], pct)
-        c300 = [100 * st[kind][k]["closes_300"] for k in word]
-        m(q + "Min", min(c300), pct), m(q + "Max", max(c300), pct)
-        m(q + "Low", st[kind]["wide panels, 1-10"]["ratio"]), m(q + "High", st[kind]["wide panels, 11+"]["ratio"]), m(q + "WideUnits", st[kind]["wide panels, 11+"]["units"], pct)
-    m("covNEP", signflip(st["new"]["16+"]["by_unit"], "within"), "{:.2f}"), m("covHEP", signflip(st["hest"]["16+"]["by_unit"], "within"), "{:.4f}")
+            v = fin[kind][f"titles {k}"]
+            m(q + w + "Ratio", v["ratio"]), m(q + w + "Closes", 100 * v["closes_300"], pct), m(q + w + "Units", v["units"], pct), m(q + w + "Genes", v["genes"], pct), m(q + w + "Wins", v["wins_300"], pct), m(q + w + "Same", v["wins_same"], pct)
+        m(q + "Low", fin[kind]["wide panels, 1-10"]["ratio"]), m(q + "High", fin[kind]["wide panels, 11+"]["ratio"]), m(q + "Best", fin[kind]["wide panels, 16+"]["ratio"]), m(q + "Small", fin[kind]["small panels, 16+"]["ratio"]), m(q + "WideUnits", fin[kind]["wide panels, 11+"]["units"], pct)
+        x, y = fin[kind]["wide pool, genes of wide panels only"], fin[kind]["wide pool, genes with 16+ titles"]
+        w = "wid" + q[-1]
+        m(w + "Rare", x["ratio"]), m(w + "Common", y["ratio"]), m(w + "Added", 100 * y["closes"]["all_public"], pct), m(w + "Titles", fin[kind]["wide pool, titles per gene"][0], pct)
+    m("covNEP", fin["new"]["titles 16+"]["p_same"], "{:.2f}")
     # more studies
     m("doubleGain", h15["metrics"]["last_doubling_gain"], "{:.3f}"), m("localGain", h15["metrics"]["local_300_gain"], "{:.3f}"), m("inDoublings", h15["metrics"]["local_300_in_doublings"])
     o, p = h20["more"]["observed"], h20["more"]["predicted"]
@@ -186,12 +209,38 @@ def numbers():
         m("sBest", NAMES[h["best"]][0].lower() if h["best"] != "lora" else "fine-tuned encoder"), m("sBestGapLeft", 100 * h["best_gap_left"], pct), m("sBestCloses", 100 * h["best_300_closes"], pct), m("sBestP", h["best_300_holm"], "{:.4f}")
         for k, v in a.items():
             n = "s" + k.capitalize()
-            m(n, v["public"], "{:.3f}"), m(n + "Own", v["own"], "{:.3f}"), m(n + "Plus", v["with_300"], "{:.3f}"), m(n + "Ratio", v["ratio"]), m(n + "Left", 100 * v["gap_left"], pct), m(n + "Closes", 100 * v["closes_300"], pct), m(n + "Fixed", 100 * v["closes_frozen_gap"], pct), m(n + "P", v["p_over_ridge"], "{:.3f}")
+            m(n, v["public"]), m(n + "Own", v["own"]), m(n + "Plus", v["with_300"]), m(n + "Ratio", v["ratio"]), m(n + "Left", 100 * v["gap_left"], pct), m(n + "Closes", 100 * v["closes_300"], pct), m(n + "Fixed", 100 * v["closes_frozen_gap"], pct), m(n + "P", v["p_over_ridge"], "{:.3f}")
+        m("sMinCloses", 100 * min(v["closes_300"] for v in a.values()), pct), m("sMaxCloses", 100 * max(v["closes_300"] for v in a.values()), pct)
+        claim(h["best"] == "lora" and all(v["wins_300"] == h["units"] for v in a.values()), "fine-tuning is best and 300 cells help every public model in every unit")
+    # learned prior and choice of regions: HEST (development) and the frozen tests on the new studies
+    for k, path in (("H", RES / "paper/shift_hest.json"), ("N", RES / "H21.json")):
+        if path.exists():
+            v = read(path)["metrics"]
+            for a in ("ridge", "features", "genes", "both"):
+                for n, w in ((100, "Hundred"), (300, "Three"), (1000, "Thousand")):
+                    m(f"p{k}{a.capitalize()}{w}", 100 * v["closes"][f"{a}_{n}"], pct)
+            m(f"p{k}Gain", v["gain_points"], pct), m(f"p{k}P", v["gain_p"], "{:.3f}"), m(f"p{k}Wins", v["wins"], pct), m(f"p{k}Studies", v["studies"], pct), m(f"p{k}R", v["r"]["both_300"]), m(f"p{k}RidgeR", v["r"]["ridge_300"])
+            for n, w in ((100, "Hundred"), (1000, "Thousand")):
+                m(f"p{k}Wins{w}", v["wins_at"][str(n)], pct), m(f"p{k}P{w}", v["p"][str(n)], "{:.3f}")
+    for k, path in (("H", RES / "paper/region_hest.json"), ("N", RES / "H22.json")):
+        if path.exists():
+            v = read(path)["metrics"]
+            for a, w in RULES.items():
+                if f"4x75|{a}|both" in v["closes"]:
+                    m(f"g{k}{w}", 100 * v["closes"][f"4x75|{a}|both"], pct), m(f"g{k}{w}Ridge", 100 * v["closes"][f"4x75|{a}|ridge"], pct)
+                if f"1x300|{a}|both" in v["closes"]:
+                    m(f"o{k}{w}", 100 * v["closes"][f"1x300|{a}|both"], pct)
+                if a in v["over"]:
+                    m(f"d{k}{w}", v["over"][a], pct), m(f"w{k}{w}", v["wins"][a], pct)
+            m(f"g{k}Spread", 100 * v["closes"]["spread|both"], pct), m(f"g{k}P", v["over_random_p"], "{:.3f}"), m(f"g{k}MatchedP", v["over_matched_p"], "{:.3f}"), m(f"g{k}Rule", v["over_best_rule_points"], pct), m(f"g{k}Steps", v["both_steps_points"], pct)
     return m
 
 
 NAMES = dict(ridge=("Ridge", "Ridge on frozen features"), balanced=("Balanced", "Every title weighted equally"), organ=("Organ", "Organ-specific residual on top"), macenko=("Macenko", "Macenko-normalized crops"),
              reinhard=("Reinhard", "Reinhard-normalized crops"), mlp=("Network", "Small network on frozen features"), lora=("Fine-tuned encoder", "Encoder fine-tuned on public RNA"))
+
+
+RULES = dict(random="Random", kmeans="Kmeans", matched="Matched", nearest="Nearest", mix="Mix", s2omics="Stwo", identity="Identity", chosen="Chosen")
 
 
 def boot(by, n=10_000, seed=0):

@@ -1,0 +1,41 @@
+\section{What Determines Its Size}
+\label{sec:size}
+
+\subsection{Better Models Use Public Data Better, and the Gap Remains}
+\label{sec:stronger}
+
+\begin{table}[t]
+\caption{Stronger public models on HEST, five folds over the \nUnits{} units. In-section: the linear model of the target section on the features of the same row. Closed: share of the row's gap that 300 cells close.}
+\label{tab:stronger_main}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Public model & Public & In-sect. & Ratio & Closed\\
+\midrule
+\rows{tab_stronger_main}
+\bottomrule
+\end{tabular}
+\end{table}
+
+A linear model on frozen features may simply be too weak to make use of many studies. We therefore trained six alternatives on public data: ridge regression in which every dataset has the same weight, ridge regression with an additional organ-specific term, ridge regression on crops after Macenko or Reinhard stain normalization~\citep{macenko2009,reinhard2001}, a small neural network on the frozen features, and UNI2-h itself fine-tuned end to end with low-rank adapters~\citep{hu2022lora}. All were tuned inside the training folds (\cref{app:stronger}). The criteria for this experiment were frozen as well: we would have abandoned the claim if the best of them had left less than half of the gap.
+
+\Cref{tab:stronger_main} shows the outcome. Fine-tuning is worth its cost: it raises the public score from \sRidge{} to \sLora{}, which is \sLoraFixed\% of the way from the frozen public model to the frozen in-section model. The features that it learns are better for everyone, however. A linear model on the fine-tuned features, trained in the target section, scores \sLoraOwn{} instead of \sRidgeOwn, and the distance between the two is as large as before (\sLoraLeft\% of the original gap). The network recovers part of the gap but not most of it (\sMlpLeft\% remains), and the other variants change nothing or do harm. For every model, 300 cells close between \sMinCloses{} and \sMaxCloses\% of its own gap. The choice of encoder does not matter for the conclusion either: with Virchow2 and H-optimus-1 in place of UNI2-h, the ratios are \eVirHRatio{} and \eHopHRatio{} on HEST and \eVirNRatio{} and \eHopNRatio{} on the new studies.
+
+\subsection{The Gap Is Largest for Genes That Few Studies Measured}
+\label{sec:coverage}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{coverage}
+\caption{\textbf{The gap depends on how many public datasets measured a gene.} (a, b) Genes grouped by the number of HEST datasets, by title, whose panel contains them. Numbers at the bottom are ratios of the in-section to the public score. Not every unit has genes in the groups below six (\covHAUnits{} of \nUnits{} units and \covNAUnits{} of \cStudies{} studies in the first group). (c) The same genes, all of them measured by at least 16 datasets, with the public data cut to $K$ of these datasets. Panels (a) and (b) were made after the test of \cref{sec:confirm}.}
+\label{fig:coverage}
+\end{figure*}
+
+A public model can learn a gene only from the studies whose panel contains it, and panels differ. \Cref{fig:coverage}a groups genes by the number of datasets that measured them. For genes in one or two datasets the in-section model is \covHARatio{} times as good as the public one, and for genes in at least 16 it is \covHERatio{} times as good. On the new studies the ratio falls from \covNARatio{} to \covNERatio{} (\cref{fig:coverage}b). In the \covNWideUnits{} new studies with panels of more than 1{,}000 genes, the public model has caught up entirely for the best-covered genes, with a ratio of \covNBest.
+
+Genes that everybody puts on a panel may also be easier to predict across studies, for example because they mark common cell types. We separated the two explanations in two ways. First, we trained on the same few HEST sections with large panels for both kinds of genes. The ratio on the new studies was \widNRare{} for genes that only these panels contain and \widNCommon{} for genes that at least 16 datasets contain, so part of the difference is indeed in the genes. For the second kind we could then add all other datasets, which closed \widNAdded\% of what was left (\widHAdded\% on HEST). Second, we kept the genes fixed and varied the number of datasets (\cref{fig:coverage}c). Accuracy rises from \kObsOne\% of the in-section score with one dataset to \kObsFour\% with four and \kObsFull\% with all. These analyses are exploratory, but they agree on both sets of studies. More public data helps, and it would help most for genes that few panels contain. In a separate frozen test on HEST we had expected 300 local cells to gain at least 1.5 times as much as the last doubling of the number of datasets. They gained \inDoublings{} times as much.
+
+\subsection{Spatial Proximity Explains Part of It}
+\label{sec:proximity}
+
+The two halves of a section are neighbours, and the in-section model may benefit from tissue that is simply close by. We grouped test cells by their distance to the nearest training cell. In the units that have enough cells at both ends, the gap shrinks from \nearShort{} within $500\,\mu$m to \nearFar{} beyond 1\,mm, so about \nearKept\% of it remains at a distance where neighbourhoods no longer overlap. On the new studies, \newNearKept\% remains (\cref{app:near}). If we train and test on opposite outer thirds of a section, the ratio falls to \outHRatio{} on HEST and \outNRatio{} on the new studies. The gap is therefore not an artefact of adjacent cells, but its size does depend on what one calls the same slide.

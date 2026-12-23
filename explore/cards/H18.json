@@ -27,6 +27,7 @@
  "value": 9,
  "ktokens": 120,
  "venue": "Limits paper, W3",
- "stage": "frozen",
- "sha": "e84300a2ee39655b"
+ "stage": "survived",
+ "sha": "e84300a2ee39655b",
+ "verdict": "all rules met"
 }

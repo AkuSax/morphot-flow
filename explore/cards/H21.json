@@ -1,0 +1,27 @@
+{
+ "id": "H21",
+ "title": "A prior learned from past studies makes 300 cells worth more",
+ "claim": "On the new studies, correcting the public model with 300 cells under a prior (which image components shift, learned from past studies; which genes move together, read off the labelled cells) closes at least 5 points more of the gap than the ridge correction with the same cells, and does so consistently over studies.",
+ "payoff": "If true, the variance-components view gives a method, not only a description. If false, the plain ridge correction stays the recommendation and the paper says that the learned prior did not carry over.",
+ "prior": "HEST development, 15 units, every quantity learned without the unit under test, scales chosen on the other units: 300 cells close 89% of the gap with the prior and 75% with the ridge correction (gain 14 points, 14 of 15 units, p = .0001); 100 cells 58% and 50%, 1,000 cells 119% and 103%. Feature part alone 80%, gene part alone 84%. On the new studies the ridge correction closed 63% in H19. The development tried other forms on HEST without gain: diagonal and power-law spectra, a scale that depends on coverage, public co-expression, gene similarity from past shifts. The new tissues (brain tumours, kidney, skin) are rare in HEST, so the feature part may carry over less.",
+ "probe": "Files d2c95e38f68ca3f3c14af0c3b38749e041440406e0cf4aacf829e8281e0e9dbb (shift.py digest: code, learned matrices, every file of the 39 sections, sums of the 60 HEST sections). The run refuses anything else. The 39 sections and 8 studies of H19, whose public, same-section and ridge scores are known; no score of this method on them has been computed or looked at. shift.py run new: Gamma from the cross-half products of the shifts of all HEST sections, mixed half and half with the identity; Sigma from the co-expression of the labelled cells themselves (products of two thinned halves of their counts, 10 leading components with share 0.1, identity 0.9). Scale of the prior chosen on HEST for every arm from one grid of eleven values, also for the ridge (which has only its scale). Same public model, same five draws of 300 spread cells, same genes, halves and averages as H19. gain_points: share of the gap closed by the method minus that of the ridge, in points. gain_p: exact one-sided sign flip over the study means of the difference. Before the scores are read, two sections are recomputed in plain NumPy with another solver, learning included. Reported beside the rule: 100 and 1,000 cells, all cells of the training half, each part of the prior alone, every study. Runs once.",
+ "pass": [
+  {
+   "metric": "gain_points",
+   "op": ">=",
+   "value": 5
+  },
+  {
+   "metric": "gain_p",
+   "op": "<",
+   "value": 0.05
+  }
+ ],
+ "p": 0.7,
+ "novelty": 0.5,
+ "value": 8,
+ "ktokens": 80,
+ "venue": "Limits paper, extension",
+ "stage": "frozen",
+ "sha": "39a5d9fcc137a290"
+}

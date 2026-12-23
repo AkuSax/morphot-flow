@@ -1,0 +1,37 @@
+{
+ "id": "H22",
+ "title": "Which regions to measure can be read from the H&E image",
+ "claim": "On the new studies, four small regions chosen from the H&E image by the expected drop of the squared error close at least 10 points more of the gap than four random regions of the same size, more than random regions at the same distance from the test tissue, and more than the published cluster rules.",
+ "payoff": "If true, the paper ends with a procedure: choose regions from the image, measure them, correct the public model. If false, the paper says that the choice of region does not carry over and keeps the comparison of placements.",
+ "prior": "HEST development, 15 units, same correction for all: four chosen regions close 98% of the gap, four random ones 76%, random ones at the same distance 82%, nearest 83%, k-means 78%, cluster mix 90%, S2-omics score 93%, the rule without the learned prior 96%. Chosen beats random in 15 of 15 units. One region of 300 cells: chosen 91%, random 67%. With the ridge correction: chosen 84%, random 64%. The margin over the published cluster rules is small (5 points), so that part may fail.",
+ "probe": "Files d2c95e38f68ca3f3c14af0c3b38749e041440406e0cf4aacf829e8281e0e9dbb (shift.py digest: code, learned matrices, every file of the 39 sections, sums of the 60 HEST sections). The run refuses anything else. Same sections, public model, genes and averages as H19 and H21. region.py run new: 100 candidate discs per training half, centred on random cells; a design has four discs of 75 sampled cells, 300 different cells in total, taken one after the other. Rule: largest drop of the expected squared error on the test half, from the image features of both and Gamma, scale 1e-4. Rivals with the same candidates and cells: 10 random designs; 6 random designs whose discs have the distances to the test half of the chosen ones; the score of S2-omics (cosine to an equal share of 12 image clusters; its other two terms are constant for discs with equal numbers of cells); the cluster mix closest to the whole section; k-means. All arms use the correction of H21 with its HEST scale. over_random_points: share of the gap closed by the chosen regions minus that by random ones. Both p: exact one-sided sign flip over study means. over_best_rule_points: margin over the best of the three published kinds of rule. Images of the test half enter the rule, its RNA never does. Before the scores are read, two sections are recomputed in plain NumPy, choices included. Reported beside the rule: one region of 300 cells, the ridge correction, the rule without a learned prior, regions nearest to the test half, radius and distances. The discs hold sampled cells, a real region of this size holds many more. Runs once, after H21, whatever H21 gives.",
+ "pass": [
+  {
+   "metric": "over_random_points",
+   "op": ">=",
+   "value": 10
+  },
+  {
+   "metric": "over_random_p",
+   "op": "<",
+   "value": 0.05
+  },
+  {
+   "metric": "over_matched_p",
+   "op": "<",
+   "value": 0.05
+  },
+  {
+   "metric": "over_best_rule_points",
+   "op": ">",
+   "value": 0
+  }
+ ],
+ "p": 0.6,
+ "novelty": 0.5,
+ "value": 8,
+ "ktokens": 80,
+ "venue": "Limits paper, extension",
+ "stage": "frozen",
+ "sha": "60f83c9cc72d5973"
+}
