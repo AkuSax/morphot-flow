@@ -1,0 +1,27 @@
+{
+ "id": "H23",
+ "title": "RNA from one slide helps the other slides of a study",
+ "claim": "On the new studies, correcting the public model with the cells of one other section of the same study, without any RNA from the target section, closes at least 25% of the gap, and does so consistently over studies.",
+ "payoff": "If true, a laboratory gains from measuring one slide also on the slides that it does not measure, and the paper can say how much. If false, the shift belongs to single slides, and the paper says that every slide needs its own labels.",
+ "prior": "HEST development, 14 dataset titles with several sections in 9 units, sections of the same stated donor excluded, scales chosen on the other units: all sampled cells (up to 8,000) of one other section close 50% of the gap (7 of 9 units, p = .02), 300 of its cells 28%, all other sections of the title together 53%, 300 cells of the target section itself 88%. The learned prior and the ridge correction are equal here. The H11 ladder (equal numbers of cells) also put another donor of the same study above other studies of the organ.",
+ "probe": "Files 0c4d56c764a46d2d15630ee5ea03bc2fb3afdb121ebe3556d9a86f38d38d64fe (sibling.py digest: this script, and shift.py digest with code, learned matrices, every file of the 39 sections, sums of the 60 HEST sections). The run refuses anything else. The 39 sections and 8 studies of H19, H21 and H22, whose public, same-section and own-label scores are known; no score with labels from another section has been computed or looked at, except the secondary analysis of H19 that adds the other new studies to the public pool. sibling.py run new: for every section, each other kept section of its study serves as source, except those with the same stated donor. Public weights without the study are corrected with all sampled cells of one source (up to 8,000) by the correction of H21, scale chosen on HEST, and scored on both far halves of the target, on the genes of H21; genes that the source did not measure keep their public weights; averaged over sources, then halves, sections, donors, studies. one_slide_closes: share of the gap closed. one_slide_p: exact one-sided sign flip over study means of the difference to the public model. Before the scores are read, two sections are recomputed in plain NumPy. Reported beside the rule: 300 and 1,000 cells of one source, all sources together, the ridge correction, 300 cells of the target itself, and these together with all sources. Donors are not stated for two studies. Runs once.",
+ "pass": [
+  {
+   "metric": "one_slide_closes",
+   "op": ">=",
+   "value": 0.25
+  },
+  {
+   "metric": "one_slide_p",
+   "op": "<",
+   "value": 0.05
+  }
+ ],
+ "p": 0.7,
+ "novelty": 0.4,
+ "value": 8,
+ "ktokens": 60,
+ "venue": "Limits paper, extension",
+ "stage": "frozen",
+ "sha": "e585d548eaba2098"
+}
