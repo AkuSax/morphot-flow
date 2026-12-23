@@ -302,6 +302,25 @@ def numbers():
         us = [u for u in d if not any(w in u for w in out)]
         m("zNo" + x, 100 * sum(d[u] for u in us) / sum(b["within"][u] - b["public"][u] for u in us), pct), m("zNo" + x + "P", signs([d[u] for u in us]), "{:.3f}")
     claim(.45 < next(v for u, v in d.items() if "kidney" in u) / sum(d.values()) < .55, "kidney gives half of the gain")
+    # the fine-tuned encoder and the small network on the new studies
+    v = read(RES / "H24.json")["metrics"]
+    b, r = v["by_study"], v["r"]
+    claim(abs(r["frozen|public"] - h19["metrics"]["r"]["all_public"]) < 1e-6 and abs(r["frozen|within"] - h19["metrics"]["r"]["within"]) < 1e-6, "H24 repeats the frozen models")
+    for a, x in (("lora|public", "Public"), ("lora|within", "Own"), ("lora|ridge_300", "RidgeR"), ("lora|both_300", "PriorR"), ("mlp|public", "MlpPublic")):
+        m("t" + x, r[a])
+    m("tRatio", v["ratio"]), m("tLeft", 100 * v["gap_left"], pct), m("tP", v["ridge_p"], "{:.3f}"), m("tRegionP", v["method_p"], "{:.3f}"), m("tPoints", v["method_points"], pct), m("tRegionWins", v["method_wins"], pct), m("tGapWins", v["wins_gap"], pct)
+    m("tFixed", 100 * (r["lora|public"] - r["frozen|public"]) / (r["frozen|within"] - r["frozen|public"]), pct), m("tBetterWins", v["better_public"]["wins"], pct), m("tBetterP", v["better_public"]["p"], "{:.3f}")
+    m("tMlpLeft", 100 * v["mlp"]["gap_left"], pct), m("tMlpWins", v["mlp"]["wins"], pct), m("tMlpRidge", 100 * v["mlp"]["closes"]["ridge_300"], pct), m("tMlpPrior", 100 * v["mlp"]["closes"]["both_300"], pct)
+    m("tPriorPoints", v["prior"]["points"], pct), m("tPriorWins", v["prior"]["wins"], pct), m("tPriorP", v["prior"]["p"], "{:.3f}")
+    for a, x in (("ridge_300", "Ridge"), ("both_300", "Prior"), *((f"4x75|{k}|{c}", w + y) for k, w in RULES.items() for c, y in (("both", ""), ("ridge", "Ridge")))):
+        if f"lora|{a}" in v["closes"]:
+            m("t" + x, 100 * v["closes"][f"lora|{a}"], pct)
+    # regions chosen from the image alone, on a regular grid of tiles
+    v, old = read(RES / "paper/grid.json"), read(RES / "H22.json")["metrics"]
+    claim(all(abs(v["closes"][f"4x75|{a}"] - old["closes"][f"4x75|{a}|both"]) < 1e-9 for a in ("chosen", "random")), "the tile analysis compares with the regions of H22")
+    for a in ("chosen", "identity", "random"):
+        m("i" + RULES[a], 100 * v["closes"][f"tiles {a}|both"], pct), m("i" + RULES[a] + "Ridge", 100 * v["closes"][f"tiles {a}|ridge"], pct)
+    m("iWins", v["wins"], pct), m("iP", v["p"], "{:.3f}")
     m("gpuHours", "40")                                              # estimated from the logs of the machines
     return m
 
@@ -375,7 +394,8 @@ def tables():
            "H20": ("Theory, own covariances", "8 studies", (("inside_error", "error inside the table", "<=", .08, 1, ".2f"), ("over_best_rival", "error / best rival", "<", 1, 1, ".2f"), ("share_error", "error for all public data", "<=", .10, 1, ".2f"), ("closes_error", "error for 300 cells", "<=", .15, 1, ".2f"))),
            "H21": ("Shift prior", "8 studies", (("gain_points", "300 cells with prior minus ridge, points", ">=", 5, 1, ".0f"), ("gain_p", "$p$", "<", .05, 1, ".3f"))),
            "H22": ("Choice of regions", "8 studies", (("over_random_points", "chosen minus random regions, points", ">=", 10, 1, ".0f"), ("over_random_p", "$p$", "<", .05, 1, ".3f"), ("over_matched_p", "$p$ against random ones at similar distance", "<", .05, 1, ".3f"), ("over_best_rule_points", "chosen minus best cluster rule, points", ">", 0, 1, ".0f"))),
-           "H23": ("Labels of another section", "8 studies", (("one_slide_closes", "all cells of one other section close", ">=", .25, 100, ".0f"), ("one_slide_p", "$p$", "<", .05, 1, ".3f")))}
+           "H23": ("Labels of another section", "8 studies", (("one_slide_closes", "all cells of one other section close", ">=", .25, 100, ".0f"), ("one_slide_p", "$p$", "<", .05, 1, ".3f"))),
+           "H24": ("Fine-tuned public model", "8 studies", (("gap_left", "gap left by the fine-tuned model", ">=", .5, 100, ".0f"), ("ridge_closes", "300 cells close of it", ">=", .4, 100, ".0f"), ("ridge_p", "$p$", "<", .05, 1, ".3f"), ("method_points", "four chosen regions with prior minus random with ridge, points", ">=", 10, 1, ".0f"), ("method_p", "$p$", "<", .05, 1, ".3f")))}
     out = []
     for i, (title, where, rules) in say.items():
         card = read(HERE.parent / f"cards/{i}.json")

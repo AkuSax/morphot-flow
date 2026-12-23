@@ -1,0 +1,43 @@
+{
+ "id": "H24",
+ "title": "A public model with a fine-tuned encoder keeps the gap on new studies",
+ "claim": "On the new studies, a public model whose encoder was fine-tuned end to end on all 60 HEST sections still leaves at least half of the gap that the frozen linear model leaves, 300 cells of the slide close at least 40% of its own gap, and the frozen method (four chosen regions, shift prior) closes at least 10 points more of it than four random regions with the ridge correction.",
+ "payoff": "If true, the main results do not depend on a weak public model, on new data and not only on HEST. If false, the paper says that a stronger public model removes much of the gap on new studies, or that the method is tied to frozen features.",
+ "prior": "HEST, five folds over 15 units (H18): the fine-tuned encoder leaves 106% of the gap and 300 cells with ridge close 69% of its own gap. H21 and H22 on frozen UNI2-h features of the new studies: shift prior 78 against ridge 67, chosen regions with the prior 84 against random regions with ridge 55. The same comparison with two other frozen encoders on the new studies, seen before: 81 against 43 and 84 against 52. Nothing has been computed on the new studies with a fine-tuned encoder.",
+ "probe": "Files c99ba46051a07400ac1f71b19549729b6fdac617b251c603f41732e80108b8c3 (finetuned.py digest: finetuned.py, deep_all.py, deep.py, shift.py digest with code, learned matrices, every file of the 39 sections and the sums of the 60 HEST sections, the trained head, the small network and the fine-tuned features of the 39 sections). The run refuses anything else. One encoder is trained on all 60 HEST sections with the settings that most folds of H18 chose: rank-16 adapters, learning rate 3e-4, two epochs, head started at the ridge solution with penalty 1e6. No RNA of a new section is read on the training machine. finetuned.py run: the code of shift.py and region.py runs unchanged on the fine-tuned features (512 HEST components), with the trained head as public weights, the feature prior learned on frozen features, and every scale as frozen in H21 and H22: in-section penalty 1e5, ridge correction 2e-5, prior 1.4e-5, gain 1e-4. Same genes, halves, draws, regions rules and averages (genes, halves, sections, donors, studies) as H21 and H22. gap_left: gap of the fine-tuned public model to the in-section ridge on the fine-tuned features, over the gap of the frozen public model to the frozen in-section model. ridge_closes: share of the fine-tuned gap closed by 300 spread cells with the ridge correction, mean of five draws. ridge_p: exact one-sided sign flip over studies of that correction over the fine-tuned public model. method_points: share closed by four chosen regions with the prior minus share closed by four random regions with ridge, times 100. method_p: exact one-sided sign flip over studies of that difference. Before the scores are read, two sections are recomputed in plain NumPy. Reported beside the rule: the small network of H18 trained the same way on frozen features, the prior against ridge on spread cells, the comparison of the two public models, all rules for regions. Runs once.",
+ "pass": [
+  {
+   "metric": "gap_left",
+   "op": ">=",
+   "value": 0.5
+  },
+  {
+   "metric": "ridge_closes",
+   "op": ">=",
+   "value": 0.4
+  },
+  {
+   "metric": "ridge_p",
+   "op": "<",
+   "value": 0.05
+  },
+  {
+   "metric": "method_points",
+   "op": ">=",
+   "value": 10
+  },
+  {
+   "metric": "method_p",
+   "op": "<",
+   "value": 0.05
+  }
+ ],
+ "p": 0.75,
+ "novelty": 0.3,
+ "value": 8,
+ "ktokens": 40,
+ "venue": "Limits paper, robustness",
+ "stage": "frozen",
+ "sha": "4706c6f2f3940a5c",
+ "verdict": ""
+}
