@@ -68,14 +68,22 @@ def gain(Z, target, gamma, scale=GAIN):
     return float((np.linalg.solve(Z @ K + np.eye(len(Z)), K.T) * (K.T @ target)).sum())
 
 
-def choose(Z, regions, Z_target, gamma, count=4):
-    """Greedy choice of `count` regions. regions: lists of row numbers of Z."""
+def cells_of(picks, regions, size):
+    """The first `size` rows of every picked region that no earlier one has taken."""
+    rows = []
+    for k in picks:
+        taken = set(rows)
+        rows += [r for r in regions[k] if r not in taken][:size]
+    return np.array(rows)
+
+
+def choose(Z, regions, Z_target, gamma, count=4, size=75):
+    """Greedy choice of `count` regions of `size` cells. regions: for every candidate the row numbers of Z, the nearest to its center first."""
     T = Z_target - Z_target.mean(0)
     target, picks = T.T @ T / len(T), []
     for _ in range(count):
-        rows = lambda r: np.unique(np.concatenate([regions[k] for k in picks + [r]]))
         left = [r for r in range(len(regions)) if r not in picks]
-        picks.append(left[int(np.argmax([gain(Z[rows(r)], target, gamma) for r in left]))])
+        picks.append(left[int(np.argmax([gain(Z[cells_of(picks + [r], regions, size)], target, gamma) for r in left]))])
     return picks
 
 
@@ -109,7 +117,7 @@ if __name__ == "__main__":
     direct = public + solve_sylvester(a * gamma @ z.T @ z, np.linalg.inv(full), a * gamma @ z.T @ (standardize(normalize(y)) - z @ public))
     assert np.abs(direct - correct(public, Z, y, gamma, a)).max() < 1e-9
     ridge = public + np.linalg.solve(z.T @ z + np.eye(p) / a, z.T @ (standardize(normalize(y)) - z @ public))
-    print(f"public {score(public):.3f}   ridge correction {score(ridge):.3f}   learned prior {score(correct(public, Z, y, gamma, a)):.3f}")
-    regions = [np.flatnonzero(np.abs(Z[:, rng.integers(5)] - c) < 1)[:75] for c in rng.normal(size=20) * 2]
-    regions = [r for r in regions if len(r) > 20]
-    print("regions", choose(Z, regions, test, gamma, 3))
+    print(f"public {score(public):.3f}   ridge correction {score(ridge):.3f}   shift prior {score(correct(public, Z, y, gamma, a)):.3f}")
+    regions = [np.argsort(np.abs(Z[:, rng.integers(5)] - c), kind="stable") for c in rng.normal(size=20) * 2]
+    picks = choose(Z, regions, test, gamma, 3)
+    print("regions", picks, "with", len(cells_of(picks, regions, 75)), "cells")

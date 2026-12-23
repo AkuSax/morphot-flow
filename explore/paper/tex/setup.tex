@@ -2,7 +2,7 @@
 \label{sec:setup}
 
 \paragraph{Data.}
-Xenium is an assay that locates single RNA molecules in a thin tissue \emph{section}. It reads a \emph{panel} of genes chosen before the experiment, from a few hundred to 5{,}000, and the section is stained with H\&E afterwards, so every cell has an image and a vector of transcript counts. Panels differ between studies. We predict $y_{ig}=\log(1+100\,c_{ig}/\sum_{g'}c_{ig'})$, the normalized count of gene $g$ in cell $i$, from a $56\,\mu$m square crop around the cell. We keep cells with at least 20 transcripts, eight of them over the nucleus, and draw up to 8{,}000 of them at random per section.
+Xenium is an assay that locates single RNA molecules in a thin tissue \emph{section}. It reads a \emph{panel} of genes chosen before the experiment, from a few hundred to 5{,}000, and the section is stained with H\&E afterwards, so every cell has an image and a vector of transcript counts. Panels differ between studies. We predict $y_{ig}=\log(1+100\,c_{ig}/\sum_{g'}c_{ig'})$, the normalized count of gene $g$ in cell $i$, from a $56\,\mu$m square crop around the cell. We keep cells with at least 20 transcripts, eight of them over the nucleus, and draw up to 8{,}000 of them per section. RNA thus decides which cells enter and where their crops are centered. This is the same for every model that we compare, and we return to it where we choose regions (\cref{sec:evaluation}).
 
 For development we use the \nHest{} human Xenium sections of HEST v1.3~\citep{jaume2024hest} that remain after one lung study was set aside for other work: \nCellsHest{} cells from 14 organs. Fifty-three of them are demonstration datasets of the vendor, 10x Genomics, and several of those come from the same organ and perhaps from the same donor. We therefore treat all vendor datasets of one organ as a single unit. This leaves \nUnits{} units, which are what we hold out, average over and resample. \Cref{sec:confirm} adds \nNew{} sections from \cStudies{} studies that are not in HEST.
 
@@ -12,10 +12,10 @@ Crops pass through UNI2-h~\citep{chen2024uni,mahmoodlab2025uni2h}, which stays f
 \hat w_g=\Big(\sum_{s\in\mathcal S} Z_s^\top Z_s+\lambda I\Big)^{-1}\sum_{s\in\mathcal S} Z_s^\top y_{sg}.
 \label{eq:ridge}
 \end{equation}
-Penalties come from a grid of eight powers of ten and are chosen on units other than the test unit. We repeat the main comparison with two other encoders and with stronger models in \cref{sec:stronger}.
+Penalties come from a grid of eight powers of ten. For a development unit we take the value that is best on average over the other units, and for the new studies the value that is best on HEST. We repeat the main comparison with two other encoders and with stronger models in \cref{sec:stronger}.
 
 \paragraph{Two models, one test set.}
-We cut every section at the median of its longer axis and drop a band of $200\,\mu$m around the cut. The \emph{in-section} model is trained on one half and tested on the other. The \emph{public} model is trained on all sections of all other units and tested on the same cells of the same half. We average over the two directions. The in-section model sees about 3{,}900 cells of one slide, the public model 300{,}000 to 470{,}000 cells of other slides. The difference between their scores is the \emph{transfer gap}. It contains everything that a slide shares with itself and not with other studies, whether biological or technical, and we return to one such component, spatial proximity, in \cref{sec:proximity}.
+We cut every section at the median of its longer axis and drop a band of $200\,\mu$m around the cut. The \emph{in-section} model is trained on one half and tested on the other. The \emph{public} model is trained on all sections of all other units that measured the gene and tested on the same cells of the same half. We average over the two directions. The in-section model sees about \nTrainCells{} cells of one slide. The public pool holds between \nPublicLo{} and \nPublicHi{} cells of other slides. The difference between the two scores is the \emph{transfer gap}. It contains everything that a slide shares with itself and not with other studies, whether biological or technical, and we return to one such component, spatial proximity, in \cref{sec:proximity}.
 
 \paragraph{Score.}
 Counts in single cells are small, and even a perfect model would correlate weakly with them. We therefore split the counts of every test cell binomially into two halves $B$ and $C$~\citep{neufeld2024countsplitting}, normalize each, and score gene $g$ by
@@ -23,15 +23,15 @@ Counts in single cells are small, and even a perfect model would correlate weakl
 r_g=\frac{\operatorname{cor}(\hat y_g,B_g)+\operatorname{cor}(\hat y_g,C_g)}{2\sqrt{\operatorname{cor}(B_g,C_g)}},
 \label{eq:score}
 \end{equation}
-Spearman's correction for attenuation~\citep{spearman1904}. A score of one means that the prediction is perfect up to scale. We use genes with $\operatorname{cor}(B_g,C_g)\ge 0.10$ in the test half, the same genes for every model, and average over genes, directions, sections, donors and units, in that order. Ratios are ratios of these averages. Raw correlations lead to the same conclusions (\cref{app:stats}).
+Spearman's correction for attenuation~\citep{spearman1904}. If the noise of the two halves is independent, $r_g$ estimates the correlation with noise-free expression. We use genes with $\operatorname{cor}(B_g,C_g)\ge 0.10$ in the test half, the same genes for every model, and average over genes, directions, sections, donors and units, in that order. Ratios are ratios of these averages. Raw correlations are about half as large and lead to the same conclusions (\cref{app:stats}).
 
 \paragraph{A few labeled cells.}
-Between the two models lies the case in which RNA is known for $n$ cells of the target slide. The simplest way to use it keeps the public weights and fits a second ridge to what they leave unexplained~\citep{kuzborskij2013stability},
+Between the two models lies the case in which RNA is known for $n$ cells of the target slide. The simplest way to use it keeps the public weights and fits a second ridge regression to what they leave unexplained~\citep{kuzborskij2013stability},
 \begin{equation}
 \hat w_g+\big(Z_n^\top Z_n+\mu I\big)^{-1}Z_n^\top\big(y_{ng}-Z_n\hat w_g\big).
 \label{eq:residual}
 \end{equation}
-The $n$ cells come from the training half. We average over five random draws, and we fix the public penalty that is corrected and the penalty $\mu$ on other units, so that no choice uses the RNA of the target slide. We measure such a method by the share of the transfer gap that it closes,
+The $n$ cells come from the training half. We average over five random draws. The penalty $\mu$ is chosen on other units, so nothing is tuned on the RNA of the target slide. We measure such a method by the share of the transfer gap that it closes,
 \begin{equation}
 \kappa=(\bar r_{\text{method}}-\bar r_{\text{public}})/(\bar r_{\text{in-section}}-\bar r_{\text{public}}),
 \label{eq:closes}
@@ -39,4 +39,4 @@ The $n$ cells come from the training half. We average over five random draws, an
 where $\bar r$ is the average over units. A value of 100\% is what the in-section model reaches with all its cells, and it is not an upper limit.
 
 \paragraph{Frozen tests.}
-We wrote down each main hypothesis with numeric criteria before we ran it, and a script compared the result with the criteria. \Cref{app:cards} lists all \nCards{} of these tests with their outcomes, including those that failed. Results without such a test are marked as exploratory.
+We wrote down each main hypothesis with numeric criteria before we ran it, and a script compared the result with the criteria. \Cref{app:cards} lists all \nCards{} of these tests with their outcomes, including the ones that failed. Results without such a test are exploratory, and we say so. For new studies, $p$ values come from one-sided sign-flip tests over studies.

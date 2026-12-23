@@ -1,21 +1,21 @@
 \section{A Variance-Components Account}
 \label{app:theory}
 
-This section describes the theory behind H17 and H20. It predicts the accuracy of every combination of public datasets and labeled cells from covariances and second moments, without looking at any accuracy.
+This section describes the theory behind H17 and H20. It predicts the accuracy of combinations of public datasets and labeled cells from covariances and second moments, without looking at any accuracy. The derivation is approximate, and we give the approximations as we go.
 
 \paragraph{Model.}
 Let $U$ be the eigenbasis of the average within-section feature covariance. In this basis the coefficients of gene $g$ in one half $\rho$ of slide $s$, which belongs to study $k$ and organ $o$, are
 \begin{equation}
 b_{gs\rho}=a_g+u_{go}+v_{gks}+w_{gs\rho}.
 \end{equation}
-The four parts are independent, with independent directions $j$. The first is shared by all studies, the second by an organ, the third by a study and slide, and the last belongs to one half of a slide. Slide $s$ has feature covariance $C_s$, known from its images. The average cross-moment $m=Z^\top y/n$ of $n$ of its cells is $C_sb$ plus noise.
+The four parts have mean zero and are independent of each other and across directions $j$. The first is the same for all studies, the second for all slides of one organ, the third for the two halves of one slide, and the last belongs to one half. Sections of one study are treated as one slide. Slide $s$ has feature covariance $C_s$, known from its images. The average cross-moment $m=Z^\top y/n$ of $n$ of its cells is $C_sb$ plus noise.
 
 \paragraph{Estimating the spectra.}
 For two disjoint sets of cells $x,y$ let $\hat\beta_x=H_xm_x$ with $H_x=(\hat C_x+\kappa_0I)^{-1}$ and $\kappa_0=5$. Cell noise is independent between the sets, so
 \begin{equation}
 \mathbb E\big[\hat\beta_{x,j}\hat\beta_{y,j}\big]=\sum_i (H_x\hat C_x)_{ji}(H_y\hat C_y)_{ji}\,\gamma(i),
 \end{equation}
-where $\gamma$ is the summed variance of the parts that $x$ and $y$ share. We do not force the four variances on the data. Instead we fit one spectrum for each kind of pair: two sets of cells of one half, opposite halves, two sets of one contiguous region, and, separately for studies of the same and of different organs, two public slides, a public slide and the training half, and a public slide and the test half. Each spectrum is constant within ten bins of $j$ and fitted by non-negative least squares, separately for genes in four quarters of reliability. Pairs that involve the test half are divided by the correlation between the measured and the noise-free target, which follows from the reliability of the gene, so that the target has unit variance.
+where $\gamma(i)$ is the summed variance in direction $i$ of the parts that $x$ and $y$ share. We do not force the four variances on the data. Instead we fit one spectrum for each kind of pair: two sets of cells of one half, opposite halves, two sets of one contiguous region, and, separately for studies of the same and of different organs, two public slides, a public slide and the training half, and a public slide and the test half. Each spectrum is constant within ten bins of $j$ and fitted by non-negative least squares (cell noise has a variance of at least 0.05), separately for genes in four quarters of reliability. Pairs that involve the test half are divided by the correlation between the measured and the noise-free target, which follows from the reliability of the gene, so that the target has unit variance.
 
 \paragraph{Public model.}
 Write $n_s$ for the number of cells of slide $s$, $Q=\sum_sn_sC_s$ and $R=(Q+\alpha I)^{-1}$. The ridge weights $W=R\sum_sn_sm_s$ have
@@ -23,14 +23,14 @@ Write $n_s$ for the number of cells of slide $s$, $Q=\sum_sn_sC_s$ and $R=(Q+\al
 \mathbb E[WW^\top]=R\Big(\sum_{s,t}n_sn_t\,C_s\Gamma_{st}C_t+\sigma^2Q\Big)R,\qquad
 \mathbb E[W b^\top]=R\sum_sn_sC_s\Gamma_{s},
 \end{equation}
-where $\Gamma_{st}$ and $\Gamma_s$ are the diagonal matrices of the spectra for the pair $(s,t)$ and for the pair of $s$ with the slide of interest, whose coefficients are $b$. Sections of one study are treated as one slide.
+where $\Gamma_{st}$ and $\Gamma_s$ are the diagonal matrices of the spectra for the pair $(s,t)$ and for the pair of $s$ with the slide of interest, whose coefficients are $b$. 
 
 \paragraph{Labeled cells on top.}
 Let $\ell_j$ be the eigenvalues of the covariance of the training half, and let $k$ solve $k=\mu/n+(k/n)\sum_j\ell_j/(\ell_j+k)$. The ridge regression on the residual of $n$ cells behaves on average like $W+S(b-W)$ with $S=\operatorname{diag}(\ell_j/(\ell_j+k))$, plus an error with covariance
 \begin{equation}
 e_j=\frac{\ell_j}{(\ell_j+k)^2}\cdot\frac{\sigma^2+k^2\sum_i\ell_i\,\mathbb E[(b-W)_i^2]/(\ell_i+k)^2}{n-\sum_i\ell_i^2/(\ell_i+k)^2}.
 \end{equation}
-This is the standard deterministic equivalent of ridge regression. The predicted accuracy is a ratio of traces with the covariance of the \emph{test} half: the expected covariance of prediction and target over the root of the expected variance of the prediction. In the theory, penalties are the best ones for each slide, whereas the observed scores use penalties fixed on HEST.
+This follows the deterministic equivalent of ridge regression in high dimensions~\citep{dobriban2018ridge}, applied to a diagonal covariance. The predicted accuracy is a ratio of traces with the covariance of the \emph{test} half: the expected covariance of prediction and target over the root of the expected variance of the prediction. In the theory, penalties are the best ones for each slide. The observed scores use penalties fixed on HEST, except that the public model under the residual step is the one that fits the labeled cells best.
 
 \paragraph{Result on the new studies.}
-In relative terms the predictions are close. As a share of the in-section score, the public model with all datasets is predicted at \kPreFull\% and observed at \kObsFull\%, with one dataset at \kPreOne{} and \kObsOne\%. The mean absolute error over the table is \thInside, \thRival{} times that of the best simple rival. Two things are wrong. The absolute level is too high (in-section score \thLevelPre{} predicted, \thLevelObs{} observed), and the effect of local cells is too small (\thClosesPre\% of the gap closed by 300 cells instead of \thClosesObs\%). The theory treats genes and feature directions as independent, and the penalty of the correction as a single number. \Cref{sec:method} drops both simplifications.
+The table crosses one, two, four, eight, sixteen or all public datasets, added in three random orders, with 0 to 3{,}000 labeled cells, for genes that at least 16 datasets measured. It can be filled for 35 of the \nNew{} sections. In relative terms the predictions are close. As a share of the in-section score, the public model with all datasets is predicted at \kPreFull\% and observed at \kObsFull\%, with one dataset at \kPreOne{} and \kObsOne\%. Over the 30 entries that combine public datasets with labeled cells, the mean absolute error is \thInside{} in units of the in-section score, \thRival{} times that of the best simple rival. Two things are wrong. The absolute level is too high (in-section score \thLevelPre{} predicted, \thLevelObs{} observed), and the effect of local cells is too small (\thClosesPre\% of the gap closed by 300 cells instead of \thClosesObs\%; these shares refer to well-covered genes and one draw of cells and are not comparable with the \cCloses\% of \cref{sec:confirm}). The theory treats genes and feature directions as independent, and the penalty of the correction as a single number. \Cref{sec:method} treats both in more detail.

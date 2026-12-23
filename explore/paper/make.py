@@ -42,7 +42,8 @@ def collect():
     from stats import units
     n, U = {i: int((~np.load(home.X / f"{i}.cells.npz")["dense"]).sum()) for i in home.IDS}, units({i: read(home.X / f"{i}.json") for i in home.IDS})
     pool = [sum(n.values()) - sum(n[i] for i in n if U[i] == u) for u in set(U.values())]
-    put("stats", dict(units=label_units(), rows=s["rows"], spread_cells=sum(n.values()), training_cells=float(np.mean(list(n.values()))) / 2, public_cells=[min(pool), max(pool)]))
+    disc = [75 * read(home.X / f"{i}.json")["inside"] / k for i, k in n.items()]
+    put("stats", dict(disc_cells=float(np.median(disc)), units=label_units(), rows=s["rows"], spread_cells=sum(n.values()), training_cells=float(np.mean(list(n.values()))) / 2, public_cells=[min(pool), max(pool)]))
     r = read(LOCAL / "paper/robust2.json")
     put("robust", {k: {a: b for a, b in v.items() if a != "rows"} for k, v in r.items()})
     n = read(LOCAL / "paper/nearm.json")
@@ -90,8 +91,12 @@ def merged(rows, cut=.10, kind="corrected", unit="merged"):
     return next(r for r in rows if (r["unit"], r["cut"], r["kind"]) == (unit, cut, kind))
 
 
-WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen".split()
-CARDS = [f"H{k}" for k in range(11, 24)]
+WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen".split()
+CARDS = [f"H{k}" for k in range(11, 25) if (HERE.parent / f"cards/H{k}.json").exists()]
+
+
+def comma_(x, digits):
+    return f"{int(round(x, digits)):,}".replace(",", "{,}")
 
 
 def claim(ok, what):
@@ -108,6 +113,7 @@ def numbers():
     kept = [x for x in new if x["keep"]]
     m("nNew", str(len(kept))), m("nNewTried", str(len(new))), m("nNewStudies", str(len({x["study"] for x in new}))), m("nCellsNew", f"{sum(x['spread'] for x in kept):,}".replace(",", "{,}")), m("nCellsNewAll", f"{sum(x['cells'] for x in kept) / 1e6:.1f}")
     U = read(RES / "paper/stats.json")["units"]
+    m("discCells", comma_(75 * np.median([x["cells"] / x["spread"] for x in kept]), -1)), m("discCellsH", comma_(read(RES / "paper/stats.json")["disc_cells"], -2)), m("kidneyOut", 100 * next(x for x in new if x["id"] == "NH02")["within_3um"], pct)
     m("nVendorTitles", str(sum(u["titles"] for u in U.values() if u["tenx"])))
     claim(sum(u["sections"] for u in U.values() if u["tenx"]) == 53 and sum(not u["tenx"] for u in U.values()) == 2 and sum(u["titles"] for u in U.values()) == 31, "53 vendor sections, two other studies, 31 titles")
     s, h11, h12, h15, h17, h19, h20, st = (read(RES / f"{n}.json") for n in ("paper/stats", "H11", "H12", "H15", "H17", "H19", "H20", "paper/strata"))
@@ -187,6 +193,8 @@ def numbers():
         x, y = fin[kind]["wide pool, genes of wide panels only"], fin[kind]["wide pool, genes with 16+ titles"]
         w = "wid" + q[-1]
         m(w + "Rare", x["ratio"]), m(w + "Common", y["ratio"]), m(w + "Added", 100 * y["closes"]["all_public"], pct), m(w + "Titles", fin[kind]["wide pool, titles per gene"][0], pct)
+    loss = [100 * (1 - 1 / fin[k][f"titles {b}"]["ratio"]) for k in ("hest", "new") for b in ("1-2", "3-5")]
+    m("lossLo", min(loss), pct), m("lossHi", max(loss), pct)
     m("covNEP", fin["new"]["titles 16+"]["p_same"], "{:.2f}")
     # more studies
     m("doubleGain", h15["metrics"]["last_doubling_gain"], "{:.3f}"), m("localGain", h15["metrics"]["local_300_gain"], "{:.3f}"), m("inDoublings", h15["metrics"]["local_300_in_doublings"])
@@ -268,13 +276,17 @@ def numbers():
         for a, w in (("one_300", "OneThree"), ("one_all", "One"), ("many_300", "ManyThree"), ("many_all", "Many"), ("own_300", "Own"), ("own_300+many", "Plus")):
             m(f"z{k}{w}", 100 * v["closes"][f"both|{a}"], pct), m(f"z{k}{w}Ridge", 100 * v["closes"][f"ridge|{a}"], pct), m(f"z{k}{w}Wins", v["wins"][f"both|{a}"], pct)
         m(f"z{k}P", v["p"]["both|one_all"], "{:.3f}"), m(f"z{k}OwnBeats", sum(v["by_study"]["both|own_300"][u] > v["by_study"]["both|one_all"][u] for u in v["by_study"]["public"]), pct)
-    b, group = v["by_study"], lambda a, us: 100 * sum(b[a][u] - b["public"][u] for u in us) / sum(b["within"][u] - b["public"][u] for u in us)
-    claim(set(CANCER) < set(b["public"]) and len(CANCER) == 4, "four cancer studies")
-    other = [u for u in b["public"] if u not in CANCER]
-    for w, us in (("Cancer", CANCER), ("Other", other)):
-        for a, x in (("one_all", "One"), ("many_all", "Many"), ("own_300", "Own")):
-            m(f"z{w}{x}", group(f"both|{a}", us), pct)
-    claim(all(b["both|one_all"][u] > b["public"][u] for u in other), "one other slide helps in the four studies without cancer")
+    b = v["by_study"]
+    d = {u: b["both|one_all"][u] - b["public"][u] for u in b["public"]}
+    one = {u: 100 * d[u] / (b["within"][u] - b["public"][u]) for u in d}
+    find = lambda w: next(v for u, v in one.items() if w in u)
+    for w, x in (("brain", "Brain"), ("head", "Head"), ("lung", "Lung"), ("breast atlas", "Breast"), ("diabetic", "Diabetes"), ("kidney", "Kidney"), ("marrow", "Marrow"), ("sclerosis", "Sclerosis")):
+        m("zOne" + x, find(w), pct)
+    claim(max(find(w) for w in ("brain", "head", "lung")) < 5 and 25 < min(find("diabetic"), find("breast atlas")) < 45 and min(find(w) for w in ("kidney", "marrow", "sclerosis")) > 100, "shares by study")
+    for out, x in ((("kidney",), "Kidney"), (("kidney", "diabetic", "lung"), "Image"), (("kidney", "diabetic", "lung", "sclerosis"), "Glass")):
+        us = [u for u in d if not any(w in u for w in out)]
+        m("zNo" + x, 100 * sum(d[u] for u in us) / sum(b["within"][u] - b["public"][u] for u in us), pct), m("zNo" + x + "P", signs([d[u] for u in us]), "{:.3f}")
+    claim(.45 < next(v for u, v in d.items() if "kidney" in u) / sum(d.values()) < .55, "kidney gives half of the gain")
     m("gpuHours", "40")                                              # estimated from the logs of the machines
     return m
 
@@ -295,6 +307,13 @@ def boot(by, n=10_000, seed=0):
     return [np.percentile(x, [2.5, 97.5]) for x in (w / p, (a - p) / (w - p))]
 
 
+def signs(d):
+    """One-sided exact sign-flip p."""
+    d = np.array(d)
+    s = np.array(np.meshgrid(*[[1, -1]] * len(d))).reshape(len(d), -1).T
+    return float((s @ d >= d.sum() - 1e-12).mean())
+
+
 def signflip(t, a, b="all_public"):
     """One-sided exact p of a over b; plain loop version of the one in confirm.py."""
     d = np.array([t[a][u] - t[b][u] for u in t[a]])
@@ -307,9 +326,6 @@ SOURCE = {"GSE351850 breast atlas": ("Breast cancer", "GSE351850, S-BIAD3080"), 
           "GSE312932 systemic sclerosis skin": ("Skin, systemic sclerosis", "GSE312932"), "GSE335962 bone marrow": ("Bone marrow", "GSE335962"), "GSE300147 head and neck": ("Head and neck cancer", "GSE300147"),
           "Zenodo 15789780 kidney": ("Kidney biopsies", "Zenodo 15789780"), "Zenodo 17508360 diabetic skin": ("Skin, diabetes", "Zenodo 17508360"), "S-BIAD1600 meninges": ("Developing meninges", "S-BIAD1600"),
           "GSE319940 breast fresh frozen": ("Breast, fresh frozen", "GSE319940"), "S-BIAD2339 liver cancer recurrence": ("Liver cancer", "S-BIAD2339")}
-
-
-CANCER = ("GSE300147 head and neck", "GSE311609 lung and breast", "GSE349917 brain tumours", "GSE351850 breast atlas")
 
 
 def tables():
@@ -342,9 +358,9 @@ def tables():
            "H18": ("Gap survives stronger models", "15 units", (("best_gap_left", "gap left by the best of seven", ">=", .5, 100, ".0f"), ("best_300_closes", "300 cells close of it", ">=", .4, 100, ".0f"), ("best_300_holm", "$p$, Holm", "<", .05, 1, ".4f"))),
            "H19": ("Prospective test of the gap", "8 studies", (("studies", "studies", ">=", 6, 1, ".0f"), ("within_over_public", "in-section / all public", ">=", 1.10, 1, ".2f"), ("local_300_closes", "300 cells close", ">=", .5, 100, ".0f"), ("diag_closes", "feature rescaling closes", "<=", .25, 100, ".0f"), ("local_300_beats_public_p", "$p$", "<", .05, 1, ".3f"))),
            "H20": ("Theory, own covariances", "8 studies", (("inside_error", "error inside the table", "<=", .08, 1, ".2f"), ("over_best_rival", "error / best rival", "<", 1, 1, ".2f"), ("share_error", "error for all public data", "<=", .10, 1, ".2f"), ("closes_error", "error for 300 cells", "<=", .15, 1, ".2f"))),
-           "H21": ("Learned prior", "8 studies", (("gain_points", "300 cells with prior minus ridge, points", ">=", 5, 1, ".0f"), ("gain_p", "$p$", "<", .05, 1, ".3f"))),
-           "H22": ("Choice of regions", "8 studies", (("over_random_points", "chosen minus random regions, points", ">=", 10, 1, ".0f"), ("over_random_p", "$p$", "<", .05, 1, ".3f"), ("over_matched_p", "$p$ against random ones at equal distance", "<", .05, 1, ".3f"), ("over_best_rule_points", "chosen minus best cluster rule, points", ">", 0, 1, ".0f"))),
-           "H23": ("Labels of another slide", "8 studies", (("one_slide_closes", "all cells of one other slide close", ">=", .25, 100, ".0f"), ("one_slide_p", "$p$", "<", .05, 1, ".3f")))}
+           "H21": ("Shift prior", "8 studies", (("gain_points", "300 cells with prior minus ridge, points", ">=", 5, 1, ".0f"), ("gain_p", "$p$", "<", .05, 1, ".3f"))),
+           "H22": ("Choice of regions", "8 studies", (("over_random_points", "chosen minus random regions, points", ">=", 10, 1, ".0f"), ("over_random_p", "$p$", "<", .05, 1, ".3f"), ("over_matched_p", "$p$ against random ones at similar distance", "<", .05, 1, ".3f"), ("over_best_rule_points", "chosen minus best cluster rule, points", ">", 0, 1, ".0f"))),
+           "H23": ("Labels of another section", "8 studies", (("one_slide_closes", "all cells of one other section close", ">=", .25, 100, ".0f"), ("one_slide_p", "$p$", "<", .05, 1, ".3f")))}
     out = []
     for i, (title, where, rules) in say.items():
         card = read(HERE.parent / f"cards/{i}.json")
@@ -395,14 +411,20 @@ def tables():
     put("tab_prior", out)
     b = read(RES / "H23.json")["metrics"]["by_study"]
     row = lambda name, get: " & ".join([name, *(f"{get(a):.2f}" for a in ("public", "both|one_300", "both|one_all", "both|many_all", "both|own_300", "both|own_300+many", "within"))]) + r" \\"
-    rest = [u for u in sorted(b["public"]) if u not in CANCER]
-    out = [row(SOURCE[u][0], lambda a: b[a][u]) for u in CANCER] + [r"\addlinespace[2pt]"] + [row(SOURCE[u][0], lambda a: b[a][u]) for u in rest] + [r"\midrule", row("Mean", lambda a: np.mean(list(b[a].values())))]
+    glass = {"Kidney biopsies": "all 3", "Skin, diabetes": "all 4", "Lung cancer": "3 of 4", "Skin, systemic sclerosis": "5 and 3 of 8"}
+    line_ = lambda name, get: row(name, get)[:-3] + f" & {glass.get(name, '')}" + r" \\"
+    order = sorted(b["public"], key=lambda u: (b["both|one_all"][u] - b["public"][u]) / (b["within"][u] - b["public"][u]))
+    out = [line_(SOURCE[u][0], lambda a: b[a][u]) for u in order] + [r"\midrule", line_("Mean", lambda a: np.mean(list(b[a].values())))]
     put("tab_sibling", out)
     out = []
-    for a, name in (("random", "Random"), ("kmeans", "$k$-means"), ("matched", "Random, same distance"), ("nearest", "Nearest"), ("mix", "Cluster mix"), ("s2omics", "S2-omics score"), ("identity", r"Expected error, $\Gamma=I$"), ("chosen", "Expected error (ours)")):
+    for a, name in (("random", "Random"), ("kmeans", "$k$-means"), ("matched", "Random, similar distance"), ("nearest", "Nearest"), ("mix", "Cluster mix"), ("s2omics", "S2-omics score"), ("identity", r"Expected error, $\Gamma=I$"), ("chosen", "Expected error (ours)")):
         out.append(" & ".join([name] + [f"{100 * v['closes'][f'{d}|{a}|{c}']:.0f}" if f"{d}|{a}|{c}" in v["closes"] else "" for v in R for d in ("4x75", "1x300") for c in ("both", "ridge")]) + r" \\")
     out += [r"\midrule", " & ".join(["Spread cells"] + [f"{100 * v['closes'][f'spread|{c}']:.0f}" if d else "" for v in R for d in (1, 0) for c in ("both", "ridge")]) + r" \\"]
     put("tab_regions", out)
+    out = []
+    for a, name in (("random", "4 regions, random"), ("s2omics", "4 regions, S2-omics score"), ("identity", r"4 regions, expected error, $\Gamma=I$"), ("chosen", "4 regions, expected error")):
+        out.append(" & ".join([name] + [f"{100 * v['closes'][f'4x75|{a}|{c}']:.0f}" for v in R for c in ("ridge", "both")]) + r" \\")
+    put("tab_steps", out + [" & ".join(["Spread over the half"] + [f"{100 * v['closes'][f'spread|{c}']:.0f}" for v in R for c in ("ridge", "both")]) + r" \\"])
     # secondary analyses of the confirmation
     p = RES / "paper/H19.secondary.json"
     if p.exists():
@@ -491,14 +513,19 @@ def fig_coverage(plt):
     names, x = ("1-2", "3-5", "6-10", "11-15", "16+"), np.arange(5)
     for a, kind, title in ((ax[0], "hest", "(a) Development data"), (ax[1], "new", "(b) New studies")):
         v = [fin[kind][f"titles {k}"] for k in names]
-        for arm, c, m in (("within", ORANGE, "s"), ("all_public", BLUE, "o"), ("adapted_300", AQUA, "D")):
-            a.plot(x, [r["r"][arm] for r in v], color=c, marker=m, ms=4.5, lw=1.4, mec="white", mew=.6)
         for k, r in enumerate(v):
-            a.text(k, .02, f"{r['ratio']:.2f}", ha="center", fontsize=6.5, color=MUTED)
+            a.plot([k, k], [r["r"]["all_public"], r["r"]["within"]], color="#d2d2d2", lw=1.6, zorder=1, solid_capstyle="round")
+            for arm, c, m in (("all_public", BLUE, "o"), ("adapted_300", AQUA, "D"), ("within", ORANGE, "s")):
+                a.scatter(k, r["r"][arm], s=22, color=c, marker=m, edgecolor="white", linewidth=.6, zorder=3)
+            for q, (x_, f_) in enumerate((("ratio", ".2f"), ("units", ".0f"), ("genes", ".0f"))):
+                a.text(k, .085 - .045 * q, f"{r[x_]:{f_}}", ha="center", fontsize=6.5, color=MUTED if q else INK)
         a.set_xticks(x, [n.replace("-", "\u2013") for n in names])
-        a.set_ylim(0, .55), a.set_xlim(-.4, 4.4)
+        a.set_ylim(-.03, .5), a.set_xlim(-.4, 4.4)
         a.set_xlabel("Public datasets that measured the gene")
         a.set_title(title, loc="left")
+        for q, l in enumerate(("ratio", "units", "genes")):
+            a.text(-.5, .085 - .045 * q, l, ha="right", fontsize=6, color=MUTED if q else INK)
+        a.set_yticks([.2, .3, .4, .5])
     ax[0].set_ylabel("Noise-corrected correlation")
     ks, a = (1, 2, 4, 8, 16, "all"), ax[2]
     a.axhline(100, color=ORANGE, lw=1.4)
@@ -542,19 +569,20 @@ def fig_method(plt):
     ax[1].text(88, 104, "in-section model", fontsize=6.5, color=MUTED)
     ax[1].set_xscale("log"), ax[1].set_xticks(ns, ["100", "300", "1,000"]), ax[1].minorticks_off(), ax[1].set_ylim(0, 130), ax[1].set_xlim(85, 1200)
     ax[1].set_xlabel("Labeled cells, spread"), ax[1].set_ylabel("% of gap closed", labelpad=1), ax[1].set_title("(b) Correction", loc="left")
-    rows = (("random", "Random"), ("kmeans", "k-means"), ("nearest", "Nearest"), ("matched", "Random, same distance"), ("mix", "Cluster mix"), ("s2omics", "S2-omics score"), ("chosen", "Expected error (ours)"))
+    rows = (("random", "Random"), ("kmeans", "k-means"), ("nearest", "Nearest"), ("matched", "Random, similar distance"), ("mix", "Cluster mix"), ("s2omics", "S2-omics score"), ("identity", "Expected error, $\\Gamma=I$"), ("chosen", "Expected error"))
+    ax[2].axvline(100 * R[1]["closes"]["spread|both"], color=AQUA, lw=1, ls=(0, (3, 2)), zorder=0)
     for y, (k, _) in enumerate(rows):
         h, n = (100 * v["closes"][f"4x75|{k}|both"] for v in R)
-        c = AQUA if k == "chosen" else MUTED
+        c = AQUA
         ax[2].plot([h, n], [-y, -y], color="#d2d2d2", lw=1.6, zorder=1)
-        ax[2].scatter(h, -y, s=20, facecolor="white", edgecolor=c, linewidth=.9, zorder=2)
-        ax[2].scatter(n, -y, s=24, color=c, edgecolor="white", linewidth=.6, zorder=3)
+        ax[2].scatter(h, -y, s=18, marker="D", facecolor="white", edgecolor=c, linewidth=.9, zorder=2)
+        ax[2].scatter(n, -y, s=22, marker="D", color=c, edgecolor="white", linewidth=.6, zorder=3)
     ax[2].set_yticks(-np.arange(len(rows)), [l for _, l in rows]), ax[2].get_yticklabels()[-1].set_fontweight("bold")
     ax[2].set_xlim(50, 102), ax[2].set_xlabel("% of gap closed, four regions"), ax[2].set_title("(c) Choice of regions", loc="left")
     for a, g in zip(ax[1:], "yx"):
         a.grid(axis=g, color=GRID, lw=.5), a.set_axisbelow(True), a.spines["left"].set_visible(False)
     L = lambda c, m, l, fill=True, ls="": Line2D([], [], color=c, marker=m, ls=ls, lw=1.4, ms=4.5, mfc=c if fill else "white", mec="white" if fill else c, mew=.6 if fill else .9, label=l)
-    fig.legend(handles=[L(AQUA, "D", "Learned prior", ls="-"), L(MUTED, "o", "Ridge correction", ls="-"), L(MUTED, "o", "Filled: new studies"), L(MUTED, "o", "Open: development data", False)], loc="upper center", ncol=4, bbox_to_anchor=(.66, 1.12), handletextpad=.4, columnspacing=1.2)
+    fig.legend(handles=[L(AQUA, "D", "Shift prior", ls="-"), L(MUTED, "o", "Ridge correction", ls="-"), L(INK, "s", "Filled: new studies"), L(INK, "s", "Open: development data", False)], loc="upper center", ncol=4, bbox_to_anchor=(.66, 1.12), handletextpad=.4, columnspacing=1.2)
     save(fig, "method")
 
 

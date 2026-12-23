@@ -4,44 +4,28 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{gap}
-\caption{\textbf{A linear model trained in half of one section beats the same model trained on all public studies.} Each row is one unit, with its number of sections in brackets, and all three models are scored on the same cells and genes. Diamonds show the public model after a ridge correction with 300 cells spread over the training half. (a) Development data; asterisks mark the two studies that do not come from the vendor. (b) Studies that are not in HEST, scored once after all choices had been fixed.}
+\caption{\textbf{A linear model trained in half of one section beats the same model trained on all public studies.} Each row is one unit, with its number of sections in brackets, and all three models are scored on the same cells and genes. Diamonds show the public model after a ridge correction with 300 cells spread over the training half. (a) Development data; asterisks mark the two studies that do not come from the vendor. (b) Studies that are not in HEST, scored once after the analysis had been frozen.}
 \label{fig:gap}
 \end{figure*}
 
 \subsection{Development Data}
 
-On HEST the in-section model reaches an average score of \hSame{} and the public model \hPublic{}, a ratio of \hRatio{} (95\% bootstrap interval over units \hRatioLo{} to \hRatioHi). The in-section model is better in all \nUnits{} units (\cref{fig:gap}a), although it sees about a hundredth of the cells. If we ignore that vendor datasets of one organ may share donors and count all 31 dataset titles separately, the ratio drops to \tRatio.
+On HEST the in-section model reaches an average score of \hSame{} and the public model \hPublic{}, a ratio of \hRatio{} (95\% bootstrap interval over units \hRatioLo{} to \hRatioHi). The in-section model is better in all \nUnits{} units (\cref{fig:gap}a). If we ignore that vendor datasets of one organ may share donors and count all 31 dataset titles separately, the ratio drops to \tRatio.
 
 Where the training data come from matters more than how much there is. We gave the model the same number of cells from sources at increasing distance from the test section. Another section of the same donor kept \ladPatient\% of the in-section score (four titles allow this comparison), another donor of the same study \ladStudy\%, another study of the same organ \ladOrgan\%, and other organs \ladOther\%. All public data together reached \ladAll\% (\cref{app:ladder}).
 
-\paragraph{Is it only the images?}
-A slide from another laboratory looks different, and a natural explanation of the gap is covariate shift: the relation between morphology and expression might be the same, while the images are not. If so, aligning the images should help. It does not. Rescaling every feature to the variance it has in the target section changes the score by \fixDiag\% of the gap, and matching the full covariance~\citep{sun2016coral} by \fixCoral\%. Training on the five sections with the most similar images, combining this with covariance matching, and weighting public cells by how often they are neighbors of target cells in feature space are worse still (\fixNear, \fixNearCoral{} and \fixReweight\%). These corrections work on features. Normalizing the stain in the pixels does not help either (\cref{sec:stronger}).
+\paragraph{Corrections of the images.}
+Slides from another laboratory look different, and a natural explanation of the gap is covariate shift: the relation between morphology and expression might be the same, while the images are not. Aligning the images should then help. In our data it does not. Rescaling every feature to the variance it has in the target section changes the score by \fixDiag\% of the gap, and matching the full covariance~\citep{sun2016coral} by \fixCoral\%. Training on the five sections with the most similar images, combining this with covariance matching, and weighting public cells by how often they are neighbors of target cells in feature space are worse still (\fixNear, \fixNearCoral{} and \fixReweight\%). These corrections work on features. Normalizing the stain in the pixels has no effect either (\cref{sec:stronger}).
 
-Labels do help. With \cref{eq:residual}, RNA from 30 cells of the target section closes \aThirty\% of the gap, 100 cells \aHundred\%, 300 cells \hCloses\% (\hClosesLo{} to \hClosesHi) and 1{,}000 cells \aThousand\%. The 300 cells improve the public model in all \nUnits{} units. They are not enough to replace it, since a model trained on them alone scores \hAlone, slightly below the public one. This suggests that what changes between studies is mostly the conditional relation between image and expression, and that a few hundred labels carry much of the information about the change.
+\paragraph{A few labels.}
+With \cref{eq:residual}, RNA from 30 cells of the target section closes \aThirty\% of the gap, 100 cells \aHundred\%, 300 cells \hCloses\% (\hClosesLo{} to \hClosesHi) and 1{,}000 cells \aThousand\%. The 300 cells improve the public model in all \nUnits{} units. They are not enough to replace it, since a model trained on them alone scores \hAlone, slightly below the public one. This is the pattern to expect if the relation between image and expression itself differs between studies. It is not a proof, because other corrections of the images might succeed where ours fail.
 
 \paragraph{Robustness.}
-The two numbers move little if we change the target or the statistics (\cref{app:stats}). Nuclear transcripts only, counts without normalization, depth from a common set of genes, genes chosen on the training half, and equal weight for every public dataset give ratios between \robRatioLo{} and \robRatioHi. Cut-offs for reliability between 0.05 and 0.30 give \cutRatioLo{} to \cutRatioHi.
+The ratio and the share closed move little if we change the target or the statistics (\cref{app:stats}). Nuclear transcripts only, counts without normalization, depth from a common set of genes, genes chosen on the training half, and equal weight for every public dataset give ratios between \robRatioLo{} and \robRatioHi. Cut-offs for reliability between 0.05 and 0.30 give \cutRatioLo{} to \cutRatioHi.
 
 \subsection{Prospective Test on New Studies}
 \label{sec:confirm}
 
-Everything above was found on the data that we used to make our choices. To test it, we searched public repositories for human Xenium sections with H\&E of the same section that are not in HEST v1.3. We found eleven academic studies and none of them comes from the vendor. We aligned RNA and images ourselves where no alignment was published, and excluded sections by rules that look at images and alignment only: in at least 90\% of verification windows, nuclei had to lie within $3\,\mu$m of where the RNA places them. This left \nNew{} of \nNewTried{} sections and \cStudies{} studies (\cref{app:new}). Encoder, components, penalties, split, gene filter and averages were fixed on HEST. We then froze the criteria in \cref{tab:confirm} and ran the test once.
+Everything above was found on the data that we used to make our choices. To test it, we searched public repositories for human Xenium sections with H\&E of the same section that are not in HEST v1.3, and found eleven academic studies, none of them from the vendor. We aligned RNA and images ourselves where no alignment was published, and excluded sections by rules that look at images and alignment only. In at least 90\% of the verification windows that could be matched, nuclei had to lie within $3\,\mu$m of where the RNA places them. This left \nNew{} of \nNewTried{} sections and \cStudies{} studies (\cref{app:new}). Encoder, components, penalties, split, gene filter and averages were fixed on HEST. The frozen criteria asked for at least six studies, a ratio of at least 1.10, at least 50\% of the gap closed by 300 cells with $p<0.05$, and at most 25\% closed by feature rescaling. We ran the test once.
 
-\begin{table}[t]
-\caption{Prospective test on \cStudies{} studies outside HEST. All criteria had to hold. The $p$ value comes from an exact sign-flip test over studies.}
-\label{tab:confirm}
-\centering\small
-\begin{tabular}{lrr}
-\toprule
-Criterion, fixed in advance & Required & Observed\\
-\midrule
-Number of studies & $\ge 6$ & \cStudies\\
-In-section / public & $\ge 1.10$ & \cRatio\\
-Gap closed by 300 cells & $\ge 50\%$ & \cCloses\%\\
-Gap closed by feature rescaling & $\le 25\%$ & \cDiag\%\\
-300 cells improve public, $p$ & $<0.05$ & \cP\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-All criteria were met. The in-section model wins in every one of the \cStudies{} studies, and so does the public model with 300 cells over the public model alone (\cref{fig:gap}b). The gap is larger than on HEST: the ratio is \cRatio{} (\cRatioLo{} to \cRatioHi{} in a bootstrap over the eight studies, \cRatioMin{} to \cRatioMax{} if any one study is left out), and 300 cells close \cCloses\% of it (\cClosesLo{} to \cClosesHi). The difference to HEST is not spread evenly. Brain tumors, kidney, and head and neck tumors, for which HEST has little data, account for \cRareShare\% of the average gap, and the ratio over the other five studies is \cRestRatio. A second implementation, written from the frozen protocol by a different AI system that had seen neither our code nor our scores, agreed with ours to nine decimals.
+All criteria were met. The in-section model wins in every one of the \cStudies{} studies, and so does the public model with 300 cells over the public model alone ($p=\cP$; \cref{fig:gap}b). The gap is larger than on HEST: the ratio is \cRatio{} (\cRatioLo{} to \cRatioHi{} in a bootstrap over the eight studies, \cRatioMin{} to \cRatioMax{} if any one study is left out), and 300 cells close \cCloses\% of it (\cClosesLo{} to \cClosesHi). Feature rescaling closes \cDiag\%. The difference to HEST is not spread evenly. Brain tumors, kidney, and head and neck tumors, for which HEST has little data, account for \cRareShare\% of the average gap, and the ratio over the other five studies is \cRestRatio. A second implementation, written from the frozen protocol by a different AI system that had seen neither our code nor our scores, gave the same verdict and, for models without a random draw, the same scores to nine decimals.

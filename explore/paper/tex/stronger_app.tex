@@ -1,4 +1,4 @@
-The five folds are the same for all seven public models. Units stay whole, so no dataset of a test unit is in training. A public model here learns from about four fifths of the units, slightly less than in \cref{sec:gap}. Penalties of ridge regressions are chosen on the other units. The in-section model is a ridge regression on the representation of the arm with which it is compared; for the small network this is the frozen representation.
+The five folds are the same for all seven public models. Units stay whole, so no dataset of a test unit is in training. The folds hold out 4, 3, 2, 2 and 4 units, which balances the number of dataset titles, so a public model here learns from 11 to 13 units and not from 14 as in \cref{sec:gap}. Hyperparameters of the network and the encoder are chosen inside the training part of each fold, penalties of ridge regressions on all other units. The in-section model is a ridge regression on the representation of the arm with which it is compared; for the small network this is the frozen representation.
 
 \paragraph{Ridge variants.} The balanced variant gives every dataset the same total weight. The organ variant fits a second ridge regression to the residual of the first on training sections of the test organ, where the training folds contain that organ.
 
@@ -11,7 +11,7 @@ The five folds are the same for all seven public models. Units stay whole, so no
 \paragraph{Labeled cells.} Each arm receives the same 300 cells, five draws per section. A ridge regression on the representation of the arm fits the residual of its predictions.
 
 \begin{table}[h]
-\caption{All public models on held-out units (15 units). Gap left: gap to the in-section model on the features of the arm, in \% of the gap of the frozen ridge. Closed: share of the arm's own gap closed by 300 cells. $p$: one-sided sign flip over units, arm above frozen ridge, not corrected for the number of arms.}
+\caption{All public models on held-out units (15 units). Gap left: gap to the in-section model on the features of the arm, in \% of the gap of the frozen ridge. Closed: share of the arm's own gap closed by 300 cells. $p$: one-sided sign flip over units, arm above frozen ridge, not corrected for the number of arms. The $p$ value in \cref{tab:cards} is another one: it compares 300 cells with the public model of the same arm and is corrected over the seven arms.}
 \label{tab:stronger}
 \centering\small\setlength{\tabcolsep}{5pt}
 \begin{tabular}{lrrrrrrr}

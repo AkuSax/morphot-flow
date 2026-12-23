@@ -1,27 +1,27 @@
-\section{Closing the Gap with a Learned Prior}
+\section{A Prior on the Change of the Weights}
 \label{sec:method}
 
-The previous sections say that the relation between image and expression shifts from study to study, and that a few hundred labels reveal much of the shift. \Cref{eq:residual} uses these labels as if nothing were known about it. But public data contain many studies, and we can ask how the relation moved between those.
+The previous sections show that public weights are wrong for a new slide in a way that a few hundred labels partly reveal. \Cref{eq:residual} uses these labels as if nothing were known about the error. But public data contain many studies, and we can ask how the weights changed between those.
 
-\subsection{A Model of the Shift}
+\subsection{Model and Correction}
 
-Let $W_0$ be the public weights of all $G$ genes on the panel of a new slide, one column per gene. We write the weights of the slide as $W_0+D$. The shift $D$ contains every reason why the public weights are wrong for this slide, be it a true difference between tissues, a different stain, or a gene that few studies measured. We model it as
+Let $W_0$ be the public weights of all $G$ genes on the panel of a new slide, one column per gene. We write the weights of the slide as $W_0+D$. The change $D$, which we call the \emph{shift}, contains every reason why the public weights are wrong for this slide, be it a true difference between tissues, a different stain, or a gene that few studies measured. We model it as
 \begin{equation}
 Y=Z(W_0+D)+E,\qquad D\sim\mathcal{MN}(0,\,a\,\Gamma,\,\Sigma),
 \label{eq:model}
 \end{equation}
-where rows of $Y$ and $Z$ are cells, the noise $E$ is independent with unit variance, $\Gamma$ is a covariance over image features and $\Sigma$ a covariance over genes. With $\Gamma=I$ and $\Sigma=I$ the posterior mean of $D$ is the ridge correction of \cref{eq:residual} with $\mu=1/a$. That choice says that every feature direction shifts by the same amount and that genes shift independently of each other. Neither is plausible. A different stain or tissue should move some directions of the feature space more than others, and genes that belong to one cell type should move together.
+where rows of $Y$ and $Z$ are cells, centered over the labeled cells. $\Gamma$ is a covariance over image features and $\Sigma$ a covariance over genes. The noise $E$ is taken as Gaussian with unit variance and independent of $D$, which is a working assumption: targets are standardized, so most but not all of their variance is noise. With $\Gamma=I$ and $\Sigma=I$ the posterior mean of $D$ is the ridge correction of \cref{eq:residual} with $\mu=1/a$. That choice says that every feature direction shifts by the same amount and that genes shift independently of each other. Neither is plausible. A different stain or tissue should move some directions of the feature space more than others, and genes that belong to one cell type should move together. We estimate both covariances, plug them in, and call the result a \emph{shift prior}.
 
 \paragraph{Which directions shift.}
-We learn $\Gamma$ from past studies. For every development section we fit public weights without its unit and estimate the shift twice, once in each half of the section, $\hat D_h=(Z_h^\top Z_h+\mu_0I)^{-1}Z_h^\top(Y_h-Z_hW_0)$ for $h=1,2$. A product $\hat D_h\hat D_h^\top$ within one half is dominated by cell noise. The halves contain different cells, so in
+We learn $\Gamma$ from past studies. For every development section we fit public weights without its unit and estimate the shift twice, once in each half of the section, $\hat D_h=(Z_h^\top Z_h+\mu_0I)^{-1}Z_h^\top(Y_h-Z_hW_0)$ for $h=1,2$. A product $\hat D_h\hat D_h^\top$ within one half is dominated by cell noise. The halves contain different cells, so we use
 \begin{equation}
-\hat\Gamma\;\propto\;\operatorname{avg}\,\tfrac1{2G}\big(\hat D_1\hat D_2^\top+\hat D_2\hat D_1^\top\big)
+\hat\Gamma\;\propto\;\operatorname{avg}\,\tfrac1{2G}\big(\hat D_1\hat D_2^\top+\hat D_2\hat D_1^\top\big),
 \label{eq:gamma}
 \end{equation}
-the noise averages out and only the shift that both halves share remains. The average runs over sections within units, then over units.
+to which independent noise contributes nothing on average. What remains is the part of the shift that both halves share, shrunken by the two ridge regressions. The average runs over sections within units, then over units.
 
 \paragraph{Which genes shift together.}
-Here the labeled cells themselves are informative. We split their counts into two thinned halves $B$ and $C$ as for the score, and take the ten leading components $\hat\Sigma$ of their cross-covariance $(B^\top C+C^\top B)/2n$. Again the noise of the two factors is independent. Genes that vary together among the $n$ cells are then assumed to shift together.
+Here the labeled cells themselves are informative. We split their counts into two thinned halves $B$ and $C$ as for the score, and take the ten leading components $\hat\Sigma$ of their cross-covariance $(B^\top C+C^\top B)/2n$. Genes that vary together among the $n$ cells are then assumed to shift together.
 
 \paragraph{Correction.}
 Both estimates are mixed with the identity, $\Gamma=\frac12I+\frac12\hat\Gamma$ and $\Sigma=\frac9{10}I+\frac1{10}\hat\Sigma$, after scaling them to the same average variance. With $Z\Gamma Z^\top=U\operatorname{diag}(s)U^\top$, $\Sigma=V\operatorname{diag}(\ell)V^\top$ and residuals $R=Y-ZW_0$ of the $n$ labeled cells, the posterior mean is
@@ -29,13 +29,13 @@ Both estimates are mixed with the identity, $\Gamma=\frac12I+\frac12\hat\Gamma$ 
 \hat D=a\,\Gamma Z^\top U\Big[(U^\top RV)\odot\frac{\ell_k}{a\,s_j\ell_k+1}\Big]_{jk}V^\top .
 \label{eq:posterior}
 \end{equation}
-It costs one eigendecomposition of an $n\times n$ matrix. The scale $a$ and the mixing weights were chosen on HEST, with every quantity learned without the unit under test, and nothing is tuned on the new slide (\cref{app:method}).
+The scale $a$ and the mixing weights were chosen on HEST, and nothing is tuned on the new slide (\cref{app:method}).
 
 \subsection{Choosing Where to Measure}
 
-The model also says how much a set of labels will help before anyone measures them. Let $P$ be a set of cells and $C$ the feature covariance of the tissue whose expression we want to predict, which its image provides. For a gene direction with prior scale $a$, measuring $P$ lowers the expected squared error on that tissue by
+The model also says how much a set of labels will help before anyone measures them. Let $P$ be a set of cells and $C$ the feature covariance of the tissue whose expression we want to predict, which its image provides. For a gene direction with prior scale $a'$, measuring $P$ lowers the expected squared error on that tissue by
 \begin{equation}
-\Delta(P)=a^2\operatorname{tr}\!\big[C\,\Gamma Z_P^\top(aZ_P\Gamma Z_P^\top+I)^{-1}Z_P\Gamma\big].
+\Delta(P)=a'^2\operatorname{tr}\!\big[C\,\Gamma Z_P^\top(a'Z_P\Gamma Z_P^\top+I)^{-1}Z_P\Gamma\big],
 \label{eq:gain}
 \end{equation}
-Nothing in it depends on the RNA of the slide. Criteria of this form are known as V-optimal or transductive experimental design~\citep{yu2006transductive}. What is new here is that the prior comes from past studies and that whole regions are chosen. A laboratory rarely labels scattered cells. It picks regions, for instance the cores of a tissue microarray, so we let $P$ consist of discs. From 100 discs at random positions we take the one with the largest $\Delta$, then add the disc that raises $\Delta(P)$ most, and continue until the budget is spent.
+where $Z_P$ is centered over $P$. The value of $\Delta$ depends on image features and on the prior, and not on any count. Criteria of this form are known as V-optimal or transductive experimental design~\citep{yu2006transductive}. We use them with whole regions in place of single points, and with a prior that comes from past studies. A laboratory rarely labels scattered cells. It picks regions, for instance the cores of a tissue microarray, so we let $P$ consist of discs. From 100 discs at random positions we take the one with the largest $\Delta$, then add the disc that raises $\Delta(P)$ most, and continue until the budget is spent. This greedy rule is an approximation in two ways: it need not find the best set, and it uses one scale $a'=10^{-4}$, set on HEST, for all gene directions.
