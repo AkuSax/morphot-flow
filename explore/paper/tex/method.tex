@@ -29,7 +29,7 @@ Both estimates are mixed with the identity, $\Gamma=\frac12I+\frac12\hat\Gamma$ 
 \hat D=a\,\Gamma Z^\top U\Big[(U^\top RV)\odot\frac{\ell_k}{a\,s_j\ell_k+1}\Big]_{jk}V^\top .
 \label{eq:posterior}
 \end{equation}
-It costs one eigendecomposition of an $n\times n$ matrix. The scale $a$ and the two mixing weights were chosen on HEST, with every quantity learned without the unit under test, and none of them is tuned on the new slide.
+It costs one eigendecomposition of an $n\times n$ matrix. The scale $a$ and the mixing weights were chosen on HEST, with every quantity learned without the unit under test, and nothing is tuned on the new slide (\cref{app:method}).
 
 \subsection{Choosing Where to Measure}
 
@@ -38,4 +38,4 @@ The model also says how much a set of labels will help before anyone measures th
 \Delta(P)=a^2\operatorname{tr}\!\big[C\,\Gamma Z_P^\top(aZ_P\Gamma Z_P^\top+I)^{-1}Z_P\Gamma\big].
 \label{eq:gain}
 \end{equation}
-Nothing in it depends on RNA. Criteria of this form are known as V-optimal or transductive experimental design~\citep{yu2006transductive}; what we add is the prior learned from past studies and the use for tissue. A laboratory rarely labels scattered cells. It picks regions, for instance the cores of a tissue microarray, so we let $P$ consist of discs. From 100 discs at random positions we take the one with the largest $\Delta$, add the disc that raises $\Delta(P)$ most, and continue until the budget is spent.
+Nothing in it depends on RNA. Criteria of this form are known as V-optimal or transductive experimental design~\citep{yu2006transductive}. What is new here is that the prior comes from past studies and that whole regions are chosen. A laboratory rarely labels scattered cells. It picks regions, for instance the cores of a tissue microarray, so we let $P$ consist of discs. From 100 discs at random positions we take the one with the largest $\Delta$, then add the disc that raises $\Delta(P)$ most, and continue until the budget is spent.

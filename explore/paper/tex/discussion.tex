@@ -1,11 +1,14 @@
-\section{What Follows}
-\label{sec:follows}
+\section{Discussion}
+\label{sec:discussion}
 
-\paragraph{For a laboratory with a new slide.}
-Ask first how many public studies measured the genes of interest. For widely measured genes, a public linear model reached \kObsFull\% of the accuracy that the section's own RNA gives, and local RNA adds little in absolute terms. For genes that fewer than about ten studies measured, expect to lose 30 to 45\% of what the section's own RNA would give. Do not expect image alignment to repair this. If RNA can be measured on some of the tissue, a few hundred to a few thousand cells recover most of the loss, and one contiguous region is enough if it holds about 2{,}000 cells.
+\paragraph{What follows for users.}
+A laboratory that applies a public model to its own slides should first ask how many public datasets contain its genes. For widely measured genes the public model comes close to what RNA from the same slide would give. For genes on few panels it loses a third or more of the accuracy, and neither aligning the images nor a larger model repairs this. RNA from a few small regions does, provided that the regions are well placed and the public model is corrected and not replaced.
 
-\paragraph{For those who build atlases.}
-A new study is worth most for the genes that few panels share. Accuracy for a fixed set of genes rose from \kObsOne\% of the same-section score with one public study to \kObsFour\% with four, and by a similar amount again with all of them.
+\paragraph{What follows for training and evaluation.}
+Adding studies still improves public models, and it would help most for genes that few panels contain. Accuracy on held-out slides alone does not show whether a model is limited by the image, by the noise of the counts or by the change of study. An in-section model that is scored on the same cells separates the three at almost no cost. Datasets of one vendor that share an organ should be treated as one unit; if we count them separately, the ratio in our development data falls from \hRatio{} to \tRatio.
 
-\paragraph{For benchmarks.}
-A held-out score alone does not say whether a model is limited by the image, by the noise of the counts or by the change of study. The same model trained in the test section, scored on the same cells with noise correction, separates the three. Vendor datasets that share an organ should count as one unit: treating the 31 titles as independent lowers the ratio from \hRatio{} to \tRatio{} here. The number of training studies per gene should be reported with every score, since it changes the answer more than any correction we tried.
+\paragraph{Limitations.}
+All data are Xenium, and other platforms may behave differently. Eight new studies are enough to establish the direction of an effect but not its size in a given organ, and donors are not stated for two of them. The transfer gap mixes biology with everything technical that a slide shares with itself, such as staining, segmentation and transcripts that leak between neighbouring cells, and an in-section model may use both. Our labelled cells come from sections that were measured completely. The regions hold a sample of the cells inside a disc, while a real assay would measure all of them, so the numbers describe the information in labels and not a protocol for a particular instrument. The prior was learned from \nHest{} sections of which 53 come from one vendor, and more diverse studies should improve it.
+
+\paragraph{Tests that failed.}
+\nFailed{} of our \nCards{} frozen tests failed (\cref{app:cards}). We had expected that expression is predicted mostly between and hardly within cell types, that a single large region is much worse than scattered cells, and that 300 local cells are worth more than one and a half doublings of the public data. None of this held to the degree that we had fixed. We also derived a closed form for the value of studies and cells from variance components (\cref{app:theory}). On the new studies it predicts the whole table of accuracies with a mean error of \thInside, but it underestimates what local cells add: \thClosesPre\% of the gap for 300 cells where we observed \thClosesObs\%. The learned prior of \cref{sec:method} grew out of this failure.

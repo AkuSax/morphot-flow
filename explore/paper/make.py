@@ -167,7 +167,7 @@ def numbers():
     m("cRatioMin", loo["within_over_public"][0]), m("cRatioMax", loo["within_over_public"][1]), m("cClosesMin", 100 * loo["local_300_closes"][0], pct), m("cClosesMax", 100 * loo["local_300_closes"][1], pct)
     q = read(RES / "paper/H19.secondary.json")
     m("secPool", q["pool with the other new studies"]["within_over_public"]), m("secMin", min(v["within_over_public"] for v in q.values() if isinstance(v, dict) and "gap" in v))
-    m("secGenes", q["rank correlation of the gap with genes"][0]), m("secPixel", q["rank correlation of the gap with mpp"][0]), m("secOffset", q["rank correlation of the gap with offset"][0])
+    m("secGenes", q["rank correlation of the gap with genes"][0]), m("secPixel", q["rank correlation of the gap with mpp"][0]), m("secOffset", q["rank correlation of the gap with offset"][0]), m("secContrast", q["rank correlation of the gap with contrast"][0])
     for n, w in ((30, "Thirty"), (1000, "Thousand"), (3000, "ThreeThousand")):
         v = q["cells"]
         m("sec" + w, 100 * (v[f"adapted_{n}"] - v["all_public"]) / (v["within"] - v["all_public"]), pct)
@@ -195,13 +195,13 @@ def numbers():
     # nearness and placement
     n = near["metrics"]
     m("nearShort", n["gap_under_500um"], "{:.3f}"), m("nearFar", n["gap_over_1mm"], "{:.3f}"), m("nearKept", 100 * n["gap_over_1mm_vs_under_500um"], pct), m("nearUnits", n["studies"], pct), m("patchUnits", n["patch_studies"], pct)
-    for k, w in (("spread_300", "SpreadThree"), ("band_300", "BandThree"), ("patch_300", "PatchThree"), ("patch_1000", "PatchOne"), ("patch_2000", "PatchTwo")):
-        m("pl" + w, 100 * n["closes"][k], pct)
-    if (RES / "paper/near_new.json").exists():
-        n = read(RES / "paper/near_new.json")["metrics"]
-        m("newNearKept", 100 * n["gap_over_1mm_vs_under_500um"], pct), m("newNearUnits", n["studies"], pct), m("newPatchUnits", n["patch_studies"], pct)
-        for k, w in (("spread_300", "SpreadThree"), ("band_300", "BandThree"), ("patch_300", "PatchThree"), ("patch_2000", "PatchTwo")):
-            m("newPl" + w, 100 * n["closes"][k], pct)
+    claim(fin["hest"]["place"]["units"] == n["patch_studies"], "units with a block")
+    for kind, w in (("hest", "H"), ("new", "N")):
+        for k, x in (("adapted_300", "Spread"), ("band_300", "Band"), ("spots_300", "Spots"), ("patch_300", "Region"), ("patch_1000", "RegionOne"), ("patch_2000", "RegionTwo")):
+            m("place" + w + x, 100 * fin[kind]["place"]["closes"][k], pct)
+        m("spot" + w, f"{fin[kind]['spot radius um']['spots_300'] / 1000:.2f}\\,mm")
+    n = read(RES / "paper/near_new.json")["metrics"]
+    m("newNearKept", 100 * n["gap_over_1mm_vs_under_500um"], pct), m("newNearUnits", n["studies"], pct)
     # stronger public models
     if (RES / "H18.json").exists():
         h = read(RES / "H18.json")["metrics"]
@@ -211,7 +211,7 @@ def numbers():
             n = "s" + k.capitalize()
             m(n, v["public"]), m(n + "Own", v["own"]), m(n + "Plus", v["with_300"]), m(n + "Ratio", v["ratio"]), m(n + "Left", 100 * v["gap_left"], pct), m(n + "Closes", 100 * v["closes_300"], pct), m(n + "Fixed", 100 * v["closes_frozen_gap"], pct), m(n + "P", v["p_over_ridge"], "{:.3f}")
         m("sMinCloses", 100 * min(v["closes_300"] for v in a.values()), pct), m("sMaxCloses", 100 * max(v["closes_300"] for v in a.values()), pct)
-        claim(h["best"] == "lora" and all(v["wins_300"] == h["units"] for v in a.values()), "fine-tuning is best and 300 cells help every public model in every unit")
+        claim(h["best"] == "lora" and all(v["wins_300"] == 1 for v in a.values()), "fine-tuning is best and 300 cells help every public model in every unit")
     # learned prior and choice of regions: HEST (development) and the frozen tests on the new studies
     for k, path in (("H", RES / "paper/shift_hest.json"), ("N", RES / "H21.json")):
         if path.exists():
@@ -236,8 +236,9 @@ def numbers():
     return m
 
 
-NAMES = dict(ridge=("Ridge", "Ridge on frozen features"), balanced=("Balanced", "Every title weighted equally"), organ=("Organ", "Organ-specific residual on top"), macenko=("Macenko", "Macenko-normalized crops"),
-             reinhard=("Reinhard", "Reinhard-normalized crops"), mlp=("Network", "Small network on frozen features"), lora=("Fine-tuned encoder", "Encoder fine-tuned on public RNA"))
+NAMES = dict(ridge=("Ridge, frozen features", "Ridge on frozen features"), balanced=("\\quad equal weight per dataset", "Every dataset weighted equally"), organ=("\\quad with organ-specific term", "Organ-specific residual on top"),
+             macenko=("\\quad Macenko stain norm.", "Macenko-normalized crops"), reinhard=("\\quad Reinhard stain norm.", "Reinhard-normalized crops"), mlp=("Small network on top", "Small network on frozen features"),
+             lora=("Fine-tuned encoder", "Encoder fine-tuned on public RNA"))
 
 
 RULES = dict(random="Random", kmeans="Kmeans", matched="Matched", nearest="Nearest", mix="Mix", s2omics="Stwo", identity="Identity", chosen="Chosen")
@@ -283,43 +284,57 @@ def tables():
         out.append(" & ".join(row) + r" \\")
     (TEX / "tab_new.tex").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
     # cards
-    say = {"H11": ("Same section leads", r"Same section $\ge1.25\times$ same organ and $\ge1.10\times$ all public data; wins in most titles; shuffled RNA $\le0.03$"),
-           "H12": ("Images or RNA", r"Best image-only correction closes $\le25\%$; 300 spread cells $\ge50\%$ and beat it in $\ge70\%$ of titles"),
-           "H13": ("Inside cell types", r"Accuracy inside a cell type is $\le50\%$ of the total, and it transfers worse by $\ge5$ points"),
-           "H14": ("One patch is not enough", r"A patch of 2{,}000 cells closes $<50\%$, at least 30 points less than spread cells"),
-           "H15": ("Cells against studies", r"300 cells gain $\ge1.5\times$ the last doubling of studies, in $\ge70\%$ of titles"),
-           "H16": ("Only nearness?", r"Gap beyond 1\,mm $\ge50\%$ of that within 0.5\,mm; 300 band cells beat 300 patch cells by $\ge20$ points and are not behind 2{,}000 patch cells"),
-           "H17": ("Theory, one covariance", r"Error inside the table $\le0.05$ and $\le0.7$ of the best rival; patch share within 0.15"),
-           "H18": ("Stronger public models", r"Best of seven leaves $\ge50\%$ of the gap; 300 cells close $\ge40\%$ of the rest, Holm $p<0.05$"),
-           "H19": ("Confirmation", r"See \cref{tab:confirm}"),
-           "H20": ("Theory, own covariances", r"Error inside the table $\le0.08$ and below the best rival; public share within 0.10; closed share within 0.15")}
-    n = lambda i: read(RES / f"{i}.json")["metrics"]
-    h = {i: n(i) for i in say if (RES / f"{i}.json").exists()}
-    got = {"H11": f"{h['H11']['within_over_organ']:.2f}, {h['H11']['within_over_all_public']:.2f}", "H12": rf"${100 * h['H12']['image_only_closes']:.0f}$\%, {100 * h['H12']['local_300_closes']:.0f}\%",
-           "H13": rf"\textbf{{{100 * h['H13']['inside_over_all_within']:.0f}\%}}, \textbf{{0 points}}", "H14": rf"\textbf{{{100 * h['H14']['patch_closes']:.0f}\%}}, {100 * h['H14']['spread_minus_patch']:.0f} points",
-           "H15": rf"\textbf{{{h['H15']['local_300_in_doublings']:.2f}$\times$}}, \textbf{{{100 * h['H15']['local_wins_frac']:.0f}\%}}",
-           "H16": rf"{100 * h['H16']['gap_over_1mm_vs_under_500um']:.0f}\%, {100 * h['H16']['band300_minus_patch300']:.0f} points, \textbf{{${100 * h['H16']['band300_minus_patch2000']:.0f}$ points}}",
-           "H17": rf"\textbf{{{h['H17']['mae_inside']:.2f}}}, \textbf{{{h['H17']['mae_over_best_rival']:.1f}}}, \textbf{{{h['H17']['patch2000_share_error']:.2f}}}",
-           "H19": f"{h['H19']['within_over_public']:.2f}, {100 * h['H19']['local_300_closes']:.0f}\\%", "H20": rf"{h['H20']['inside_error']:.2f}, {h['H20']['over_best_rival']:.2f}, {h['H20']['share_error']:.2f}, \textbf{{{h['H20']['closes_error']:.2f}}}"}
-    if "H18" in h:
-        got["H18"] = f"{100 * h['H18']['best_gap_left']:.0f}\\%, {100 * h['H18']['best_300_closes']:.0f}\\%, {h['H18']['best_300_holm']:.4f}"
-    stage = {i: json.loads((HERE.parent / f"cards/{i}.json").read_text(encoding="utf-8"))["stage"] for i in say}
-    out = [f"{i} & {t} & {r} & {got.get(i, 'running')} & {dict(survived='passed', killed='failed').get(stage[i], stage[i])}" + r" \\" for i, (t, r) in say.items()]
-    (TEX / "tab_cards.tex").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+    h = {i: read(RES / f"{i}.json")["metrics"] for i in CARDS if (RES / f"{i}.json").exists()}
+    say = {"H11": ("In-section model leads", "31 titles", (("within_over_organ", "in-section / same organ", ">=", 1.25, 1, ".2f"), ("within_over_all_public", "in-section / all public", ">=", 1.10, 1, ".2f"),
+                   ("studies_up_frac_organ", "titles, same organ", ">=", .8, 100, ".0f"), ("studies_up_frac_public", "titles, all public", ">=", .7, 100, ".0f"), ("permuted_r", "score with shuffled RNA", "<=", .03, 1, ".3f"))),
+           "H12": ("RNA helps, images do not", "31 titles", (("gap", "gap", ">=", .02, 1, ".3f"), ("image_only_closes", "best of five image corrections closes", "<=", .25, 100, ".0f"), ("local_300_closes", "300 cells close", ">=", .5, 100, ".0f"), ("local_beats_image_frac", "titles in which cells beat images", ">=", .7, 100, ".0f"))),
+           "H13": ("Accuracy lies between cell types", "31 titles", (("inside_over_all_within", "score inside cell types / total", "<=", .5, 100, ".0f"), ("state_minus_type_retained", "kept inside types minus kept overall", "<=", -.05, 1, ".3f"))),
+           "H14": ("One region is not enough", "30 titles", (("gap", "gap", ">=", .02, 1, ".3f"), ("patch_closes", "region of 2{,}000 cells closes", "<", .5, 100, ".0f"), ("spread_minus_patch", "2{,}000 spread cells minus region", ">=", .3, 100, ".0f"))),
+           "H15": ("Cells against datasets", "31 titles", (("local_300_in_doublings", "gain of 300 cells / last doubling of datasets", ">=", 1.5, 1, ".2f"), ("local_wins_frac", "titles in which cells gain more", ">=", .7, 100, ".0f"))),
+           "H16": ("More than proximity", "19 and 23 titles", (("gap_over_1mm_vs_under_500um", "gap beyond 1\\,mm / within 0.5\\,mm", ">=", .5, 100, ".0f"), ("band300_minus_patch300", "300 cells of a band minus 300 of a region", ">=", .2, 100, ".0f"), ("band300_minus_patch2000", "300 of a band minus 2{,}000 of a region", ">=", 0, 100, ".0f"))),
+           "H17": ("Theory, common covariance", "31 titles", (("mae_inside", "error inside the table", "<=", .05, 1, ".2f"), ("mae_over_best_rival", "error / best rival", "<=", .7, 1, ".2f"), ("patch2000_share_error", "error for a region of 2{,}000", "<=", .15, 1, ".2f"))),
+           "H18": ("Gap survives stronger models", "15 units", (("best_gap_left", "gap left by the best of seven", ">=", .5, 100, ".0f"), ("best_300_closes", "300 cells close of it", ">=", .4, 100, ".0f"), ("best_300_holm", "$p$, Holm", "<", .05, 1, ".4f"))),
+           "H19": ("Prospective test of the gap", "8 studies", (("studies", "studies", ">=", 6, 1, ".0f"), ("within_over_public", "in-section / all public", ">=", 1.10, 1, ".2f"), ("local_300_closes", "300 cells close", ">=", .5, 100, ".0f"), ("diag_closes", "feature rescaling closes", "<=", .25, 100, ".0f"), ("local_300_beats_public_p", "$p$", "<", .05, 1, ".3f"))),
+           "H20": ("Theory, own covariances", "8 studies", (("inside_error", "error inside the table", "<=", .08, 1, ".2f"), ("over_best_rival", "error / best rival", "<", 1, 1, ".2f"), ("share_error", "error for all public data", "<=", .10, 1, ".2f"), ("closes_error", "error for 300 cells", "<=", .15, 1, ".2f"))),
+           "H21": ("Learned prior", "8 studies", (("gain_points", "300 cells with prior minus ridge, points", ">=", 5, 1, ".0f"), ("gain_p", "$p$", "<", .05, 1, ".3f"))),
+           "H22": ("Choice of regions", "8 studies", (("over_random_points", "chosen minus random regions, points", ">=", 10, 1, ".0f"), ("over_random_p", "$p$", "<", .05, 1, ".3f"), ("over_matched_p", "$p$ against random ones at equal distance", "<", .05, 1, ".3f"), ("over_best_rule_points", "chosen minus best cluster rule, points", ">", 0, 1, ".0f")))}
+    out = []
+    for i, (title, where, rules) in say.items():
+        card = read(HERE.parent / f"cards/{i}.json")
+        claim([(r["metric"], r["op"], r["value"]) for r in card["pass"]] == [(k, o, v) for k, _, o, v, _, _ in rules], f"criteria of {i}")
+        for a, (k, name, o, v, by, spec) in enumerate(rules):
+            unit = r"\%" if by == 100 else ""
+            got = "pending"
+            if i in h:
+                x = h[i][k]
+                good = {">=": x >= v, "<=": x <= v, "<": x < v, ">": x > v}[o]
+                got = f"${by * x:{spec}}${unit}"
+                got = got if good else rf"\textbf{{{got}}}".replace("$", r"\boldmath$", 1)
+            verdict = dict(survived="passed", killed="failed").get(card["stage"], card["stage"])
+            sign = {">=": r"\ge", "<=": r"\le"}.get(o, o)
+            out.append((f"{i} & {title} & {where}" if not a else " & & ") + rf" & {name} & ${sign}{by * v:g}${unit} & {got} & {verdict if not a else ''} " + r"\\")
+        out.append(r"\addlinespace[2pt]")
+    (TEX / "tab_cards.tex").write_text("\n".join(out[:-1]) + "\n", encoding="utf-8", newline="\n")
     # sensitivity
-    s, rob = read(RES / "paper/stats.json")["rows"], read(RES / "paper/robust.json")
-    line = lambda name, r, extra="": " & ".join([name, f"{r['r']['within']:.2f}", f"{r['r']['all_public']:.2f}", f"{r['r']['adapted_300']:.2f}", f"{r['ratio']['value']:.2f} ({r['ratio']['low']:.2f}--{r['ratio']['high']:.2f})",
-                                                 f"{100 * r['closes_300']['value']:.0f} ({100 * r['closes_300']['low']:.0f}--{100 * r['closes_300']['high']:.0f})", f"{r['median_genes']:.0f}"]) + r" \\"
-    out = [line("Main analysis, 15 units", merged(s)), line("31 dataset titles as units", merged(s, unit="title")), line("Raw correlations", merged(s, kind="full")), r"\midrule"]
-    out += [line(f"Reliability at least {c:.2f}", merged(s, cut=c)) for c in sorted({r["cut"] for r in s}) if c != .10] + [r"\midrule"]
-    for k, n in (("nuclear", "Nuclear transcripts only"), ("raw", "Counts without division by depth"), ("shared", "Depth from 83 frequent genes"), ("trainrel", "Genes chosen on the training half"), ("balanced", "Equal weight per public title")):
+    fin, rob = read(RES / "paper/final.json")["hest"], read(RES / "paper/robust.json")
+    flat = lambda r: (r["r"], r["ratio"], r["ci"]["ratio"], r["closes_300"], r["ci"]["closes"], r["genes"]) if "ci" in r else (r["r"], *(x for k in ("ratio", "closes_300") for x in (r[k]["value"], (r[k]["low"], r[k]["high"]))), r["median_genes"])
+
+    def line(name, d):
+        r, ratio, a, closes, c, genes = flat(d)
+        claim(list(r)[:3] in (["within", "all_public", "adapted_300"], ["within", "public_titles", "titles_300"]), "order of the columns")
+        return " & ".join([name, *(f"{x:.2f}" for x in list(r.values())[:3]), f"{ratio:.2f} ({a[0]:.2f}--{a[1]:.2f})", f"{100 * closes:.0f} ({100 * c[0]:.0f}--{100 * c[1]:.0f})", f"{genes:.0f}"]) + r" \\"
+    out = [line("Main analysis, 15 units", fin["main"]), line("31 dataset titles as units", fin["titles"]), line("Raw correlations", fin["raw"]), r"\midrule"]
+    out += [line(f"Reliability at least {k[4:]}", v) for k, v in sorted(fin.items()) if k.startswith("cut ")] + [r"\midrule"]
+    for k, n in (("nuclear", "Nuclear transcripts only"), ("raw", "Counts without division by depth"), ("shared", "Depth from 83 frequent genes"), ("trainrel", "Genes chosen on the training half"), ("balanced", "Equal weight per public dataset")):
         out.append(line(n, rob[k]))
+    out += [r"\midrule", line("Opposite outer thirds of the section", fin["outer"])]
     (TEX / "tab_sens.tex").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
     # stronger public models
     if (RES / "H18.json").exists():
         h = read(RES / "H18.json")["metrics"]["arms"]
-        out = [f"{NAMES[k][1]} & {v['public']:.3f} & {v['with_300']:.3f} & {v['own']:.3f} & {v['ratio']:.2f} & {100 * v['gap_left']:.0f} & {100 * v['closes_300']:.0f} & " + ("" if k == "ridge" else f"{v['p_over_ridge']:.3f}") + r" \\" for k, v in ((k, h[k]) for k in NAMES)]
-        (TEX / "tab_stronger.tex").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+        put = lambda name, rows: (TEX / f"{name}.tex").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
+        put("tab_stronger", [f"{NAMES[k][1]} & {v['public']:.3f} & {v['with_300']:.3f} & {v['own']:.3f} & {v['ratio']:.2f} & {100 * v['gap_left']:.0f} & {100 * v['closes_300']:.0f} & " + ("" if k == "ridge" else f"{v['p_over_ridge']:.3f}") + r" \\" for k, v in ((k, h[k]) for k in NAMES)])
+        put("tab_stronger_main", [f"{NAMES[k][0]} & {v['public']:.2f} & {v['own']:.2f} & {v['ratio']:.2f} & {100 * v['closes_300']:.0f}\\%" + r" \\" for k, v in ((k, h[k]) for k in NAMES)])
     # secondary analyses of the confirmation
     p = RES / "paper/H19.secondary.json"
     if p.exists():
@@ -385,54 +400,80 @@ def dumbbells(ax, rows, title):
         ax.spines[s].set_visible(False)
 
 
-def fig_gap(plt):
-    s, new = read(RES / "paper/stats.json"), read(RES / "H19.json")
-    t, U = next(r["table"] for r in s["rows"] if r["unit"] == "merged" and r["kind"] == "corrected" and r["cut"] == .10), s["units"]
-    hest = [(f"{U[u]['name']}{'' if U[u]['tenx'] else '*'} ({U[u]['sections']})", t["all_public"][u], t["adapted_300"][u], t["within"][u]) for u in t["within"]]
-    conf = [(SHORT[u], v["all_public"], v["adapted_300"], v["within"]) for u, v in new["by_study"].items()]
-    fig, ax = plt.subplots(1, 2, figsize=(6.75, 2.75), gridspec_kw=dict(wspace=.42))
-    dumbbells(ax[0], hest, "(a) HEST, 15 units, used to develop the test")
-    dumbbells(ax[1], conf, "(b) 8 new studies, tested once")
+def legend(fig, items, y, **kw):
     from matplotlib.lines import Line2D
-    mark = lambda c, m, l: Line2D([], [], color=c, marker=m, ls="", ms=4.5, label=l)
-    fig.legend(handles=[mark(BLUE, "o", "All public studies"), mark(AQUA, "D", "All public studies + 300 cells of the section"), mark(ORANGE, "s", "Same section")], loc="upper center", ncol=3, bbox_to_anchor=(.5, 1.03), handletextpad=.2)
+    fig.legend(handles=[Line2D([], [], color=c, marker=m, ls=ls, lw=1.4, ms=4.5, mec="white", mew=.6, label=l) for c, m, ls, l in items], loc="upper center", ncol=len(items), bbox_to_anchor=(.5, y), handletextpad=.3, **kw)
+
+
+def fig_gap(plt):
+    fin, U = read(RES / "paper/final.json"), read(RES / "paper/stats.json")["units"]
+    t, n = fin["hest"]["main"]["by_unit"], fin["new"]["main"]["by_unit"]
+    rows = lambda t, name: [(name(u), t["all_public"][u], t["adapted_300"][u], t["within"][u]) for u in t["within"]]
+    fig, ax = plt.subplots(1, 2, figsize=(6.75, 2.75), gridspec_kw=dict(wspace=.42))
+    dumbbells(ax[0], rows(t, lambda u: f"{U[u]['name']}{'' if U[u]['tenx'] else '*'} ({U[u]['sections']})"), "(a) Development data, 15 units")
+    dumbbells(ax[1], rows(n, SHORT.get), "(b) Prospective test, 8 new studies")
+    legend(fig, [(BLUE, "o", "", "Public model"), (AQUA, "D", "", "Public model corrected with 300 cells"), (ORANGE, "s", "", "In-section model")], 1.03)
     save(fig, "gap")
 
 
 def fig_coverage(plt):
-    """How the gap depends on the number of public studies: over genes (a, b), and for the same genes (c)."""
-    st, h = read(RES / "paper/strata.json"), read(RES / "H20.json")["more"]
-    fig, ax = plt.subplots(1, 3, figsize=(6.75, 2.0), gridspec_kw=dict(wspace=.28))
-    names = ("1-2", "3-5", "6-10", "11-15", "16+")
-    for a, kind, title in ((ax[0], "hest", "(a) HEST"), (ax[1], "new", "(b) New studies")):
-        x = np.arange(5)
-        for arm, c, m, z in (("within", ORANGE, "s", 2), ("all_public", BLUE, "o", 2), ("adapted_300", AQUA, "D", 3)):
-            a.plot(x, [st[kind][k]["r"][arm] for k in names], color=c, marker=m, ms=4.5, lw=1.4, mec="white", mew=.6, zorder=z)
-        for k, n in enumerate(names):
-            a.text(k, .02, f"{st[kind][n]['ratio']:.2f}\u00d7", ha="center", fontsize=6.5, color=MUTED)
+    """How the gap depends on the number of public datasets: over genes (a, b), and for the same genes (c)."""
+    fin, h = read(RES / "paper/final.json"), read(RES / "H20.json")["more"]["observed"]
+    fig, ax = plt.subplots(1, 3, figsize=(6.75, 1.95), gridspec_kw=dict(wspace=.28))
+    names, x = ("1-2", "3-5", "6-10", "11-15", "16+"), np.arange(5)
+    for a, kind, title in ((ax[0], "hest", "(a) Development data"), (ax[1], "new", "(b) New studies")):
+        v = [fin[kind][f"titles {k}"] for k in names]
+        for arm, c, m in (("within", ORANGE, "s"), ("all_public", BLUE, "o"), ("adapted_300", AQUA, "D")):
+            a.plot(x, [r["r"][arm] for r in v], color=c, marker=m, ms=4.5, lw=1.4, mec="white", mew=.6)
+        for k, r in enumerate(v):
+            a.text(k, .02, f"{r['ratio']:.2f}", ha="center", fontsize=6.5, color=MUTED)
         a.set_xticks(x, [n.replace("-", "\u2013") for n in names])
         a.set_ylim(0, .55), a.set_xlim(-.4, 4.4)
-        a.set_xlabel("Public studies that measured the gene")
+        a.set_xlabel("Public datasets that measured the gene")
         a.set_title(title, loc="left")
     ax[0].set_ylabel("Noise-corrected correlation")
     ks, a = (1, 2, 4, 8, 16, "all"), ax[2]
-    share = lambda t, n: [100 * t[f"K{k}|{n}"] / t["within"] for k in ks]
     a.axhline(100, color=ORANGE, lw=1.4)
     for n, c, m in (("n0", BLUE, "o"), ("n300", AQUA, "D")):
-        a.plot(range(6), share(h["observed"], n), color=c, marker=m, ms=4.5, lw=1.4, mec="white", mew=.6, zorder=3)
-        a.plot(range(6), share(h["predicted"], n), color=c, lw=1, ls=(0, (3, 2)), zorder=2)
+        a.plot(range(6), [100 * h[f"K{k}|{n}"] / h["within"] for k in ks], color=c, marker=m, ms=4.5, lw=1.4, mec="white", mew=.6, zorder=3)
     a.set_xticks(range(6), ["1", "2", "4", "8", "16", "all"])
     a.set_ylim(0, 112)
-    a.set_xlabel("Public studies used, same genes")
-    a.set_ylabel("% of same-section score")
-    a.set_title("(c) New studies, widely measured genes", loc="left")
+    a.set_xlabel("Public datasets used for training")
+    a.set_ylabel("% of in-section score")
+    a.set_title("(c) New studies, same genes", loc="left")
     for q in ax:
         q.grid(axis="y", color=GRID, lw=.5), q.set_axisbelow(True), q.spines["left"].set_visible(False)
-    from matplotlib.lines import Line2D
-    L = lambda c, m, l, ls="-": Line2D([], [], color=c, marker=m, ms=4.5, lw=1.4 if ls == "-" else 1, ls=ls, mec="white", label=l)
-    fig.legend(handles=[L(BLUE, "o", "Public studies"), L(AQUA, "D", "Public studies + 300 cells of the section"), L(ORANGE, "s", "Same section"), L(MUTED, "", "Predicted from variance components", (0, (3, 2)))],
-               loc="upper center", ncol=4, bbox_to_anchor=(.5, 1.1), handletextpad=.4, columnspacing=1.4)
+    legend(fig, [(BLUE, "o", "-", "Public model"), (AQUA, "D", "-", "Public model corrected with 300 cells"), (ORANGE, "s", "-", "In-section model")], 1.1)
     save(fig, "coverage")
+
+
+def fig_method(plt):
+    """(a) share of the gap closed against the number of labelled cells; (b) by the rule that picks the regions."""
+    S, R = ([read(p)["metrics"] for p in q] for q in ((RES / "paper/shift_hest.json", RES / "H21.json"), (RES / "paper/region_hest.json", RES / "H22.json")))
+    fig, ax = plt.subplots(1, 2, figsize=(6.75, 1.95), gridspec_kw=dict(wspace=.5, width_ratios=[1, 1.25]))
+    ns = (100, 300, 1000)
+    for v, ls, fill in zip(S, ((0, (3, 2)), "-"), (False, True)):
+        for arm, c, m in (("both", AQUA, "D"), ("ridge", MUTED, "o")):
+            ax[0].plot(ns, [100 * v["closes"][f"{arm}_{n}"] for n in ns], color=c, ls=ls, marker=m, ms=4.5, lw=1.4 if fill else 1, mfc=c if fill else "white", mec="white" if fill else c, mew=.6 if fill else .9, zorder=3 if fill else 2)
+    ax[0].axhline(100, color=ORANGE, lw=1)
+    ax[0].text(100, 103, "in-section model", fontsize=6.5, color=MUTED)
+    ax[0].set_xscale("log"), ax[0].set_xticks(ns, ["100", "300", "1,000"]), ax[0].minorticks_off(), ax[0].set_ylim(0, 130), ax[0].set_xlim(85, 1200)
+    ax[0].set_xlabel("Labelled cells of the new slide"), ax[0].set_ylabel("% of gap closed"), ax[0].set_title("(a) Correction", loc="left")
+    rows = (("random", "Random"), ("kmeans", "k-means"), ("matched", "Random, same distance"), ("nearest", "Nearest"), ("mix", "Cluster mix"), ("s2omics", "S2-omics score"), ("chosen", "Expected error (ours)"))
+    for y, (k, _) in enumerate(rows):
+        h, n = (100 * v["closes"][f"4x75|{k}|both"] for v in R)
+        c = AQUA if k == "chosen" else MUTED
+        ax[1].plot([h, n], [-y, -y], color="#d2d2d2", lw=1.6, zorder=1)
+        ax[1].scatter(h, -y, s=20, facecolor="white", edgecolor=c, linewidth=.9, zorder=2)
+        ax[1].scatter(n, -y, s=24, color=c, edgecolor="white", linewidth=.6, zorder=3)
+    ax[1].set_yticks(-np.arange(len(rows)), [l for _, l in rows]), ax[1].get_yticklabels()[-1].set_fontweight("bold")
+    ax[1].set_xlim(40, 105), ax[1].set_xlabel("% of gap closed by four regions of 75 cells"), ax[1].set_title("(b) Choice of regions", loc="left")
+    for a, g in zip(ax, "yx"):
+        a.grid(axis=g, color=GRID, lw=.5), a.set_axisbelow(True), a.spines["left"].set_visible(False)
+    from matplotlib.lines import Line2D
+    L = lambda c, m, l, fill=True, ls="": Line2D([], [], color=c, marker=m, ls=ls, lw=1.4, ms=4.5, mfc=c if fill else "white", mec="white" if fill else c, mew=.6 if fill else .9, label=l)
+    fig.legend(handles=[L(AQUA, "D", "Learned prior", ls="-"), L(MUTED, "o", "Ridge correction", ls="-"), L(MUTED, "o", "Filled: new studies, tested once"), L(MUTED, "o", "Open: development data", False)], loc="upper center", ncol=4, bbox_to_anchor=(.5, 1.1), handletextpad=.4, columnspacing=1.4)
+    save(fig, "method")
 
 
 def fig_near(plt):
@@ -442,12 +483,13 @@ def fig_near(plt):
     b = ("0-500", "500-1000", "1000-2000", "2000+")
     for arm, c, m in (("within", ORANGE, "s"), ("all_public", BLUE, "o")):
         ax[0].plot(range(4), [n["bins"][k][arm] for k in b], color=c, marker=m, ms=4.5, lw=1.4, mec="white", mew=.6)
-    ax[0].text(3.15, n["bins"]["2000+"]["within"] + .06, "Same section", ha="right", fontsize=6.5), ax[0].text(3.15, n["bins"]["2000+"]["all_public"] - .055, "All public", ha="right", fontsize=6.5)
+    ax[0].text(3.15, n["bins"]["2000+"]["within"] + .06, "In-section", ha="right", fontsize=6.5), ax[0].text(3.15, n["bins"]["2000+"]["all_public"] - .055, "Public", ha="right", fontsize=6.5)
     ax[0].set_xticks(range(4), ["<0.5", "0.5\u20131", "1\u20132", ">2"]), ax[0].set_ylim(0, .48)
     ax[0].set_xlabel("Distance to training half (mm)"), ax[0].set_ylabel("Noise-corrected correlation")
     ax[0].set_title("(a)", loc="left")
-    arms = (("spread_300", "300 spread"), ("band_300", "300 in band"), ("patch_300", "300 in patch"), ("patch_1000", "1,000 in patch"), ("patch_2000", "2,000 in patch"))
-    v = [100 * n["closes"][k] for k, _ in arms]
+    place = read(RES / "paper/final.json")["hest"]["place"]["closes"]
+    arms = (("adapted_300", "300 spread"), ("band_300", "300 in band"), ("patch_300", "300 in region"), ("patch_1000", "1,000 in region"), ("patch_2000", "2,000 in region"))
+    v = [100 * place[k] for k, _ in arms]
     ax[1].barh(-np.arange(5), v, height=.55, color=[AQUA] * 2 + ["#8fdccb"] * 3)
     for k, x in enumerate(v):
         ax[1].text(x + 2, -k, f"{x:.0f}", va="center", fontsize=6.5)
@@ -458,28 +500,9 @@ def fig_near(plt):
     save(fig, "near")
 
 
-def fig_stronger(plt, path=RES / "H18.json"):
-    h = read(path)["metrics"]["arms"]
-    fig, ax = plt.subplots(figsize=(3.25, 1.95))
-    for y, k in enumerate(NAMES):
-        v = h[k]
-        ax.plot([v["public"], v["own"]], [-y, -y], color="#d2d2d2", lw=1.6, zorder=1, solid_capstyle="round")
-        for a, c, m in (("public", BLUE, "o"), ("with_300", AQUA, "D"), ("own", ORANGE, "s")):
-            ax.scatter(v[a], -y, s=24, color=c, marker=m, edgecolor="white", linewidth=.6, zorder=3)
-        ax.text(.425, -y, f"{v['ratio']:.2f}\u00d7", va="center", ha="right", fontsize=6.5, color=MUTED)
-    ax.set_yticks(-np.arange(len(NAMES)), [n[1] for n in NAMES.values()])
-    ax.set_xlim(.2, .43), ax.set_ylim(-len(NAMES) + .4, .6)
-    ax.set_xlabel("Noise-corrected correlation")
-    ax.grid(axis="x", color=GRID, lw=.5), ax.set_axisbelow(True), ax.spines["left"].set_visible(False)
-    from matplotlib.lines import Line2D
-    mark = lambda c, m, l: Line2D([], [], color=c, marker=m, ls="", ms=4.5, label=l)
-    fig.legend(handles=[mark(BLUE, "o", "Public model"), mark(AQUA, "D", "+ 300 cells"), mark(ORANGE, "s", "Same section")], loc="upper center", ncol=3, bbox_to_anchor=(.45, 1.02), handletextpad=.2, columnspacing=1)
-    save(fig, "stronger")
-
-
 def figures():
     plt = style()
-    for f in (fig_gap, fig_coverage, fig_near) + ((fig_stronger,) if (RES / "H18.json").exists() else ()):
+    for f in (fig_gap, fig_coverage, fig_near) + ((fig_method,) if (RES / "H22.json").exists() else ()):
         f(plt)
         plt.close("all")
 

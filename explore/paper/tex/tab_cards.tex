@@ -1,10 +1,51 @@
-H11 & Same section leads & Same section $\ge1.25\times$ same organ and $\ge1.10\times$ all public data; wins in most titles; shuffled RNA $\le0.03$ & 1.28, 1.18 & passed \\
-H12 & Images or RNA & Best image-only correction closes $\le25\%$; 300 spread cells $\ge50\%$ and beat it in $\ge70\%$ of titles & $-5$\%, 69\% & passed \\
-H13 & Inside cell types & Accuracy inside a cell type is $\le50\%$ of the total, and it transfers worse by $\ge5$ points & \textbf{62\%}, \textbf{0 points} & failed \\
-H14 & One patch is not enough & A patch of 2{,}000 cells closes $<50\%$, at least 30 points less than spread cells & \textbf{55\%}, 69 points & failed \\
-H15 & Cells against studies & 300 cells gain $\ge1.5\times$ the last doubling of studies, in $\ge70\%$ of titles & \textbf{1.27$\times$}, \textbf{61\%} & failed \\
-H16 & Only nearness? & Gap beyond 1\,mm $\ge50\%$ of that within 0.5\,mm; 300 band cells beat 300 patch cells by $\ge20$ points and are not behind 2{,}000 patch cells & 65\%, 24 points, \textbf{$-12$ points} & failed \\
-H17 & Theory, one covariance & Error inside the table $\le0.05$ and $\le0.7$ of the best rival; patch share within 0.15 & \textbf{0.19}, \textbf{2.6}, \textbf{0.27} & failed \\
-H18 & Stronger public models & Best of seven leaves $\ge50\%$ of the gap; 300 cells close $\ge40\%$ of the rest, Holm $p<0.05$ & running & frozen \\
-H19 & Confirmation & See \cref{tab:confirm} & 1.44, 63\% & passed \\
-H20 & Theory, own covariances & Error inside the table $\le0.08$ and below the best rival; public share within 0.10; closed share within 0.15 & 0.04, 0.49, 0.07, \textbf{0.27} & failed \\
+H11 & In-section model leads & 31 titles & in-section / same organ & $\ge1.25$ & $1.28$ & passed \\
+ & &  & in-section / all public & $\ge1.1$ & $1.18$ &  \\
+ & &  & titles, same organ & $\ge80$\% & $100$\% &  \\
+ & &  & titles, all public & $\ge70$\% & $94$\% &  \\
+ & &  & score with shuffled RNA & $\le0.03$ & $0.004$ &  \\
+\addlinespace[2pt]
+H12 & RNA helps, images do not & 31 titles & gap & $\ge0.02$ & $0.058$ & passed \\
+ & &  & best of five image corrections closes & $\le25$\% & $-5$\% &  \\
+ & &  & 300 cells close & $\ge50$\% & $69$\% &  \\
+ & &  & titles in which cells beat images & $\ge70$\% & $100$\% &  \\
+\addlinespace[2pt]
+H13 & Accuracy lies between cell types & 31 titles & score inside cell types / total & $\le50$\% & \textbf{\boldmath$62$\%} & failed \\
+ & &  & kept inside types minus kept overall & $\le-0.05$ & \textbf{\boldmath$0.004$} &  \\
+\addlinespace[2pt]
+H14 & One region is not enough & 30 titles & gap & $\ge0.02$ & $0.056$ & failed \\
+ & &  & region of 2{,}000 cells closes & $<50$\% & \textbf{\boldmath$55$\%} &  \\
+ & &  & 2{,}000 spread cells minus region & $\ge30$\% & $69$\% &  \\
+\addlinespace[2pt]
+H15 & Cells against datasets & 31 titles & gain of 300 cells / last doubling of datasets & $\ge1.5$ & \textbf{\boldmath$1.27$} & failed \\
+ & &  & titles in which cells gain more & $\ge70$\% & \textbf{\boldmath$61$\%} &  \\
+\addlinespace[2pt]
+H16 & More than proximity & 19 and 23 titles & gap beyond 1\,mm / within 0.5\,mm & $\ge50$\% & $65$\% & failed \\
+ & &  & 300 cells of a band minus 300 of a region & $\ge20$\% & $24$\% &  \\
+ & &  & 300 of a band minus 2{,}000 of a region & $\ge0$\% & \textbf{\boldmath$-12$\%} &  \\
+\addlinespace[2pt]
+H17 & Theory, common covariance & 31 titles & error inside the table & $\le0.05$ & \textbf{\boldmath$0.19$} & failed \\
+ & &  & error / best rival & $\le0.7$ & \textbf{\boldmath$2.60$} &  \\
+ & &  & error for a region of 2{,}000 & $\le0.15$ & \textbf{\boldmath$0.27$} &  \\
+\addlinespace[2pt]
+H18 & Gap survives stronger models & 15 units & gap left by the best of seven & $\ge50$\% & $106$\% & passed \\
+ & &  & 300 cells close of it & $\ge40$\% & $69$\% &  \\
+ & &  & $p$, Holm & $<0.05$ & $0.0002$ &  \\
+\addlinespace[2pt]
+H19 & Prospective test of the gap & 8 studies & studies & $\ge6$ & $8$ & passed \\
+ & &  & in-section / all public & $\ge1.1$ & $1.44$ &  \\
+ & &  & 300 cells close & $\ge50$\% & $63$\% &  \\
+ & &  & feature rescaling closes & $\le25$\% & $-3$\% &  \\
+ & &  & $p$ & $<0.05$ & $0.004$ &  \\
+\addlinespace[2pt]
+H20 & Theory, own covariances & 8 studies & error inside the table & $\le0.08$ & $0.04$ & failed \\
+ & &  & error / best rival & $<1$ & $0.49$ &  \\
+ & &  & error for all public data & $\le0.1$ & $0.07$ &  \\
+ & &  & error for 300 cells & $\le0.15$ & \textbf{\boldmath$0.27$} &  \\
+\addlinespace[2pt]
+H21 & Learned prior & 8 studies & 300 cells with prior minus ridge, points & $\ge5$ & pending & frozen \\
+ & &  & $p$ & $<0.05$ & pending &  \\
+\addlinespace[2pt]
+H22 & Choice of regions & 8 studies & chosen minus random regions, points & $\ge10$ & pending & frozen \\
+ & &  & $p$ & $<0.05$ & pending &  \\
+ & &  & $p$ against random ones at equal distance & $<0.05$ & pending &  \\
+ & &  & chosen minus best cluster rule, points & $>0$ & pending &  \\

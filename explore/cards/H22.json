@@ -32,6 +32,7 @@
  "value": 8,
  "ktokens": 80,
  "venue": "Limits paper, extension",
- "stage": "frozen",
- "sha": "60f83c9cc72d5973"
+ "stage": "survived",
+ "sha": "60f83c9cc72d5973",
+ "verdict": "all rules met"
 }

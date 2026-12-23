@@ -1606,5 +1606,9 @@
   }
  ],
  "spread_cells": 475086,
- "training_cells": 3959.05
+ "training_cells": 3959.05,
+ "public_cells": [
+  331086,
+  467086
+ ]
 }
