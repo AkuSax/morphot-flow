@@ -1,0 +1,48 @@
+# Priority 2 Pre-Registration Freeze Record (PROTOCOL.md P2-v1.1)
+# Frozen UTC: 2026-12-24T17:18:39Z
+# Policy: Zero RNA count arrays of GSE273378, GSE359140, or Zenodo 24721402 opened prior to this freeze.
+# MoLF upstream commit: a59ed24c67f91d7dd1ac912b634f18a6152f2167
+# Seed rule: int(sha256("P2-v1|" + section + "|" + purpose)[:8], 16)
+# Versions: {"joblib": "1.6.0", "numpy": "2.2.6", "python": "3.10.12", "sklearn": "1.7.2", "timm": "1.0.32", "torch": "2.9.1+cu129"}
+
+# --- Repository files (relative to morphot_flow/) ---
+ac071c17966bbdfb9c76dd87ae936ff7cca8000e0bbb6b8e23a0ef0366c422d2  explore/v2/visium_prospective/PROTOCOL.md
+0ca723a696e8e206cd57cb35f0f70d2948899716bd4ef6eb3dcf8e370e815ec5  explore/v2/visium_prospective/PROVENANCE_AUDIT.md
+c4d08eebe8211f6c0768be2c6710f19c61a7733390ff7e652a9442adcc117e83  explore/v2/visium_prospective/provenance.json
+c02b9c83df4f297dc3ffe6e42eb8210e0c3c0935d0611fe686cddf4ec46b11a8  explore/v2/visium_prospective/build_provenance.py
+a1dacf15350cd5b32aedc395c1180bd0c35cf1f8e93f360abd778eed399209b6  explore/v2/visium_prospective/test_provenance.py
+e93b007e8f373cab10f09553a27ce64fe3bc61fc07b1d44bcf72c24590c5a5c3  explore/v2/visium_prospective/test_p2_e2e.py
+080443c97e860e3e7cc8d126fb35385b9117ad1990a19f25daa13029ad59a49d  explore/v2/visium_prospective/score_p2.py
+7d4ea190e76f9501d3cc20cc116f79cb5962439eef43b9d3dcafcedc747ad2fb  explore/v2/visium_prospective/gates_vm.py
+a59985456c43bb71b9fdb381f81361e2097a31853763d739681e82041d3a1477  explore/v2/visium_prospective/build_gates_results.py
+06f928ea24292646cc0841b0e6fa89f22b52537a97fd0fa5d72743cf5b9d0581  explore/v2/visium_prospective/recover_frames_vm.py
+a14b63517c17dc2b296e658b0eb11793bec1e36dcb13310f05e1626836ca1997  explore/v2/visium_prospective/build_hest_gates_vm.py
+f68767063209bd88abbc042affefa76c19ac80564d3fd3c13bce08c5a396e9ff  explore/v2/visium_prospective/hest_gates_startup.sh
+efdf785be9b373edcf8f05b8d91249992e1301e33b38ca62b891283a6925af6e  explore/v2/visium_prospective/gates_results.json
+d8b5fcb87595e223a95b5874f03384afcfad2e5048b5adffba1e1a60a4ea2812  explore/v2/visium_prospective/gates_summary.md
+601b341db4c9e401b94516774f2e6b80e4e4f0cc0040bc66c2b17eb6247a40bb  explore/v2/visium_prospective/gstar_lung.json
+6dd9c742e28124a4e37ca07b3486531a4209d3483fe4925faf4424cc748c30a1  explore/v2/visium_prospective/gstar_brca_cytassist.json
+b4fb967543182f9d57a394177e3006ddc2ef5b971f8d002922fc0f8e874e716b  explore/v2/visium_prospective/gstar_brca_hd.json
+28e12c570d09e09bbce06d9f30ab73c1a19bf1257e49966d07721683aa49ffd7  explore/v2/visium_prospective/gstar_liver.json
+7790e693a8305606a6d4d29eba60df0dedf44292ca4591751357efa5ae089979  explore/v2/visium_prospective/gene_strata.json
+7892206e32073fb4144a858d782e63fe030f19197c0ecfbf099aac9367ec1596  explore/v2/visium_prospective/frozen_gates/hest_gate_tables.json.gz
+7b53a71363ae03300e230932e209044521f6c06e89bc1a787d5d3ab3ac852317  explore/v2/visium_prospective/frozen_gates/hest_gates_summary.json
+7531f18c7c785fcf4a90dfa0101cef1b6704de8f0d9c47f85315bfafac3f2e8b  explore/v2/visium_prospective/frozen_gates/gate_models_split0.joblib
+f5afbdcd42a4157e7704a719f9d9e6e359e3798e64be69e93c87f161be3d809b  explore/v2/visium_prospective/frozen_gates/gate_models_split1.joblib
+4b655a6b2fea30c10d40038cd19c9e36f1b31087e3901236052c62d98497fc34  explore/v2/visium_prospective/frozen_gates/model_weights_manifest.json
+7d4be2511e8944027c6343244c626302aecbeea412fee07772121e533c983a4f  explore/v2/molf_audit/molf_genes.yaml
+
+# --- Staging manifests (external to morphot_flow/, verified against provenance.json) ---
+55008946c25894f2bd505b8d419dc0b2e19c9d708631d21ba8d798d307ab5652  ../work/staging_manifests/gse273378.json
+f5bc817410caee3613d1f47dfe4f5eb1d9f5ee0cc405ad90c5e8cf6cd9e3eabb  ../work/staging_manifests/gse359140.json
+f43188e315e928c1ccd8d17c19f05ba6c10bb70f99381a25e822918e41db2ced  ../work/staging_manifests/zenodo24721402.json
+
+# --- Model weights (SHA-256 recorded in frozen_gates/model_weights_manifest.json) ---
+9a58dc89931e54452520dd2483a32cd43eb3c419c617ff4b60729d69a9c58891  hf:HuSusu/MoLF/ckpt/latent_flow/latent_flow_split_0.pt
+55e2704efbc58d7723758ed3dbf67e46c9766253fa36e7b8f8efe58bc20797c9  hf:HuSusu/MoLF/ckpt/latent_flow/latent_flow_split_1.pt
+b3f925d30db3532b06e6b895c05cfee19e816efbef66e36a31fc8e81bc22afa9  hf:HuSusu/MoLF/ckpt/latent_vae/latent_vae_split_0.pth
+959b420fc41d226dcd9e5bf1e9f1e2426055033073b753abee68af038a4ad612  hf:HuSusu/MoLF/ckpt/latent_vae/latent_vae_split_1.pth
+6e077eda234bebc595868d918d3458d9dd32a050199b0ff04443b2f46a0a3b1e  hf:MahmoodLab/UNI2-h@d517a8dd47902dd7c308b3c36f63bce47e7b9a43/pytorch_model.bin
+f1696ef0631bd7e1c0e5c0d3017e2b4c6a95e284c6aab9c22fc2f08317817b28  stardist:2D_versatile_he/python_2D_versatile_he.zip
+ce23a21f09511132c51e2c7b077054355b6b0c1cbece61066dd280054ee7178f  stardist:2D_versatile_he/weights_best.h5
+05a10c871bb32735e86a1ed2ff5c756e7d207beb1142b6d3c470198b41e93fa6  stardist:2D_versatile_he/thresholds.json

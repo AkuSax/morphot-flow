@@ -1,0 +1,1915 @@
+{
+ "schema_version": 1,
+ "as_of": "2026-12-24",
+ "policy": {
+  "metadata_only": true,
+  "rna_matrices_opened": false,
+  "models_run": false,
+  "vms_started": false,
+  "git_commits": false
+ },
+ "inputs": {
+  "manifest_gse273378": {
+   "path": "work/staging_manifests/gse273378.json",
+   "sha256": "55008946c25894f2bd505b8d419dc0b2e19c9d708631d21ba8d798d307ab5652"
+  },
+  "manifest_gse359140": {
+   "path": "work/staging_manifests/gse359140.json",
+   "sha256": "f5bc817410caee3613d1f47dfe4f5eb1d9f5ee0cc405ad90c5e8cf6cd9e3eabb"
+  },
+  "manifest_zenodo24721402": {
+   "path": "work/staging_manifests/zenodo24721402.json",
+   "sha256": "f43188e315e928c1ccd8d17c19f05ba6c10bb70f99381a25e822918e41db2ced"
+  },
+  "geo_filelist_gse359140": {
+   "path": "morphot_flow/explore/v2/visium_prospective/geo_metadata/filelist.txt",
+   "sha256": "dfad7ba98f06bbf15008fd5c54eefb03a18c38de39877028d86a81d7e3c537d3"
+  },
+  "zenodo21842070_record": {
+   "path": "morphot_flow/explore/v2/visium_prospective/geo_metadata/zenodo21842070_record.json",
+   "sha256": "6ea7c1b5dbf460767583dc94f87aa4d970bde3d2782578e7f842e9a2bca8a1d3"
+  },
+  "zenodo24721402_record": {
+   "path": "morphot_flow/explore/v2/visium_prospective/geo_metadata/zenodo24721402_record.json",
+   "sha256": "1b4108747dc57d038c6c3dc96c402759187e68d226c1ad810f91c8d050163f00"
+  },
+  "zenodo21842070_he_mapping": {
+   "path": "morphot_flow/explore/v2/visium_prospective/geo_metadata/zenodo21842070_HE_image_GSM_mapping.csv",
+   "sha256": "18f378aacc9ad45f5913c3757f247770e1dfd2efac776bd8de71d882beed2ab6"
+  },
+  "hest_v1_1_0": {
+   "path": "morphot_flow/explore/v2/visium_prospective/ref/data_Hest_Bench_HEST_v1_1_0.csv",
+   "sha256": "61367f7991591550672cd214aa9d70263a65aff751a722ccb513dcab439110c5"
+  },
+  "hest_v1_3_0": {
+   "path": "morphot_flow/local/explore/w2/HEST_v1_3_0.csv",
+   "sha256": "5703d7169c7a31aa4cc74a900df9179326e0cc51bda617a1cf7ac179b6ed5d63"
+  },
+  "a1_manifest": {
+   "path": "morphot_flow/explore/v2/a1_data_audit/manifest.json",
+   "sha256": "8c0d2988f82e0559a9f45bb0354eedebf59ac86dd9e9837508d4d6c505d65f72"
+  },
+  "visium_supply": {
+   "path": "morphot_flow/explore/v2/a6_protocol/visium_supply.json",
+   "sha256": "a9d988de2d973f4dffd46628797cdfeeb427008c23f3d3d5fa11eef2f154140d"
+  },
+  "molf_genes_yaml": {
+   "path": "morphot_flow/explore/v2/molf_audit/molf_genes.yaml",
+   "sha256": "7d4be2511e8944027c6343244c626302aecbeea412fee07772121e533c983a4f"
+  },
+  "geo_GSE359140-GPL24247_series_matrix.txt.gz": {
+   "path": "morphot_flow/explore/v2/visium_prospective/geo_metadata/GSE359140-GPL24247_series_matrix.txt.gz",
+   "sha256": "f165de6af1fde7f0a4c8ea409b4d54b28287e67f58451c7b0ca33d6e76e64a44"
+  },
+  "geo_GSE359140-GPL24676_series_matrix.txt.gz": {
+   "path": "morphot_flow/explore/v2/visium_prospective/geo_metadata/GSE359140-GPL24676_series_matrix.txt.gz",
+   "sha256": "f3a2f3e8d43298d516ae3008e515bad1bcc5050e745e818b3b3fb72a5abb2d3b"
+  },
+  "geo_GSE359140-GPL30172_series_matrix.txt.gz": {
+   "path": "morphot_flow/explore/v2/visium_prospective/geo_metadata/GSE359140-GPL30172_series_matrix.txt.gz",
+   "sha256": "8d208af94e801f865b9d7ecb051aec9708b6f42c33529f35faa6ebb8d427e6cf"
+  },
+  "geo_GSE359140-GPL30173_series_matrix.txt.gz": {
+   "path": "morphot_flow/explore/v2/visium_prospective/geo_metadata/GSE359140-GPL30173_series_matrix.txt.gz",
+   "sha256": "60201ec1847308d53ae4e79e6e013af9130282be833d36d79469d2192f788b87"
+  },
+  "geo_GSE359140-GPL34281_series_matrix.txt.gz": {
+   "path": "morphot_flow/explore/v2/visium_prospective/geo_metadata/GSE359140-GPL34281_series_matrix.txt.gz",
+   "sha256": "2302a8d6c9780942a9f28b236e2cf70509ba3247ea1670c91fa695ca7f03508c"
+  },
+  "molf_data_Hest_Bench_hest_pathway_clean_split_0_test_mouse_split.csv": {
+   "path": "morphot_flow/explore/v2/visium_prospective/ref/data_Hest_Bench_hest_pathway_clean_split_0_test_mouse_split.csv",
+   "sha256": "0f17bc676ced7751863b9aac3267b4c60ec5882eda635046726c410954b8c6d9"
+  },
+  "molf_data_Hest_Bench_hest_pathway_clean_split_0_test_split.csv": {
+   "path": "morphot_flow/explore/v2/visium_prospective/ref/data_Hest_Bench_hest_pathway_clean_split_0_test_split.csv",
+   "sha256": "37742289f70922cfaa55a922e053830472dc364a900504e5619ffb010c1d2f57"
+  },
+  "molf_data_Hest_Bench_hest_pathway_clean_split_0_train_split.csv": {
+   "path": "morphot_flow/explore/v2/visium_prospective/ref/data_Hest_Bench_hest_pathway_clean_split_0_train_split.csv",
+   "sha256": "72b5577184f7bebd5fa03ec524073d978d939282ad11f3f93dbd734f4268429f"
+  },
+  "molf_data_Hest_Bench_hest_pathway_clean_split_0_val_split.csv": {
+   "path": "morphot_flow/explore/v2/visium_prospective/ref/data_Hest_Bench_hest_pathway_clean_split_0_val_split.csv",
+   "sha256": "65abcabd46c2b67f5a6aaf8df25f0213d6f315b833440537bc61b7d909838aeb"
+  },
+  "molf_data_Hest_Bench_hest_pathway_clean_split_1_test_mouse_split.csv": {
+   "path": "morphot_flow/explore/v2/visium_prospective/ref/data_Hest_Bench_hest_pathway_clean_split_1_test_mouse_split.csv",
+   "sha256": "0f17bc676ced7751863b9aac3267b4c60ec5882eda635046726c410954b8c6d9"
+  },
+  "molf_data_Hest_Bench_hest_pathway_clean_split_1_test_split.csv": {
+   "path": "morphot_flow/explore/v2/visium_prospective/ref/data_Hest_Bench_hest_pathway_clean_split_1_test_split.csv",
+   "sha256": "e136f1f3d87db515fe11c461b4e4b4d053065f15d35d400cc57900a05a2c242f"
+  },
+  "molf_data_Hest_Bench_hest_pathway_clean_split_1_train_split.csv": {
+   "path": "morphot_flow/explore/v2/visium_prospective/ref/data_Hest_Bench_hest_pathway_clean_split_1_train_split.csv",
+   "sha256": "792dd6b832b10e2c6671211b71950675cc914c528dfd08c533a70e312d0fdb57"
+  },
+  "molf_data_Hest_Bench_hest_pathway_clean_split_1_val_split.csv": {
+   "path": "morphot_flow/explore/v2/visium_prospective/ref/data_Hest_Bench_hest_pathway_clean_split_1_val_split.csv",
+   "sha256": "25faa180f804fe70a7ab7001f8bae29a256285b97b6a453d05f38fa8ffce4ece"
+  }
+ },
+ "cohorts": [
+  {
+   "cohort_id": "visium_ffpe_lung_gse273378",
+   "accessions": [
+    "GSE273378",
+    "Zenodo:21842070"
+   ],
+   "titles": {
+    "geo_series": "Vascular invasion-associated gene expression is detectable in pre-surgical biopsies of stage I lung adenocarcinoma [Spatial Transcriptomics]",
+    "zenodo": "High-resolution H&E images for Visium spatial transcriptomics samples in GSE273378 — Steiner et al., Nature Communications"
+   },
+   "publication": {
+    "doi": "10.1038/s41467-026-70600-2",
+    "pmid": "41876493",
+    "journal": "Nature Communications (2026)",
+    "source": "Zenodo 21842070 record related_identifiers/description"
+   },
+   "license": {
+    "stated": "CC-BY-4.0 (Zenodo 21842070) / Open GEO (GSE273378)",
+    "zenodo_record": "cc-by-4.0",
+    "geo": "no explicit license field in the staged GEO metadata (open GEO)"
+   },
+   "platform": {
+    "name": "10x Visium FFPE (55 um spots)",
+    "assay": "10x Visium FFPE",
+    "spot_diameter_um": 55,
+    "center_pitch_um": 100,
+    "bin_layout": "native hexagonal spots",
+    "mpp_range_scalefactors": [
+     0.425794,
+     0.426351
+    ],
+    "mpp_aperio_header": 0.5036
+   },
+   "counts": {
+    "sections": 16,
+    "donors": 14,
+    "blocks": 16,
+    "physical_slides": 4,
+    "image_files": 16,
+    "tar_members": 160,
+    "authors_qc_pass_sections": 15,
+    "authors_qc_pass_donors": 13,
+    "flipped_tiffs": 2
+   },
+   "donors_with_multiple_sections": {
+    "21448": [
+     "GSM8427430",
+     "GSM8427431"
+    ],
+    "30868": [
+     "GSM8427428",
+     "GSM8427429"
+    ]
+   },
+   "donor_slide_components": [
+    {
+     "donors": [
+      "13034",
+      "21448",
+      "22809",
+      "25115",
+      "27086",
+      "29063",
+      "30868",
+      "3255",
+      "4710",
+      "915"
+     ],
+     "physical_slides": [
+      "SNV10N16-322",
+      "SNV10N16-323",
+      "SNV10N16-324"
+     ],
+     "sections": [
+      "GSM8427428",
+      "GSM8427429",
+      "GSM8427430",
+      "GSM8427431",
+      "GSM8427432",
+      "GSM8427433",
+      "GSM8427438",
+      "GSM8427439",
+      "GSM8427440",
+      "GSM8427441",
+      "GSM8427442",
+      "GSM8427443"
+     ]
+    },
+    {
+     "donors": [
+      "11980",
+      "1984",
+      "611",
+      "9475"
+     ],
+     "physical_slides": [
+      "SNV10N16-321"
+     ],
+     "sections": [
+      "GSM8427434",
+      "GSM8427435",
+      "GSM8427436",
+      "GSM8427437"
+     ]
+    }
+   ],
+   "confirmatory_donor_slide_components": [
+    {
+     "donors": [
+      "13034",
+      "21448",
+      "22809",
+      "25115",
+      "27086",
+      "29063",
+      "30868",
+      "3255",
+      "4710",
+      "915"
+     ],
+     "physical_slides": [
+      "SNV10N16-322",
+      "SNV10N16-323",
+      "SNV10N16-324"
+     ],
+     "sections": [
+      "GSM8427428",
+      "GSM8427429",
+      "GSM8427430",
+      "GSM8427431",
+      "GSM8427432",
+      "GSM8427433",
+      "GSM8427438",
+      "GSM8427439",
+      "GSM8427440",
+      "GSM8427441",
+      "GSM8427442",
+      "GSM8427443"
+     ]
+    },
+    {
+     "donors": [
+      "11980",
+      "1984",
+      "611"
+     ],
+     "physical_slides": [
+      "SNV10N16-321"
+     ],
+     "sections": [
+      "GSM8427434",
+      "GSM8427436",
+      "GSM8427437"
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "gsm": "GSM8427428",
+     "sample_id": "LM_SD_1216_1",
+     "donor": "30868",
+     "block": "30868_1",
+     "slide_id": "SNV10N16-322-A",
+     "physical_slide": "SNV10N16-322",
+     "capture_area": "A",
+     "image_file": "V10N16-322_A1_flipped.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "1",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IB",
+     "mpp_scalefactors": 0.426223,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      15632,
+      16137,
+      3
+     ],
+     "caveats": [
+      "flipped_tiff: single-page re-saved image, 72-dpi placeholder resolution tags; orientation vs Space Ranger coordinates must pass gate G2"
+     ]
+    },
+    {
+     "gsm": "GSM8427429",
+     "sample_id": "LM_SD_16",
+     "donor": "30868",
+     "block": "30868_2",
+     "slide_id": "SNV10N16-324-D",
+     "physical_slide": "SNV10N16-324",
+     "capture_area": "D",
+     "image_file": "V10N16-324_D1.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "2",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IB",
+     "mpp_scalefactors": 0.426277,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      15996,
+      16393,
+      3
+     ],
+     "caveats": []
+    },
+    {
+     "gsm": "GSM8427430",
+     "sample_id": "LM_SD_11",
+     "donor": "21448",
+     "block": "21448_1",
+     "slide_id": "SNV10N16-323-C",
+     "physical_slide": "SNV10N16-323",
+     "capture_area": "C",
+     "image_file": "V10N16-323_C1.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "2",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IA3",
+     "mpp_scalefactors": 0.426202,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      16074,
+      16633,
+      3
+     ],
+     "caveats": []
+    },
+    {
+     "gsm": "GSM8427431",
+     "sample_id": "LM_SD_2",
+     "donor": "21448",
+     "block": "21448_2",
+     "slide_id": "SNV10N16-322-B",
+     "physical_slide": "SNV10N16-322",
+     "capture_area": "B",
+     "image_file": "V10N16-322_B1.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "2",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IA3",
+     "mpp_scalefactors": 0.425987,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      15733,
+      15934,
+      3
+     ],
+     "caveats": []
+    },
+    {
+     "gsm": "GSM8427432",
+     "sample_id": "LM_SD_3",
+     "donor": "27086",
+     "block": "27086",
+     "slide_id": "SNV10N16-322-C",
+     "physical_slide": "SNV10N16-322",
+     "capture_area": "C",
+     "image_file": "V10N16-322_C1.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "2",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IA1",
+     "mpp_scalefactors": 0.426135,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      16440,
+      17384,
+      3
+     ],
+     "caveats": []
+    },
+    {
+     "gsm": "GSM8427433",
+     "sample_id": "LM_SD_4",
+     "donor": "4710",
+     "block": "4710",
+     "slide_id": "SNV10N16-322-D",
+     "physical_slide": "SNV10N16-322",
+     "capture_area": "D",
+     "image_file": "V10N16-322_D1.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "2",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IB",
+     "mpp_scalefactors": 0.425975,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      16069,
+      17619,
+      3
+     ],
+     "caveats": []
+    },
+    {
+     "gsm": "GSM8427434",
+     "sample_id": "LM_SD_5",
+     "donor": "611",
+     "block": "611",
+     "slide_id": "SNV10N16-321-A",
+     "physical_slide": "SNV10N16-321",
+     "capture_area": "A",
+     "image_file": "V10N16-321_A1.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "2",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IA1",
+     "mpp_scalefactors": 0.42627,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      15933,
+      17081,
+      3
+     ],
+     "caveats": []
+    },
+    {
+     "gsm": "GSM8427435",
+     "sample_id": "LM_SD_6",
+     "donor": "9475",
+     "block": "9475",
+     "slide_id": "SNV10N16-321-B",
+     "physical_slide": "SNV10N16-321",
+     "capture_area": "B",
+     "image_file": "V10N16-321_B1.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "2",
+     "site": "LHMC",
+     "authors_passed_qc": false,
+     "stage": "IB",
+     "mpp_scalefactors": 0.425794,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      16232,
+      15996,
+      4
+     ],
+     "caveats": [
+      "authors_passed_qc=FALSE",
+      "tiff_has_alpha_channel (4 samples per pixel)"
+     ]
+    },
+    {
+     "gsm": "GSM8427436",
+     "sample_id": "LM_SD_7",
+     "donor": "1984",
+     "block": "1984",
+     "slide_id": "SNV10N16-321-C",
+     "physical_slide": "SNV10N16-321",
+     "capture_area": "C",
+     "image_file": "V10N16-321_C1.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "2",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IA1",
+     "mpp_scalefactors": 0.426198,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      16199,
+      16671,
+      3
+     ],
+     "caveats": []
+    },
+    {
+     "gsm": "GSM8427437",
+     "sample_id": "LM_SD_1216_8",
+     "donor": "11980",
+     "block": "11980",
+     "slide_id": "SNV10N16-321-D",
+     "physical_slide": "SNV10N16-321",
+     "capture_area": "D",
+     "image_file": "V10N16-321_D1_flipped.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "1",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IB",
+     "mpp_scalefactors": 0.426022,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      15828,
+      16469,
+      3
+     ],
+     "caveats": [
+      "flipped_tiff: single-page re-saved image, 72-dpi placeholder resolution tags; orientation vs Space Ranger coordinates must pass gate G2"
+     ]
+    },
+    {
+     "gsm": "GSM8427438",
+     "sample_id": "LM_SD_9",
+     "donor": "3255",
+     "block": "3255",
+     "slide_id": "SNV10N16-323-A",
+     "physical_slide": "SNV10N16-323",
+     "capture_area": "A",
+     "image_file": "V10N16-323_A1.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "2",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IA2",
+     "mpp_scalefactors": 0.426351,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      15830,
+      16389,
+      3
+     ],
+     "caveats": []
+    },
+    {
+     "gsm": "GSM8427439",
+     "sample_id": "LM_SD_10",
+     "donor": "29063",
+     "block": "29063",
+     "slide_id": "SNV10N16-323-B",
+     "physical_slide": "SNV10N16-323",
+     "capture_area": "B",
+     "image_file": "V10N16-323_B1.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "2",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IA2",
+     "mpp_scalefactors": 0.426252,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      16843,
+      17228,
+      3
+     ],
+     "caveats": []
+    },
+    {
+     "gsm": "GSM8427440",
+     "sample_id": "LM_SD_1216_12",
+     "donor": "13034",
+     "block": "13034",
+     "slide_id": "SNV10N16-323-D",
+     "physical_slide": "SNV10N16-323",
+     "capture_area": "D",
+     "image_file": "V10N16-323_D1.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "1",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IIA",
+     "mpp_scalefactors": 0.426218,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      16948,
+      16354,
+      3
+     ],
+     "caveats": []
+    },
+    {
+     "gsm": "GSM8427441",
+     "sample_id": "LM_SD_13",
+     "donor": "915",
+     "block": "915",
+     "slide_id": "SNV10N16-324-A",
+     "physical_slide": "SNV10N16-324",
+     "capture_area": "A",
+     "image_file": "V10N16-324_A1.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "2",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IB",
+     "mpp_scalefactors": 0.426241,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      15995,
+      16327,
+      3
+     ],
+     "caveats": []
+    },
+    {
+     "gsm": "GSM8427442",
+     "sample_id": "LM_SD_1216_14",
+     "donor": "22809",
+     "block": "22809",
+     "slide_id": "SNV10N16-324-B",
+     "physical_slide": "SNV10N16-324",
+     "capture_area": "B",
+     "image_file": "V10N16-324_B1.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "1",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IA1",
+     "mpp_scalefactors": 0.426208,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      15698,
+      16625,
+      3
+     ],
+     "caveats": []
+    },
+    {
+     "gsm": "GSM8427443",
+     "sample_id": "LM_SD_15",
+     "donor": "25115",
+     "block": "25115",
+     "slide_id": "SNV10N16-324-C",
+     "physical_slide": "SNV10N16-324",
+     "capture_area": "C",
+     "image_file": "V10N16-324_C1.tif",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "sequence_batch": "2",
+     "site": "LHMC",
+     "authors_passed_qc": true,
+     "stage": "IA2",
+     "mpp_scalefactors": 0.426282,
+     "mpp_aperio_header": 0.5036,
+     "tiff_shape": [
+      16095,
+      16526,
+      3
+     ],
+     "caveats": []
+    }
+   ],
+   "gcs": {
+    "prefix": "gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/",
+    "bytes": 15048124559,
+    "verified_exact_match": true,
+    "file_count": 22
+   },
+   "caveats": [
+    "LM_SD_6 (GSM8427435, donor 9475, slide SNV10N16-321-B) has authors' passed_qc=FALSE; it is the donor's only section and its TIFF has an alpha channel.",
+    "Two TIFFs are 'flipped' (V10N16-321_D1 -> GSM8427437, V10N16-322_A1 -> GSM8427428): single-page, 72-dpi placeholder tags, no pyramid.",
+    "Scale conflict: scalefactors imply 0.4258-0.4264 um/px (spot_diameter_fullres / 55 um) but the Aperio header says 0.5036 um/px (18% apart). Resolve with gate G1 (spot pitch in pixels) before any patch is cut.",
+    "Four physical slides carry 16 capture areas; donors 30868 and 21448 each have two blocks on different slides, so slides 322/323/324 form one donor-slide component (10 donors) and slide 321 another (4 donors).",
+    "All samples are labelled 'validation cohort'; a discovery cohort is not in the deposit.",
+    "Sequence batch 1 holds only four sections (the '1216' sample ids)."
+   ]
+  },
+  {
+   "cohort_id": "visium_hd_breast_prostate_gse359140",
+   "accessions": [
+    "GSE359140"
+   ],
+   "titles": {
+    "geo_series": "Highly resolved tumor architecture via matched spatial and nucleus transcriptomics from a single tissue section"
+   },
+   "publication": {
+    "doi": null,
+    "pmid": null,
+    "bioproject": "PRJNA1576438",
+    "note": "No article DOI/PMID in the staged metadata; preprint/paper linkage unverified."
+   },
+   "license": {
+    "stated": null,
+    "geo": "no explicit license field in the staged GEO series matrices (open GEO)",
+    "usage_terms": {
+     "governing": "NCBI/GEO standard data-use policy: GEO data are public, NCBI places no restriction on their use or distribution, submitters may hold rights; cite the series and the submitters.",
+     "submitter": "KTH Royal Institute of Technology (contact Marcos Abreu Machado); series public 2026-12-15; BioProject PRJNA1576438; no article citation yet; processed objects and code on Zenodo doi:10.5281/zenodo.25015898.",
+     "controlled_access_twin": "Visium libraries of six breast-cancer sections are also at EGA EGAD00001016794 (controlled access); not used.",
+     "our_use": "read-only analysis; cite GSE359140 / PRJNA1576438; no redistribution of raw images or matrices; no re-identification; contact the submitters before releasing derived per-spot data."
+    }
+   },
+   "platform": {
+    "name": "Visium CytAssist (55 um) + Visium HD (8 um square bins only)",
+    "spot_diameter_um": 55,
+    "center_pitch_um": 100,
+    "bin_layout_deposited": [
+     "square_008um"
+    ],
+    "mpp_scout_reported": {
+     "cytassist": 0.3472,
+     "visium_hd": 0.4425
+    },
+    "mpp_status": "scout-reported from scalefactors inside RAW.tar; NOT present in the staged manifest; verify at gate G1"
+   },
+   "counts": {
+    "geo_samples_total": 30,
+    "human_spatial_sections": 15,
+    "human_cytassist_sections": 11,
+    "human_visium_hd_sections": 4,
+    "human_donors": 12,
+    "breast_donors": 10,
+    "prostate_donors": 2,
+    "mouse_spatial_samples": 2,
+    "snrna_libraries": 13,
+    "he_tif_files_human": 15,
+    "tar_members": 158,
+    "tar_member_count_manifest": 158,
+    "tar_member_types": {
+     "csv.gz": 13,
+     "h5": 40,
+     "jpg.gz": 2,
+     "json.gz": 33,
+     "parquet.gz": 4,
+     "png.gz": 34,
+     "tif.gz": 32
+    }
+   },
+   "series_matrix_sha256": {
+    "GSE359140-GPL24247_series_matrix.txt.gz": "f165de6af1fde7f0a4c8ea409b4d54b28287e67f58451c7b0ca33d6e76e64a44",
+    "GSE359140-GPL24676_series_matrix.txt.gz": "f3a2f3e8d43298d516ae3008e515bad1bcc5050e745e818b3b3fb72a5abb2d3b",
+    "GSE359140-GPL30172_series_matrix.txt.gz": "8d208af94e801f865b9d7ecb051aec9708b6f42c33529f35faa6ebb8d427e6cf",
+    "GSE359140-GPL30173_series_matrix.txt.gz": "60201ec1847308d53ae4e79e6e013af9130282be833d36d79469d2192f788b87",
+    "GSE359140-GPL34281_series_matrix.txt.gz": "2302a8d6c9780942a9f28b236e2cf70509ba3247ea1670c91fa695ca7f03508c"
+   },
+   "donors_with_multiple_spatial_sections": {
+    "BC:patient4": [
+     "GSM10279694",
+     "GSM10279702"
+    ],
+    "BC:patient5": [
+     "GSM10279695",
+     "GSM10279703"
+    ],
+    "BC:patient10": [
+     "GSM10279700",
+     "GSM10279701"
+    ]
+   },
+   "donor_components": [
+    {
+     "donors": [
+      "BC:patient1"
+     ],
+     "sections": [
+      "GSM10279691"
+     ]
+    },
+    {
+     "donors": [
+      "BC:patient10"
+     ],
+     "sections": [
+      "GSM10279700",
+      "GSM10279701"
+     ]
+    },
+    {
+     "donors": [
+      "BC:patient2"
+     ],
+     "sections": [
+      "GSM10279692"
+     ]
+    },
+    {
+     "donors": [
+      "BC:patient3"
+     ],
+     "sections": [
+      "GSM10279693"
+     ]
+    },
+    {
+     "donors": [
+      "BC:patient4"
+     ],
+     "sections": [
+      "GSM10279694",
+      "GSM10279702"
+     ]
+    },
+    {
+     "donors": [
+      "BC:patient5"
+     ],
+     "sections": [
+      "GSM10279695",
+      "GSM10279703"
+     ]
+    },
+    {
+     "donors": [
+      "BC:patient6"
+     ],
+     "sections": [
+      "GSM10279696"
+     ]
+    },
+    {
+     "donors": [
+      "BC:patient7"
+     ],
+     "sections": [
+      "GSM10279697"
+     ]
+    },
+    {
+     "donors": [
+      "BC:patient8"
+     ],
+     "sections": [
+      "GSM10279698"
+     ]
+    },
+    {
+     "donors": [
+      "BC:patient9"
+     ],
+     "sections": [
+      "GSM10279699"
+     ]
+    },
+    {
+     "donors": [
+      "PC:pt10"
+     ],
+     "sections": [
+      "GSM10279704"
+     ]
+    },
+    {
+     "donors": [
+      "PC:pt20"
+     ],
+     "sections": [
+      "GSM10279705"
+     ]
+    }
+   ],
+   "conservative_blocks_snrna_pooling": [
+    [
+     "BC:patient4",
+     "BC:patient5",
+     "BC:patient6"
+    ],
+    [
+     "BC:patient7",
+     "BC:patient8",
+     "BC:patient9"
+    ],
+    [
+     "BC:patient1",
+     "BC:patient2"
+    ],
+    [
+     "PC:pt10",
+     "PC:pt20"
+    ],
+    [
+     "BC:patient10"
+    ],
+    [
+     "BC:patient3"
+    ]
+   ],
+   "conservative_blocks_cytassist_only": [
+    [
+     "BC:patient4",
+     "BC:patient5",
+     "BC:patient6"
+    ],
+    [
+     "BC:patient7",
+     "BC:patient8",
+     "BC:patient9"
+    ],
+    [
+     "BC:patient1",
+     "BC:patient2"
+    ],
+    [
+     "BC:patient10"
+    ],
+    [
+     "BC:patient3"
+    ]
+   ],
+   "samples": [
+    {
+     "gsm": "GSM10279691",
+     "donor": "BC:patient1",
+     "library": "patient1",
+     "organ": "breast",
+     "assay": "Visium CytAssist 55 um",
+     "layout": "55 um spots",
+     "platform_id": "GPL24676",
+     "preservation": "FFPE",
+     "he_image": "GSM10279691_SIMPlex_visBC_patient1_HE.tif.gz",
+     "cytassist_image": "GSM10279691_SIMPlex_visBC_patient1_CytAssist.tif.gz",
+     "files": 8,
+     "caveats": []
+    },
+    {
+     "gsm": "GSM10279692",
+     "donor": "BC:patient2",
+     "library": "patient2",
+     "organ": "breast",
+     "assay": "Visium CytAssist 55 um",
+     "layout": "55 um spots",
+     "platform_id": "GPL24676",
+     "preservation": "FFPE",
+     "he_image": "GSM10279692_SIMPlex_visBC_patient2_HE.tif.gz",
+     "cytassist_image": "GSM10279692_SIMPlex_visBC_patient2_CytAssist.tif.gz",
+     "files": 8,
+     "caveats": []
+    },
+    {
+     "gsm": "GSM10279693",
+     "donor": "BC:patient3",
+     "library": "patient3",
+     "organ": "breast",
+     "assay": "Visium CytAssist 55 um",
+     "layout": "55 um spots",
+     "platform_id": "GPL34281",
+     "preservation": "FFPE",
+     "he_image": "GSM10279693_SIMPlex_visBC_patient3_HE.tif.gz",
+     "cytassist_image": "GSM10279693_SIMPlex_visBC_patient3_CytAssist.tif.gz",
+     "files": 8,
+     "caveats": []
+    },
+    {
+     "gsm": "GSM10279694",
+     "donor": "BC:patient4",
+     "library": "patient4",
+     "organ": "breast",
+     "assay": "Visium CytAssist 55 um",
+     "layout": "55 um spots",
+     "platform_id": "GPL24676",
+     "preservation": "FFPE",
+     "he_image": "GSM10279694_SIMPlex_visBC_patient4_HE.tif.gz",
+     "cytassist_image": "GSM10279694_SIMPlex_visBC_patient4_CytAssist.tif.gz",
+     "files": 8,
+     "caveats": []
+    },
+    {
+     "gsm": "GSM10279695",
+     "donor": "BC:patient5",
+     "library": "patient5",
+     "organ": "breast",
+     "assay": "Visium CytAssist 55 um",
+     "layout": "55 um spots",
+     "platform_id": "GPL34281",
+     "preservation": "FFPE",
+     "he_image": "GSM10279695_SIMPlex_visBC_patient5_HE.tif.gz",
+     "cytassist_image": "GSM10279695_SIMPlex_visBC_patient5_CytAssist.tif.gz",
+     "files": 8,
+     "caveats": []
+    },
+    {
+     "gsm": "GSM10279696",
+     "donor": "BC:patient6",
+     "library": "patient6",
+     "organ": "breast",
+     "assay": "Visium CytAssist 55 um",
+     "layout": "55 um spots",
+     "platform_id": "GPL34281",
+     "preservation": "FFPE",
+     "he_image": "GSM10279696_SIMPlex_visBC_patient6_HE.tif.gz",
+     "cytassist_image": "GSM10279696_SIMPlex_visBC_patient6_CytAssist.tif.gz",
+     "files": 8,
+     "caveats": []
+    },
+    {
+     "gsm": "GSM10279697",
+     "donor": "BC:patient7",
+     "library": "patient7",
+     "organ": "breast",
+     "assay": "Visium CytAssist 55 um",
+     "layout": "55 um spots",
+     "platform_id": "GPL34281",
+     "preservation": "FFPE",
+     "he_image": "GSM10279697_SIMPlex_visBC_patient7_HE.tif.gz",
+     "cytassist_image": "GSM10279697_SIMPlex_visBC_patient7_CytAssist.tif.gz",
+     "files": 8,
+     "caveats": []
+    },
+    {
+     "gsm": "GSM10279698",
+     "donor": "BC:patient8",
+     "library": "patient8",
+     "organ": "breast",
+     "assay": "Visium CytAssist 55 um",
+     "layout": "55 um spots",
+     "platform_id": "GPL34281",
+     "preservation": "FFPE",
+     "he_image": "GSM10279698_SIMPlex_visBC_patient8_HE.tif.gz",
+     "cytassist_image": "GSM10279698_SIMPlex_visBC_patient8_CytAssist.tif.gz",
+     "files": 8,
+     "caveats": []
+    },
+    {
+     "gsm": "GSM10279699",
+     "donor": "BC:patient9",
+     "library": "patient9",
+     "organ": "breast",
+     "assay": "Visium CytAssist 55 um",
+     "layout": "55 um spots",
+     "platform_id": "GPL34281",
+     "preservation": "FFPE",
+     "he_image": "GSM10279699_SIMPlex_visBC_patient9_HE.tif.gz",
+     "cytassist_image": "GSM10279699_SIMPlex_visBC_patient9_CytAssist.tif.gz",
+     "files": 8,
+     "caveats": []
+    },
+    {
+     "gsm": "GSM10279700",
+     "donor": "BC:patient10",
+     "library": "patient10_1",
+     "organ": "breast",
+     "assay": "Visium CytAssist 55 um",
+     "layout": "55 um spots",
+     "platform_id": "GPL30173",
+     "preservation": "fresh frozen",
+     "he_image": "GSM10279700_SIMPlex_visBC_patient10_1_HE.tif.gz",
+     "cytassist_image": "GSM10279700_SIMPlex_visBC_patient10_1_CytAssist.tif.gz",
+     "files": 8,
+     "caveats": [
+      "two sections from the same donor (fresh frozen)"
+     ]
+    },
+    {
+     "gsm": "GSM10279701",
+     "donor": "BC:patient10",
+     "library": "patient10_2",
+     "organ": "breast",
+     "assay": "Visium CytAssist 55 um",
+     "layout": "55 um spots",
+     "platform_id": "GPL30173",
+     "preservation": "fresh frozen",
+     "he_image": "GSM10279701_SIMPlex_visBC_patient10_2_HE.tif.gz",
+     "cytassist_image": "GSM10279701_SIMPlex_visBC_patient10_2_CytAssist.tif.gz",
+     "files": 8,
+     "caveats": [
+      "two sections from the same donor (fresh frozen)"
+     ]
+    },
+    {
+     "gsm": "GSM10279702",
+     "donor": "BC:patient4",
+     "library": "patient4",
+     "organ": "breast",
+     "assay": "Visium HD (8 um bins deposited)",
+     "layout": "square 8 um bins",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "he_image": "GSM10279702_SIMPlex_visHDBC_patient4_HE.tif.gz",
+     "cytassist_image": "GSM10279702_SIMPlex_visHDBC_patient4_CytAssist.tif.gz",
+     "files": 8,
+     "caveats": []
+    },
+    {
+     "gsm": "GSM10279703",
+     "donor": "BC:patient5",
+     "library": "patient5",
+     "organ": "breast",
+     "assay": "Visium HD (8 um bins deposited)",
+     "layout": "square 8 um bins",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "he_image": "GSM10279703_SIMPlex_visHDBC_patient5_HE.tif.gz",
+     "cytassist_image": "GSM10279703_SIMPlex_visHDBC_patient5_CytAssist.tif.gz",
+     "files": 8,
+     "caveats": []
+    },
+    {
+     "gsm": "GSM10279704",
+     "donor": "PC:pt10",
+     "library": "pt10",
+     "organ": "prostate",
+     "assay": "Visium HD (8 um bins deposited)",
+     "layout": "square 8 um bins",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "he_image": "GSM10279704_SIMPlex_visHDPC_pt10_HE.tif.gz",
+     "cytassist_image": "GSM10279704_SIMPlex_visHDPC_pt10_CytAssist.tif.gz",
+     "files": 7,
+     "caveats": []
+    },
+    {
+     "gsm": "GSM10279705",
+     "donor": "PC:pt20",
+     "library": "pt20",
+     "organ": "prostate",
+     "assay": "Visium HD (8 um bins deposited)",
+     "layout": "square 8 um bins",
+     "platform_id": "GPL30173",
+     "preservation": "FFPE",
+     "he_image": "GSM10279705_SIMPlex_visHDPC_pt20_HE.tif.gz",
+     "cytassist_image": "GSM10279705_SIMPlex_visHDPC_pt20_CytAssist.tif.gz",
+     "files": 8,
+     "caveats": []
+    }
+   ],
+   "excluded_mouse_samples": [
+    {
+     "gsm": "GSM10279706",
+     "title": "Mouse brain, fresh frozen, mouse A, SIMPlex Visium 55um, visMB_A"
+    },
+    {
+     "gsm": "GSM10279707",
+     "title": "Mouse brain, fresh frozen, mouse B, SIMPlex Visium 55um, visMB_B"
+    }
+   ],
+   "snrna_libraries": [
+    {
+     "gsm": "GSM10279678",
+     "title": "Breast tumor, FFPE, patient1, patient2, SIMPlex snRNA-seq (Flex), snBC01",
+     "platform_id": "GPL30173",
+     "libraries": [
+      "snBC01_patient1",
+      "snBC01_patient2"
+     ],
+     "donor_tokens": [
+      "patient1",
+      "patient2"
+     ]
+    },
+    {
+     "gsm": "GSM10279679",
+     "title": "Breast tumor, fresh frozen, patient10_1, patient10_2, SIMPlex snRNA-seq (Flex), snBC02",
+     "platform_id": "GPL30173",
+     "libraries": [
+      "snBC02_patient10_1",
+      "snBC02_patient10_2"
+     ],
+     "donor_tokens": [
+      "patient10",
+      "patient10"
+     ]
+    },
+    {
+     "gsm": "GSM10279680",
+     "title": "Breast tumor, FFPE, patient6, patient5, patient4, SIMPlex snRNA-seq (Flex), snBC03",
+     "platform_id": "GPL30173",
+     "libraries": [
+      "snBC03_patient4",
+      "snBC03_patient5",
+      "snBC03_patient6"
+     ],
+     "donor_tokens": [
+      "patient6",
+      "patient5",
+      "patient4"
+     ]
+    },
+    {
+     "gsm": "GSM10279681",
+     "title": "Breast tumor, FFPE, patient6, patient5, patient4, SIMPlex snRNA-seq (Flex), snBC04",
+     "platform_id": "GPL30173",
+     "libraries": [
+      "snBC04_patient4",
+      "snBC04_patient5",
+      "snBC04_patient6"
+     ],
+     "donor_tokens": [
+      "patient6",
+      "patient5",
+      "patient4"
+     ]
+    },
+    {
+     "gsm": "GSM10279682",
+     "title": "Breast tumor, FFPE, patient9, patient8, patient7, SIMPlex snRNA-seq (Flex), snBC06",
+     "platform_id": "GPL30173",
+     "libraries": [
+      "snBC06_patient7",
+      "snBC06_patient8",
+      "snBC06_patient9"
+     ],
+     "donor_tokens": [
+      "patient9",
+      "patient8",
+      "patient7"
+     ]
+    },
+    {
+     "gsm": "GSM10279683",
+     "title": "Breast tumor, fresh frozen, patient10_technical1, patient10_technical2, SIMPlex snRNA-seq (Flex), snBC07",
+     "platform_id": "GPL30173",
+     "libraries": [
+      "snBC07_patient10_technical1",
+      "snBC07_patient10_technical2"
+     ],
+     "donor_tokens": [
+      "patient10",
+      "patient10"
+     ]
+    },
+    {
+     "gsm": "GSM10279684",
+     "title": "Breast tumor, FFPE, patient4_HD, SIMPlex snRNA-seq (Flex), snBC08",
+     "platform_id": "GPL30173",
+     "libraries": [
+      "snBC08_patient4_HD"
+     ],
+     "donor_tokens": [
+      "patient4"
+     ]
+    },
+    {
+     "gsm": "GSM10279685",
+     "title": "Breast tumor, FFPE, patient4_HD, SIMPlex snRNA-seq (Flex), snBC09",
+     "platform_id": "GPL30173",
+     "libraries": [
+      "snBC09_patient4_HD"
+     ],
+     "donor_tokens": [
+      "patient4"
+     ]
+    },
+    {
+     "gsm": "GSM10279686",
+     "title": "Breast tumor, FFPE, patient5_HD, SIMPlex snRNA-seq (Flex), snBC10",
+     "platform_id": "GPL30173",
+     "libraries": [
+      "snBC10_patient5_HD"
+     ],
+     "donor_tokens": [
+      "patient5"
+     ]
+    },
+    {
+     "gsm": "GSM10279687",
+     "title": "Breast tumor, FFPE, patient6_ctrl_3x, SIMPlex snRNA-seq (Flex), snBC11",
+     "platform_id": "GPL30173",
+     "libraries": [
+      "snBC11_patient6_ctrl_3x"
+     ],
+     "donor_tokens": [
+      "patient6"
+     ]
+    },
+    {
+     "gsm": "GSM10279688",
+     "title": "Breast tumor, FFPE, patient4_ctrl, SIMPlex snRNA-seq (Flex), snBC12",
+     "platform_id": "GPL30173",
+     "libraries": [
+      "snBC12_patient4_ctrl"
+     ],
+     "donor_tokens": [
+      "patient4"
+     ]
+    },
+    {
+     "gsm": "GSM10279689",
+     "title": "Prostate tumor, FFPE, pt10, pt20, SIMPlex snRNA-seq (Flex), snPC01",
+     "platform_id": "GPL30173",
+     "libraries": [
+      "snPC01_pt10",
+      "snPC01_pt20"
+     ],
+     "donor_tokens": [
+      "pt10",
+      "pt20"
+     ]
+    },
+    {
+     "gsm": "GSM10279690",
+     "title": "Mouse brain, fresh frozen, MB_2, SIMPlex snRNA-seq (Flex), snMB01",
+     "platform_id": "GPL30172",
+     "libraries": [
+      "snMB01_MB_2"
+     ],
+     "donor_tokens": [
+      "MB_2"
+     ]
+    }
+   ],
+   "gcs": {
+    "total_bytes": 27087345009
+   },
+   "caveats": [
+    "SIMPlex design: each section is profiled spatially, then the SAME section is used for single-nucleus Flex RNA-seq. snRNA libraries are not P2 inputs.",
+    "Donor sharing across spatial sections: patient4 (CytAssist + HD), patient5 (CytAssist + HD), patient10 (two fresh-frozen sections 10_1 and 10_2). Each is one donor cluster.",
+    "patient6 appears in the spatial table once (visBC_patient6); it is shared only in snRNA pools (snBC03/04 with patient4/5, snBC11 ctrl_3x). That is a batch link, not a spatial duplicate.",
+    "snRNA 'ctrl' libraries (patient4_ctrl, patient6_ctrl_3x) and multi-patient pools (snBC01/03/04/06, snPC01) are single-nucleus libraries, not spatial samples; only the donor-pooling structure is used for a conservative-block sensitivity.",
+    "'patient10' (breast, fresh frozen) and 'pt10' (prostate, FFPE) are different organs; they are namespaced BC:/PC: and treated as different donors. Whether they are the same person cannot be settled from metadata.",
+    "Visium HD is deposited only as 8 um square bins (no 2 um or 16 um); 100 um-scale aggregates must be built from 8 um bins.",
+    "Two mouse brain Visium samples (visMB_A/B, H&E as .jpg) and one mouse snRNA library are in the series and are out of scope.",
+    "mpp values (0.3472 / 0.4425) are not in the manifest; they sit in per-sample scalefactors inside the 27 GB RAW.tar.",
+    "Section-to-physical-slide assignment is not in the metadata, so slide blocks cannot be built; donor is the only verified cluster."
+   ]
+  },
+  {
+   "cohort_id": "visium_hd_liver_zenodo24721402",
+   "accessions": [
+    "Zenodo:24721402"
+   ],
+   "titles": {
+    "zenodo": "A spatial transcriptomics atlas of live donors reveals unique zonation patterns in the healthy human liver"
+   },
+   "publication": {
+    "doi": "10.5281/zenodo.24721402",
+    "concept_doi": "10.5281/zenodo.14276368",
+    "record_version": "v10",
+    "publication_date": "2026-12-01",
+    "authors": [
+     "Yakubovsky, Oran",
+     "Itzkovitz, Shalev",
+     "Novoselsky, Roy"
+    ],
+    "article_doi": null,
+    "note": "Concept record 14276368 predates this version; earlier versions may have been public. Scout cites v7 and 17730701; the staged record is v10."
+   },
+   "license": {
+    "stated": "CC-BY-4.0",
+    "zenodo_record": "cc-by-4.0"
+   },
+   "platform": {
+    "name": "10x Visium HD (2 um / 8 um / 16 um bins)",
+    "bin_layout_deposited": [
+     "2um",
+     "8um"
+    ],
+    "mpp_range_scalefactors": [
+     0.32041899504450655,
+     0.3219655748303577
+    ],
+    "bin_size_um_in_scalefactors": {
+     "M1/scalefactors_json.json": 8.0,
+     "M2/scalefactors_json.json": 2.0,
+     "M6_M2/M6 only/2um/human_liver_M6_scalefactors_json.json": 2.0,
+     "M6_M2/M6 only/8um/human_liver_M6_scalefactors_json.json": 8.0,
+     "M6_M2/scalefactors_json.json": 2.0
+    }
+   },
+   "counts": {
+    "donors_staged": 3,
+    "donor_ids": [
+     "M1",
+     "M2",
+     "M6"
+    ],
+    "primary_sections": 3,
+    "raw_capture_units": 4,
+    "full_res_tiff_files": 9,
+    "zip_files": 51,
+    "healthy_live_donors_in_record": 8,
+    "liver_patients_in_record": 9,
+    "visium_v1_v2_zip_skipped": true
+   },
+   "units": [
+    {
+     "unit": "M1",
+     "folder": "VisiumHD_updated/M1",
+     "donor": "M1",
+     "primary": true,
+     "full_res_image": "VisiumHD_updated/M1/fullres_image.tif",
+     "bins_deposited_um": [
+      2,
+      8
+     ],
+     "mpp_scalefactors": 0.3213379170040712
+    },
+    {
+     "unit": "M2",
+     "folder": "VisiumHD_updated/M2",
+     "donor": "M2",
+     "primary": true,
+     "full_res_image": "VisiumHD_updated/M2/fullres_image.tif",
+     "bins_deposited_um": [
+      2,
+      8
+     ],
+     "mpp_scalefactors": 0.32041899504450655
+    },
+    {
+     "unit": "M6 (cropped from M6_M2)",
+     "folder": "VisiumHD_updated/M6_M2/M6 only",
+     "donor": "M6",
+     "primary": true,
+     "full_res_image": "VisiumHD_updated/M6_M2/M6 only/8um/human_liver_M6_fullres.tif",
+     "bins_deposited_um": [
+      2,
+      8
+     ],
+     "mpp_scalefactors": 0.3219655748303577
+    },
+    {
+     "unit": "M6_M2 full capture",
+     "folder": "VisiumHD_updated/M6_M2",
+     "donor": "M2+M6",
+     "primary": false,
+     "full_res_image": "VisiumHD_updated/M6_M2/fullres_image.tif",
+     "bins_deposited_um": [
+      2,
+      8
+     ],
+     "mpp_scalefactors": 0.3219655748303577,
+     "note": "Capture area that holds both M2 and M6 tissue (M6_bins_*.csv assigns bins to M6); the M2 part is not a verified independent section of the M2 donor."
+    }
+   ],
+   "donor_components": [
+    {
+     "donors": [
+      "M1"
+     ],
+     "units": [
+      "M1"
+     ]
+    },
+    {
+     "donors": [
+      "M2",
+      "M6"
+     ],
+     "units": [
+      "M2",
+      "M6 (cropped from M6_M2)",
+      "M6_M2 full capture"
+     ],
+     "basis": "M2 and M6 share the M6_M2 capture area (inferred from folder, h5ad 'M2_M6' and M6_bins files)"
+    }
+   ],
+   "tiff_header_notes": {
+    "VisiumHD_updated/M1/fullres_image.tif": {
+     "shape": [
+      16134,
+      17934,
+      3
+     ],
+     "resolution_unit": "NONE",
+     "tiff_tag_mpp": null
+    },
+    "VisiumHD_updated/M2/fullres_image.tif": {
+     "shape": [
+      21395,
+      21571,
+      3
+     ],
+     "resolution_unit": "CENTIMETER",
+     "tiff_tag_mpp": 0.323141
+    },
+    "VisiumHD_updated/M6_M2/fullres_image.tif": {
+     "shape": [
+      37158,
+      28919,
+      3
+     ],
+     "resolution_unit": "NONE",
+     "tiff_tag_mpp": null
+    }
+   },
+   "gcs": {
+    "prefix": "gs://agrosbio-morphot-data/staging/visium_hd_liver_zenodo24721402/",
+    "bytes": 12799825791,
+    "verified_exact_match": true,
+    "file_count": 4
+   },
+   "caveats": [
+    "'M6_M2' folder: one capture area that holds M2 and M6 tissue; 'M6 only' subfolders are crops. M2 is therefore present twice (own folder M2 and inside M6_M2). Whether those are two sections or the same section re-processed is unresolved; both go to donor M2.",
+    "Donors M2 and M6 share a capture area, so they form one donor-slide component; M1 is separate.",
+    "M2 rule (frozen in PROTOCOL 1): the standalone M2 section is PRIMARY; the M2 tissue inside M6_M2 is SECONDARY (sensitivity S4). A tissue mask alone cannot establish independent section identity.",
+    "bin_size_um in scalefactors is inconsistent (M1 says 8, M2 and M6_M2 say 2); the mpp values agree to 0.5%.",
+    "TIFF resolution tags are unusable for M1 and M6_M2 (unit NONE, 3.09 px) and differ by 0.85% from scalefactors for M2 (0.3231 vs 0.3204).",
+    "Only 3 of 8 healthy donors have Visium HD with a full-resolution image; Visium v1/v2 (16 donors) was skipped at staging and has hires PNG only.",
+    "Three donors cannot support inference; the cohort is descriptive.",
+    "Record is v10 (2026-12-01); the scout cited v7. Any earlier public version may predate third-party training sets.",
+    "GSE311383 (3 liver donors, Visium HD) was judged a different cohort by the scout via PMID 42342734; not re-verified here."
+   ],
+   "clinical_sheet_head": [
+    "Patient Code",
+    "Sex",
+    "Age",
+    "BMI",
+    "Diagnosis"
+   ],
+   "clinical_donors": {
+    "M1": "Healthy live donor, F 57",
+    "M2": "Healthy live donor, M 32",
+    "M6": "Healthy live donor, M 27"
+   }
+  }
+ ],
+ "overlap": {
+  "per_cohort_text_search": {
+   "visium_ffpe_lung_gse273378": {
+    "hest_v1_1_0": {
+     "GSE273378": 0,
+     "21842069": 0,
+     "21842070": 0,
+     "10.1038/s41467-026-70600-2": 0,
+     "41876493": 0,
+     "Steiner": 0,
+     "V10N16": 0,
+     "SNV10N16": 0,
+     "LM_SD_": 0,
+     "Vascular invasion": 0,
+     "GSM8427428": 0,
+     "GSM8427429": 0,
+     "GSM8427430": 0,
+     "GSM8427431": 0,
+     "GSM8427432": 0,
+     "GSM8427433": 0,
+     "GSM8427434": 0,
+     "GSM8427435": 0,
+     "GSM8427436": 0,
+     "GSM8427437": 0,
+     "GSM8427438": 0,
+     "GSM8427439": 0,
+     "GSM8427440": 0,
+     "GSM8427441": 0,
+     "GSM8427442": 0,
+     "GSM8427443": 0
+    },
+    "hest_v1_3_0": {
+     "GSE273378": 0,
+     "21842069": 0,
+     "21842070": 0,
+     "10.1038/s41467-026-70600-2": 0,
+     "41876493": 0,
+     "Steiner": 0,
+     "V10N16": 0,
+     "SNV10N16": 0,
+     "LM_SD_": 0,
+     "Vascular invasion": 0,
+     "GSM8427428": 0,
+     "GSM8427429": 0,
+     "GSM8427430": 0,
+     "GSM8427431": 0,
+     "GSM8427432": 0,
+     "GSM8427433": 0,
+     "GSM8427434": 0,
+     "GSM8427435": 0,
+     "GSM8427436": 0,
+     "GSM8427437": 0,
+     "GSM8427438": 0,
+     "GSM8427439": 0,
+     "GSM8427440": 0,
+     "GSM8427441": 0,
+     "GSM8427442": 0,
+     "GSM8427443": 0
+    },
+    "total_hits_v1_1_0": 0,
+    "total_hits_v1_3_0": 0
+   },
+   "visium_hd_breast_prostate_gse359140": {
+    "hest_v1_1_0": {
+     "GSE359140": 0,
+     "PRJNA1576438": 0,
+     "SIMPlex": 0,
+     "snBC": 0,
+     "visBC": 0,
+     "visHD": 0,
+     "GSM10279691": 0,
+     "GSM10279692": 0,
+     "GSM10279693": 0,
+     "GSM10279694": 0,
+     "GSM10279695": 0,
+     "GSM10279696": 0,
+     "GSM10279697": 0,
+     "GSM10279698": 0,
+     "GSM10279699": 0,
+     "GSM10279700": 0,
+     "GSM10279701": 0,
+     "GSM10279702": 0,
+     "GSM10279703": 0,
+     "GSM10279704": 0,
+     "GSM10279705": 0
+    },
+    "hest_v1_3_0": {
+     "GSE359140": 0,
+     "PRJNA1576438": 0,
+     "SIMPlex": 0,
+     "snBC": 0,
+     "visBC": 0,
+     "visHD": 0,
+     "GSM10279691": 0,
+     "GSM10279692": 0,
+     "GSM10279693": 0,
+     "GSM10279694": 0,
+     "GSM10279695": 0,
+     "GSM10279696": 0,
+     "GSM10279697": 0,
+     "GSM10279698": 0,
+     "GSM10279699": 0,
+     "GSM10279700": 0,
+     "GSM10279701": 0,
+     "GSM10279702": 0,
+     "GSM10279703": 0,
+     "GSM10279704": 0,
+     "GSM10279705": 0
+    },
+    "total_hits_v1_1_0": 0,
+    "total_hits_v1_3_0": 0
+   },
+   "visium_hd_liver_zenodo24721402": {
+    "hest_v1_1_0": {
+     "24721402": 0,
+     "14276368": 0,
+     "17730701": 0,
+     "Itzkovitz": 0,
+     "Yakubovsky": 0,
+     "Novoselsky": 0,
+     "zonation": 0,
+     "live donors": 0,
+     "live healthy donor": 0
+    },
+    "hest_v1_3_0": {
+     "24721402": 0,
+     "14276368": 0,
+     "17730701": 0,
+     "Itzkovitz": 0,
+     "Yakubovsky": 0,
+     "Novoselsky": 0,
+     "zonation": 0,
+     "live donors": 0,
+     "live healthy donor": 0
+    },
+    "total_hits_v1_1_0": 0,
+    "total_hits_v1_3_0": 0
+   }
+  },
+  "title_similarity_vs_hest": {
+   "visium_ffpe_lung_gse273378": [
+    {
+     "title": "Vascular invasion-associated gene expression is detectable in pre-surgical biopsies of sta",
+     "max_token_jaccard_vs_hest_v1_3_0": 0.2,
+     "closest": "Visualization and analysis of gene expression in tissue sections by spatial transcriptomic"
+    },
+    {
+     "title": "High-resolution H&E images for Visium spatial transcriptomics samples in GSE273378 — Stein",
+     "max_token_jaccard_vs_hest_v1_3_0": 0.182,
+     "closest": "Nextflow Pipeline for Visium and H&E Data from Patient-Derived Xenograft Samples"
+    }
+   ],
+   "visium_hd_breast_prostate_gse359140": [
+    {
+     "title": "Highly resolved tumor architecture via matched spatial and nucleus transcriptomics from a ",
+     "max_token_jaccard_vs_hest_v1_3_0": 0.211,
+     "closest": "Spatial Multimodal Analysis: MALDI-MSI and Spatial Transcriptomics within the same tissue "
+    }
+   ],
+   "visium_hd_liver_zenodo24721402": [
+    {
+     "title": "A spatial transcriptomics atlas of live donors reveals unique zonation patterns in the hea",
+     "max_token_jaccard_vs_hest_v1_3_0": 0.278,
+     "closest": "Single-cell and spatial transcriptomics characterisation of the immunological landscape in"
+    }
+   ]
+  },
+  "hest": {
+   "v1_1_0_rows": 1229,
+   "v1_3_0_rows": 1276,
+   "v1_1_0_sha256": "61367f7991591550672cd214aa9d70263a65aff751a722ccb513dcab439110c5",
+   "v1_3_0_sha256": "5703d7169c7a31aa4cc74a900df9179326e0cc51bda617a1cf7ac179b6ed5d63",
+   "v1_1_0_technologies": {
+    "Xenium": 65,
+    "Visium HD": 10,
+    "Visium": 602,
+    "Spatial Transcriptomics": 552
+   },
+   "v1_3_0_technologies": {
+    "Xenium": 79,
+    "Xenium 5k": 7,
+    "Visium HD 3'": 8,
+    "Visium HD": 28,
+    "Visium": 602,
+    "Spatial Transcriptomics": 552
+   },
+   "sealed_gse250346_rows_v1_1_0": 20,
+   "sealed_gse250346_rows_v1_3_0": 20
+  },
+  "molf_splits": {
+   "split_0_test_mouse_split": {
+    "samples": 8,
+    "not_in_hest_v1_1_0_csv": 0,
+    "sealed_gse250346": 0,
+    "sha256": "0f17bc676ced7751863b9aac3267b4c60ec5882eda635046726c410954b8c6d9",
+    "technologies": {
+     "Visium": 8
+    }
+   },
+   "split_0_test_split": {
+    "samples": 23,
+    "not_in_hest_v1_1_0_csv": 0,
+    "sealed_gse250346": 0,
+    "sha256": "37742289f70922cfaa55a922e053830472dc364a900504e5619ffb010c1d2f57",
+    "technologies": {
+     "Xenium": 7,
+     "Visium": 16
+    }
+   },
+   "split_0_train_split": {
+    "samples": 385,
+    "not_in_hest_v1_1_0_csv": 0,
+    "sealed_gse250346": 15,
+    "sha256": "72b5577184f7bebd5fa03ec524073d978d939282ad11f3f93dbd734f4268429f",
+    "technologies": {
+     "Spatial Transcriptomics": 59,
+     "Visium": 279,
+     "Xenium": 42,
+     "Visium HD": 5
+    }
+   },
+   "split_0_val_split": {
+    "samples": 96,
+    "not_in_hest_v1_1_0_csv": 0,
+    "sealed_gse250346": 4,
+    "sha256": "65abcabd46c2b67f5a6aaf8df25f0213d6f315b833440537bc61b7d909838aeb",
+    "technologies": {
+     "Spatial Transcriptomics": 17,
+     "Visium": 69,
+     "Xenium": 9,
+     "Visium HD": 1
+    }
+   },
+   "split_1_test_mouse_split": {
+    "samples": 8,
+    "not_in_hest_v1_1_0_csv": 0,
+    "sealed_gse250346": 0,
+    "sha256": "0f17bc676ced7751863b9aac3267b4c60ec5882eda635046726c410954b8c6d9",
+    "technologies": {
+     "Visium": 8
+    }
+   },
+   "split_1_test_split": {
+    "samples": 28,
+    "not_in_hest_v1_1_0_csv": 0,
+    "sealed_gse250346": 0,
+    "sha256": "e136f1f3d87db515fe11c461b4e4b4d053065f15d35d400cc57900a05a2c242f",
+    "technologies": {
+     "Visium": 23,
+     "Xenium": 5
+    }
+   },
+   "split_1_train_split": {
+    "samples": 380,
+    "not_in_hest_v1_1_0_csv": 0,
+    "sealed_gse250346": 15,
+    "sha256": "792dd6b832b10e2c6671211b71950675cc914c528dfd08c533a70e312d0fdb57",
+    "technologies": {
+     "Spatial Transcriptomics": 58,
+     "Visium": 273,
+     "Xenium": 44,
+     "Visium HD": 5
+    }
+   },
+   "split_1_val_split": {
+    "samples": 96,
+    "not_in_hest_v1_1_0_csv": 0,
+    "sealed_gse250346": 4,
+    "sha256": "25faa180f804fe70a7ab7001f8bae29a256285b97b6a453d05f38fa8ffce4ece",
+    "technologies": {
+     "Spatial Transcriptomics": 18,
+     "Visium": 68,
+     "Xenium": 9,
+     "Visium HD": 1
+    }
+   }
+  },
+  "molf_oncotree_labels_seen_in_train": {
+   "Cancer_Unspecified": 59,
+   "Healthy": 123,
+   "Diseased_Unspecified": 188,
+   "CCRCC": 34,
+   "PRAD": 32,
+   "IDC": 78,
+   "Treated_Unspecified": 38,
+   "COAD": 90,
+   "PAAD": 10,
+   "LYMPH_IDC": 4,
+   "CSCC": 18,
+   "SKCM": 4,
+   "READ": 3,
+   "BLCA": 10,
+   "LNET": 2,
+   "EPM": 21,
+   "ILC": 7,
+   "Unknown": 14,
+   "COADREAD": 4,
+   "HCC": 4,
+   "GBM": 6,
+   "ALL": 2,
+   "ACYC": 2,
+   "CESC": 2,
+   "HGSOC": 4,
+   "PRCC": 2,
+   "SOC": 2,
+   "LUNG": 2
+  },
+  "molf_split_cross_contamination": {
+   "split0_test_vs_split1": {
+    "n_test": 23,
+    "in_other_train": 21,
+    "in_other_val": 2,
+    "held_out_from_both": 0
+   },
+   "split1_test_vs_split0": {
+    "n_test": 28,
+    "in_other_train": 24,
+    "in_other_val": 4,
+    "held_out_from_both": 0
+   },
+   "total_test": 51,
+   "total_held_out_from_both": 0
+  },
+  "a1_partition_manifest": {
+   "asof": "2026-12-23",
+   "counts": {
+    "hest_sections": 60,
+    "external_retained": 39,
+    "external_excluded": 26
+   },
+   "section_id_prefix_counts": {
+    "NC": 11,
+    "TE": 53,
+    "NB": 6,
+    "ND": 8,
+    "NE": 8,
+    "NF": 3,
+    "NG": 3,
+    "NH": 3,
+    "NI": 4
+   },
+   "staged_identifier_hits": {
+    "gse273378": 0,
+    "21842070": 0,
+    "gse359140": 0,
+    "prjna1576438": 0,
+    "24721402": 0,
+    "14276368": 0
+   }
+  },
+  "visium_supply": {
+   "studies": 30,
+   "sections": 388,
+   "max_title_similarity": [
+    0.278,
+    "Single-cell and spatial transcriptomics characterisation of the immunological la"
+   ]
+  }
+ },
+ "summary": {
+  "visium_ffpe_lung_gse273378": {
+   "sections": 16,
+   "donors": 14,
+   "blocks": 16,
+   "physical_slides": 4,
+   "image_files": 16,
+   "tar_members": 160,
+   "authors_qc_pass_sections": 15,
+   "authors_qc_pass_donors": 13,
+   "flipped_tiffs": 2
+  },
+  "visium_hd_breast_prostate_gse359140": {
+   "geo_samples_total": 30,
+   "human_spatial_sections": 15,
+   "human_cytassist_sections": 11,
+   "human_visium_hd_sections": 4,
+   "human_donors": 12,
+   "breast_donors": 10,
+   "prostate_donors": 2,
+   "mouse_spatial_samples": 2,
+   "snrna_libraries": 13,
+   "he_tif_files_human": 15,
+   "tar_members": 158,
+   "tar_member_count_manifest": 158,
+   "tar_member_types": {
+    "csv.gz": 13,
+    "h5": 40,
+    "jpg.gz": 2,
+    "json.gz": 33,
+    "parquet.gz": 4,
+    "png.gz": 34,
+    "tif.gz": 32
+   }
+  },
+  "visium_hd_liver_zenodo24721402": {
+   "donors_staged": 3,
+   "donor_ids": [
+    "M1",
+    "M2",
+    "M6"
+   ],
+   "primary_sections": 3,
+   "raw_capture_units": 4,
+   "full_res_tiff_files": 9,
+   "zip_files": 51,
+   "healthy_live_donors_in_record": 8,
+   "liver_patients_in_record": 9,
+   "visium_v1_v2_zip_skipped": true
+  }
+ }
+}

@@ -1,0 +1,48 @@
+15:42:34 MoLF genes 1386
+15:42:34 $ gcloud storage cp gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/geo/GSE273378_RAW.tar /data/w_lung/RAW.tar
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/geo/GSE273378_RAW.tar to file:///data/w_lung/RAW.tar
+  
+.........
+
+Average throughput: 419.8MiB/s
+15:42:38 $ gcloud storage cp 'gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/*' /data/w_lung/zen/
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/HE_image_GSM_mapping.csv to file:///data/w_lung/zen/HE_image_GSM_mapping.csv
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-321_A1.tif to file:///data/w_lung/zen/V10N16-321_A1.tif
+  
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-321_B1.tif to file:///data/w_lung/zen/V10N16-321_B1.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-321_C1.tif to file:///data/w_lung/zen/V10N16-321_C1.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-321_D1_flipped.tif to file:///data/w_lung/zen/V10N16-321_D1_flipped.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-322_A1_flipped.tif to file:///data/w_lung/zen/V10N16-322_A1_flipped.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-322_B1.tif to file:///data/w_lung/zen/V10N16-322_B1.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-322_C1.tif to file:///data/w_lung/zen/V10N16-322_C1.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-322_D1.tif to file:///data/w_lung/zen/V10N16-322_D1.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-323_A1.tif to file:///data/w_lung/zen/V10N16-323_A1.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-323_B1.tif to file:///data/w_lung/zen/V10N16-323_B1.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-323_C1.tif to file:///data/w_lung/zen/V10N16-323_C1.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-323_D1.tif to file:///data/w_lung/zen/V10N16-323_D1.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-324_A1.tif to file:///data/w_lung/zen/V10N16-324_A1.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-324_B1.tif to file:///data/w_lung/zen/V10N16-324_B1.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-324_C1.tif to file:///data/w_lung/zen/V10N16-324_C1.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/V10N16-324_D1.tif to file:///data/w_lung/zen/V10N16-324_D1.tif
+Copying gs://agrosbio-morphot-data/staging/visium_ffpe_lung_gse273378/zenodo_21842070/record_21842070.json to file:///data/w_lung/zen/record_21842070.json
+...................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+
+Average throughput: 124.8MiB/s
+15:44:36 GSM8427428 V10N16-322_A1_flipped.tif mpp_pitch 0.50257 {'sat': 0.905, 'min': 0.919} identity
+15:44:42 GSM8427429 V10N16-324_D1.tif mpp_pitch 0.50263 {'sat': 0.737, 'min': 0.73} identity
+15:44:47 GSM8427430 V10N16-323_C1.tif mpp_pitch 0.50254 {'sat': 0.68, 'min': 0.654} identity
+15:44:53 GSM8427431 V10N16-322_B1.tif mpp_pitch 0.50229 {'sat': 0.795, 'min': 0.8} fliplr
+15:45:00 GSM8427432 V10N16-322_C1.tif mpp_pitch 0.50246 {'sat': 0.828, 'min': 0.844} fliplr
+15:45:06 GSM8427433 V10N16-322_D1.tif mpp_pitch 0.50227 {'sat': 0.941, 'min': 0.948} identity
+15:45:12 GSM8427434 V10N16-321_A1.tif mpp_pitch 0.50262 {'sat': 0.66, 'min': 0.617} identity
+15:45:21 GSM8427435 V10N16-321_B1.tif mpp_pitch 0.50206 {'sat': 0.685, 'min': 0.629} identity
+15:45:27 GSM8427436 V10N16-321_C1.tif mpp_pitch 0.50254 {'sat': 0.888, 'min': 0.888} fliplr
+15:45:33 GSM8427437 V10N16-321_D1_flipped.tif mpp_pitch 0.50233 {'sat': 0.915, 'min': 0.925} identity
+15:45:40 GSM8427438 V10N16-323_A1.tif mpp_pitch 0.50272 {'sat': 0.839, 'min': 0.797} identity
+15:45:47 GSM8427439 V10N16-323_B1.tif mpp_pitch 0.5026 {'sat': 0.796, 'min': 0.781} identity
+15:45:54 GSM8427440 V10N16-323_D1.tif mpp_pitch 0.50256 {'sat': 0.44, 'min': 0.478} identity
+15:46:00 GSM8427441 V10N16-324_A1.tif mpp_pitch 0.50259 {'sat': 0.901, 'min': 0.856} identity
+15:46:05 GSM8427442 V10N16-324_B1.tif mpp_pitch 0.50255 {'sat': 0.75, 'min': 0.72} identity
+15:46:16 GSM8427443 V10N16-324_C1.tif mpp_pitch 0.50264 {'sat': 0.788, 'min': 0.8} identity
+15:46:16 done lung
+exit=0

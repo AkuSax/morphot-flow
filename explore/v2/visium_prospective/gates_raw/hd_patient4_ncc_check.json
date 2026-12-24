@@ -1,0 +1,6 @@
+{"gsm":"GSM10279702","label":"B-HD patient4","note":"Secondary check, VM morphot-p2align-cpu, hd4.py (images + scalefactors only; alignment.json has no per-bin table).",
+ "he_tif_hw":[22596,22596],"hires_hw":[6000,6000],"hires_over_scalef":22596.0002,
+ "ncc_HE_shrunk_to_hires_size_INTER_AREA_by_dihedral":{"identity":0.9943,"flipud":0.0039,"fliplr":0.0511,"rot180":-0.0314,"transpose":0.0408,"rot90":0.0037,"rot270":0.0037,"antitranspose":0.0135},
+ "ecc_translation_euclid_affine_refinement":{"identity_is_the_optimum":true,"ecc_cc":0.9998,"ncc_after":0.9943,"warp":"identity (|dx|,|dy| < 1e-3 px)"},
+ "why_frozen_gate_said_0.869":"gate NCC used the 4 um/px mask-scale gray (about 2,500 px) up-sampled to the 6,000 px hires PNG, which blurs fine texture; the frame itself is exact (full-resolution shrink gives 0.994).",
+ "outcome":"frame verified (identity), but G3 eligible tiles remain 135 (< 500) in gates_results.json -> still dropped (G3), unchanged"}
