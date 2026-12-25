@@ -1,0 +1,14 @@
+{
+ "vm": "morphot-p1-gpu",
+ "machine": "Spot a2-highgpu-1g, one A100 40 GB, 12 vCPU",
+ "zone": "us-central1-c",
+ "created": "2026-12-24T14:03:24Z",
+ "deleted": "2026-12-24T15:04:58Z",
+ "hours": 1.03,
+ "estimated_cost_usd": 1.2,
+ "cost_basis": "Spot rate of about 1.15 USD per hour, taken from the earlier MoLF audit; not read from billing",
+ "remaining_p1_instances": 0,
+ "remaining_p1_disks": 0,
+ "molf_commit": "a59ed24c67f91d7dd1ac912b634f18a6152f2167",
+ "output": "gs://agrosbio-morphot-data/experiments/density_decomp/"
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "cap",
+    "clean": "The A3 main table reports cap 400.",
+    "altered": "The A3 main table reports cap 800.",
+    "source": "explore/v2/a3_calibration/REPORT_A3.md",
+    "locator": "Main result, line 19",
+    "evidence": "| Data | Ridge CV | Ridge GCV | Σ cap 400 |",
+    "explanation": "The main table uses cap 400. The report separately recommends cap 800."
+  },
+  {
+    "id": "test",
+    "clean": "The A2 analysis used a one-sided exact sign flip.",
+    "altered": "The A2 analysis used a two-sided exact sign flip.",
+    "source": "explore/v2/a2_physical_roi/REPORT_A2.md",
+    "locator": "Methods, line 22",
+    "evidence": "one-sided exact sign flip",
+    "explanation": "The A2 report specifies a one-sided test."
+  },
+  {
+    "id": "unit",
+    "clean": "The five-section pilot p values speak about donors of one study.",
+    "altered": "The five-section pilot p values speak about sections of one study.",
+    "source": "explore/v2/a2_physical_roi/REPORT_A2.md",
+    "locator": "Image-based sections, line 74",
+    "evidence": "Their p values speak about donors of that study",
+    "explanation": "The report identifies donors as the unit for this statement."
+  },
+  {
+    "id": "window",
+    "clean": "The frozen H22 test used simulated windows.",
+    "altered": "The frozen H22 test used physical windows.",
+    "source": "explore/v2/a6_protocol/DUAL_TRACK_PLAN.md",
+    "locator": "Three scopes, Core row, line 35",
+    "evidence": "The frozen simulated test of H22",
+    "explanation": "The plan identifies the frozen H22 test as simulated."
+  },
+  {
+    "id": "scored",
+    "clean": "GSE319940 was scored in the H19 secondary analysis.",
+    "altered": "GSE319940 was untouched in the H19 secondary analysis.",
+    "source": "explore/results/paper/H19.secondary.json",
+    "locator": "GSE319940 entry, line 264",
+    "evidence": "\"GSE319940 breast fresh frozen\": {\n    \"within\": 0.3361492475265148",
+    "explanation": "The H19 secondary results contain a score for this study."
+  },
+  {
+    "id": "metric",
+    "clean": "The A3 main table reports results as percent of the gap closed.",
+    "altered": "The A3 main table reports results as correlations.",
+    "source": "explore/v2/a3_calibration/REPORT_A3.md",
+    "locator": "Main result, line 17",
+    "evidence": "Percent of the gap closed.",
+    "explanation": "The table reports percent of the gap closed, not correlation units."
+  }
+]

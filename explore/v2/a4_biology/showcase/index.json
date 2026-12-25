@@ -1,0 +1,1853 @@
+{
+ "rule": "PLAN.md, Figure 4 rule",
+ "chosen": [
+  {
+   "study": "Zenodo 15789780 kidney",
+   "organ": "Kidney",
+   "id": "NH04",
+   "section_gain": 0.1466288568301366,
+   "study_gain": 0.13429182674960946,
+   "study_gap": 0.1566484528378003,
+   "role": "showcase",
+   "genes": {
+    "UMOD": {
+     "leaf": "Kidney",
+     "reliability": 0.88945,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.5739747877721653,
+        "map_200um": 0.6576783783456206
+       },
+       "random": {
+        "cell_corrected": 0.5841464064535328,
+        "map_200um": 0.6819945027855964
+       },
+       "vopt": {
+        "cell_corrected": 0.6190705179033261,
+        "map_200um": 0.7323894339736017
+       },
+       "reference": {
+        "cell_corrected": 0.6408192786633148,
+        "map_200um": 0.688956035702403
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.45700281718166963,
+        "map_200um": 0.5034698119812483
+       },
+       "random": {
+        "cell_corrected": 0.49215367823874223,
+        "map_200um": 0.5087691515309352
+       },
+       "vopt": {
+        "cell_corrected": 0.481059943177344,
+        "map_200um": 0.5079349371241181
+       },
+       "reference": {
+        "cell_corrected": 0.5284129103357025,
+        "map_200um": 0.5575220035918108
+       }
+      }
+     }
+    },
+    "CXCL9": {
+     "leaf": "Cytokine/interferon",
+     "reliability": 0.7812,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.0616326396129271,
+        "map_200um": 0.056004683087572345
+       },
+       "random": {
+        "cell_corrected": -0.0015675246708192732,
+        "map_200um": -0.052038918788071806
+       },
+       "vopt": {
+        "cell_corrected": 0.03365847188869289,
+        "map_200um": -0.07672969743881038
+       },
+       "reference": {
+        "cell_corrected": 0.0950954719932295,
+        "map_200um": 0.002964190742851472
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.03363018052115843,
+        "map_200um": 0.10723144027634378
+       },
+       "random": {
+        "cell_corrected": 0.014706179507777445,
+        "map_200um": 0.020641175326400193
+       },
+       "vopt": {
+        "cell_corrected": 0.01160486782608275,
+        "map_200um": 0.013710350878325875
+       },
+       "reference": {
+        "cell_corrected": 0.06562285263843136,
+        "map_200um": 0.2503530619201327
+       }
+      }
+     }
+    },
+    "SLC4A1": {
+     "leaf": "Marrow",
+     "reliability": 0.67725,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.2935468312923706,
+        "map_200um": 0.4304424484897542
+       },
+       "random": {
+        "cell_corrected": 0.3033088851809055,
+        "map_200um": 0.45508521927946877
+       },
+       "vopt": {
+        "cell_corrected": 0.30348318836673177,
+        "map_200um": 0.5010923837022068
+       },
+       "reference": {
+        "cell_corrected": 0.31676161277283865,
+        "map_200um": 0.5370773250370814
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.3001149889218516,
+        "map_200um": 0.28359533549312943
+       },
+       "random": {
+        "cell_corrected": 0.31697965372696957,
+        "map_200um": 0.331811184939716
+       },
+       "vopt": {
+        "cell_corrected": 0.3285300621754732,
+        "map_200um": 0.3560152286443143
+       },
+       "reference": {
+        "cell_corrected": 0.3468859790495922,
+        "map_200um": 0.48527046894171905
+       }
+      }
+     }
+    },
+    "CALB1": {
+     "leaf": "none",
+     "rule": "median map gain among spatial genes",
+     "map_gain": 0.29418,
+     "spatial_genes": 27,
+     "reliability": 0.43210000000000004,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.1070329719771977,
+        "map_200um": 0.02943915032018796
+       },
+       "random": {
+        "cell_corrected": 0.5089293646247851,
+        "map_200um": 0.5593961244396246
+       },
+       "vopt": {
+        "cell_corrected": 0.5349961795899129,
+        "map_200um": 0.5572493259713117
+       },
+       "reference": {
+        "cell_corrected": 0.5729130545317267,
+        "map_200um": 0.6421222133126168
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.1566641822040735,
+        "map_200um": 0.2143985417559885
+       },
+       "random": {
+        "cell_corrected": 0.6076950985149973,
+        "map_200um": 0.5018315477301317
+       },
+       "vopt": {
+        "cell_corrected": 0.5555069226256898,
+        "map_200um": 0.4500780656434167
+       },
+       "reference": {
+        "cell_corrected": 0.6147489454002885,
+        "map_200um": 0.5284877481792293
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "study": "GSE349917 brain tumours",
+   "organ": "Brain",
+   "id": "ND05",
+   "section_gain": 0.11624883936030553,
+   "study_gain": 0.11415313192355206,
+   "study_gap": 0.15265151352789516,
+   "role": "showcase",
+   "genes": {
+    "SULF1": {
+     "leaf": "ECM/fibrosis",
+     "reliability": 0.7243999999999999,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": -0.263503398744957,
+        "map_200um": -0.3373111392541172
+       },
+       "random": {
+        "cell_corrected": 0.5102939538748398,
+        "map_200um": 0.5854041168765919
+       },
+       "vopt": {
+        "cell_corrected": 0.6201911457083544,
+        "map_200um": 0.6393513659491866
+       },
+       "reference": {
+        "cell_corrected": 0.7281712997319633,
+        "map_200um": 0.8000827171716879
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": -0.26244139862868615,
+        "map_200um": -0.34619248053191165
+       },
+       "random": {
+        "cell_corrected": 0.5532634484769877,
+        "map_200um": 0.6597113924600184
+       },
+       "vopt": {
+        "cell_corrected": 0.6241689208559551,
+        "map_200um": 0.72672553415588
+       },
+       "reference": {
+        "cell_corrected": 0.7104407817371747,
+        "map_200um": 0.8185509396083593
+       }
+      }
+     }
+    },
+    "VIM": {
+     "leaf": "EMT/TGF-beta",
+     "reliability": 0.6959,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.012876468529722818,
+        "map_200um": -0.23427528596015632
+       },
+       "random": {
+        "cell_corrected": 0.41449809817554845,
+        "map_200um": 0.4870412793294511
+       },
+       "vopt": {
+        "cell_corrected": 0.5249327341162328,
+        "map_200um": 0.6991986081930782
+       },
+       "reference": {
+        "cell_corrected": 0.6060804814216126,
+        "map_200um": 0.7734817449604116
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.14889780392668608,
+        "map_200um": 0.08678368415237094
+       },
+       "random": {
+        "cell_corrected": 0.498235126423757,
+        "map_200um": 0.6299118910269463
+       },
+       "vopt": {
+        "cell_corrected": 0.5378830995004462,
+        "map_200um": 0.6826109782723413
+       },
+       "reference": {
+        "cell_corrected": 0.5449919390544995,
+        "map_200um": 0.632282070149829
+       }
+      }
+     }
+    },
+    "CLDN1": {
+     "leaf": "Epithelial",
+     "reliability": 0.6557,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.1955343905757455,
+        "map_200um": 0.20652581873333703
+       },
+       "random": {
+        "cell_corrected": 0.5001405723525546,
+        "map_200um": 0.5361102230412261
+       },
+       "vopt": {
+        "cell_corrected": 0.55070730090869,
+        "map_200um": 0.5927121668422695
+       },
+       "reference": {
+        "cell_corrected": 0.6489507584932439,
+        "map_200um": 0.7225468978260527
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.2930170170853399,
+        "map_200um": 0.42625055268964723
+       },
+       "random": {
+        "cell_corrected": 0.47592440609343584,
+        "map_200um": 0.6674717285875752
+       },
+       "vopt": {
+        "cell_corrected": 0.6336204317453724,
+        "map_200um": 0.8200712599570219
+       },
+       "reference": {
+        "cell_corrected": 0.6921991543657044,
+        "map_200um": 0.875724163921473
+       }
+      }
+     }
+    },
+    "SEMA3A": {
+     "leaf": "none",
+     "rule": "median map gain among spatial genes",
+     "map_gain": 0.10814500000000002,
+     "spatial_genes": 34,
+     "reliability": 0.3184,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.3296513082150192,
+        "map_200um": 0.5302974416277368
+       },
+       "random": {
+        "cell_corrected": 0.5927078834508973,
+        "map_200um": 0.5916800536545525
+       },
+       "vopt": {
+        "cell_corrected": 0.612046832626928,
+        "map_200um": 0.6176972367975945
+       },
+       "reference": {
+        "cell_corrected": 0.6413897088137727,
+        "map_200um": 0.6354909909427006
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.2544995495950885,
+        "map_200um": 0.5378075021009694
+       },
+       "random": {
+        "cell_corrected": 0.5303501282651089,
+        "map_200um": 0.6166362905324391
+       },
+       "vopt": {
+        "cell_corrected": 0.5933194553708561,
+        "map_200um": 0.7030404964940294
+       },
+       "reference": {
+        "cell_corrected": 0.6393857082827439,
+        "map_200um": 0.7389474884757199
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "study": "GSE300147 head and neck",
+   "organ": "Head and neck",
+   "id": "NG08",
+   "section_gain": 0.06982142333802999,
+   "study_gain": 0.07319518921798189,
+   "study_gap": 0.13301727321135243,
+   "role": "showcase",
+   "genes": {
+    "DES": {
+     "leaf": "Fibroblast/mural",
+     "reliability": 0.66895,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.2582648034809538,
+        "map_200um": 0.5406027459270476
+       },
+       "random": {
+        "cell_corrected": 0.33905334586739944,
+        "map_200um": 0.634446759240503
+       },
+       "vopt": {
+        "cell_corrected": 0.29376352045127696,
+        "map_200um": 0.5127604713792819
+       },
+       "reference": {
+        "cell_corrected": 0.415105058136608,
+        "map_200um": 0.5323149278440036
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.04231125669625018,
+        "map_200um": -0.07551931862877964
+       },
+       "random": {
+        "cell_corrected": 0.10184792465434707,
+        "map_200um": 0.0005021162662789854
+       },
+       "vopt": {
+        "cell_corrected": 0.1133132397369951,
+        "map_200um": 0.0025649247410045035
+       },
+       "reference": {
+        "cell_corrected": 0.2097190815899838,
+        "map_200um": 0.09527823440730694
+       }
+      }
+     }
+    },
+    "TNC": {
+     "leaf": "ECM/fibrosis",
+     "reliability": 0.63185,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.4090741674341761,
+        "map_200um": 0.7055375113209936
+       },
+       "random": {
+        "cell_corrected": 0.33764051549958124,
+        "map_200um": 0.6035256953448118
+       },
+       "vopt": {
+        "cell_corrected": 0.4856099077300928,
+        "map_200um": 0.6128243959816628
+       },
+       "reference": {
+        "cell_corrected": 0.47539129946206854,
+        "map_200um": 0.7012706235940164
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.24776659096043532,
+        "map_200um": 0.4439656129154116
+       },
+       "random": {
+        "cell_corrected": 0.33973724611816486,
+        "map_200um": 0.6498465971106147
+       },
+       "vopt": {
+        "cell_corrected": 0.3515507395956363,
+        "map_200um": 0.6697707865857673
+       },
+       "reference": {
+        "cell_corrected": 0.3958772102136792,
+        "map_200um": 0.6378530035770958
+       }
+      }
+     }
+    },
+    "COL17A1": {
+     "leaf": "Epithelial",
+     "reliability": 0.61375,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.2856398933370197,
+        "map_200um": 0.4760354338270989
+       },
+       "random": {
+        "cell_corrected": 0.39891560184101843,
+        "map_200um": 0.6340117833991782
+       },
+       "vopt": {
+        "cell_corrected": 0.4141770401521741,
+        "map_200um": 0.4185397268517745
+       },
+       "reference": {
+        "cell_corrected": 0.4927031419672829,
+        "map_200um": 0.5062220826234405
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.08158525604760515,
+        "map_200um": -0.28612862586931276
+       },
+       "random": {
+        "cell_corrected": 0.13775539197657222,
+        "map_200um": -0.227169139246085
+       },
+       "vopt": {
+        "cell_corrected": 0.12992917954257283,
+        "map_200um": 0.006680764424542699
+       },
+       "reference": {
+        "cell_corrected": 0.3235486925540301,
+        "map_200um": 0.06527791357349759
+       }
+      }
+     }
+    },
+    "VCAN": {
+     "leaf": "ECM/fibrosis",
+     "rule": "median map gain among spatial genes",
+     "map_gain": 0.132015,
+     "spatial_genes": 30,
+     "reliability": 0.6065,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.6033695259888046,
+        "map_200um": 0.7642365451217538
+       },
+       "random": {
+        "cell_corrected": 0.6314486135188843,
+        "map_200um": 0.8109466014244732
+       },
+       "vopt": {
+        "cell_corrected": 0.6476497366670435,
+        "map_200um": 0.8562515805962041
+       },
+       "reference": {
+        "cell_corrected": 0.6608509728083198,
+        "map_200um": 0.9077842765909893
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.570033873421065,
+        "map_200um": 0.5468732987778483
+       },
+       "random": {
+        "cell_corrected": 0.5959600538983753,
+        "map_200um": 0.6869040164248592
+       },
+       "vopt": {
+        "cell_corrected": 0.5806397230730483,
+        "map_200um": 0.7022375066709445
+       },
+       "reference": {
+        "cell_corrected": 0.5984766339323955,
+        "map_200um": 0.684222321480737
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "study": "Zenodo 17508360 diabetic skin",
+   "organ": "Skin",
+   "id": "NI03",
+   "section_gain": 0.07985921042451385,
+   "study_gain": 0.08312819322157217,
+   "study_gap": 0.12465395890384667,
+   "role": "showcase",
+   "genes": {
+    "DSC3": {
+     "leaf": "Epithelial",
+     "reliability": 0.9268000000000001,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.9224497268456373,
+        "map_200um": 0.9564126620530434
+       },
+       "random": {
+        "cell_corrected": 0.9251354786257459,
+        "map_200um": 0.9401448263324877
+       },
+       "vopt": {
+        "cell_corrected": 0.9528005613477541,
+        "map_200um": 0.9700045087071838
+       },
+       "reference": {
+        "cell_corrected": 0.9654119748606755,
+        "map_200um": 0.981162665109979
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.9173141156236606,
+        "map_200um": 0.9344015695355898
+       },
+       "random": {
+        "cell_corrected": 0.9442784624027837,
+        "map_200um": 0.9510032882711288
+       },
+       "vopt": {
+        "cell_corrected": 0.9483203062012773,
+        "map_200um": 0.951431845795179
+       },
+       "reference": {
+        "cell_corrected": 0.9560105291646703,
+        "map_200um": 0.9616410275021107
+       }
+      }
+     }
+    },
+    "KRT2": {
+     "leaf": "Skin",
+     "reliability": 0.8678,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.4783733722007623,
+        "map_200um": 0.6858563703395583
+       },
+       "random": {
+        "cell_corrected": 0.46326473402625146,
+        "map_200um": 0.6850865750186743
+       },
+       "vopt": {
+        "cell_corrected": 0.5864396245892967,
+        "map_200um": 0.7817949586776041
+       },
+       "reference": {
+        "cell_corrected": 0.6985872233827999,
+        "map_200um": 0.8530930552155761
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.4703942377120131,
+        "map_200um": 0.6906357612931061
+       },
+       "random": {
+        "cell_corrected": 0.591248791845501,
+        "map_200um": 0.7944506995011745
+       },
+       "vopt": {
+        "cell_corrected": 0.5999435224149245,
+        "map_200um": 0.8097424057967022
+       },
+       "reference": {
+        "cell_corrected": 0.6729208356590358,
+        "map_200um": 0.8392575984362941
+       }
+      }
+     }
+    },
+    "COL1A1": {
+     "leaf": "ECM/fibrosis",
+     "reliability": 0.77335,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.7737637952806864,
+        "map_200um": 0.8566081707443883
+       },
+       "random": {
+        "cell_corrected": 0.8176273090846516,
+        "map_200um": 0.9134059136863507
+       },
+       "vopt": {
+        "cell_corrected": 0.7922335026906805,
+        "map_200um": 0.8435278477688024
+       },
+       "reference": {
+        "cell_corrected": 0.8298526476353165,
+        "map_200um": 0.9253947720200069
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.6843601495794339,
+        "map_200um": 0.7304824874119021
+       },
+       "random": {
+        "cell_corrected": 0.6806309515453789,
+        "map_200um": 0.7010820174220906
+       },
+       "vopt": {
+        "cell_corrected": 0.717768065109368,
+        "map_200um": 0.7475188716514914
+       },
+       "reference": {
+        "cell_corrected": 0.7521852848724379,
+        "map_200um": 0.8036585469664138
+       }
+      }
+     }
+    },
+    "MYL9": {
+     "leaf": "none",
+     "rule": "median map gain among spatial genes",
+     "map_gain": 0.036150000000000015,
+     "spatial_genes": 42,
+     "reliability": 0.3962,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.7419612922903216,
+        "map_200um": 0.7852382346324657
+       },
+       "random": {
+        "cell_corrected": 0.7939598216552848,
+        "map_200um": 0.8409465260916035
+       },
+       "vopt": {
+        "cell_corrected": 0.7751577099871438,
+        "map_200um": 0.8106105322627541
+       },
+       "reference": {
+        "cell_corrected": 0.798011347237748,
+        "map_200um": 0.8392527436368058
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.711137562020654,
+        "map_200um": 0.6795000982013292
+       },
+       "random": {
+        "cell_corrected": 0.7666252925155632,
+        "map_200um": 0.7065336488746308
+       },
+       "vopt": {
+        "cell_corrected": 0.7746684536241293,
+        "map_200um": 0.7348894612695016
+       },
+       "reference": {
+        "cell_corrected": 0.7993700076666637,
+        "map_200um": 0.7387319250161378
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "study": "GSE311609 lung and breast",
+   "organ": "Lung",
+   "id": "NC08",
+   "section_gain": 0.010998099976672754,
+   "study_gain": 0.010095220470242389,
+   "study_gap": 0.015203671501829552,
+   "role": "weak case",
+   "genes": {
+    "POSTN": {
+     "leaf": "ECM/fibrosis",
+     "reliability": 0.7482,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.604620789395346,
+        "map_200um": 0.6790987342998539
+       },
+       "random": {
+        "cell_corrected": 0.6269568487884132,
+        "map_200um": 0.7080280319749368
+       },
+       "vopt": {
+        "cell_corrected": 0.6165632619380157,
+        "map_200um": 0.686115374159312
+       },
+       "reference": {
+        "cell_corrected": 0.6375905144163813,
+        "map_200um": 0.7394485858088891
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.5271165807673499,
+        "map_200um": 0.6501244923873001
+       },
+       "random": {
+        "cell_corrected": 0.5345711545467996,
+        "map_200um": 0.6592520097967607
+       },
+       "vopt": {
+        "cell_corrected": 0.5497530034437306,
+        "map_200um": 0.6995331085213425
+       },
+       "reference": {
+        "cell_corrected": 0.5310147865506325,
+        "map_200um": 0.6690353786891307
+       }
+      }
+     }
+    },
+    "CCL19": {
+     "leaf": "Cytokine/interferon",
+     "reliability": 0.51675,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.13186211427241024,
+        "map_200um": 0.24660474329451731
+       },
+       "random": {
+        "cell_corrected": 0.16288272239045973,
+        "map_200um": 0.3243847805399466
+       },
+       "vopt": {
+        "cell_corrected": 0.10379957257315302,
+        "map_200um": 0.16718409825992317
+       },
+       "reference": {
+        "cell_corrected": 0.18350674961088223,
+        "map_200um": 0.3689030560347436
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.2957133937429363,
+        "map_200um": 0.6511884276566227
+       },
+       "random": {
+        "cell_corrected": 0.2489129195808251,
+        "map_200um": 0.5335482870257687
+       },
+       "vopt": {
+        "cell_corrected": 0.27895974532190704,
+        "map_200um": 0.616450504978835
+       },
+       "reference": {
+        "cell_corrected": 0.15896613635758683,
+        "map_200um": 0.3716155096708307
+       }
+      }
+     }
+    },
+    "CTSG": {
+     "leaf": "Marrow",
+     "reliability": 0.51135,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.09307319070470514,
+        "map_200um": 0.04613341056335156
+       },
+       "random": {
+        "cell_corrected": 0.08834139645331603,
+        "map_200um": 0.17803923619334305
+       },
+       "vopt": {
+        "cell_corrected": 0.09732055717239495,
+        "map_200um": 0.06372458636955192
+       },
+       "reference": {
+        "cell_corrected": 0.08341216838249597,
+        "map_200um": 0.18017762298359624
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.09537345230566811,
+        "map_200um": 0.21275294917363982
+       },
+       "random": {
+        "cell_corrected": 0.09326799064457728,
+        "map_200um": 0.19054043507231233
+       },
+       "vopt": {
+        "cell_corrected": 0.06683798461386628,
+        "map_200um": 0.11152319537939812
+       },
+       "reference": {
+        "cell_corrected": 0.053004486190817206,
+        "map_200um": 0.1677744775616703
+       }
+      }
+     }
+    },
+    "MZB1": {
+     "leaf": "B/plasma",
+     "rule": "median map gain among spatial genes",
+     "map_gain": 0.03699999999999995,
+     "spatial_genes": 24,
+     "reliability": 0.48095,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.6203397790008497,
+        "map_200um": 0.7240470781994016
+       },
+       "random": {
+        "cell_corrected": 0.6269880853530476,
+        "map_200um": 0.7381578349188377
+       },
+       "vopt": {
+        "cell_corrected": 0.6193632033944425,
+        "map_200um": 0.723598128182896
+       },
+       "reference": {
+        "cell_corrected": 0.5975837119117375,
+        "map_200um": 0.7038811102254309
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.4157362085162838,
+        "map_200um": 0.4943287706624876
+       },
+       "random": {
+        "cell_corrected": 0.412432074534701,
+        "map_200um": 0.48219378557189596
+       },
+       "vopt": {
+        "cell_corrected": 0.4244579563527113,
+        "map_200um": 0.5787292267822897
+       },
+       "reference": {
+        "cell_corrected": 0.38897492371728715,
+        "map_200um": 0.45556047494308505
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "median_section_of_every_study": [
+  {
+   "study": "GSE351850 breast atlas",
+   "organ": "Breast",
+   "id": "NB04",
+   "section_gain": 0.030719460590399164,
+   "study_gain": 0.027563852050493,
+   "study_gap": 0.04065364835929225
+  },
+  {
+   "study": "GSE311609 lung and breast",
+   "organ": "Lung",
+   "id": "NC08",
+   "section_gain": 0.010998099976672754,
+   "study_gain": 0.010095220470242389,
+   "study_gap": 0.015203671501829552,
+   "role": "weak case",
+   "genes": {
+    "POSTN": {
+     "leaf": "ECM/fibrosis",
+     "reliability": 0.7482,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.604620789395346,
+        "map_200um": 0.6790987342998539
+       },
+       "random": {
+        "cell_corrected": 0.6269568487884132,
+        "map_200um": 0.7080280319749368
+       },
+       "vopt": {
+        "cell_corrected": 0.6165632619380157,
+        "map_200um": 0.686115374159312
+       },
+       "reference": {
+        "cell_corrected": 0.6375905144163813,
+        "map_200um": 0.7394485858088891
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.5271165807673499,
+        "map_200um": 0.6501244923873001
+       },
+       "random": {
+        "cell_corrected": 0.5345711545467996,
+        "map_200um": 0.6592520097967607
+       },
+       "vopt": {
+        "cell_corrected": 0.5497530034437306,
+        "map_200um": 0.6995331085213425
+       },
+       "reference": {
+        "cell_corrected": 0.5310147865506325,
+        "map_200um": 0.6690353786891307
+       }
+      }
+     }
+    },
+    "CCL19": {
+     "leaf": "Cytokine/interferon",
+     "reliability": 0.51675,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.13186211427241024,
+        "map_200um": 0.24660474329451731
+       },
+       "random": {
+        "cell_corrected": 0.16288272239045973,
+        "map_200um": 0.3243847805399466
+       },
+       "vopt": {
+        "cell_corrected": 0.10379957257315302,
+        "map_200um": 0.16718409825992317
+       },
+       "reference": {
+        "cell_corrected": 0.18350674961088223,
+        "map_200um": 0.3689030560347436
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.2957133937429363,
+        "map_200um": 0.6511884276566227
+       },
+       "random": {
+        "cell_corrected": 0.2489129195808251,
+        "map_200um": 0.5335482870257687
+       },
+       "vopt": {
+        "cell_corrected": 0.27895974532190704,
+        "map_200um": 0.616450504978835
+       },
+       "reference": {
+        "cell_corrected": 0.15896613635758683,
+        "map_200um": 0.3716155096708307
+       }
+      }
+     }
+    },
+    "CTSG": {
+     "leaf": "Marrow",
+     "reliability": 0.51135,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.09307319070470514,
+        "map_200um": 0.04613341056335156
+       },
+       "random": {
+        "cell_corrected": 0.08834139645331603,
+        "map_200um": 0.17803923619334305
+       },
+       "vopt": {
+        "cell_corrected": 0.09732055717239495,
+        "map_200um": 0.06372458636955192
+       },
+       "reference": {
+        "cell_corrected": 0.08341216838249597,
+        "map_200um": 0.18017762298359624
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.09537345230566811,
+        "map_200um": 0.21275294917363982
+       },
+       "random": {
+        "cell_corrected": 0.09326799064457728,
+        "map_200um": 0.19054043507231233
+       },
+       "vopt": {
+        "cell_corrected": 0.06683798461386628,
+        "map_200um": 0.11152319537939812
+       },
+       "reference": {
+        "cell_corrected": 0.053004486190817206,
+        "map_200um": 0.1677744775616703
+       }
+      }
+     }
+    },
+    "MZB1": {
+     "leaf": "B/plasma",
+     "rule": "median map gain among spatial genes",
+     "map_gain": 0.03699999999999995,
+     "spatial_genes": 24,
+     "reliability": 0.48095,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.6203397790008497,
+        "map_200um": 0.7240470781994016
+       },
+       "random": {
+        "cell_corrected": 0.6269880853530476,
+        "map_200um": 0.7381578349188377
+       },
+       "vopt": {
+        "cell_corrected": 0.6193632033944425,
+        "map_200um": 0.723598128182896
+       },
+       "reference": {
+        "cell_corrected": 0.5975837119117375,
+        "map_200um": 0.7038811102254309
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.4157362085162838,
+        "map_200um": 0.4943287706624876
+       },
+       "random": {
+        "cell_corrected": 0.412432074534701,
+        "map_200um": 0.48219378557189596
+       },
+       "vopt": {
+        "cell_corrected": 0.4244579563527113,
+        "map_200um": 0.5787292267822897
+       },
+       "reference": {
+        "cell_corrected": 0.38897492371728715,
+        "map_200um": 0.45556047494308505
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "study": "GSE349917 brain tumours",
+   "organ": "Brain",
+   "id": "ND05",
+   "section_gain": 0.11624883936030553,
+   "study_gain": 0.11415313192355206,
+   "study_gap": 0.15265151352789516,
+   "role": "showcase",
+   "genes": {
+    "SULF1": {
+     "leaf": "ECM/fibrosis",
+     "reliability": 0.7243999999999999,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": -0.263503398744957,
+        "map_200um": -0.3373111392541172
+       },
+       "random": {
+        "cell_corrected": 0.5102939538748398,
+        "map_200um": 0.5854041168765919
+       },
+       "vopt": {
+        "cell_corrected": 0.6201911457083544,
+        "map_200um": 0.6393513659491866
+       },
+       "reference": {
+        "cell_corrected": 0.7281712997319633,
+        "map_200um": 0.8000827171716879
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": -0.26244139862868615,
+        "map_200um": -0.34619248053191165
+       },
+       "random": {
+        "cell_corrected": 0.5532634484769877,
+        "map_200um": 0.6597113924600184
+       },
+       "vopt": {
+        "cell_corrected": 0.6241689208559551,
+        "map_200um": 0.72672553415588
+       },
+       "reference": {
+        "cell_corrected": 0.7104407817371747,
+        "map_200um": 0.8185509396083593
+       }
+      }
+     }
+    },
+    "VIM": {
+     "leaf": "EMT/TGF-beta",
+     "reliability": 0.6959,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.012876468529722818,
+        "map_200um": -0.23427528596015632
+       },
+       "random": {
+        "cell_corrected": 0.41449809817554845,
+        "map_200um": 0.4870412793294511
+       },
+       "vopt": {
+        "cell_corrected": 0.5249327341162328,
+        "map_200um": 0.6991986081930782
+       },
+       "reference": {
+        "cell_corrected": 0.6060804814216126,
+        "map_200um": 0.7734817449604116
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.14889780392668608,
+        "map_200um": 0.08678368415237094
+       },
+       "random": {
+        "cell_corrected": 0.498235126423757,
+        "map_200um": 0.6299118910269463
+       },
+       "vopt": {
+        "cell_corrected": 0.5378830995004462,
+        "map_200um": 0.6826109782723413
+       },
+       "reference": {
+        "cell_corrected": 0.5449919390544995,
+        "map_200um": 0.632282070149829
+       }
+      }
+     }
+    },
+    "CLDN1": {
+     "leaf": "Epithelial",
+     "reliability": 0.6557,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.1955343905757455,
+        "map_200um": 0.20652581873333703
+       },
+       "random": {
+        "cell_corrected": 0.5001405723525546,
+        "map_200um": 0.5361102230412261
+       },
+       "vopt": {
+        "cell_corrected": 0.55070730090869,
+        "map_200um": 0.5927121668422695
+       },
+       "reference": {
+        "cell_corrected": 0.6489507584932439,
+        "map_200um": 0.7225468978260527
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.2930170170853399,
+        "map_200um": 0.42625055268964723
+       },
+       "random": {
+        "cell_corrected": 0.47592440609343584,
+        "map_200um": 0.6674717285875752
+       },
+       "vopt": {
+        "cell_corrected": 0.6336204317453724,
+        "map_200um": 0.8200712599570219
+       },
+       "reference": {
+        "cell_corrected": 0.6921991543657044,
+        "map_200um": 0.875724163921473
+       }
+      }
+     }
+    },
+    "SEMA3A": {
+     "leaf": "none",
+     "rule": "median map gain among spatial genes",
+     "map_gain": 0.10814500000000002,
+     "spatial_genes": 34,
+     "reliability": 0.3184,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.3296513082150192,
+        "map_200um": 0.5302974416277368
+       },
+       "random": {
+        "cell_corrected": 0.5927078834508973,
+        "map_200um": 0.5916800536545525
+       },
+       "vopt": {
+        "cell_corrected": 0.612046832626928,
+        "map_200um": 0.6176972367975945
+       },
+       "reference": {
+        "cell_corrected": 0.6413897088137727,
+        "map_200um": 0.6354909909427006
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.2544995495950885,
+        "map_200um": 0.5378075021009694
+       },
+       "random": {
+        "cell_corrected": 0.5303501282651089,
+        "map_200um": 0.6166362905324391
+       },
+       "vopt": {
+        "cell_corrected": 0.5933194553708561,
+        "map_200um": 0.7030404964940294
+       },
+       "reference": {
+        "cell_corrected": 0.6393857082827439,
+        "map_200um": 0.7389474884757199
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "study": "GSE312932 systemic sclerosis skin",
+   "organ": "Skin",
+   "id": "NE03",
+   "section_gain": 0.02312927392898005,
+   "study_gain": 0.028715368570396665,
+   "study_gap": 0.017221379343577398
+  },
+  {
+   "study": "GSE335962 bone marrow",
+   "organ": "Lymphoid",
+   "id": "NF03",
+   "section_gain": 0.019739094419833923,
+   "study_gain": 0.017392647859878166,
+   "study_gap": 0.03250712270714211
+  },
+  {
+   "study": "GSE300147 head and neck",
+   "organ": "Head and neck",
+   "id": "NG08",
+   "section_gain": 0.06982142333802999,
+   "study_gain": 0.07319518921798189,
+   "study_gap": 0.13301727321135243,
+   "role": "showcase",
+   "genes": {
+    "DES": {
+     "leaf": "Fibroblast/mural",
+     "reliability": 0.66895,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.2582648034809538,
+        "map_200um": 0.5406027459270476
+       },
+       "random": {
+        "cell_corrected": 0.33905334586739944,
+        "map_200um": 0.634446759240503
+       },
+       "vopt": {
+        "cell_corrected": 0.29376352045127696,
+        "map_200um": 0.5127604713792819
+       },
+       "reference": {
+        "cell_corrected": 0.415105058136608,
+        "map_200um": 0.5323149278440036
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.04231125669625018,
+        "map_200um": -0.07551931862877964
+       },
+       "random": {
+        "cell_corrected": 0.10184792465434707,
+        "map_200um": 0.0005021162662789854
+       },
+       "vopt": {
+        "cell_corrected": 0.1133132397369951,
+        "map_200um": 0.0025649247410045035
+       },
+       "reference": {
+        "cell_corrected": 0.2097190815899838,
+        "map_200um": 0.09527823440730694
+       }
+      }
+     }
+    },
+    "TNC": {
+     "leaf": "ECM/fibrosis",
+     "reliability": 0.63185,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.4090741674341761,
+        "map_200um": 0.7055375113209936
+       },
+       "random": {
+        "cell_corrected": 0.33764051549958124,
+        "map_200um": 0.6035256953448118
+       },
+       "vopt": {
+        "cell_corrected": 0.4856099077300928,
+        "map_200um": 0.6128243959816628
+       },
+       "reference": {
+        "cell_corrected": 0.47539129946206854,
+        "map_200um": 0.7012706235940164
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.24776659096043532,
+        "map_200um": 0.4439656129154116
+       },
+       "random": {
+        "cell_corrected": 0.33973724611816486,
+        "map_200um": 0.6498465971106147
+       },
+       "vopt": {
+        "cell_corrected": 0.3515507395956363,
+        "map_200um": 0.6697707865857673
+       },
+       "reference": {
+        "cell_corrected": 0.3958772102136792,
+        "map_200um": 0.6378530035770958
+       }
+      }
+     }
+    },
+    "COL17A1": {
+     "leaf": "Epithelial",
+     "reliability": 0.61375,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.2856398933370197,
+        "map_200um": 0.4760354338270989
+       },
+       "random": {
+        "cell_corrected": 0.39891560184101843,
+        "map_200um": 0.6340117833991782
+       },
+       "vopt": {
+        "cell_corrected": 0.4141770401521741,
+        "map_200um": 0.4185397268517745
+       },
+       "reference": {
+        "cell_corrected": 0.4927031419672829,
+        "map_200um": 0.5062220826234405
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.08158525604760515,
+        "map_200um": -0.28612862586931276
+       },
+       "random": {
+        "cell_corrected": 0.13775539197657222,
+        "map_200um": -0.227169139246085
+       },
+       "vopt": {
+        "cell_corrected": 0.12992917954257283,
+        "map_200um": 0.006680764424542699
+       },
+       "reference": {
+        "cell_corrected": 0.3235486925540301,
+        "map_200um": 0.06527791357349759
+       }
+      }
+     }
+    },
+    "VCAN": {
+     "leaf": "ECM/fibrosis",
+     "rule": "median map gain among spatial genes",
+     "map_gain": 0.132015,
+     "spatial_genes": 30,
+     "reliability": 0.6065,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.6033695259888046,
+        "map_200um": 0.7642365451217538
+       },
+       "random": {
+        "cell_corrected": 0.6314486135188843,
+        "map_200um": 0.8109466014244732
+       },
+       "vopt": {
+        "cell_corrected": 0.6476497366670435,
+        "map_200um": 0.8562515805962041
+       },
+       "reference": {
+        "cell_corrected": 0.6608509728083198,
+        "map_200um": 0.9077842765909893
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.570033873421065,
+        "map_200um": 0.5468732987778483
+       },
+       "random": {
+        "cell_corrected": 0.5959600538983753,
+        "map_200um": 0.6869040164248592
+       },
+       "vopt": {
+        "cell_corrected": 0.5806397230730483,
+        "map_200um": 0.7022375066709445
+       },
+       "reference": {
+        "cell_corrected": 0.5984766339323955,
+        "map_200um": 0.684222321480737
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "study": "Zenodo 15789780 kidney",
+   "organ": "Kidney",
+   "id": "NH04",
+   "section_gain": 0.1466288568301366,
+   "study_gain": 0.13429182674960946,
+   "study_gap": 0.1566484528378003,
+   "role": "showcase",
+   "genes": {
+    "UMOD": {
+     "leaf": "Kidney",
+     "reliability": 0.88945,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.5739747877721653,
+        "map_200um": 0.6576783783456206
+       },
+       "random": {
+        "cell_corrected": 0.5841464064535328,
+        "map_200um": 0.6819945027855964
+       },
+       "vopt": {
+        "cell_corrected": 0.6190705179033261,
+        "map_200um": 0.7323894339736017
+       },
+       "reference": {
+        "cell_corrected": 0.6408192786633148,
+        "map_200um": 0.688956035702403
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.45700281718166963,
+        "map_200um": 0.5034698119812483
+       },
+       "random": {
+        "cell_corrected": 0.49215367823874223,
+        "map_200um": 0.5087691515309352
+       },
+       "vopt": {
+        "cell_corrected": 0.481059943177344,
+        "map_200um": 0.5079349371241181
+       },
+       "reference": {
+        "cell_corrected": 0.5284129103357025,
+        "map_200um": 0.5575220035918108
+       }
+      }
+     }
+    },
+    "CXCL9": {
+     "leaf": "Cytokine/interferon",
+     "reliability": 0.7812,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.0616326396129271,
+        "map_200um": 0.056004683087572345
+       },
+       "random": {
+        "cell_corrected": -0.0015675246708192732,
+        "map_200um": -0.052038918788071806
+       },
+       "vopt": {
+        "cell_corrected": 0.03365847188869289,
+        "map_200um": -0.07672969743881038
+       },
+       "reference": {
+        "cell_corrected": 0.0950954719932295,
+        "map_200um": 0.002964190742851472
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.03363018052115843,
+        "map_200um": 0.10723144027634378
+       },
+       "random": {
+        "cell_corrected": 0.014706179507777445,
+        "map_200um": 0.020641175326400193
+       },
+       "vopt": {
+        "cell_corrected": 0.01160486782608275,
+        "map_200um": 0.013710350878325875
+       },
+       "reference": {
+        "cell_corrected": 0.06562285263843136,
+        "map_200um": 0.2503530619201327
+       }
+      }
+     }
+    },
+    "SLC4A1": {
+     "leaf": "Marrow",
+     "reliability": 0.67725,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.2935468312923706,
+        "map_200um": 0.4304424484897542
+       },
+       "random": {
+        "cell_corrected": 0.3033088851809055,
+        "map_200um": 0.45508521927946877
+       },
+       "vopt": {
+        "cell_corrected": 0.30348318836673177,
+        "map_200um": 0.5010923837022068
+       },
+       "reference": {
+        "cell_corrected": 0.31676161277283865,
+        "map_200um": 0.5370773250370814
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.3001149889218516,
+        "map_200um": 0.28359533549312943
+       },
+       "random": {
+        "cell_corrected": 0.31697965372696957,
+        "map_200um": 0.331811184939716
+       },
+       "vopt": {
+        "cell_corrected": 0.3285300621754732,
+        "map_200um": 0.3560152286443143
+       },
+       "reference": {
+        "cell_corrected": 0.3468859790495922,
+        "map_200um": 0.48527046894171905
+       }
+      }
+     }
+    },
+    "CALB1": {
+     "leaf": "none",
+     "rule": "median map gain among spatial genes",
+     "map_gain": 0.29418,
+     "spatial_genes": 27,
+     "reliability": 0.43210000000000004,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.1070329719771977,
+        "map_200um": 0.02943915032018796
+       },
+       "random": {
+        "cell_corrected": 0.5089293646247851,
+        "map_200um": 0.5593961244396246
+       },
+       "vopt": {
+        "cell_corrected": 0.5349961795899129,
+        "map_200um": 0.5572493259713117
+       },
+       "reference": {
+        "cell_corrected": 0.5729130545317267,
+        "map_200um": 0.6421222133126168
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.1566641822040735,
+        "map_200um": 0.2143985417559885
+       },
+       "random": {
+        "cell_corrected": 0.6076950985149973,
+        "map_200um": 0.5018315477301317
+       },
+       "vopt": {
+        "cell_corrected": 0.5555069226256898,
+        "map_200um": 0.4500780656434167
+       },
+       "reference": {
+        "cell_corrected": 0.6147489454002885,
+        "map_200um": 0.5284877481792293
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "study": "Zenodo 17508360 diabetic skin",
+   "organ": "Skin",
+   "id": "NI03",
+   "section_gain": 0.07985921042451385,
+   "study_gain": 0.08312819322157217,
+   "study_gap": 0.12465395890384667,
+   "role": "showcase",
+   "genes": {
+    "DSC3": {
+     "leaf": "Epithelial",
+     "reliability": 0.9268000000000001,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.9224497268456373,
+        "map_200um": 0.9564126620530434
+       },
+       "random": {
+        "cell_corrected": 0.9251354786257459,
+        "map_200um": 0.9401448263324877
+       },
+       "vopt": {
+        "cell_corrected": 0.9528005613477541,
+        "map_200um": 0.9700045087071838
+       },
+       "reference": {
+        "cell_corrected": 0.9654119748606755,
+        "map_200um": 0.981162665109979
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.9173141156236606,
+        "map_200um": 0.9344015695355898
+       },
+       "random": {
+        "cell_corrected": 0.9442784624027837,
+        "map_200um": 0.9510032882711288
+       },
+       "vopt": {
+        "cell_corrected": 0.9483203062012773,
+        "map_200um": 0.951431845795179
+       },
+       "reference": {
+        "cell_corrected": 0.9560105291646703,
+        "map_200um": 0.9616410275021107
+       }
+      }
+     }
+    },
+    "KRT2": {
+     "leaf": "Skin",
+     "reliability": 0.8678,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.4783733722007623,
+        "map_200um": 0.6858563703395583
+       },
+       "random": {
+        "cell_corrected": 0.46326473402625146,
+        "map_200um": 0.6850865750186743
+       },
+       "vopt": {
+        "cell_corrected": 0.5864396245892967,
+        "map_200um": 0.7817949586776041
+       },
+       "reference": {
+        "cell_corrected": 0.6985872233827999,
+        "map_200um": 0.8530930552155761
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.4703942377120131,
+        "map_200um": 0.6906357612931061
+       },
+       "random": {
+        "cell_corrected": 0.591248791845501,
+        "map_200um": 0.7944506995011745
+       },
+       "vopt": {
+        "cell_corrected": 0.5999435224149245,
+        "map_200um": 0.8097424057967022
+       },
+       "reference": {
+        "cell_corrected": 0.6729208356590358,
+        "map_200um": 0.8392575984362941
+       }
+      }
+     }
+    },
+    "COL1A1": {
+     "leaf": "ECM/fibrosis",
+     "reliability": 0.77335,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.7737637952806864,
+        "map_200um": 0.8566081707443883
+       },
+       "random": {
+        "cell_corrected": 0.8176273090846516,
+        "map_200um": 0.9134059136863507
+       },
+       "vopt": {
+        "cell_corrected": 0.7922335026906805,
+        "map_200um": 0.8435278477688024
+       },
+       "reference": {
+        "cell_corrected": 0.8298526476353165,
+        "map_200um": 0.9253947720200069
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.6843601495794339,
+        "map_200um": 0.7304824874119021
+       },
+       "random": {
+        "cell_corrected": 0.6806309515453789,
+        "map_200um": 0.7010820174220906
+       },
+       "vopt": {
+        "cell_corrected": 0.717768065109368,
+        "map_200um": 0.7475188716514914
+       },
+       "reference": {
+        "cell_corrected": 0.7521852848724379,
+        "map_200um": 0.8036585469664138
+       }
+      }
+     }
+    },
+    "MYL9": {
+     "leaf": "none",
+     "rule": "median map gain among spatial genes",
+     "map_gain": 0.036150000000000015,
+     "spatial_genes": 42,
+     "reliability": 0.3962,
+     "scores_by_half": {
+      "0": {
+       "public": {
+        "cell_corrected": 0.7419612922903216,
+        "map_200um": 0.7852382346324657
+       },
+       "random": {
+        "cell_corrected": 0.7939598216552848,
+        "map_200um": 0.8409465260916035
+       },
+       "vopt": {
+        "cell_corrected": 0.7751577099871438,
+        "map_200um": 0.8106105322627541
+       },
+       "reference": {
+        "cell_corrected": 0.798011347237748,
+        "map_200um": 0.8392527436368058
+       }
+      },
+      "1": {
+       "public": {
+        "cell_corrected": 0.711137562020654,
+        "map_200um": 0.6795000982013292
+       },
+       "random": {
+        "cell_corrected": 0.7666252925155632,
+        "map_200um": 0.7065336488746308
+       },
+       "vopt": {
+        "cell_corrected": 0.7746684536241293,
+        "map_200um": 0.7348894612695016
+       },
+       "reference": {
+        "cell_corrected": 0.7993700076666637,
+        "map_200um": 0.7387319250161378
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "units": "z-score within each half; use one color scale per gene for all maps, for example -1 to 2 for binned maps",
+ "regions": "1-4: labeled discs used to predict the other half"
+}

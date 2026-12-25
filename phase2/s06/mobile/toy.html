@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlay review examples</title>
+<meta name="claude:search" content="Interactive practice page for checking whether two microscope pictures of the same tissue line up. Four made-up examples each show a pink H&E tissue panel and a white panel of RNA dots. You tap the matching nucleus and dot cluster, choose usable, uncertain or unusable, and get feedback. Works on a phone. Also called an image registration check tutorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140c1f);--ink:light-dark(#1d1230,#f3eaf7);--mute:light-dark(#5d4f6e,#c3b3d3);--band:#3b1f5c;--soft:light-dark(#fbe6ee,#24152f);--line:light-dark(#e8d7e4,#3b2a4f);--acc:#ff5a1f;--he:#00a9bb;--ok:light-dark(#0f7a48,#4cd38f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,7vw,50px)}
+h2{font-size:clamp(24px,4.6vw,32px)}
+h3{font-size:19px}
+p{margin:.5em 0}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--band);color:#fbeef5}
+header p{max-width:62ch;color:#e9d6ef;font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-right:8px}
+.steps b{color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:#e9d6ef;font-size:15px}
+.key{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid;vertical-align:-2px;margin-right:6px}
+.ex{border-top:1px solid var(--line)}
+.ex:nth-of-type(even){background:var(--soft)}
+.exhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.tag{font-size:14px;font-weight:700;color:var(--mute)}
+.task{color:var(--mute);max-width:66ch}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 10px;max-width:880px}
+@media(max-width:620px){.panels{grid-template-columns:minmax(0,1fr);max-width:440px}}
+figure{margin:0}
+figcaption{font-size:14px;font-weight:700;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px}
+figcaption span{font-weight:400;color:var(--mute)}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:6px;touch-action:manipulation;cursor:crosshair;box-shadow:0 0 0 1px var(--line)}
+.read{font-size:15px;color:var(--mute);min-height:1.5em;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.u{background:#0f7a48;border-color:#0f7a48;color:#fff}
+button.q{background:#b26a00;border-color:#b26a00;color:#fff}
+button.n{background:#8e1d3b;border-color:#8e1d3b;color:#fff}
+button.ghost{font-weight:500}
+.fb{margin-top:12px;padding:14px 16px;border-radius:12px;border:2px solid var(--line);max-width:720px;display:none}
+.fb.show{display:block}
+.fb.good{border-color:var(--ok)}
+.fb.bad{border-color:var(--bad)}
+.fb strong{display:block;font-size:17px;margin-bottom:2px}
+.fb.good strong{color:var(--ok)}
+.fb.bad strong{color:var(--bad)}
+.score{font-weight:700}
+.sum{background:var(--band);color:#fbeef5}
+.sum ul{padding-left:1.2em;max-width:70ch}
+.sum li{margin:.35em 0}
+.sum code{background:rgba(255,255,255,.12);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.small{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Reviewing an overlay, by example</h1>
+    <p>Each overlay shows the same 30 µm square of lung tissue twice: an H&amp;E stain and a panel of RNA dots. Your job is to mark one cell in both panels. A computer then measures how far apart your two marks are. You never decide pass or fail yourself.</p>
+    <ol class="steps">
+      <li><b>Find the target in the dots panel.</b> It is the dense, isolated cluster that stands out most, usually near the middle.</li>
+      <li><b>Find its nucleus in the H&amp;E panel by its neighbours.</b> Match the pattern of the nearby nuclei and clusters. Don't just tap whatever is in the middle.</li>
+      <li><b>Tap both, then answer.</b> Choose Usable if you found both, Uncertain if you can't tell, or Unusable if the two panels show different tissue.</li>
+    </ol>
+    <div class="legend"><span><i class="key" style="border-color:var(--he)"></i>your H&amp;E mark</span><span><i class="key" style="border-color:var(--acc)"></i>your dots mark</span><span><i class="key" style="border-color:#2ecc71;border-style:dashed"></i>the right answer (shown after you answer)</span></div>
+    <p class="score" id="score">0 of 4 examples answered</p>
+  </div>
+</header>
+
+<main id="list"></main>
+
+<section class="band sum">
+  <div class="wrap">
+    <h2>Every overlay, in one checklist</h2>
+    <ul>
+      <li><b>Dots first.</b> Find the dense, isolated cluster, then tap its middle.</li>
+      <li><b>Then H&amp;E, matched by its neighbours.</b> The nucleus under the cluster sits in the same arrangement of neighbours. If the whole picture looks shifted, follow the arrangement, not the middle.</li>
+      <li><b>Report what you see, even when it's a big gap.</b> If the matching nucleus is 8 µm away, mark it there. Finding misalignment is the whole point.</li>
+      <li><b>Uncertain is a good answer.</b> Use it when the H&amp;E is too faint or several nuclei could match. Add a flag with a reason. Don't guess.</li>
+      <li><b>Unusable means different tissue.</b> If no neighbour pattern matches at all, choose Unusable with no marks.</li>
+      <li><b>The 5 µm rule belongs to the scorer, not you.</b> For scale, a typical nucleus is about 5 µm across, so 5 µm is roughly one nucleus width.</li>
+    </ul>
+    <p class="small">These four pictures are made up. Real overlays are blurrier, and the real queue gives no feedback.</p>
+  </div>
+</section>
+
+<script>
+{
+const W = 30;
+const HE_C = '#00a9bb', TX_C = '#ff5a1f', OK_C = '#2ecc71';
+
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())}
+const N = (x,y,o={}) => Object.assign({x,y,rx:2.3,ry:1.9,a:0.4,d:24},o);
+
+function scene(seed, fixed, n){
+  const r = rng(seed), out = fixed.slice();
+  let tries = 0;
+  while(out.length < fixed.length + n && tries++ < 4000){
+    const x = -26 + r()*52, y = -26 + r()*52;
+    if(out.every(q => Math.hypot(q.x-x, q.y-y) > 6.8)) out.push(N(x,y,{rx:1.7+r()*1.1, ry:1.4+r()*.9, a:r()*3.14, d:16+Math.floor(r()*12)}));
+  }
+  return out;
+}
+
+// s = how far the H&E picture is shifted relative to the dots picture (µm).
+const EX = [
+  {id:'lined', title:'Lined up', tag:'Example 1', expect:'usable', s:[0.6,-0.4], seed:11,
+   task:'The easy case. Find the dense cluster, then the nucleus with the same neighbours.',
+   nuc: scene(11,[N(0,0,{rx:2.7,ry:2.3,d:46,t:1}), N(-8,-6,{n:1}), N(7.5,-8,{n:2}), N(-4,9,{rx:3.3,ry:1.4,a:.6,n:3}), N(10,6.5)], 14),
+   why:'The arrangement 1, 2, 3 around the cluster matches the nuclei around the middle of the H&E. Here the match happens to be in the middle, but that is because the neighbours agree, not because it is the middle.'},
+  {id:'shifted', title:'Shifted by about 8 µm', tag:'Example 2', expect:'usable', s:[6,-5], seed:23, decoy:true,
+   task:'Careful: a nucleus sits right in the middle of the H&E, but it is not the match.',
+   nuc: scene(23,[N(0,0,{rx:2.7,ry:2.3,d:46,t:1}), N(6,-5,{rx:2.6,ry:2.2,d:22,decoy:1}), N(-6,6.5,{n:1}), N(-5.5,-8,{n:2,rx:3.2,ry:1.5,a:1.1}), N(10.5,5.5,{n:3})], 12),
+   why:'The whole H&E picture is shifted up and to the left. Follow neighbours 1, 2 and 3: the nucleus that matches the cluster is off-centre. Marking it there reports a gap of about 8 µm, which the scorer counts as a failure of the alignment. That is the right answer: you found a real problem.'},
+  {id:'different', title:'Different tissue', tag:'Example 3', expect:'unusable', s:[0,0], seed:37, other:true,
+   task:'Look for the neighbour pattern. Is it there at all?',
+   nuc: scene(37,[N(0,0,{rx:2.7,ry:2.3,d:46,t:1}), N(-7,5,{n:1}), N(6,7,{n:2}), N(8,-6,{n:3})], 13),
+   heNuc: scene(91,[N(0,0,{rx:2.5,ry:2.1}), N(4,-7.5), N(-8,-3,{rx:3,ry:1.4,a:2.2}), N(-2,8)], 13),
+   why:'No arrangement in the H&E matches the clusters. The two panels come from different places. Tapping the two middles would report a perfect match that is not real. With no marks, choose Unusable.'},
+  {id:'faint', title:'Too faint to tell', tag:'Example 4', expect:'uncertain', s:[0.3,0.5], seed:43, faint:true,
+   task:'The dots are clear, but look closely at the H&E.',
+   nuc: scene(43,[N(0,0,{rx:2.7,ry:2.3,d:46,t:1}), N(-7.5,-5,{n:1}), N(7,-7,{n:2}), N(-3,8.5,{n:3})], 13),
+   smudge:[[3.4,2.2],[-3.1,2.6],[0.4,-3.6],[4.6,-2.4]],
+   why:'The stain is washed out, and several dark smudges near the middle could each be the nucleus. A guess could be off by 4 µm. Choose Uncertain and flag it as a poor image. Uncertain is a normal, useful answer.'}
+];
+
+const state = Object.fromEntries(EX.map(e => [e.id, {he:null, tx:null, revealed:false, answer:null}]));
+const el = id => document.getElementById(id);
+const fmt = p => p ? `${p[0].toFixed(1)}, ${p[1].toFixed(1)} µm` : '–';
+const dist = (a,b) => Math.hypot(a[0]-b[0], a[1]-b[1]);
+
+function truth(e){
+  if(e.expect !== 'usable') return null;
+  return {tx:[15,15], he:[15-e.s[0], 15-e.s[1]], decoyHe:[15,15]};
+}
+
+el('list').innerHTML = EX.map(e => `
+<section class="band ex" id="${e.id}">
+ <div class="wrap">
+  <div class="exhead"><span class="tag">${e.tag}</span><h3>${e.title}</h3></div>
+  <p class="task">${e.task}</p>
+  <div class="panels">
+   <figure><figcaption>H&amp;E stain <span>tap the matching nucleus</span></figcaption><canvas id="${e.id}-he" aria-label="H&E panel"></canvas></figure>
+   <figure><figcaption>RNA dots <span>tap the target cluster</span></figcaption><canvas id="${e.id}-tx" aria-label="Dots panel"></canvas></figure>
+  </div>
+  <div class="read" id="${e.id}-read"></div>
+  <div class="row">
+   <button class="u" data-ex="${e.id}" data-j="usable">Usable</button>
+   <button class="q" data-ex="${e.id}" data-j="uncertain">Uncertain</button>
+   <button class="n" data-ex="${e.id}" data-j="unusable">Unusable</button>
+  </div>
+  <div class="row">
+   <button class="ghost" data-ex="${e.id}" data-act="clear">Clear marks</button>
+   <button class="ghost" data-ex="${e.id}" data-act="show">Show me</button>
+  </div>
+  <div class="fb" id="${e.id}-fb" role="status"></div>
+ </div>
+</section>`).join('');
+
+function grid(ctx, S, col){
+  ctx.strokeStyle = col; ctx.lineWidth = 1;
+  for(let v=5; v<W; v+=5){ const p = Math.round(v/W*S)+.5; ctx.beginPath(); ctx.moveTo(p,0); ctx.lineTo(p,S); ctx.moveTo(0,p); ctx.lineTo(S,p); ctx.stroke(); }
+}
+function scaleBar(ctx, S, dark){
+  const L = 5/W*S, x = S*.05, y = S*.94;
+  ctx.fillStyle = dark ? 'rgba(255,255,255,.85)' : 'rgba(0,0,0,.75)';
+  ctx.fillRect(x, y, L, Math.max(3, S/110));
+  ctx.font = `600 ${Math.round(S/26)}px system-ui,sans-serif`;
+  ctx.fillText('5 µm', x, y - S/70);
+}
+
+function drawHE(cv, e){
+  const S = cv.width, ctx = cv.getContext('2d');
+  const lo = document.createElement('canvas'), q = Math.max(60, Math.round(S/3.2));
+  lo.width = lo.height = q; const c = lo.getContext('2d');
+  const r = rng(e.seed*7+1), k = q/W;
+  const ox = -15 + e.s[0], oy = -15 + e.s[1];
+  c.fillStyle = e.faint ? '#efc6d6' : '#e9b0c7'; c.fillRect(0,0,q,q);
+  const tones = e.faint ? ['#f6d7e3','#ebbccf','#f2cddb'] : ['#f5cddc','#d88fb1','#f0bdd1','#e39fbe','#fbe0ea'];
+  for(let i=0;i<220;i++){
+    c.globalAlpha = .35; c.fillStyle = tones[i%tones.length];
+    c.beginPath(); c.ellipse(r()*q, r()*q, (1+r()*4)*k, (.6+r()*2)*k, r()*3.14, 0, 7); c.fill();
+  }
+  c.globalAlpha = 1;
+  const list = e.heNuc || e.nuc, alpha = e.faint ? .28 : .92;
+  const blob = (x,y,rx,ry,a,al) => {
+    c.save(); c.translate(x*k, y*k); c.rotate(a); c.scale(rx*k, ry*k);
+    const g = c.createRadialGradient(0,0,0,0,0,1.3);
+    g.addColorStop(0, `rgba(62,30,104,${al})`); g.addColorStop(.6, `rgba(84,44,126,${al*.85})`); g.addColorStop(1, 'rgba(150,90,160,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(0,0,1.3,0,7); c.fill(); c.restore();
+  };
+  for(const n of list) blob(n.x-ox, n.y-oy, n.rx, n.ry, n.a, alpha);
+  if(e.smudge) for(const [x,y] of e.smudge) blob(x+15, y+15, 2.2, 1.9, x, .26);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(lo, 0, 0, S, S);
+  grid(ctx, S, 'rgba(70,40,80,.16)');
+  scaleBar(ctx, S, false);
+}
+
+function drawTX(cv, e){
+  const S = cv.width, ctx = cv.getContext('2d'), r = rng(e.seed*13+5), k = S/W, dot = Math.max(1.6, S/190);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0,0,S,S);
+  grid(ctx, S, 'rgba(0,0,0,.08)');
+  ctx.fillStyle = '#111';
+  for(const n of e.nuc){
+    const cx = n.x+15, cy = n.y+15, ca = Math.cos(n.a), sa = Math.sin(n.a);
+    for(let i=0;i<n.d;i++){
+      const u = gauss(r)*n.rx*.5, v = gauss(r)*n.ry*.5;
+      ctx.beginPath(); ctx.arc((cx+u*ca-v*sa)*k, (cy+u*sa+v*ca)*k, dot, 0, 7); ctx.fill();
+    }
+  }
+  scaleBar(ctx, S, false);
+}
+
+function ring(ctx, S, p, col, dashed){
+  const k = S/W, x = p[0]*k, y = p[1]*k, R = Math.max(10, S/26);
+  ctx.save(); ctx.lineWidth = Math.max(2.5, S/140); ctx.strokeStyle = col;
+  if(dashed){ ctx.setLineDash([5,4]); ctx.beginPath(); ctx.arc(x,y,2.8*k,0,7); ctx.stroke(); }
+  else {
+    ctx.beginPath(); ctx.arc(x,y,R,0,7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x-R*.45,y); ctx.lineTo(x+R*.45,y); ctx.moveTo(x,y-R*.45); ctx.lineTo(x,y+R*.45); ctx.stroke();
+  }
+  ctx.restore();
+}
+function label(ctx, S, p, t){
+  const k = S/W, x = p[0]*k, y = p[1]*k, R = Math.max(10, S/30);
+  ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.strokeStyle = '#3b1f5c'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(x+R*1.2, y-R*1.2, R, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#3b1f5c'; ctx.font = `700 ${Math.round(R*1.2)}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(t, x+R*1.2, y-R*1.2+1); ctx.restore();
+}
+
+function render(e){
+  const st = state[e.id];
+  for(const panel of ['he','tx']){
+    const cv = el(`${e.id}-${panel}`), dpr = Math.min(2, window.devicePixelRatio||1);
+    const S = Math.round(cv.clientWidth*dpr);
+    if(!S) continue;
+    if(cv.width !== S){ cv.width = cv.height = S; }
+    panel === 'he' ? drawHE(cv, e) : drawTX(cv, e);
+    const ctx = cv.getContext('2d');
+    if(st.revealed){
+      const off = panel === 'he' ? [15-e.s[0], 15-e.s[1]] : [15,15];
+      if(!e.other || panel === 'tx') for(const n of e.nuc){ if(n.n) label(ctx, S, [n.x+off[0], n.y+off[1]], String(n.n)); }
+      const t = truth(e);
+      if(t) ring(ctx, S, t[panel], OK_C, true);
+    }
+    if(st[panel]) ring(ctx, S, st[panel], panel === 'he' ? HE_C : TX_C, false);
+  }
+  const g = st.he && st.tx ? ` · gap between your marks: <b>${dist(st.he, st.tx).toFixed(1)} µm</b>` : '';
+  el(`${e.id}-read`).innerHTML = `H&amp;E mark: ${fmt(st.he)} · Dots mark: ${fmt(st.tx)}${g}`;
+}
+
+function judge(e, j){
+  const st = state[e.id], t = truth(e);
+  let good = false, head = '', body = '';
+  if(e.expect === 'usable'){
+    if(j === 'unusable'){ head = 'Not quite: this is the same tissue.'; body = 'The neighbour pattern does match between the panels, so there is something to mark. Press Show me to see it.'; }
+    else if(j === 'uncertain'){ head = 'Allowed, but you can do better here.'; body = 'Uncertain is never wrong to use when you are unsure, but this pattern is clear enough to mark. Press Show me to see it.'; }
+    else if(!st.he || !st.tx){ head = 'Usable needs two marks.'; body = 'Tap the cluster in the dots panel and the matching nucleus in the H&E panel, then press Usable again.'; }
+    else {
+      const dTx = dist(st.tx, t.tx), dHe = dist(st.he, t.he);
+      if(dTx > 3){ head = 'Your dots mark is not on the target.'; body = 'The target is the densest, most isolated cluster. Tap its middle.'; }
+      else if(dHe > 3){
+        head = 'Your H&E mark is on the wrong nucleus.';
+        body = e.decoy && dist(st.he, t.decoyHe) < 3 ? 'You marked the nucleus in the middle. Its neighbours don\'t match the cluster\'s neighbours: it is a different cell. Follow the pattern instead.' : 'Compare the neighbours of the cluster with the neighbours of the nucleus you marked.';
+      } else {
+        good = true; const gap = dist(st.he, st.tx);
+        head = 'Correct.';
+        body = `Your marks are ${gap.toFixed(1)} µm apart, so the scorer will count this overlay as ${gap <= 5 ? '<b>pass</b> (5 µm or less)' : '<b>fail</b> (more than 5 µm). That is the right report: the pictures really are misaligned'}. `;
+      }
+    }
+  } else if(e.expect === 'unusable'){
+    if(j === 'unusable'){ good = !st.he && !st.tx; head = good ? 'Correct.' : 'Right idea, but clear your marks first.'; body = good ? '' : 'An Unusable answer has no marks. In the real app, the button clears them for you.'; }
+    else if(j === 'uncertain'){ good = true; head = 'Acceptable.'; body = 'Uncertain is allowed. Unusable is better when the patterns clearly differ, as here. '; }
+    else { head = 'This would report a false match.'; body = 'The panels come from different places, so no nucleus truly matches the cluster. '; }
+  } else {
+    if(j === 'uncertain'){ good = true; head = 'Correct.'; body = 'In the real app, also tick Flag and choose the reason "poor image". '; }
+    else if(j === 'usable'){ head = 'Risky guess.'; body = 'You can\'t tell which smudge is the nucleus, so a mark here is a coin toss. '; }
+    else { head = 'Not different tissue, just unclear.'; body = 'The dots are fine and the H&E is only faint. Unusable is for panels that clearly show different tissue. '; }
+  }
+  st.answer = j; st.good = good; st.revealed = true;
+  if(e.expect === 'usable' && j === 'usable' && !good && !(st.he && st.tx)) st.revealed = false;
+  const fb = el(`${e.id}-fb`);
+  fb.className = `fb show ${good ? 'good' : 'bad'}`;
+  fb.innerHTML = `<strong>${head}</strong>${body}${st.revealed ? ' ' + e.why : ''}`;
+  render(e); tally();
+}
+
+function tally(){
+  const done = EX.filter(e => state[e.id].answer).length, right = EX.filter(e => state[e.id].good).length;
+  el('score').textContent = `${done} of 4 examples answered${done ? `, ${right} as expected` : ''}`;
+}
+
+function show(e){
+  const st = state[e.id], t = truth(e);
+  st.he = t ? t.he.slice() : null; st.tx = t ? t.tx.slice() : null; st.revealed = true;
+  const fb = el(`${e.id}-fb`);
+  const what = {usable:'Mark both green circles, then press Usable.', unusable:'No marks. Press Unusable.', uncertain:'Press Uncertain and flag it as a poor image.'}[e.expect];
+  fb.className = 'fb show good'; fb.innerHTML = `<strong>The expected answer.</strong>${what} ${e.why}`;
+  render(e);
+}
+
+for(const e of EX){
+  for(const panel of ['he','tx']){
+    const cv = el(`${e.id}-${panel}`);
+    cv.addEventListener('click', ev => {
+      const b = cv.getBoundingClientRect();
+      const x = Math.min(W, Math.max(0, (ev.clientX-b.left)/b.width*W)), y = Math.min(W, Math.max(0, (ev.clientY-b.top)/b.height*W));
+      state[e.id][panel] = [x,y]; state[e.id].revealed = false;
+      el(`${e.id}-fb`).className = 'fb';
+      render(e);
+    });
+  }
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-ex]'); if(!b) return;
+  const e = EX.find(x => x.id === b.dataset.ex);
+  if(b.dataset.j) judge(e, b.dataset.j);
+  else if(b.dataset.act === 'clear'){ Object.assign(state[e.id], {he:null, tx:null, revealed:false}); el(`${e.id}-fb`).className = 'fb'; render(e); }
+  else if(b.dataset.act === 'show') show(e);
+});
+
+const ro = new ResizeObserver(() => EX.forEach(render));
+ro.observe(document.body);
+EX.forEach(render);
+}
+</script>
+</body>
+</html>

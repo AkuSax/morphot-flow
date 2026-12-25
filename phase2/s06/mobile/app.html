@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#3b1f5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Overlay review</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140c1f);--ink:light-dark(#1d1230,#f3eaf7);--mute:light-dark(#5d4f6e,#c3b3d3);--band:#3b1f5c;--soft:light-dark(#f7eef3,#22152d);--line:light-dark(#e3d3df,#3b2a4f);--acc:#ff5a1f;--he:#00a9bb;--ok:light-dark(#0f7a48,#4cd38f);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2{line-height:1.1;margin:0 0 8px}
+h1{font-size:30px}
+h2{font-size:21px}
+p{margin:.45em 0}
+a{color:inherit}
+.view{display:none}
+.view.on{display:block}
+.pad{padding:16px}
+.hero{background:var(--band);color:#fbeef5;padding:22px 16px 18px}
+.hero p{color:#e5d2ec}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--bg)}
+.card.done{border-color:var(--ok)}
+.card h2{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h2 span{font-size:15px;font-weight:600;color:var(--mute)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ok)}
+.warn{border-left:4px solid var(--acc);padding:8px 10px;background:var(--soft);border-radius:6px;font-size:15px}
+.err{color:var(--bad);font-weight:600}
+.muted{color:var(--mute);font-size:15px}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer;touch-action:manipulation}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45}
+button.main{background:var(--band);border-color:var(--band);color:#fff}
+button.u{background:#0f7a48;border-color:#0f7a48;color:#fff}
+button.q{background:#b26a00;border-color:#b26a00;color:#fff}
+button.n{background:#8e1d3b;border-color:#8e1d3b;color:#fff}
+button.arm{outline:3px solid var(--acc);outline-offset:2px}
+select,input,textarea{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>*{flex:1 1 auto}
+.grow{flex:1 1 0}
+/* work view */
+#work{height:100%;display:none;flex-direction:column}
+#work.on{display:flex}
+.top{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--band);color:#fff}
+.top b{font-size:15px}
+.top .sp{flex:1}
+.top button{min-height:36px;padding:4px 10px;border-color:rgba(255,255,255,.35);background:transparent;color:#fff;font-size:15px}
+#stage{flex:1;display:flex;gap:8px;padding:8px;align-items:center;justify-content:center;min-height:0}
+#stage.v{flex-direction:column}
+.pane{position:relative;flex:none}
+.pane canvas{display:block;width:100%;height:100%;border-radius:6px;box-shadow:0 0 0 1px var(--line);touch-action:none;background:#fff}
+.pane .lab{position:absolute;left:6px;top:6px;font-size:13px;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(255,255,255,.88);color:#1d1230;pointer-events:none}
+.ctl{padding:6px 10px 10px;border-top:1px solid var(--line)}
+.read{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;min-height:20px;margin-bottom:6px}
+.status{font-size:14px;margin:4px 0;min-height:20px}
+.chip{display:inline-block;padding:1px 8px;border-radius:8px;font-weight:700;font-size:13px;color:#fff}
+.chip.usable{background:#0f7a48}.chip.uncertain{background:#b26a00}.chip.unusable{background:#8e1d3b}
+.small button{min-height:40px;padding:4px 10px;font-size:15px;font-weight:600}
+.flagrow{display:none;margin-top:6px}
+.flagrow.on{display:flex}
+.fb{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px;max-height:34vh;overflow:auto}
+.fb ul{margin:4px 0;padding-left:1.1em}
+dialog{border:0;border-radius:16px;padding:18px;max-width:min(92vw,440px);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,10,30,.55)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="view" id="keyview">
+  <div class="hero"><h1>Overlay review</h1><p>Enter the access code shown in the window on your computer.</p></div>
+  <form class="pad" id="keyform">
+    <label for="keyin">Access code</label>
+    <input id="keyin" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="text">
+    <p class="err" id="keyerr"></p>
+    <button class="main" type="submit">Continue</button>
+  </form>
+</section>
+
+<section class="view" id="home">
+  <div class="hero">
+    <h1>Overlay review</h1>
+    <p>Tap the matching nucleus (pink H&amp;E panel) and the target dot cluster (white panel), then choose an answer. Answers save on your computer as you go.</p>
+  </div>
+  <div class="pad">
+    <div id="cards"></div>
+    <p class="muted">New to this? <a href="toy.html" id="toylink">Try the four toy examples first</a>. They show exactly what to tap.</p>
+    <p class="muted" id="homemsg"></p>
+  </div>
+</section>
+
+<section class="view" id="done">
+  <div class="hero"><h1 id="donetitle">Audit complete</h1><p id="donetext">Results are scored by the coordinator.</p></div>
+  <div class="pad">
+    <div id="notesbox">
+      <h2>Optional notes</h2>
+      <p class="muted">Notes explain an answer. They never change it.</p>
+      <label for="noteitem">Item</label>
+      <select id="noteitem"></select>
+      <label for="notetext">Note</label>
+      <textarea id="notetext" rows="4" maxlength="2000"></textarea>
+      <div class="row" style="margin-top:8px"><button class="main" id="savenote">Save note</button></div>
+      <p class="muted" id="notemsg"></p>
+    </div>
+    <div class="row" style="margin-top:12px"><button id="reviewall">Review my answers</button><button id="gohome">Back to start</button></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="top">
+    <button id="homebtn" aria-label="Back to start">‹ Start</button>
+    <b id="title">Item</b><span class="sp"></span><b id="prog"></b>
+  </div>
+  <div id="stage">
+    <div class="pane" id="pane-he"><canvas id="cv-he" aria-label="H&E panel"></canvas><span class="lab">H&amp;E</span></div>
+    <div class="pane" id="pane-tx"><canvas id="cv-tx" aria-label="Dots panel"></canvas><span class="lab">Dots</span></div>
+  </div>
+  <div class="ctl">
+    <div class="read" id="read"></div>
+    <div class="status" id="status"></div>
+    <div class="row small">
+      <button id="prev">‹ Prev</button>
+      <button id="undo">Undo mark</button>
+      <button id="clear">Clear</button>
+      <button id="zout" aria-label="Zoom out">−</button>
+      <button id="zin" aria-label="Zoom in">+</button>
+      <button id="next">Next ›</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="u grow" id="b-usable">Usable</button>
+      <button class="q grow" id="b-uncertain">Uncertain</button>
+      <button class="n grow" id="b-unusable">Unusable</button>
+    </div>
+    <div class="row small" style="margin-top:8px">
+      <label class="row" style="flex:0 0 auto;gap:6px"><input type="checkbox" id="flag" style="width:24px;min-height:24px"> Flag</label>
+      <button id="retract" style="flex:0 0 auto">Remove answer</button>
+    </div>
+    <div class="flagrow row" id="flagrow"><select id="reason" aria-label="Flag reason"></select></div>
+    <div class="fb" id="fb" hidden></div>
+  </div>
+</section>
+
+<dialog id="dlg"><h2 id="dlgt"></h2><p id="dlgb"></p><div class="row"><button id="dlgno">Cancel</button><button class="main" id="dlgyes">Continue</button></div></dialog>
+
+<script>
+{
+const W = 30, IDLE = 60, MAXZ = 8;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const REASONS = {ambiguous_nucleus:'Ambiguous nucleus', multiple_candidates:'Several candidates', poor_image:'Poor image', no_nucleus:'No nucleus', other:'Other'};
+const NAMES = {practice:'Practice', reduced:'Reduced audit', full:'Full review'};
+
+let key = '';
+try { key = new URLSearchParams(location.search).get('k') || localStorage.getItem('s06k') || ''; } catch(e) {}
+
+async function api(path, body){
+  const opt = {headers:{'X-Audit-Key': key}, cache:'no-store'};
+  if(body !== undefined){ opt.method = 'POST'; opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+  let r;
+  try { r = await fetch(path, opt); } catch(e) { throw new Error('No connection to your computer. Check Wi-Fi and that the review window is still open.'); }
+  const j = await r.json().catch(() => ({}));
+  if(r.status === 401){ show('keyview'); throw new Error('Wrong access code.'); }
+  if(!r.ok) throw new Error(j.error || `Error ${r.status}`);
+  return j;
+}
+
+function show(id){
+  for(const v of document.querySelectorAll('.view')) v.classList.toggle('on', v.id === id);
+  $('work').classList.toggle('on', id === 'work');
+}
+
+function ask(title, body, yes){
+  return new Promise(res => {
+    $('dlgt').textContent = title; $('dlgb').textContent = body; $('dlgyes').textContent = yes || 'Continue';
+    const d = $('dlg');
+    const done = v => { d.close(); $('dlgyes').onclick = $('dlgno').onclick = null; res(v); };
+    $('dlgyes').onclick = () => done(true); $('dlgno').onclick = () => done(false);
+    d.showModal();
+  });
+}
+
+// ---------------- home
+let status = null;
+async function home(){
+  show('home');
+  $('homemsg').textContent = '';
+  try { status = await api('api/status'); } catch(e) { $('homemsg').textContent = e.message; return; }
+  const cards = [];
+  const p = status.practice;
+  cards.push(card('practice', 'Practice', p, 'Eight practice items with feedback. Not part of the audit.', p.ready, p.reason));
+  for(const m of status.modes){
+    let blurb = m.mode === 'reduced' ? 'Do this first. 60 random overlays plus checks.' : m.mode === 'full' ? 'All 360 overlays plus checks. Several sittings.' : 'Follow-up queue from the coordinator.';
+    cards.push(card(m.mode, NAMES[m.mode] || m.mode, m, blurb, m.ready, m.reason));
+  }
+  $('cards').innerHTML = cards.join('');
+}
+function card(mode, name, s, blurb, ready, reason){
+  const pct = s.total ? Math.round(100*s.done/s.total) : 0, complete = s.total && s.done === s.total;
+  const btn = ready ? `<button class="main" data-open="${esc(mode)}">${complete ? 'Review answers' : s.done ? 'Continue' : 'Start'}</button>` : '';
+  const why = !ready && reason ? `<p class="warn">${esc(reason)}</p>` : '';
+  return `<div class="card${complete ? ' done' : ''}"><h2>${esc(name)}<span>${s.done} of ${s.total}</span></h2><div class="bar"><i style="width:${pct}%"></i></div><p class="muted">${esc(blurb)}</p>${why}${btn}</div>`;
+}
+$('cards').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-open]'); if(!b) return;
+  const mode = b.dataset.open;
+  if(mode === 'full' && status){
+    const red = status.modes.find(m => m.mode === 'reduced');
+    if(red && red.done === 0){
+      const ok = await ask('Start the full review first?', 'Once the full review has any answer, the reduced audit can never be done. Unless the coordinator told you to skip it, do the reduced audit first.', 'Start full review');
+      if(!ok) return;
+    }
+  }
+  openMode(mode);
+});
+
+// ---------------- work
+let S = null; // session
+const view = {z:1, cx:15, cy:15};
+const pend = {he:null, tx:null, hist:[]};
+let active = 0, lastTick = 0, armedUnusable = false, imgs = {};
+
+function tick(){ const t = performance.now()/1000; if(lastTick) active += Math.min(IDLE, Math.max(0, t - lastTick)); lastTick = t; }
+
+async function openMode(mode){
+  try { S = await api(`api/items?mode=${encodeURIComponent(mode)}`); }
+  catch(e){ $('homemsg').textContent = e.message; return; }
+  S.mode = mode;
+  $('title').textContent = NAMES[mode] || mode;
+  show('work'); layout();
+  const first = S.items.findIndex(it => !it.answer);
+  if(first < 0){ showDone(); return; }
+  go(first);
+}
+
+async function go(i){
+  if(i < 0 || i >= S.items.length) return;
+  S.i = i; const it = S.items[i];
+  armedUnusable = false; setArm();
+  $('fb').hidden = true;
+  view.z = 1; view.cx = view.cy = 15;
+  const a = it.answer;
+  pend.he = a && a.he_um ? a.he_um.slice() : null; pend.tx = a && a.tx_um ? a.tx_um.slice() : null; pend.hist = [];
+  $('flag').checked = !!(a && a.flag); $('reason').value = (a && a.flag_reason) || ''; flagUI();
+  active = 0; lastTick = performance.now()/1000;
+  $('status').textContent = 'Loading…';
+  try { const o = await api('api/open', {mode:S.mode, index:i, item:it.item}); it.geom = o.geometry; }
+  catch(e){ $('status').innerHTML = `<span class="err">${esc(e.message)}</span>`; return; }
+  await loadImg(it);
+  if(S.i !== i) return;
+  status1(); draw(); prog();
+  const nx = S.items[i+1]; if(nx) loadImg(nx).catch(() => {});
+}
+
+function loadImg(it){
+  if(imgs[it.item]) return imgs[it.item];
+  imgs[it.item] = new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => res(im); im.onerror = () => { delete imgs[it.item]; rej(new Error('Image failed to load')); };
+    im.src = `png?mode=${encodeURIComponent(S.mode)}&item=${encodeURIComponent(it.item)}&k=${encodeURIComponent(key)}`;
+  });
+  const keys = Object.keys(imgs); if(keys.length > 6) delete imgs[keys[0]];
+  return imgs[it.item];
+}
+
+function prog(){
+  const done = S.items.filter(x => x.answer).length;
+  $('prog').textContent = `${S.i+1} / ${S.items.length} · ${done} done`;
+}
+
+function status1(msg){
+  const a = S.items[S.i].answer;
+  const saved = a ? `Saved: <span class="chip ${a.judgment}">${a.judgment}</span>${a.flag ? ' · flagged' : ''}. Change it by answering again. ` : '';
+  $('status').innerHTML = msg ? esc(msg) : saved || 'Tap the target cluster on Dots and its nucleus on H&amp;E. Drag to move, pinch to zoom.';
+  $('retract').disabled = !a;
+  $('read').textContent = `H&E: ${pt(pend.he)} · Dots: ${pt(pend.tx)}${pend.he && pend.tx ? ` · gap ${Math.hypot(pend.he[0]-pend.tx[0], pend.he[1]-pend.tx[1]).toFixed(1)} µm` : ''}`;
+}
+const pt = p => p ? `${p[0].toFixed(1)}, ${p[1].toFixed(1)}` : '–';
+
+function layout(){
+  const st = $('stage'), r = st.getBoundingClientRect();
+  const vert = r.height >= r.width;
+  st.classList.toggle('v', vert);
+  const gap = 8, pad = 16;
+  const s = vert ? Math.min(r.width - pad, (r.height - pad - gap)/2) : Math.min(r.height - pad, (r.width - pad - gap)/2);
+  for(const id of ['pane-he','pane-tx']){ const p = $(id); p.style.width = p.style.height = Math.max(120, Math.floor(s)) + 'px'; }
+  draw();
+}
+
+function clampView(){
+  view.z = Math.min(MAXZ, Math.max(1, view.z));
+  const h = W/view.z/2;
+  view.cx = Math.min(W-h, Math.max(h, view.cx)); view.cy = Math.min(W-h, Math.max(h, view.cy));
+}
+
+function draw(){
+  if(!S || S.i === undefined) return;
+  const it = S.items[S.i]; if(!it.geom) return;
+  const p = imgs[it.item]; if(!p) return;
+  p.then(im => {
+    if(S.items[S.i] !== it) return;
+    for(const panel of ['he','tx']){
+      const cv = $(`cv-${panel}`), dpr = Math.min(3, window.devicePixelRatio || 1);
+      const css = cv.clientWidth, n = Math.round(css*dpr);
+      if(!n) continue;
+      if(cv.width !== n){ cv.width = cv.height = n; }
+      const ctx = cv.getContext('2d'), b = it.geom[panel]; // [x0,y0,x1,y1] in PNG pixels
+      const vw = W/view.z, ux = view.cx - vw/2, uy = view.cy - vw/2;
+      const sx = b[0] + ux/W*(b[2]-b[0]), sy = b[1] + uy/W*(b[3]-b[1]);
+      const sw = vw/W*(b[2]-b[0]), sh = vw/W*(b[3]-b[1]);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,n,n);
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(im, sx, sy, sw, sh, 0, 0, n, n);
+      // 5 µm scale bar
+      const L = 5/vw*n;
+      if(L < n*.6){ ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(n*.04, n*.95, L, Math.max(3, n/120)); ctx.font = `600 ${Math.round(n/24)}px system-ui,sans-serif`; ctx.fillText('5 µm', n*.04, n*.935); }
+      const m = pend[panel];
+      if(m){
+        const x = (m[0]-ux)/vw*n, y = (m[1]-uy)/vw*n, R = Math.max(10*dpr, n/24);
+        ctx.lineWidth = Math.max(2.5*dpr, n/150);
+        for(const [col, w] of [['#fff', ctx.lineWidth+2*dpr], [panel === 'he' ? '#00a9bb' : '#ff5a1f', ctx.lineWidth]]){
+          ctx.strokeStyle = col; ctx.lineWidth = w;
+          ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x-R*1.6, y); ctx.lineTo(x-R*.5, y); ctx.moveTo(x+R*.5, y); ctx.lineTo(x+R*1.6, y); ctx.moveTo(x, y-R*1.6); ctx.lineTo(x, y-R*.5); ctx.moveTo(x, y+R*.5); ctx.lineTo(x, y+R*1.6); ctx.stroke();
+        }
+      }
+      if(S.practiceTruth && S.practiceTruth.item === it.item){
+        const t = S.practiceTruth[panel === 'he' ? 'he_um' : 'tx_um'];
+        if(t){ const x = (t[0]-ux)/vw*n, y = (t[1]-uy)/vw*n; ctx.setLineDash([6*dpr,5*dpr]); ctx.strokeStyle = '#2ecc71'; ctx.lineWidth = 3*dpr; ctx.beginPath(); ctx.arc(x, y, 5/vw*n/2*1.0, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+      }
+    }
+  }).catch(e => { $('status').innerHTML = `<span class="err">${esc(e.message)}</span>`; });
+}
+
+// gestures: one finger drag pans, two fingers pinch, a short still touch marks
+const ptrs = new Map(); let gest = null;
+for(const panel of ['he','tx']){
+  const cv = $(`cv-${panel}`);
+  cv.addEventListener('pointerdown', e => {
+    cv.setPointerCapture(e.pointerId); tick();
+    ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY, x0:e.clientX, y0:e.clientY, t0:performance.now(), panel});
+    if(ptrs.size === 2){ const [a,b] = [...ptrs.values()]; gest = {pinch:true, d:Math.hypot(a.x-b.x, a.y-b.y), z:view.z}; }
+    else if(ptrs.size === 1) gest = {pinch:false, moved:false};
+  });
+  cv.addEventListener('pointermove', e => {
+    const p = ptrs.get(e.pointerId); if(!p || !gest) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if(gest.pinch && ptrs.size === 2){
+      const [a,b] = [...ptrs.values()]; const d = Math.hypot(a.x-b.x, a.y-b.y);
+      if(gest.d > 0){ view.z = gest.z * d/gest.d; clampView(); draw(); }
+    } else if(!gest.pinch){
+      if(Math.hypot(e.clientX-p.x0, e.clientY-p.y0) > 8) gest.moved = true;
+      if(gest.moved && view.z > 1){ const s = W/view.z/cv.clientWidth; view.cx -= dx*s; view.cy -= dy*s; clampView(); draw(); }
+    }
+  });
+  const end = e => {
+    const p = ptrs.get(e.pointerId); if(!p) return;
+    ptrs.delete(e.pointerId);
+    if(gest && !gest.pinch && !gest.moved && e.type === 'pointerup' && performance.now() - p.t0 < 600){
+      const r = cv.getBoundingClientRect(), vw = W/view.z;
+      const x = view.cx - vw/2 + (e.clientX - r.left)/r.width*vw, y = view.cy - vw/2 + (e.clientY - r.top)/r.height*vw;
+      mark(panel, [Math.min(W, Math.max(0, x)), Math.min(W, Math.max(0, y))]);
+    }
+    if(ptrs.size === 0) gest = null;
+  };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('wheel', e => { e.preventDefault(); view.z *= e.deltaY < 0 ? 1.2 : 1/1.2; clampView(); draw(); }, {passive:false});
+}
+function mark(panel, p){
+  pend.hist.push([panel, pend[panel]]); pend[panel] = [+p[0].toFixed(3), +p[1].toFixed(3)];
+  armedUnusable = false; setArm(); status1(); draw();
+}
+
+$('undo').onclick = () => { tick(); const h = pend.hist.pop(); if(h){ pend[h[0]] = h[1]; status1(); draw(); } };
+$('clear').onclick = () => { tick(); pend.he = pend.tx = null; pend.hist = []; status1(); draw(); };
+$('zin').onclick = () => { tick(); view.z *= 1.4; clampView(); draw(); };
+$('zout').onclick = () => { tick(); view.z /= 1.4; clampView(); draw(); };
+$('prev').onclick = () => go(S.i - 1);
+$('next').onclick = () => go(S.i + 1);
+$('homebtn').onclick = () => home();
+$('flag').onchange = () => { tick(); flagUI(); };
+function flagUI(){ $('flagrow').classList.toggle('on', $('flag').checked); }
+$('reason').innerHTML = '<option value="">Choose a reason…</option>' + Object.entries(REASONS).map(([k,v]) => `<option value="${k}">${v}</option>`).join('');
+function setArm(){ $('b-unusable').classList.toggle('arm', armedUnusable); $('b-unusable').textContent = armedUnusable ? 'Tap again: clear marks & save' : 'Unusable'; }
+
+async function submit(j){
+  tick();
+  const it = S.items[S.i];
+  if(j === 'usable' && !(pend.he && pend.tx)){ status1('Usable needs a mark on both panels.'); return; }
+  if(j === 'unusable' && (pend.he || pend.tx)){
+    if(!armedUnusable){ armedUnusable = true; setArm(); status1('Unusable saves no marks. Tap Unusable again to clear the marks and save.'); return; }
+    pend.he = pend.tx = null;
+  }
+  const flag = $('flag').checked, reason = $('reason').value;
+  if(flag && !reason){ status1('Choose a reason for the flag first.'); $('reason').focus(); return; }
+  armedUnusable = false; setArm();
+  const body = {mode:S.mode, index:S.i, item:it.item, judgment:j, he_um:pend.he, tx_um:pend.tx, flag, flag_reason:flag ? reason : null, active_seconds:+active.toFixed(3)};
+  for(const b of document.querySelectorAll('#work button')) b.disabled = true;
+  try {
+    const r = await api('api/submit', body);
+    it.answer = r.answer;
+    if(r.feedback){ S.practiceTruth = Object.assign({item:it.item}, r.truth || {}); feedback(r.feedback); draw(); prog(); status1(); return; }
+    prog(); nextOpen();
+  } catch(e){ status1(); $('status').innerHTML = `<span class="err">Not saved: ${esc(e.message)}</span> Try again.`; }
+  finally { for(const b of document.querySelectorAll('#work button')) b.disabled = false; $('retract').disabled = !S.items[S.i].answer; }
+}
+function nextOpen(){
+  const n = S.items.length;
+  for(let k = 1; k <= n; k++){ const i = (S.i + k) % n; if(!S.items[i].answer){ go(i); return; } }
+  showDone();
+}
+function feedback(f){
+  const ok = f.judgment_correct;
+  $('fb').hidden = false;
+  $('fb').style.borderColor = ok ? 'var(--ok)' : 'var(--bad)';
+  $('fb').innerHTML = `<b>${ok ? 'Matches the expected answer.' : 'Not the expected answer.'}</b> Expected: ${esc(f.expected)}. The green dashed circles show the expected positions.<ul>${f.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul><button class="main" id="fbnext">Next practice item</button>`;
+  $('fbnext').onclick = () => { S.practiceTruth = null; nextOpen(); };
+}
+for(const j of ['usable','uncertain','unusable']) $(`b-${j}`).onclick = () => submit(j);
+
+$('retract').onclick = async () => {
+  const it = S.items[S.i]; if(!it.answer) return;
+  if(!await ask('Remove this answer?', 'The item goes back to unanswered. Your other answers are not affected.', 'Remove')) return;
+  try { await api('api/retract', {mode:S.mode, index:S.i, item:it.item}); it.answer = null; go(S.i); }
+  catch(e){ status1(); $('status').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+};
+
+function showDone(){
+  show('done');
+  const prac = S.mode === 'practice';
+  $('donetitle').textContent = prac ? 'Practice complete' : 'Audit complete';
+  $('donetext').textContent = prac ? 'You can start the audit from the start screen.' : 'Every item has an answer. Results are scored by the coordinator.';
+  $('notesbox').hidden = prac;
+  $('noteitem').innerHTML = S.items.map((it, i) => `<option value="${esc(it.item)}">${i+1}. ${esc(it.item)}</option>`).join('');
+  $('notemsg').textContent = '';
+}
+$('savenote').onclick = async () => {
+  try { await api('api/note', {mode:S.mode, item:$('noteitem').value, text:$('notetext').value}); $('notemsg').textContent = 'Note saved.'; $('notetext').value = ''; }
+  catch(e){ $('notemsg').textContent = e.message; }
+};
+$('reviewall').onclick = () => { show('work'); layout(); go(0); };
+$('gohome').onclick = () => home();
+
+document.addEventListener('keydown', e => {
+  if(!$('work').classList.contains('on') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  const k = e.key;
+  if(k === 'u' || k === 'U') submit('usable'); else if(k === 'n' || k === 'N') submit('unusable'); else if(k === '?') submit('uncertain');
+  else if(k === 'ArrowLeft') go(S.i - 1); else if(k === 'ArrowRight') go(S.i + 1);
+  else if(k === '+' || k === '=') $('zin').click(); else if(k === '-') $('zout').click(); else if(k === '0'){ view.z = 1; clampView(); draw(); }
+  else if((e.ctrlKey || e.metaKey) && k === 'z') $('undo').click();
+});
+
+const ro = new ResizeObserver(() => { if($('work').classList.contains('on')) layout(); });
+ro.observe($('stage'));
+
+$('keyform').addEventListener('submit', async e => {
+  e.preventDefault(); key = $('keyin').value.trim().toLowerCase();
+  try { await api('api/status'); try { localStorage.setItem('s06k', key); } catch(_) {} home(); }
+  catch(err){ $('keyerr').textContent = err.message; }
+});
+
+if(key){
+  try { localStorage.setItem('s06k', key); } catch(_) {}
+  if(location.search) history.replaceState(null, '', location.pathname);
+  home();
+} else show('keyview');
+}
+</script>
+</body>
+</html>

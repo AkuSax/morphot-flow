@@ -1,0 +1,40 @@
+id,study,donor,block,slide,source,unknown
+NB01,GSE351850 breast atlas,P17,,P17_Xe5k.ome.tif,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NB02,GSE351850 breast atlas,P22,,P22_Xe5k.ome.tif,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NB03,GSE351850 breast atlas,P24,,P24_Xe5k.ome.tif,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NB04,GSE351850 breast atlas,P26,,P26_Xe5k.ome.tif,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NB05,GSE351850 breast atlas,P29,,P29_Xe5k.ome.tif,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NB06,GSE351850 breast atlas,P32,,P32_Xe5k.ome.tif,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NC05,GSE311609 lung and breast,L1,,GSE311609_hne_NSCLC_5k_L1_L1_NSCLC_5k_L3_L3_NSCLC_5k_L6_L6.ndpi,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NC06,GSE311609 lung and breast,L3,,GSE311609_hne_NSCLC_5k_L1_L1_NSCLC_5k_L3_L3_NSCLC_5k_L6_L6.ndpi,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NC07,GSE311609 lung and breast,L5,,GSE311609_hne_NSCLC_5k_L5_L5_NSCLC_5k_L7_L7_NSCLC_5k_L8_L8.ndpi,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NC08,GSE311609 lung and breast,L6,,GSE311609_hne_NSCLC_5k_L1_L1_NSCLC_5k_L3_L3_NSCLC_5k_L6_L6.ndpi,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+ND01,GSE349917 brain tumours,,,GSE349917_Breast.H_E.ome.tif.gz,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,donor; block; other slide links
+ND02,GSE349917 brain tumours,,,GSE349917_GBM_H_E.ome.tif.gz,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,donor; block; other slide links
+ND03,GSE349917 brain tumours,,,GSE349917_Grade3_H_E.ome.tif.gz,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,donor; block; other slide links
+ND04,GSE349917 brain tumours,,,GSE349917_Kidney_H_E.ome.tif.gz,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,donor; block; other slide links
+ND05,GSE349917 brain tumours,,,GSE349917_Lung.H_E.ome.tif.gz,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,donor; block; other slide links
+ND06,GSE349917 brain tumours,,,GSE349917_Melanoma_H_E.ome.tif.gz,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,donor; block; other slide links
+ND07,GSE349917 brain tumours,,,GSE349917_Normal.H_E.ome.tif.gz,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,donor; block; other slide links
+ND08,GSE349917 brain tumours,,,GSE349917_Thyroid_H_E.ome.tif.gz,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,donor; block; other slide links
+NE01,GSE312932 systemic sclerosis skin,SSc1,,0041183,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NE02,GSE312932 systemic sclerosis skin,SSc2,,0041183,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NE03,GSE312932 systemic sclerosis skin,SSc3,,0041183,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NE04,GSE312932 systemic sclerosis skin,SSc4,,0041183,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NE05,GSE312932 systemic sclerosis skin,SSc5,,0041183,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NE06,GSE312932 systemic sclerosis skin,SSc6,,0041181,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NE07,GSE312932 systemic sclerosis skin,SSc7,,0041181,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NE08,GSE312932 systemic sclerosis skin,SSc8,,0041181,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NF01,GSE335962 bone marrow,CH02,,GSM9824312_CH02.ome.tif.gz,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NF02,GSE335962 bone marrow,CH15,,GSM9824313_CH15.ome.tif.gz,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NF03,GSE335962 bone marrow,NC03,,GSM9824314_NC03.ome.tif.gz,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NG01,GSE300147 head and neck,1,,GSM9054471_Nov_21_24_230322.tif.gz,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NG03,GSE300147 head and neck,12,,GSM9054474_Sept_11_24_231004B-2.tif.gz,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NG08,GSE300147 head and neck,20,,GSM9054483_Sept_11_24_240109.tif.gz,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NH01,Zenodo 15789780 kidney,biopsies of regions 1 and 3,,0060390.tiff,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NH03,Zenodo 15789780 kidney,biopsies of regions 1 and 3,,0060390.tiff,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NH04,Zenodo 15789780 kidney,biopsies of regions 2 and 4,,0060390.tiff,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,block; other slide links
+NI01,Zenodo 17508360 diabetic skin,,,20x_24-709_0020742.ome.tif,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,donor; block; other slide links
+NI02,Zenodo 17508360 diabetic skin,,,20x_24-709_0020742.ome.tif,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,donor; block; other slide links
+NI03,Zenodo 17508360 diabetic skin,,,20x_24-709_0020742.ome.tif,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,donor; block; other slide links
+NI04,Zenodo 17508360 diabetic skin,,,20x_24-709_0020742.ome.tif,explore/vm/new_manifest.json; explore/v2/a1_data_audit/manifest.json,donor; block; other slide links

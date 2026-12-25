@@ -1,0 +1,4210 @@
+{
+ "sections": {
+  "hest": 60,
+  "new": 39
+ },
+ "genes": {
+  "hest": 6008,
+  "new": 5704,
+  "both": 5316
+ },
+ "leaf": {
+  "Epithelial": {
+   "group": "Lineage",
+   "genes": 48,
+   "measured_new": 30,
+   "in_5_or_more_new_studies": 18,
+   "in_6_or_more": 13,
+   "median_hest_titles": 6.0,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 23.0,
+    "GSE311609 lung and breast": 18.0,
+    "GSE349917 brain tumours": 6.0,
+    "GSE312932 systemic sclerosis skin": 23.0,
+    "GSE335962 bone marrow": 18.0,
+    "GSE300147 head and neck": 7.0,
+    "Zenodo 15789780 kidney": 18.0,
+    "Zenodo 17508360 diabetic skin": 10.0
+   },
+   "studies_with_3_genes": 8,
+   "table": [
+    {
+     "gene": "EPCAM",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 15,
+     "hest_titles": 28,
+     "hest_sections": 54
+    },
+    {
+     "gene": "CDH1",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 22
+    },
+    {
+     "gene": "KRT1",
+     "new_studies": 2,
+     "new_sections": 12,
+     "hest_units": 2,
+     "hest_titles": 3,
+     "hest_sections": 6
+    },
+    {
+     "gene": "KRT5",
+     "new_studies": 1,
+     "new_sections": 6,
+     "hest_units": 4,
+     "hest_titles": 8,
+     "hest_sections": 25
+    },
+    {
+     "gene": "KRT6A",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 1,
+     "hest_titles": 1,
+     "hest_sections": 2
+    },
+    {
+     "gene": "KRT6B",
+     "new_studies": 2,
+     "new_sections": 11,
+     "hest_units": 2,
+     "hest_titles": 5,
+     "hest_sections": 21
+    },
+    {
+     "gene": "KRT7",
+     "new_studies": 1,
+     "new_sections": 3,
+     "hest_units": 10,
+     "hest_titles": 15,
+     "hest_sections": 26
+    },
+    {
+     "gene": "KRT8",
+     "new_studies": 1,
+     "new_sections": 6,
+     "hest_units": 4,
+     "hest_titles": 6,
+     "hest_sections": 12
+    },
+    {
+     "gene": "KRT10",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "KRT14",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 3,
+     "hest_titles": 6,
+     "hest_sections": 23
+    },
+    {
+     "gene": "KRT15",
+     "new_studies": 3,
+     "new_sections": 17,
+     "hest_units": 5,
+     "hest_titles": 6,
+     "hest_sections": 19
+    },
+    {
+     "gene": "KRT16",
+     "new_studies": 2,
+     "new_sections": 12,
+     "hest_units": 2,
+     "hest_titles": 3,
+     "hest_sections": 4
+    },
+    {
+     "gene": "KRT17",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 3,
+     "hest_titles": 4,
+     "hest_sections": 16
+    },
+    {
+     "gene": "KRT18",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 2,
+     "hest_titles": 3,
+     "hest_sections": 4
+    },
+    {
+     "gene": "KRT19",
+     "new_studies": 1,
+     "new_sections": 6,
+     "hest_units": 1,
+     "hest_titles": 1,
+     "hest_sections": 12
+    },
+    {
+     "gene": "KRT20",
+     "new_studies": 6,
+     "new_sections": 23,
+     "hest_units": 12,
+     "hest_titles": 18,
+     "hest_sections": 25
+    },
+    {
+     "gene": "KRT23",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 3,
+     "hest_titles": 6,
+     "hest_sections": 24
+    },
+    {
+     "gene": "MUC1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 12
+    },
+    {
+     "gene": "CLDN1",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 7,
+     "hest_titles": 10,
+     "hest_sections": 11
+    },
+    {
+     "gene": "CLDN3",
+     "new_studies": 1,
+     "new_sections": 8,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "CLDN4",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 4,
+     "hest_titles": 5,
+     "hest_sections": 18
+    },
+    {
+     "gene": "CLDN7",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "ELF3",
+     "new_studies": 1,
+     "new_sections": 6,
+     "hest_units": 2,
+     "hest_titles": 2,
+     "hest_sections": 3
+    },
+    {
+     "gene": "EHF",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 11,
+     "hest_titles": 17,
+     "hest_sections": 25
+    },
+    {
+     "gene": "TACSTD2",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 5,
+     "hest_titles": 9,
+     "hest_sections": 26
+    },
+    {
+     "gene": "ESRP1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "GRHL2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "AGR2",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 2,
+     "hest_titles": 2,
+     "hest_sections": 2
+    },
+    {
+     "gene": "AGR3",
+     "new_studies": 6,
+     "new_sections": 26,
+     "hest_units": 14,
+     "hest_titles": 23,
+     "hest_sections": 49
+    },
+    {
+     "gene": "FOXA1",
+     "new_studies": 6,
+     "new_sections": 26,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 45
+    },
+    {
+     "gene": "TP63",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 11,
+     "hest_sections": 26
+    },
+    {
+     "gene": "DSG1",
+     "new_studies": 6,
+     "new_sections": 26,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "DSG2",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "DSG3",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "DSP",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 5,
+     "hest_titles": 9,
+     "hest_sections": 25
+    },
+    {
+     "gene": "DSC2",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 2,
+     "hest_titles": 4,
+     "hest_sections": 9
+    },
+    {
+     "gene": "DSC3",
+     "new_studies": 2,
+     "new_sections": 12,
+     "hest_units": 2,
+     "hest_titles": 2,
+     "hest_sections": 2
+    },
+    {
+     "gene": "COL17A1",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 43
+    },
+    {
+     "gene": "SFN",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "ERBB3",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 14
+    },
+    {
+     "gene": "S100A14",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 4,
+     "hest_titles": 8,
+     "hest_sections": 25
+    },
+    {
+     "gene": "RAB25",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "PKP1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "PKP3",
+     "new_studies": 1,
+     "new_sections": 4,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "SPINT1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "SPINT2",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "OCLN",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "F11R",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    }
+   ]
+  },
+  "T/NK": {
+   "group": "Lineage",
+   "genes": 32,
+   "measured_new": 31,
+   "in_5_or_more_new_studies": 24,
+   "in_6_or_more": 18,
+   "median_hest_titles": 21.0,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 23.0,
+    "GSE311609 lung and breast": 23.0,
+    "GSE349917 brain tumours": 10.0,
+    "GSE312932 systemic sclerosis skin": 26.5,
+    "GSE335962 bone marrow": 28.0,
+    "GSE300147 head and neck": 22.0,
+    "Zenodo 15789780 kidney": 23.0,
+    "Zenodo 17508360 diabetic skin": 14.0
+   },
+   "studies_with_3_genes": 8,
+   "table": [
+    {
+     "gene": "CD3D",
+     "new_studies": 2,
+     "new_sections": 6,
+     "hest_units": 13,
+     "hest_titles": 23,
+     "hest_sections": 34
+    },
+    {
+     "gene": "CD3E",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 31,
+     "hest_sections": 60
+    },
+    {
+     "gene": "CD3G",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 10,
+     "hest_titles": 16,
+     "hest_sections": 27
+    },
+    {
+     "gene": "CD2",
+     "new_studies": 7,
+     "new_sections": 35,
+     "hest_units": 13,
+     "hest_titles": 24,
+     "hest_sections": 37
+    },
+    {
+     "gene": "CD7",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 8,
+     "hest_titles": 10,
+     "hest_sections": 14
+    },
+    {
+     "gene": "CD5",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 10,
+     "hest_sections": 14
+    },
+    {
+     "gene": "CD247",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 15,
+     "hest_titles": 26,
+     "hest_sections": 41
+    },
+    {
+     "gene": "TRAC",
+     "new_studies": 4,
+     "new_sections": 22,
+     "hest_units": 14,
+     "hest_titles": 20,
+     "hest_sections": 46
+    },
+    {
+     "gene": "TRBC1",
+     "new_studies": 1,
+     "new_sections": 3,
+     "hest_units": 4,
+     "hest_titles": 5,
+     "hest_sections": 9
+    },
+    {
+     "gene": "TRBC2",
+     "new_studies": 3,
+     "new_sections": 13,
+     "hest_units": 1,
+     "hest_titles": 2,
+     "hest_sections": 5
+    },
+    {
+     "gene": "TRDC",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 6,
+     "hest_titles": 7,
+     "hest_sections": 8
+    },
+    {
+     "gene": "CD8A",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 31,
+     "hest_sections": 60
+    },
+    {
+     "gene": "CD8B",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 11,
+     "hest_titles": 16,
+     "hest_sections": 24
+    },
+    {
+     "gene": "IL7R",
+     "new_studies": 5,
+     "new_sections": 23,
+     "hest_units": 14,
+     "hest_titles": 26,
+     "hest_sections": 52
+    },
+    {
+     "gene": "KLRB1",
+     "new_studies": 7,
+     "new_sections": 35,
+     "hest_units": 15,
+     "hest_titles": 30,
+     "hest_sections": 48
+    },
+    {
+     "gene": "KLRD1",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 15,
+     "hest_titles": 29,
+     "hest_sections": 45
+    },
+    {
+     "gene": "KLRC1",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 15,
+     "hest_titles": 26,
+     "hest_sections": 41
+    },
+    {
+     "gene": "NKG7",
+     "new_studies": 3,
+     "new_sections": 14,
+     "hest_units": 13,
+     "hest_titles": 23,
+     "hest_sections": 38
+    },
+    {
+     "gene": "GNLY",
+     "new_studies": 3,
+     "new_sections": 14,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 37
+    },
+    {
+     "gene": "GZMA",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 15,
+     "hest_titles": 29,
+     "hest_sections": 47
+    },
+    {
+     "gene": "GZMK",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 30,
+     "hest_sections": 46
+    },
+    {
+     "gene": "GZMH",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 14
+    },
+    {
+     "gene": "PRF1",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 29,
+     "hest_sections": 43
+    },
+    {
+     "gene": "CCL5",
+     "new_studies": 4,
+     "new_sections": 22,
+     "hest_units": 13,
+     "hest_titles": 23,
+     "hest_sections": 49
+    },
+    {
+     "gene": "THEMIS",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "CD28",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 32
+    },
+    {
+     "gene": "TBX21",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 14
+    },
+    {
+     "gene": "EOMES",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 14
+    },
+    {
+     "gene": "TCF7",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 12,
+     "hest_titles": 18,
+     "hest_sections": 24
+    },
+    {
+     "gene": "LCK",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 10,
+     "hest_titles": 15,
+     "hest_sections": 19
+    },
+    {
+     "gene": "CD96",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 11
+    },
+    {
+     "gene": "SKAP1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    }
+   ]
+  },
+  "B/plasma": {
+   "group": "Lineage",
+   "genes": 25,
+   "measured_new": 22,
+   "in_5_or_more_new_studies": 19,
+   "in_6_or_more": 11,
+   "median_hest_titles": 14.0,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 19.0,
+    "GSE311609 lung and breast": 19.0,
+    "GSE349917 brain tumours": 0.0,
+    "GSE312932 systemic sclerosis skin": 18.5,
+    "GSE335962 bone marrow": 22.0,
+    "GSE300147 head and neck": 9.0,
+    "Zenodo 15789780 kidney": 16.0,
+    "Zenodo 17508360 diabetic skin": 8.0
+   },
+   "studies_with_3_genes": 7,
+   "table": [
+    {
+     "gene": "MS4A1",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 30,
+     "hest_sections": 59
+    },
+    {
+     "gene": "CD79A",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 30,
+     "hest_sections": 48
+    },
+    {
+     "gene": "CD79B",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 12,
+     "hest_titles": 19,
+     "hest_sections": 30
+    },
+    {
+     "gene": "CD19",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 26,
+     "hest_sections": 41
+    },
+    {
+     "gene": "CD22",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "BANK1",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 15,
+     "hest_titles": 29,
+     "hest_sections": 58
+    },
+    {
+     "gene": "BLK",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 9,
+     "hest_sections": 12
+    },
+    {
+     "gene": "PAX5",
+     "new_studies": 5,
+     "new_sections": 23,
+     "hest_units": 10,
+     "hest_titles": 15,
+     "hest_sections": 19
+    },
+    {
+     "gene": "FCER2",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 10,
+     "hest_titles": 16,
+     "hest_sections": 20
+    },
+    {
+     "gene": "CR2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 10,
+     "hest_sections": 11
+    },
+    {
+     "gene": "TNFRSF13C",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 11,
+     "hest_titles": 14,
+     "hest_sections": 29
+    },
+    {
+     "gene": "TNFRSF13B",
+     "new_studies": 7,
+     "new_sections": 28,
+     "hest_units": 11,
+     "hest_titles": 17,
+     "hest_sections": 25
+    },
+    {
+     "gene": "TNFRSF17",
+     "new_studies": 7,
+     "new_sections": 30,
+     "hest_units": 15,
+     "hest_titles": 30,
+     "hest_sections": 46
+    },
+    {
+     "gene": "TCL1A",
+     "new_studies": 6,
+     "new_sections": 24,
+     "hest_units": 15,
+     "hest_titles": 28,
+     "hest_sections": 46
+    },
+    {
+     "gene": "MZB1",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 29,
+     "hest_sections": 46
+    },
+    {
+     "gene": "DERL3",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 14,
+     "hest_titles": 27,
+     "hest_sections": 40
+    },
+    {
+     "gene": "JCHAIN",
+     "new_studies": 1,
+     "new_sections": 3,
+     "hest_units": 5,
+     "hest_titles": 5,
+     "hest_sections": 5
+    },
+    {
+     "gene": "IGHG1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 5,
+     "hest_titles": 5,
+     "hest_sections": 5
+    },
+    {
+     "gene": "IGHG2",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 5,
+     "hest_titles": 5,
+     "hest_sections": 5
+    },
+    {
+     "gene": "IGHA1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "IGHM",
+     "new_studies": 1,
+     "new_sections": 3,
+     "hest_units": 5,
+     "hest_titles": 5,
+     "hest_sections": 5
+    },
+    {
+     "gene": "IGKC",
+     "new_studies": 1,
+     "new_sections": 3,
+     "hest_units": 5,
+     "hest_titles": 5,
+     "hest_sections": 5
+    },
+    {
+     "gene": "FCRL5",
+     "new_studies": 5,
+     "new_sections": 23,
+     "hest_units": 7,
+     "hest_titles": 10,
+     "hest_sections": 11
+    },
+    {
+     "gene": "FCRLA",
+     "new_studies": 5,
+     "new_sections": 22,
+     "hest_units": 8,
+     "hest_titles": 11,
+     "hest_sections": 17
+    },
+    {
+     "gene": "POU2AF1",
+     "new_studies": 5,
+     "new_sections": 23,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 10
+    }
+   ]
+  },
+  "Myeloid": {
+   "group": "Lineage",
+   "genes": 44,
+   "measured_new": 39,
+   "in_5_or_more_new_studies": 31,
+   "in_6_or_more": 28,
+   "median_hest_titles": 17.0,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 34.0,
+    "GSE311609 lung and breast": 30.0,
+    "GSE349917 brain tumours": 16.0,
+    "GSE312932 systemic sclerosis skin": 32.0,
+    "GSE335962 bone marrow": 32.0,
+    "GSE300147 head and neck": 23.0,
+    "Zenodo 15789780 kidney": 30.0,
+    "Zenodo 17508360 diabetic skin": 17.0
+   },
+   "studies_with_3_genes": 8,
+   "table": [
+    {
+     "gene": "CD68",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 15,
+     "hest_titles": 30,
+     "hest_sections": 58
+    },
+    {
+     "gene": "CD163",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 15,
+     "hest_titles": 30,
+     "hest_sections": 59
+    },
+    {
+     "gene": "CD14",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 15,
+     "hest_titles": 29,
+     "hest_sections": 47
+    },
+    {
+     "gene": "MRC1",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 23,
+     "hest_sections": 39
+    },
+    {
+     "gene": "CSF1R",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 10,
+     "hest_titles": 14,
+     "hest_sections": 15
+    },
+    {
+     "gene": "AIF1",
+     "new_studies": 4,
+     "new_sections": 18,
+     "hest_units": 14,
+     "hest_titles": 24,
+     "hest_sections": 36
+    },
+    {
+     "gene": "ITGAM",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 12,
+     "hest_titles": 17,
+     "hest_sections": 24
+    },
+    {
+     "gene": "ITGAX",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 12,
+     "hest_titles": 20,
+     "hest_sections": 39
+    },
+    {
+     "gene": "FCGR3A",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 15,
+     "hest_titles": 27,
+     "hest_sections": 44
+    },
+    {
+     "gene": "FCGR1A",
+     "new_studies": 7,
+     "new_sections": 35,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 30
+    },
+    {
+     "gene": "FCGR2A",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 14
+    },
+    {
+     "gene": "LYZ",
+     "new_studies": 1,
+     "new_sections": 6,
+     "hest_units": 4,
+     "hest_titles": 8,
+     "hest_sections": 25
+    },
+    {
+     "gene": "MARCO",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 32
+    },
+    {
+     "gene": "VSIG4",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 30
+    },
+    {
+     "gene": "C1QA",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 4,
+     "hest_titles": 8,
+     "hest_sections": 16
+    },
+    {
+     "gene": "C1QB",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 5,
+     "hest_titles": 7,
+     "hest_sections": 10
+    },
+    {
+     "gene": "C1QC",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 6,
+     "hest_titles": 9,
+     "hest_sections": 18
+    },
+    {
+     "gene": "MS4A4A",
+     "new_studies": 1,
+     "new_sections": 3,
+     "hest_units": 9,
+     "hest_titles": 13,
+     "hest_sections": 19
+    },
+    {
+     "gene": "MS4A6A",
+     "new_studies": 2,
+     "new_sections": 11,
+     "hest_units": 10,
+     "hest_titles": 14,
+     "hest_sections": 20
+    },
+    {
+     "gene": "MS4A7",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 2,
+     "hest_titles": 3,
+     "hest_sections": 7
+    },
+    {
+     "gene": "TYROBP",
+     "new_studies": 2,
+     "new_sections": 11,
+     "hest_units": 2,
+     "hest_titles": 3,
+     "hest_sections": 4
+    },
+    {
+     "gene": "FCER1G",
+     "new_studies": 1,
+     "new_sections": 8,
+     "hest_units": 4,
+     "hest_titles": 7,
+     "hest_sections": 13
+    },
+    {
+     "gene": "CD86",
+     "new_studies": 7,
+     "new_sections": 35,
+     "hest_units": 15,
+     "hest_titles": 26,
+     "hest_sections": 39
+    },
+    {
+     "gene": "TREM2",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 32
+    },
+    {
+     "gene": "SPI1",
+     "new_studies": 7,
+     "new_sections": 35,
+     "hest_units": 12,
+     "hest_titles": 20,
+     "hest_sections": 27
+    },
+    {
+     "gene": "LILRB2",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 30
+    },
+    {
+     "gene": "LILRB4",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 30
+    },
+    {
+     "gene": "CLEC10A",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 13,
+     "hest_titles": 25,
+     "hest_sections": 35
+    },
+    {
+     "gene": "CD1C",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 14,
+     "hest_titles": 24,
+     "hest_sections": 35
+    },
+    {
+     "gene": "FCN1",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 13,
+     "hest_titles": 20,
+     "hest_sections": 33
+    },
+    {
+     "gene": "S100A8",
+     "new_studies": 1,
+     "new_sections": 6,
+     "hest_units": 3,
+     "hest_titles": 6,
+     "hest_sections": 23
+    },
+    {
+     "gene": "S100A9",
+     "new_studies": 1,
+     "new_sections": 6,
+     "hest_units": 7,
+     "hest_titles": 7,
+     "hest_sections": 19
+    },
+    {
+     "gene": "CD5L",
+     "new_studies": 6,
+     "new_sections": 26,
+     "hest_units": 11,
+     "hest_titles": 17,
+     "hest_sections": 24
+    },
+    {
+     "gene": "CPVL",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 10,
+     "hest_sections": 11
+    },
+    {
+     "gene": "STAB1",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 12
+    },
+    {
+     "gene": "PLA2G7",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 30
+    },
+    {
+     "gene": "GPR34",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 9,
+     "hest_titles": 12,
+     "hest_sections": 14
+    },
+    {
+     "gene": "P2RY12",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "P2RY13",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 6,
+     "hest_titles": 7,
+     "hest_sections": 8
+    },
+    {
+     "gene": "FPR1",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "SIRPA",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "CPA3",
+     "new_studies": 5,
+     "new_sections": 23,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 48
+    },
+    {
+     "gene": "TPSAB1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 3,
+     "hest_titles": 5,
+     "hest_sections": 11
+    },
+    {
+     "gene": "MS4A2",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 13,
+     "hest_titles": 24,
+     "hest_sections": 35
+    }
+   ]
+  },
+  "Endothelial": {
+   "group": "Lineage",
+   "genes": 32,
+   "measured_new": 31,
+   "in_5_or_more_new_studies": 27,
+   "in_6_or_more": 24,
+   "median_hest_titles": 16.0,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 28.0,
+    "GSE311609 lung and breast": 25.0,
+    "GSE349917 brain tumours": 16.0,
+    "GSE312932 systemic sclerosis skin": 28.0,
+    "GSE335962 bone marrow": 27.0,
+    "GSE300147 head and neck": 17.0,
+    "Zenodo 15789780 kidney": 25.0,
+    "Zenodo 17508360 diabetic skin": 13.0
+   },
+   "studies_with_3_genes": 8,
+   "table": [
+    {
+     "gene": "PECAM1",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 14,
+     "hest_titles": 28,
+     "hest_sections": 55
+    },
+    {
+     "gene": "VWF",
+     "new_studies": 6,
+     "new_sections": 31,
+     "hest_units": 12,
+     "hest_titles": 21,
+     "hest_sections": 46
+    },
+    {
+     "gene": "CDH5",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 8,
+     "hest_titles": 11,
+     "hest_sections": 14
+    },
+    {
+     "gene": "KDR",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 9,
+     "hest_titles": 12,
+     "hest_sections": 21
+    },
+    {
+     "gene": "CLDN5",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 8,
+     "hest_titles": 11,
+     "hest_sections": 16
+    },
+    {
+     "gene": "EGFL7",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 14,
+     "hest_titles": 24,
+     "hest_sections": 36
+    },
+    {
+     "gene": "CLEC14A",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 14,
+     "hest_titles": 25,
+     "hest_sections": 48
+    },
+    {
+     "gene": "ERG",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 11,
+     "hest_titles": 17,
+     "hest_sections": 24
+    },
+    {
+     "gene": "TEK",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "TIE1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "ROBO4",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "ESAM",
+     "new_studies": 1,
+     "new_sections": 8,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "EMCN",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "PLVAP",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 11,
+     "hest_titles": 18,
+     "hest_sections": 35
+    },
+    {
+     "gene": "FLT1",
+     "new_studies": 4,
+     "new_sections": 21,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 19
+    },
+    {
+     "gene": "FLT4",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "SOX17",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 15,
+     "hest_titles": 28,
+     "hest_sections": 40
+    },
+    {
+     "gene": "SOX18",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 14,
+     "hest_titles": 24,
+     "hest_sections": 36
+    },
+    {
+     "gene": "MMRN2",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 13,
+     "hest_titles": 21,
+     "hest_sections": 33
+    },
+    {
+     "gene": "ADGRL4",
+     "new_studies": 7,
+     "new_sections": 35,
+     "hest_units": 12,
+     "hest_titles": 18,
+     "hest_sections": 29
+    },
+    {
+     "gene": "CD93",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 14,
+     "hest_titles": 26,
+     "hest_sections": 38
+    },
+    {
+     "gene": "CD34",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 12,
+     "hest_titles": 21,
+     "hest_sections": 31
+    },
+    {
+     "gene": "ENG",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 9,
+     "hest_sections": 12
+    },
+    {
+     "gene": "NOS3",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "CAVIN2",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 14,
+     "hest_titles": 22,
+     "hest_sections": 34
+    },
+    {
+     "gene": "SELE",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 12,
+     "hest_titles": 20,
+     "hest_sections": 28
+    },
+    {
+     "gene": "ACKR1",
+     "new_studies": 3,
+     "new_sections": 13,
+     "hest_units": 11,
+     "hest_titles": 14,
+     "hest_sections": 22
+    },
+    {
+     "gene": "PROX1",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 12,
+     "hest_titles": 24,
+     "hest_sections": 37
+    },
+    {
+     "gene": "LYVE1",
+     "new_studies": 5,
+     "new_sections": 29,
+     "hest_units": 11,
+     "hest_titles": 19,
+     "hest_sections": 40
+    },
+    {
+     "gene": "DLL4",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "CALCRL",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 10,
+     "hest_sections": 11
+    },
+    {
+     "gene": "ECSCR",
+     "new_studies": 1,
+     "new_sections": 3,
+     "hest_units": 9,
+     "hest_titles": 15,
+     "hest_sections": 21
+    }
+   ]
+  },
+  "Fibroblast/mural": {
+   "group": "Lineage",
+   "genes": 28,
+   "measured_new": 28,
+   "in_5_or_more_new_studies": 18,
+   "in_6_or_more": 15,
+   "median_hest_titles": 15.5,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 25.0,
+    "GSE311609 lung and breast": 16.0,
+    "GSE349917 brain tumours": 10.0,
+    "GSE312932 systemic sclerosis skin": 22.0,
+    "GSE335962 bone marrow": 18.0,
+    "GSE300147 head and neck": 17.0,
+    "Zenodo 15789780 kidney": 16.0,
+    "Zenodo 17508360 diabetic skin": 16.0
+   },
+   "studies_with_3_genes": 8,
+   "table": [
+    {
+     "gene": "PDGFRA",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 15,
+     "hest_titles": 30,
+     "hest_sections": 47
+    },
+    {
+     "gene": "PDGFRB",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 15,
+     "hest_titles": 25,
+     "hest_sections": 51
+    },
+    {
+     "gene": "ACTA2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 13,
+     "hest_titles": 24,
+     "hest_sections": 49
+    },
+    {
+     "gene": "TAGLN",
+     "new_studies": 3,
+     "new_sections": 18,
+     "hest_units": 3,
+     "hest_titles": 5,
+     "hest_sections": 18
+    },
+    {
+     "gene": "MYH11",
+     "new_studies": 3,
+     "new_sections": 13,
+     "hest_units": 13,
+     "hest_titles": 21,
+     "hest_sections": 44
+    },
+    {
+     "gene": "RGS5",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 11,
+     "hest_titles": 19,
+     "hest_sections": 35
+    },
+    {
+     "gene": "CNN1",
+     "new_studies": 4,
+     "new_sections": 18,
+     "hest_units": 11,
+     "hest_titles": 16,
+     "hest_sections": 33
+    },
+    {
+     "gene": "DES",
+     "new_studies": 3,
+     "new_sections": 15,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 22
+    },
+    {
+     "gene": "MYLK",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 14,
+     "hest_titles": 25,
+     "hest_sections": 48
+    },
+    {
+     "gene": "NOTCH3",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 10,
+     "hest_titles": 17,
+     "hest_sections": 22
+    },
+    {
+     "gene": "DCN",
+     "new_studies": 2,
+     "new_sections": 14,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "LUM",
+     "new_studies": 2,
+     "new_sections": 9,
+     "hest_units": 10,
+     "hest_titles": 14,
+     "hest_sections": 20
+    },
+    {
+     "gene": "FAP",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 8,
+     "hest_titles": 11,
+     "hest_sections": 18
+    },
+    {
+     "gene": "THY1",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 13,
+     "hest_titles": 23,
+     "hest_sections": 32
+    },
+    {
+     "gene": "DPT",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 14,
+     "hest_titles": 22,
+     "hest_sections": 34
+    },
+    {
+     "gene": "PI16",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 11
+    },
+    {
+     "gene": "MFAP5",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 14,
+     "hest_titles": 23,
+     "hest_sections": 36
+    },
+    {
+     "gene": "SFRP2",
+     "new_studies": 5,
+     "new_sections": 28,
+     "hest_units": 10,
+     "hest_titles": 15,
+     "hest_sections": 22
+    },
+    {
+     "gene": "SFRP4",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 24,
+     "hest_sections": 49
+    },
+    {
+     "gene": "CSPG4",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 9,
+     "hest_sections": 13
+    },
+    {
+     "gene": "DDR2",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "KCNJ8",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 6,
+     "hest_titles": 7,
+     "hest_sections": 8
+    },
+    {
+     "gene": "ASPN",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 12,
+     "hest_titles": 20,
+     "hest_sections": 29
+    },
+    {
+     "gene": "OGN",
+     "new_studies": 2,
+     "new_sections": 9,
+     "hest_units": 9,
+     "hest_titles": 12,
+     "hest_sections": 18
+    },
+    {
+     "gene": "FBLN1",
+     "new_studies": 3,
+     "new_sections": 17,
+     "hest_units": 10,
+     "hest_titles": 17,
+     "hest_sections": 39
+    },
+    {
+     "gene": "C7",
+     "new_studies": 3,
+     "new_sections": 14,
+     "hest_units": 12,
+     "hest_titles": 14,
+     "hest_sections": 21
+    },
+    {
+     "gene": "GPC3",
+     "new_studies": 1,
+     "new_sections": 3,
+     "hest_units": 8,
+     "hest_titles": 10,
+     "hest_sections": 16
+    },
+    {
+     "gene": "PDGFRL",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    }
+   ]
+  },
+  "Proliferation": {
+   "group": "Proliferation/cell cycle",
+   "genes": 45,
+   "measured_new": 42,
+   "in_5_or_more_new_studies": 42,
+   "in_6_or_more": 7,
+   "median_hest_titles": 9.0,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 42.0,
+    "GSE311609 lung and breast": 42.0,
+    "GSE349917 brain tumours": 6.0,
+    "GSE312932 systemic sclerosis skin": 42.0,
+    "GSE335962 bone marrow": 42.0,
+    "GSE300147 head and neck": 7.0,
+    "Zenodo 15789780 kidney": 42.0,
+    "Zenodo 17508360 diabetic skin": 1.0
+   },
+   "studies_with_3_genes": 7,
+   "table": [
+    {
+     "gene": "MKI67",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 15,
+     "hest_titles": 31,
+     "hest_sections": 60
+    },
+    {
+     "gene": "TOP2A",
+     "new_studies": 7,
+     "new_sections": 34,
+     "hest_units": 14,
+     "hest_titles": 28,
+     "hest_sections": 54
+    },
+    {
+     "gene": "CDK1",
+     "new_studies": 7,
+     "new_sections": 35,
+     "hest_units": 13,
+     "hest_titles": 24,
+     "hest_sections": 34
+    },
+    {
+     "gene": "CENPF",
+     "new_studies": 7,
+     "new_sections": 35,
+     "hest_units": 15,
+     "hest_titles": 29,
+     "hest_sections": 55
+    },
+    {
+     "gene": "CENPA",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "CENPE",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "UBE2C",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 14,
+     "hest_titles": 27,
+     "hest_sections": 49
+    },
+    {
+     "gene": "CCNA2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "CCNB1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 21
+    },
+    {
+     "gene": "CCNB2",
+     "new_studies": 7,
+     "new_sections": 35,
+     "hest_units": 12,
+     "hest_titles": 19,
+     "hest_sections": 27
+    },
+    {
+     "gene": "CCNE1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 21
+    },
+    {
+     "gene": "CCNE2",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "PCNA",
+     "new_studies": 7,
+     "new_sections": 35,
+     "hest_units": 11,
+     "hest_titles": 17,
+     "hest_sections": 25
+    },
+    {
+     "gene": "MCM2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "MCM3",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "MCM4",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "MCM5",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "MCM6",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 11
+    },
+    {
+     "gene": "MCM7",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "BIRC5",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 11,
+     "hest_sections": 23
+    },
+    {
+     "gene": "TYMS",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 9,
+     "hest_titles": 13,
+     "hest_sections": 28
+    },
+    {
+     "gene": "RRM2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 9,
+     "hest_titles": 13,
+     "hest_sections": 28
+    },
+    {
+     "gene": "AURKA",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 21
+    },
+    {
+     "gene": "AURKB",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "BUB1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 11
+    },
+    {
+     "gene": "BUB1B",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "PLK1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 11
+    },
+    {
+     "gene": "TPX2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "NUSAP1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 11,
+     "hest_sections": 12
+    },
+    {
+     "gene": "STMN1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 10,
+     "hest_titles": 17,
+     "hest_sections": 21
+    },
+    {
+     "gene": "HMGB2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 11,
+     "hest_titles": 15,
+     "hest_sections": 30
+    },
+    {
+     "gene": "CDC20",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 11,
+     "hest_sections": 23
+    },
+    {
+     "gene": "CDC6",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 21
+    },
+    {
+     "gene": "FOXM1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "KIF11",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "KIF20A",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "CDKN3",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "TK1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 10,
+     "hest_sections": 14
+    },
+    {
+     "gene": "EZH2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "DLGAP5",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "HMMR",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "TTK",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "PBK",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 10,
+     "hest_sections": 14
+    },
+    {
+     "gene": "MELK",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 21
+    },
+    {
+     "gene": "E2F1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 11
+    }
+   ]
+  },
+  "Checkpoint/activation": {
+   "group": "Immune activation/cytokine",
+   "genes": 24,
+   "measured_new": 24,
+   "in_5_or_more_new_studies": 23,
+   "in_6_or_more": 22,
+   "median_hest_titles": 21.5,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 23.0,
+    "GSE311609 lung and breast": 23.0,
+    "GSE349917 brain tumours": 2.0,
+    "GSE312932 systemic sclerosis skin": 23.0,
+    "GSE335962 bone marrow": 24.0,
+    "GSE300147 head and neck": 16.0,
+    "Zenodo 15789780 kidney": 23.0,
+    "Zenodo 17508360 diabetic skin": 17.0
+   },
+   "studies_with_3_genes": 7,
+   "table": [
+    {
+     "gene": "PDCD1",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 28,
+     "hest_sections": 41
+    },
+    {
+     "gene": "CD274",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 28,
+     "hest_sections": 43
+    },
+    {
+     "gene": "PDCD1LG2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 12,
+     "hest_titles": 18,
+     "hest_sections": 25
+    },
+    {
+     "gene": "CTLA4",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 30,
+     "hest_sections": 57
+    },
+    {
+     "gene": "LAG3",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 15,
+     "hest_titles": 29,
+     "hest_sections": 44
+    },
+    {
+     "gene": "TIGIT",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 12,
+     "hest_titles": 21,
+     "hest_sections": 41
+    },
+    {
+     "gene": "HAVCR2",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 29,
+     "hest_sections": 44
+    },
+    {
+     "gene": "ICOS",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 8,
+     "hest_titles": 10,
+     "hest_sections": 14
+    },
+    {
+     "gene": "TNFRSF9",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 29
+    },
+    {
+     "gene": "TNFRSF18",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 10,
+     "hest_sections": 12
+    },
+    {
+     "gene": "TNFRSF4",
+     "new_studies": 1,
+     "new_sections": 3,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "FOXP3",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 29,
+     "hest_sections": 45
+    },
+    {
+     "gene": "IL2RA",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 29,
+     "hest_sections": 43
+    },
+    {
+     "gene": "IDO1",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 10,
+     "hest_titles": 17,
+     "hest_sections": 20
+    },
+    {
+     "gene": "GZMB",
+     "new_studies": 6,
+     "new_sections": 26,
+     "hest_units": 14,
+     "hest_titles": 25,
+     "hest_sections": 36
+    },
+    {
+     "gene": "LAMP3",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 31
+    },
+    {
+     "gene": "CD80",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 12,
+     "hest_titles": 17,
+     "hest_sections": 24
+    },
+    {
+     "gene": "CD83",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 15,
+     "hest_titles": 31,
+     "hest_sections": 57
+    },
+    {
+     "gene": "CD40",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 11,
+     "hest_titles": 15,
+     "hest_sections": 20
+    },
+    {
+     "gene": "CD70",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 11,
+     "hest_titles": 17,
+     "hest_sections": 25
+    },
+    {
+     "gene": "SOCS1",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 14
+    },
+    {
+     "gene": "TOX",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 10,
+     "hest_titles": 14,
+     "hest_sections": 15
+    },
+    {
+     "gene": "EBI3",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "CCR7",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 31,
+     "hest_sections": 58
+    }
+   ]
+  },
+  "Cytokine/interferon": {
+   "group": "Immune activation/cytokine",
+   "genes": 49,
+   "measured_new": 47,
+   "in_5_or_more_new_studies": 40,
+   "in_6_or_more": 36,
+   "median_hest_titles": 13.0,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 42.0,
+    "GSE311609 lung and breast": 40.0,
+    "GSE349917 brain tumours": 6.0,
+    "GSE312932 systemic sclerosis skin": 40.5,
+    "GSE335962 bone marrow": 47.0,
+    "GSE300147 head and neck": 7.0,
+    "Zenodo 15789780 kidney": 38.0,
+    "Zenodo 17508360 diabetic skin": 41.0
+   },
+   "studies_with_3_genes": 8,
+   "table": [
+    {
+     "gene": "CXCL1",
+     "new_studies": 3,
+     "new_sections": 12,
+     "hest_units": 6,
+     "hest_titles": 7,
+     "hest_sections": 7
+    },
+    {
+     "gene": "CXCL2",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 13,
+     "hest_titles": 24,
+     "hest_sections": 31
+    },
+    {
+     "gene": "CXCL3",
+     "new_studies": 3,
+     "new_sections": 12,
+     "hest_units": 5,
+     "hest_titles": 7,
+     "hest_sections": 10
+    },
+    {
+     "gene": "CXCL5",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 12,
+     "hest_titles": 18,
+     "hest_sections": 25
+    },
+    {
+     "gene": "CXCL6",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 32
+    },
+    {
+     "gene": "CXCL8",
+     "new_studies": 2,
+     "new_sections": 9,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "CXCL9",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 14,
+     "hest_titles": 24,
+     "hest_sections": 35
+    },
+    {
+     "gene": "CXCL10",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 14,
+     "hest_titles": 26,
+     "hest_sections": 47
+    },
+    {
+     "gene": "CXCL11",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 10,
+     "hest_titles": 16,
+     "hest_sections": 19
+    },
+    {
+     "gene": "CXCL12",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 12,
+     "hest_titles": 22,
+     "hest_sections": 45
+    },
+    {
+     "gene": "CXCL13",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 10,
+     "hest_titles": 16,
+     "hest_sections": 22
+    },
+    {
+     "gene": "CXCL16",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 12,
+     "hest_titles": 17,
+     "hest_sections": 23
+    },
+    {
+     "gene": "CCL2",
+     "new_studies": 2,
+     "new_sections": 11,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 10
+    },
+    {
+     "gene": "CCL3",
+     "new_studies": 3,
+     "new_sections": 8,
+     "hest_units": 6,
+     "hest_titles": 6,
+     "hest_sections": 6
+    },
+    {
+     "gene": "CCL4",
+     "new_studies": 4,
+     "new_sections": 17,
+     "hest_units": 6,
+     "hest_titles": 8,
+     "hest_sections": 11
+    },
+    {
+     "gene": "CCL8",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 12,
+     "hest_titles": 18,
+     "hest_sections": 24
+    },
+    {
+     "gene": "CCL17",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "CCL18",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 13
+    },
+    {
+     "gene": "CCL19",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 14,
+     "hest_titles": 26,
+     "hest_sections": 36
+    },
+    {
+     "gene": "CCL20",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 11,
+     "hest_titles": 16,
+     "hest_sections": 21
+    },
+    {
+     "gene": "CCL21",
+     "new_studies": 4,
+     "new_sections": 18,
+     "hest_units": 5,
+     "hest_titles": 5,
+     "hest_sections": 5
+    },
+    {
+     "gene": "CCL22",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 10,
+     "hest_sections": 13
+    },
+    {
+     "gene": "CXCR3",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 11,
+     "hest_titles": 17,
+     "hest_sections": 21
+    },
+    {
+     "gene": "CXCR4",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 15,
+     "hest_titles": 31,
+     "hest_sections": 59
+    },
+    {
+     "gene": "CXCR5",
+     "new_studies": 6,
+     "new_sections": 23,
+     "hest_units": 10,
+     "hest_titles": 15,
+     "hest_sections": 20
+    },
+    {
+     "gene": "CXCR6",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 15
+    },
+    {
+     "gene": "CCR2",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 13,
+     "hest_titles": 23,
+     "hest_sections": 30
+    },
+    {
+     "gene": "CCR5",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 14
+    },
+    {
+     "gene": "CCR6",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 14
+    },
+    {
+     "gene": "IL1B",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 11,
+     "hest_titles": 19,
+     "hest_sections": 23
+    },
+    {
+     "gene": "IL6",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 10,
+     "hest_titles": 15,
+     "hest_sections": 18
+    },
+    {
+     "gene": "IL10",
+     "new_studies": 6,
+     "new_sections": 26,
+     "hest_units": 10,
+     "hest_titles": 14,
+     "hest_sections": 15
+    },
+    {
+     "gene": "IL15",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 14
+    },
+    {
+     "gene": "IL18",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 14
+    },
+    {
+     "gene": "IL33",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 8,
+     "hest_titles": 11,
+     "hest_sections": 14
+    },
+    {
+     "gene": "IL1RN",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 12
+    },
+    {
+     "gene": "TNF",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 10,
+     "hest_titles": 14,
+     "hest_sections": 15
+    },
+    {
+     "gene": "IFNG",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 8,
+     "hest_titles": 11,
+     "hest_sections": 12
+    },
+    {
+     "gene": "ISG15",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 6,
+     "hest_titles": 6,
+     "hest_sections": 17
+    },
+    {
+     "gene": "IFIT1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 11
+    },
+    {
+     "gene": "IFIT2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 14
+    },
+    {
+     "gene": "IFIT3",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 14
+    },
+    {
+     "gene": "IFI6",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 2,
+     "hest_titles": 2,
+     "hest_sections": 4
+    },
+    {
+     "gene": "MX1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 14
+    },
+    {
+     "gene": "STAT1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 16
+    },
+    {
+     "gene": "IRF7",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 11
+    },
+    {
+     "gene": "IFIH1",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "TNFSF10",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "TNFSF13B",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 8,
+     "hest_titles": 10,
+     "hest_sections": 14
+    }
+   ]
+  },
+  "ECM/fibrosis": {
+   "group": "ECM/fibrosis/EMT",
+   "genes": 48,
+   "measured_new": 42,
+   "in_5_or_more_new_studies": 31,
+   "in_6_or_more": 18,
+   "median_hest_titles": 8.0,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 33.0,
+    "GSE311609 lung and breast": 31.0,
+    "GSE349917 brain tumours": 13.0,
+    "GSE312932 systemic sclerosis skin": 36.0,
+    "GSE335962 bone marrow": 31.0,
+    "GSE300147 head and neck": 7.0,
+    "Zenodo 15789780 kidney": 31.0,
+    "Zenodo 17508360 diabetic skin": 16.0
+   },
+   "studies_with_3_genes": 8,
+   "table": [
+    {
+     "gene": "COL1A1",
+     "new_studies": 2,
+     "new_sections": 12,
+     "hest_units": 3,
+     "hest_titles": 3,
+     "hest_sections": 6
+    },
+    {
+     "gene": "COL1A2",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 2,
+     "hest_titles": 2,
+     "hest_sections": 5
+    },
+    {
+     "gene": "COL3A1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 1,
+     "hest_titles": 1,
+     "hest_sections": 2
+    },
+    {
+     "gene": "COL4A1",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 23
+    },
+    {
+     "gene": "COL4A2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "COL5A1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "COL5A2",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 12,
+     "hest_titles": 22,
+     "hest_sections": 30
+    },
+    {
+     "gene": "COL6A1",
+     "new_studies": 2,
+     "new_sections": 11,
+     "hest_units": 1,
+     "hest_titles": 2,
+     "hest_sections": 2
+    },
+    {
+     "gene": "COL6A2",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 1,
+     "hest_titles": 2,
+     "hest_sections": 2
+    },
+    {
+     "gene": "COL6A3",
+     "new_studies": 1,
+     "new_sections": 4,
+     "hest_units": 2,
+     "hest_titles": 3,
+     "hest_sections": 5
+    },
+    {
+     "gene": "COL8A1",
+     "new_studies": 2,
+     "new_sections": 10,
+     "hest_units": 1,
+     "hest_titles": 1,
+     "hest_sections": 1
+    },
+    {
+     "gene": "COL11A1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 10,
+     "hest_sections": 13
+    },
+    {
+     "gene": "COL12A1",
+     "new_studies": 1,
+     "new_sections": 8,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "FN1",
+     "new_studies": 2,
+     "new_sections": 14,
+     "hest_units": 7,
+     "hest_titles": 7,
+     "hest_sections": 8
+    },
+    {
+     "gene": "SPARC",
+     "new_studies": 1,
+     "new_sections": 4,
+     "hest_units": 6,
+     "hest_titles": 6,
+     "hest_sections": 8
+    },
+    {
+     "gene": "POSTN",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 9,
+     "hest_titles": 14,
+     "hest_sections": 22
+    },
+    {
+     "gene": "TNC",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 12,
+     "hest_titles": 19,
+     "hest_sections": 26
+    },
+    {
+     "gene": "THBS1",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 8,
+     "hest_titles": 10,
+     "hest_sections": 14
+    },
+    {
+     "gene": "THBS2",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 13,
+     "hest_titles": 21,
+     "hest_sections": 30
+    },
+    {
+     "gene": "COMP",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 8,
+     "hest_titles": 11,
+     "hest_sections": 16
+    },
+    {
+     "gene": "LOX",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 12
+    },
+    {
+     "gene": "LOXL1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 21
+    },
+    {
+     "gene": "LOXL2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "FBN1",
+     "new_studies": 3,
+     "new_sections": 14,
+     "hest_units": 8,
+     "hest_titles": 11,
+     "hest_sections": 17
+    },
+    {
+     "gene": "ELN",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 11
+    },
+    {
+     "gene": "BGN",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 2,
+     "hest_titles": 2,
+     "hest_sections": 2
+    },
+    {
+     "gene": "VCAN",
+     "new_studies": 3,
+     "new_sections": 15,
+     "hest_units": 11,
+     "hest_titles": 18,
+     "hest_sections": 28
+    },
+    {
+     "gene": "CTHRC1",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 11,
+     "hest_titles": 12,
+     "hest_sections": 18
+    },
+    {
+     "gene": "TGFBI",
+     "new_studies": 1,
+     "new_sections": 8,
+     "hest_units": 2,
+     "hest_titles": 2,
+     "hest_sections": 5
+    },
+    {
+     "gene": "SULF1",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "INHBA",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 9,
+     "hest_titles": 13,
+     "hest_sections": 19
+    },
+    {
+     "gene": "MMP2",
+     "new_studies": 4,
+     "new_sections": 25,
+     "hest_units": 4,
+     "hest_titles": 8,
+     "hest_sections": 26
+    },
+    {
+     "gene": "MMP9",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 11,
+     "hest_titles": 17,
+     "hest_sections": 34
+    },
+    {
+     "gene": "MMP11",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 9,
+     "hest_titles": 11,
+     "hest_sections": 26
+    },
+    {
+     "gene": "MMP14",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 21
+    },
+    {
+     "gene": "TIMP1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 2,
+     "hest_titles": 2,
+     "hest_sections": 14
+    },
+    {
+     "gene": "TIMP3",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 3,
+     "hest_titles": 4,
+     "hest_sections": 7
+    },
+    {
+     "gene": "CTSK",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 12,
+     "hest_titles": 20,
+     "hest_sections": 27
+    },
+    {
+     "gene": "SERPINE1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 10
+    },
+    {
+     "gene": "SERPINH1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "CCN2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 11
+    },
+    {
+     "gene": "CCN5",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "FBLN2",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 11
+    },
+    {
+     "gene": "LTBP2",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 12,
+     "hest_titles": 20,
+     "hest_sections": 30
+    },
+    {
+     "gene": "SPON1",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "LRRC15",
+     "new_studies": 5,
+     "new_sections": 23,
+     "hest_units": 9,
+     "hest_titles": 12,
+     "hest_sections": 18
+    },
+    {
+     "gene": "ADAM12",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 10,
+     "hest_sections": 11
+    },
+    {
+     "gene": "ADAMTS12",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 6,
+     "hest_titles": 7,
+     "hest_sections": 8
+    }
+   ]
+  },
+  "EMT/TGF-beta": {
+   "group": "ECM/fibrosis/EMT",
+   "genes": 16,
+   "measured_new": 16,
+   "in_5_or_more_new_studies": 15,
+   "in_6_or_more": 9,
+   "median_hest_titles": 9.0,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 16.0,
+    "GSE311609 lung and breast": 15.0,
+    "GSE349917 brain tumours": 5.0,
+    "GSE312932 systemic sclerosis skin": 16.0,
+    "GSE335962 bone marrow": 15.0,
+    "GSE300147 head and neck": 1.0,
+    "Zenodo 15789780 kidney": 15.0,
+    "Zenodo 17508360 diabetic skin": 9.0
+   },
+   "studies_with_3_genes": 7,
+   "table": [
+    {
+     "gene": "TGFB1",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 10,
+     "hest_titles": 14,
+     "hest_sections": 17
+    },
+    {
+     "gene": "TGFB2",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 23
+    },
+    {
+     "gene": "TGFB3",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 11
+    },
+    {
+     "gene": "TGFBR1",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 11
+    },
+    {
+     "gene": "TGFBR2",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 11
+    },
+    {
+     "gene": "ZEB1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 9,
+     "hest_titles": 12,
+     "hest_sections": 20
+    },
+    {
+     "gene": "ZEB2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 10,
+     "hest_titles": 13,
+     "hest_sections": 19
+    },
+    {
+     "gene": "SNAI1",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 13,
+     "hest_titles": 21,
+     "hest_sections": 35
+    },
+    {
+     "gene": "SNAI2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 11
+    },
+    {
+     "gene": "TWIST1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "TWIST2",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 9,
+     "hest_sections": 12
+    },
+    {
+     "gene": "VIM",
+     "new_studies": 4,
+     "new_sections": 26,
+     "hest_units": 2,
+     "hest_titles": 3,
+     "hest_sections": 4
+    },
+    {
+     "gene": "CDH2",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 10,
+     "hest_sections": 13
+    },
+    {
+     "gene": "CDH11",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 9,
+     "hest_sections": 12
+    },
+    {
+     "gene": "PRRX1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 9,
+     "hest_sections": 12
+    },
+    {
+     "gene": "ITGAV",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 11
+    }
+   ]
+  },
+  "Neural/glial": {
+   "group": "Tissue-specific",
+   "genes": 24,
+   "measured_new": 21,
+   "in_5_or_more_new_studies": 16,
+   "in_6_or_more": 14,
+   "median_hest_titles": 7.5,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 17.0,
+    "GSE311609 lung and breast": 16.0,
+    "GSE349917 brain tumours": 17.0,
+    "GSE312932 systemic sclerosis skin": 16.5,
+    "GSE335962 bone marrow": 17.0,
+    "GSE300147 head and neck": 1.0,
+    "Zenodo 15789780 kidney": 14.0,
+    "Zenodo 17508360 diabetic skin": 3.0
+   },
+   "studies_with_3_genes": 7,
+   "table": [
+    {
+     "gene": "GFAP",
+     "new_studies": 1,
+     "new_sections": 8,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "OLIG1",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 7,
+     "hest_sections": 8
+    },
+    {
+     "gene": "OLIG2",
+     "new_studies": 6,
+     "new_sections": 30,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "SOX2",
+     "new_studies": 8,
+     "new_sections": 39,
+     "hest_units": 12,
+     "hest_titles": 20,
+     "hest_sections": 30
+    },
+    {
+     "gene": "SOX10",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 9,
+     "hest_sections": 10
+    },
+    {
+     "gene": "BCAN",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 6,
+     "hest_titles": 9,
+     "hest_sections": 10
+    },
+    {
+     "gene": "NCAN",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "PTPRZ1",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "AQP4",
+     "new_studies": 6,
+     "new_sections": 31,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "ALDH1L1",
+     "new_studies": 1,
+     "new_sections": 8,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "SLC1A2",
+     "new_studies": 6,
+     "new_sections": 31,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "S100B",
+     "new_studies": 2,
+     "new_sections": 7,
+     "hest_units": 6,
+     "hest_titles": 9,
+     "hest_sections": 11
+    },
+    {
+     "gene": "PLP1",
+     "new_studies": 3,
+     "new_sections": 17,
+     "hest_units": 1,
+     "hest_titles": 2,
+     "hest_sections": 2
+    },
+    {
+     "gene": "MOG",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "MAG",
+     "new_studies": 1,
+     "new_sections": 8,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "OPALIN",
+     "new_studies": 6,
+     "new_sections": 29,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "GAD1",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 9,
+     "hest_sections": 12
+    },
+    {
+     "gene": "GAD2",
+     "new_studies": 6,
+     "new_sections": 31,
+     "hest_units": 6,
+     "hest_titles": 7,
+     "hest_sections": 8
+    },
+    {
+     "gene": "SLC17A6",
+     "new_studies": 6,
+     "new_sections": 25,
+     "hest_units": 5,
+     "hest_titles": 6,
+     "hest_sections": 7
+    },
+    {
+     "gene": "SLC17A7",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 6,
+     "hest_titles": 7,
+     "hest_sections": 8
+    },
+    {
+     "gene": "RBFOX3",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 1,
+     "hest_titles": 1,
+     "hest_sections": 1
+    },
+    {
+     "gene": "SNAP25",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "SYT1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "STMN2",
+     "new_studies": 5,
+     "new_sections": 23,
+     "hest_units": 6,
+     "hest_titles": 7,
+     "hest_sections": 8
+    }
+   ]
+  },
+  "Kidney": {
+   "group": "Tissue-specific",
+   "genes": 14,
+   "measured_new": 9,
+   "in_5_or_more_new_studies": 8,
+   "in_6_or_more": 6,
+   "median_hest_titles": 8.0,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 8.0,
+    "GSE311609 lung and breast": 8.0,
+    "GSE349917 brain tumours": 3.0,
+    "GSE312932 systemic sclerosis skin": 7.0,
+    "GSE335962 bone marrow": 8.0,
+    "GSE300147 head and neck": 4.0,
+    "Zenodo 15789780 kidney": 8.0,
+    "Zenodo 17508360 diabetic skin": 1.0
+   },
+   "studies_with_3_genes": 7,
+   "table": [
+    {
+     "gene": "UMOD",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 12,
+     "hest_titles": 20,
+     "hest_sections": 27
+    },
+    {
+     "gene": "NPHS1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "NPHS2",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "PODXL",
+     "new_studies": 6,
+     "new_sections": 32,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "SLC22A6",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "SLC22A8",
+     "new_studies": 6,
+     "new_sections": 25,
+     "hest_units": 11,
+     "hest_titles": 17,
+     "hest_sections": 24
+    },
+    {
+     "gene": "CDH16",
+     "new_studies": 6,
+     "new_sections": 26,
+     "hest_units": 12,
+     "hest_titles": 20,
+     "hest_sections": 27
+    },
+    {
+     "gene": "LRP2",
+     "new_studies": 6,
+     "new_sections": 30,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "CUBN",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "SLC12A1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "SLC12A3",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "AQP2",
+     "new_studies": 1,
+     "new_sections": 3,
+     "hest_units": 8,
+     "hest_titles": 10,
+     "hest_sections": 16
+    },
+    {
+     "gene": "PAX8",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "CDH6",
+     "new_studies": 7,
+     "new_sections": 36,
+     "hest_units": 6,
+     "hest_titles": 7,
+     "hest_sections": 8
+    }
+   ]
+  },
+  "Lung": {
+   "group": "Tissue-specific",
+   "genes": 10,
+   "measured_new": 4,
+   "in_5_or_more_new_studies": 4,
+   "in_6_or_more": 3,
+   "median_hest_titles": 1.5,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 4.0,
+    "GSE311609 lung and breast": 4.0,
+    "GSE349917 brain tumours": 0.0,
+    "GSE312932 systemic sclerosis skin": 4.0,
+    "GSE335962 bone marrow": 4.0,
+    "GSE300147 head and neck": 3.0,
+    "Zenodo 15789780 kidney": 4.0,
+    "Zenodo 17508360 diabetic skin": 0.0
+   },
+   "studies_with_3_genes": 6,
+   "table": [
+    {
+     "gene": "SFTPC",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 1,
+     "hest_titles": 1,
+     "hest_sections": 2
+    },
+    {
+     "gene": "SFTPB",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "SFTPD",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 2,
+     "hest_titles": 2,
+     "hest_sections": 3
+    },
+    {
+     "gene": "NAPSA",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 1,
+     "hest_titles": 1,
+     "hest_sections": 2
+    },
+    {
+     "gene": "AGER",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 12,
+     "hest_titles": 18,
+     "hest_sections": 28
+    },
+    {
+     "gene": "SCGB1A1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 1,
+     "hest_titles": 1,
+     "hest_sections": 2
+    },
+    {
+     "gene": "SCGB3A1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "FOXJ1",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 11,
+     "hest_titles": 17,
+     "hest_sections": 27
+    },
+    {
+     "gene": "RTKN2",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 14,
+     "hest_titles": 22,
+     "hest_sections": 36
+    },
+    {
+     "gene": "HOPX",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 11
+    }
+   ]
+  },
+  "Marrow": {
+   "group": "Tissue-specific",
+   "genes": 17,
+   "measured_new": 11,
+   "in_5_or_more_new_studies": 9,
+   "in_6_or_more": 6,
+   "median_hest_titles": 8.0,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 9.0,
+    "GSE311609 lung and breast": 9.0,
+    "GSE349917 brain tumours": 0.0,
+    "GSE312932 systemic sclerosis skin": 9.0,
+    "GSE335962 bone marrow": 9.0,
+    "GSE300147 head and neck": 6.0,
+    "Zenodo 15789780 kidney": 9.0,
+    "Zenodo 17508360 diabetic skin": 3.0
+   },
+   "studies_with_3_genes": 7,
+   "table": [
+    {
+     "gene": "HBB",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "HBD",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 1,
+     "hest_titles": 2,
+     "hest_sections": 2
+    },
+    {
+     "gene": "GYPA",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 12,
+     "hest_titles": 20,
+     "hest_sections": 27
+    },
+    {
+     "gene": "GYPB",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 11,
+     "hest_titles": 17,
+     "hest_sections": 24
+    },
+    {
+     "gene": "ALAS2",
+     "new_studies": 1,
+     "new_sections": 3,
+     "hest_units": 9,
+     "hest_titles": 14,
+     "hest_sections": 20
+    },
+    {
+     "gene": "AHSP",
+     "new_studies": 1,
+     "new_sections": 3,
+     "hest_units": 9,
+     "hest_titles": 13,
+     "hest_sections": 20
+    },
+    {
+     "gene": "KLF1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "GATA1",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "SLC4A1",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 12,
+     "hest_titles": 18,
+     "hest_sections": 26
+    },
+    {
+     "gene": "PF4",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "PPBP",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "ITGA2B",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "ELANE",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 11
+    },
+    {
+     "gene": "MPO",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 8,
+     "hest_titles": 9,
+     "hest_sections": 11
+    },
+    {
+     "gene": "PRTN3",
+     "new_studies": 5,
+     "new_sections": 23,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 9
+    },
+    {
+     "gene": "AZU1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "CTSG",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 14,
+     "hest_titles": 26,
+     "hest_sections": 41
+    }
+   ]
+  },
+  "Breast": {
+   "group": "Tissue-specific",
+   "genes": 9,
+   "measured_new": 6,
+   "in_5_or_more_new_studies": 5,
+   "in_6_or_more": 4,
+   "median_hest_titles": 13.0,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 5.0,
+    "GSE311609 lung and breast": 5.0,
+    "GSE349917 brain tumours": 0.0,
+    "GSE312932 systemic sclerosis skin": 5.0,
+    "GSE335962 bone marrow": 6.0,
+    "GSE300147 head and neck": 4.0,
+    "Zenodo 15789780 kidney": 5.0,
+    "Zenodo 17508360 diabetic skin": 1.0
+   },
+   "studies_with_3_genes": 6,
+   "table": [
+    {
+     "gene": "ESR1",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 15,
+     "hest_titles": 27,
+     "hest_sections": 50
+    },
+    {
+     "gene": "PGR",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 45
+    },
+    {
+     "gene": "AR",
+     "new_studies": 6,
+     "new_sections": 27,
+     "hest_units": 13,
+     "hest_titles": 22,
+     "hest_sections": 45
+    },
+    {
+     "gene": "ERBB2",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 15,
+     "hest_titles": 27,
+     "hest_sections": 50
+    },
+    {
+     "gene": "SCGB2A2",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 1,
+     "hest_titles": 1,
+     "hest_sections": 12
+    },
+    {
+     "gene": "ANKRD30A",
+     "new_studies": 5,
+     "new_sections": 24,
+     "hest_units": 9,
+     "hest_titles": 13,
+     "hest_sections": 30
+    },
+    {
+     "gene": "TFF1",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 1,
+     "hest_titles": 2,
+     "hest_sections": 5
+    },
+    {
+     "gene": "TFF3",
+     "new_studies": 1,
+     "new_sections": 3,
+     "hest_units": 7,
+     "hest_titles": 8,
+     "hest_sections": 19
+    },
+    {
+     "gene": "PIP",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 3,
+     "hest_titles": 3,
+     "hest_sections": 14
+    }
+   ]
+  },
+  "Skin": {
+   "group": "Tissue-specific",
+   "genes": 15,
+   "measured_new": 8,
+   "in_5_or_more_new_studies": 4,
+   "in_6_or_more": 3,
+   "median_hest_titles": 2.0,
+   "median_genes_per_study": {
+    "GSE351850 breast atlas": 4.0,
+    "GSE311609 lung and breast": 4.0,
+    "GSE349917 brain tumours": 0.0,
+    "GSE312932 systemic sclerosis skin": 8.0,
+    "GSE335962 bone marrow": 4.0,
+    "GSE300147 head and neck": 1.0,
+    "Zenodo 15789780 kidney": 3.0,
+    "Zenodo 17508360 diabetic skin": 7.0
+   },
+   "studies_with_3_genes": 6,
+   "table": [
+    {
+     "gene": "FLG",
+     "new_studies": 2,
+     "new_sections": 12,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "LORICRIN",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "IVL",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "SPRR1B",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "SPRR2A",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "DMKN",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 11,
+     "hest_titles": 16,
+     "hest_sections": 22
+    },
+    {
+     "gene": "KRT2",
+     "new_studies": 2,
+     "new_sections": 12,
+     "hest_units": 1,
+     "hest_titles": 2,
+     "hest_sections": 2
+    },
+    {
+     "gene": "CALML5",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "LGALS7",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 0,
+     "hest_titles": 0,
+     "hest_sections": 0
+    },
+    {
+     "gene": "MLANA",
+     "new_studies": 7,
+     "new_sections": 31,
+     "hest_units": 12,
+     "hest_titles": 22,
+     "hest_sections": 29
+    },
+    {
+     "gene": "PMEL",
+     "new_studies": 2,
+     "new_sections": 10,
+     "hest_units": 1,
+     "hest_titles": 2,
+     "hest_sections": 2
+    },
+    {
+     "gene": "TYR",
+     "new_studies": 0,
+     "new_sections": 0,
+     "hest_units": 1,
+     "hest_titles": 2,
+     "hest_sections": 2
+    },
+    {
+     "gene": "TYRP1",
+     "new_studies": 2,
+     "new_sections": 12,
+     "hest_units": 1,
+     "hest_titles": 2,
+     "hest_sections": 2
+    },
+    {
+     "gene": "DCT",
+     "new_studies": 5,
+     "new_sections": 22,
+     "hest_units": 7,
+     "hest_titles": 9,
+     "hest_sections": 10
+    },
+    {
+     "gene": "MITF",
+     "new_studies": 6,
+     "new_sections": 28,
+     "hest_units": 7,
+     "hest_titles": 10,
+     "hest_sections": 11
+    }
+   ]
+  }
+ }
+}

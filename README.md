@@ -1,30 +1,42 @@
 # MorphOT
 
-Start Phase 2 with [the coordinator prompt](START.md). See [current state](phase2/STATE.md), [interfaces](phase2/CONTRACT.md) and [audit](phase2/AUDIT.md). Run `.\run.ps1 python -m tools.suite phase2` and `.\run.ps1 python -m tools.handoff status`. The legacy commands below cover Phase 1 only. Use the tag `phase1-feasibility-audit` for the original workflow.
+Research on predicting spatial gene expression from H&E pathology slides: how much accuracy is lost on a new slide, what sets that loss, and what buys it back.
 
-## Archived Phase 1 feasibility lab
+**This repository is private and unpublished. Please don't share it further.**
 
-Can a frozen pathology encoder improve cross-study spatial RNA prediction beyond a model using just five predicted nuclear class fractions at two scales?
+## Where to start
 
-## Start locally
+1. [explore/LIMITS.md](explore/LIMITS.md): the main results, including the hypotheses that failed.
+2. [explore/PAPER.md](explore/PAPER.md): status of the paper "What Is a Slide Worth?" (ICML 2027 draft), with claims we must not make.
+3. [explore/paper/tex](explore/paper/tex): the draft itself ([PDF](explore/paper/tex/main.pdf)).
 
-Open this folder as the project root. In PowerShell run these commands.
+## Layout
 
-```powershell
-.\run.ps1 status
-.\run.ps1 doctor
-.\run.ps1 test
-.\run.ps1 replay
+| Path | Contents |
+|---|---|
+| [explore/](explore) | Current work: the hypothesis funnel, the limits paper, and its figures and numbers |
+| [explore/cards/](explore/cards), [explore/results/](explore/results) | Each hypothesis with its frozen pass rule, and the outcome |
+| [explore/v2/](explore/v2) | Follow-up studies. Most folders have a `REPORT.md` |
+| [phase2/](phase2) | Earlier lung benchmark: dataset builds, registration checks and first models |
+| [pilot/](pilot), [streams/](streams), [results/](results), [core/](core), [config/](config) | Phase 1 feasibility work (archived) |
+| [tools/](tools), [tests/](tests) | Project commands and tests |
+| [DATA_STORAGE.md](DATA_STORAGE.md) | Where the data and features live |
+| [docs/](docs) | Protocols and decisions. [PHASE1.md](docs/PHASE1.md) has the old setup notes |
+
+`AGENTS.md`, `START.md`, `COORDINATE.md`, `briefs/` and `.claude/` are instructions for the AI agents that did much of the work. You can skip them.
+
+Folders are left where they are because frozen protocols refer to files by path and hash.
+
+## What you can run
+
+The code and compact result files are here. Raw data, features and model weights are not: they sit in a private cloud bucket and an untracked `local/` folder. So you can read everything and rerun unit tests, but most analyses will not rerun from a fresh clone.
+
+Python 3.12; see [requirements.txt](requirements.txt).
+
+```
+python -m unittest discover -s tests
 ```
 
-The launcher uses the existing cpgpt environment. Set MORPH_PYTHON to a different interpreter if needed. Python 3.12 and requirements.txt cover the local starter. GPU packages and encoder weights are separate. The direct Python command is python -m tools.project replay. On this laptop local/paths.json already points to the original cache. On another machine copy config/paths.example.json to local/paths.json and set both paths, or export the two environment variables.
+## Data terms
 
-MORPH_HEST contains HEST_v1_3_0.csv and gatekeeper_option_a/{st,patches,cellvit_seg}. MORPH_DERIVED contains genes.npy and the 12 cached morphology/variance .npz files. Both are read-only inputs. The replay checks fingerprints, barcodes, coordinates, counts, panels and all 12 fraction scores. It reuses cached segmentation summaries. The original pilot/audit_bowel.py is archived for independent re-extraction in a new scratch directory. See pilot/README_bowel.md. Newly generated archives can have different byte hashes. Verify numerical equivalence before updating any pins.
-
-## Agent workflow
-
-The Phase 1 tag contains the original START.md and COORDINATE.md. Its six roles use docs/PROTOCOL.md and docs/CONTRACT.md.
-
-## Scope
-
-The initial commit contains runnable pilot checks, a benchmark contract, prior evidence and work assignments. The next investigation must establish the value of frozen embeddings. No encoder, UOT, spatial flow or GCP job is assumed to have run. The portable archive omits datasets, local configuration, model weights and Git history.
+The work uses public datasets (HEST and others) and pretrained pathology models, several of which are licensed for non-commercial use only or need their own access request. Follow each source's terms.

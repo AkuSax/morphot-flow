@@ -1,0 +1,1343 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-24",
+  "policy": {
+    "metadata_only": true,
+    "weights_downloaded": false,
+    "sealed_gse250346_data_accessed": false,
+    "vms_started": false
+  },
+  "inputs_sha256": {
+    "hest_v1_1_0": "61367f7991591550672cd214aa9d70263a65aff751a722ccb513dcab439110c5",
+    "hest_v1_3_0_local": "5703d7169c7a31aa4cc74a900df9179326e0cc51bda617a1cf7ac179b6ed5d63",
+    "stimage_meta_all_gene": "f2b92ad3f35cd080a97cb3ee81b2514143860f0e138686fcfaafff90d2e9784d",
+    "stimage_meta_all_gene02122025": "5a548d26fbff161d962227c1cbe94645e20025f1ba4411da2e3d9f497cd7b5a0",
+    "stimage_bib_txt": "268309275d2982e3129ff658f7ed68771f6c8a1c6caeb3a3494e3e5fbdb63ba9",
+    "stpath_symbol2ensembl": "c58a78aa77fb6f304579e7c816b48326b467b3a9f8d03f24bedaa100b022dda2",
+    "molf_genes_yaml": "7d4be2511e8944027c6343244c626302aecbeea412fee07772121e533c983a4f"
+  },
+  "cutoffs": {
+    "stimage_1k4m_main_hf_upload": "2024-08-23",
+    "stimage_1k4m_meta_typo_fix": "2025-02-12",
+    "stimage_1k4m_later_commit_2026_06_02": "Upload 12 files (post-dates stfm.pth by >15 months; not in stfm.pth)",
+    "stpath_checkpoint_run_timestamp": "2025-02-02",
+    "stpath_checkpoint_dir_name": "hest_stimagev3_gigapath_spatial_transformer::25-02-02-18-54-30",
+    "stpath_hf_upload": "2025-06-14",
+    "stpath_hf_weight_file": "stfm.pth (196,728,540 bytes)",
+    "stpath_gh_latest_commit": "2025-07-27"
+  },
+  "stimage_1k4m_summary": {
+    "n_rows": 1149,
+    "n_human": 672,
+    "human_tech_counts": {
+      "ST": 139,
+      "Visium": 531,
+      "VisiumHD": 2
+    },
+    "all_visium_hd_slides": [
+      "Human_Colon_10X_03252024_VisiumHD",
+      "Human_Lung_10X_03292024_VisiumHD",
+      "Mouse_Brain_10X_03292024_VIsiumHD",
+      "Mouse_Intenstine_10X_03252024_VisiumHD"
+    ],
+    "n_xenium_slides": 0,
+    "n_unique_gse": 120,
+    "max_gse": "GSE259363",
+    "n_non_gse_slides": 293,
+    "bib_entries": 104,
+    "bib_years": {
+      "2016": 1,
+      "2019": 1,
+      "2020": 2,
+      "2021": 9,
+      "2022": 28,
+      "2023": 52,
+      "2024": 11
+    },
+    "meta_diff_old_vs_02122025": [
+      {
+        "row_idx": 995,
+        "slide": "Human_Brain+Kidney_10X_02212023_Visium",
+        "old_species": "human",
+        "new_species": "mouse"
+      }
+    ],
+    "stpath_exclusion_files": {
+      "utils_data_stimage_overlap_samples.json": {
+        "publications": 18,
+        "id": 282
+      },
+      "utils_data_hest_anno_samples.json": {
+        "all": 27,
+        "domain_annos": 12,
+        "cancer_annos": 15
+      },
+      "utils_data_stimage_cancer_annos_eval.json": {
+        "all": 59
+      },
+      "utils_data_stimage_domain_annos_eval.json": {
+        "all": 12
+      }
+    }
+  },
+  "sealed_gse250346_metadata_only": {
+    "hest_v1_1_0_rows": 20,
+    "hest_v1_1_0_ids": [
+      "NCBI856",
+      "NCBI857",
+      "NCBI858",
+      "NCBI859",
+      "NCBI860",
+      "NCBI861",
+      "NCBI864",
+      "NCBI865",
+      "NCBI866",
+      "NCBI867",
+      "NCBI870",
+      "NCBI873",
+      "NCBI875",
+      "NCBI876",
+      "NCBI879",
+      "NCBI880",
+      "NCBI881",
+      "NCBI882",
+      "NCBI883",
+      "NCBI884"
+    ],
+    "hest_v1_3_0_rows": 20,
+    "present_in_stimage_1k4m": false,
+    "status": "UNRESOLVED_OR_EXCLUDED (SEALED; in HEST v1.1.0 STPath pretraining pool)"
+  },
+  "studies": [
+    {
+      "cohort": "P1",
+      "study_id": "GSE351850",
+      "modality": "Xenium (+ Visium/HD siblings)",
+      "author_terms": [
+        "Swarbrick",
+        "van der Leij",
+        "Alonso Galicia"
+      ],
+      "identifiers": [
+        "10.6019/S-BIAD3080",
+        "GSE350571",
+        "GSE351843",
+        "GSE351849",
+        "GSE351850",
+        "PRJNA1543030",
+        "PRJNA1549125",
+        "PRJNA1549130",
+        "PRJNA1549141",
+        "S-BIAD3080"
+      ],
+      "siblings": [
+        "GSE350571",
+        "GSE351843",
+        "GSE351849",
+        "S-BIAD3080"
+      ],
+      "title": "A cellular and vascular atlas of the breast tumor microenvironment with multi-resolution spatial transcriptomics",
+      "submission_date": "2026-10-22",
+      "release_date": "2026-11-03",
+      "last_update_date": "2026-11-03",
+      "earliest_public_date": "2026-11-03",
+      "pmids": [],
+      "dois": [],
+      "gsms": [
+        "GSM10116352",
+        "GSM10116353",
+        "GSM10116354",
+        "GSM10116355",
+        "GSM10116356",
+        "GSM10116357",
+        "GSM10144987",
+        "GSM10144988",
+        "GSM10144989",
+        "GSM10144990",
+        "GSM10144991",
+        "GSM10144992",
+        "GSM10144993",
+        "GSM10144994",
+        "GSM10144995",
+        "GSM10144996",
+        "GSM10144997",
+        "GSM10144998",
+        "GSM10144999",
+        "GSM10145000",
+        "GSM10145001",
+        "GSM10145002",
+        "GSM10145003",
+        "GSM10145004",
+        "GSM10145005",
+        "GSM10145006",
+        "GSM10145007",
+        "GSM10145008",
+        "GSM10145009",
+        "GSM10145010",
+        "GSM10145011",
+        "GSM10145012",
+        "GSM10145013",
+        "GSM10145014",
+        "GSM10145015",
+        "GSM10145016",
+        "GSM10145017",
+        "GSM10145018",
+        "GSM10145019",
+        "GSM10145020",
+        "GSM10145021",
+        "GSM10145022",
+        "GSM10145023",
+        "GSM10145024",
+        "GSM10145025",
+        "GSM10145026",
+        "GSM10145103",
+        "GSM10145104",
+        "GSM10145105",
+        "GSM10145106"
+      ],
+      "n_samples": 50,
+      "checks": {
+        "hest_v1_1_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.2308,
+          "best_title": "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]"
+        },
+        "hest_v1_3_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.2308,
+          "best_title": "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis [Xenium]"
+        },
+        "stimage_1k4m": {
+          "id_hits": [],
+          "author_surname_hits": [
+            "Swarbrick"
+          ],
+          "max_title_jaccard": 0.1818,
+          "best_title": "A cellular and molecular spatial atlas of dystrophic muscle"
+        },
+        "post_stimage_upload_2024_08_23": true,
+        "post_stimage_typo_fix_2025_02_12": true,
+        "post_stpath_checkpoint_2025_02_02": true,
+        "post_stpath_hf_upload_2025_06_14": true
+      },
+      "verdict": "PROVEN_DISJOINT",
+      "verdict_basis": "Post-cutoff submission & public release (earliest_public=2026-11-03, submission=2026-10-22) vs STPath checkpoint (2025-02-02) and STImage-1K4M (2024-08-23); zero identifier/author hits; max title Jaccard h11=0.2308, stimg=0.1818.",
+      "stimage_xenium_absent": "STImage-1K4M contains 0 Xenium slides",
+      "tenx_demo": false
+    },
+    {
+      "cohort": "P1",
+      "study_id": "GSE311609",
+      "modality": "Xenium",
+      "author_terms": [
+        "Gottardo",
+        "Homicsko"
+      ],
+      "identifiers": [
+        "42062553",
+        "GSE311609",
+        "PRJNA1370038"
+      ],
+      "siblings": [],
+      "title": "Single-Cell Spatial Transcriptomics of Archival Human Lung and Breast Tumor FFPE Samples",
+      "submission_date": "2025-11-26",
+      "release_date": "2026-03-27",
+      "last_update_date": "2026-06-18",
+      "earliest_public_date": "2026-03-27",
+      "pmids": [
+        "42062553"
+      ],
+      "dois": [],
+      "gsms": [
+        "GSM9509134",
+        "GSM9509135",
+        "GSM9509136",
+        "GSM9509137",
+        "GSM9509138",
+        "GSM9509139",
+        "GSM9509140",
+        "GSM9509141",
+        "GSM9509142",
+        "GSM9509143",
+        "GSM9509144",
+        "GSM9509145",
+        "GSM9509146",
+        "GSM9509147",
+        "GSM9509148",
+        "GSM9509149",
+        "GSM9509150",
+        "GSM9509151",
+        "GSM9509152",
+        "GSM9509153",
+        "GSM9509154",
+        "GSM9509155",
+        "GSM9509156",
+        "GSM9509157",
+        "GSM9509158",
+        "GSM9509159",
+        "GSM9509160",
+        "GSM9509161",
+        "GSM9509162",
+        "GSM9509163",
+        "GSM9509164",
+        "GSM9509165",
+        "GSM9509166",
+        "GSM9509167",
+        "GSM9509168",
+        "GSM9509169",
+        "GSM9509170",
+        "GSM9509171",
+        "GSM9509172",
+        "GSM9509173",
+        "GSM9509174"
+      ],
+      "n_samples": 41,
+      "checks": {
+        "hest_v1_1_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1667,
+          "best_title": "Human Lung Cancer (FFPE)"
+        },
+        "hest_v1_3_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1667,
+          "best_title": "Human Lung Cancer (FFPE)"
+        },
+        "stimage_1k4m": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1538,
+          "best_title": "Spatial deconvolution of HER2-positive breast cancer delineates tumor-associated cell type interactions"
+        },
+        "post_stimage_upload_2024_08_23": true,
+        "post_stimage_typo_fix_2025_02_12": true,
+        "post_stpath_checkpoint_2025_02_02": true,
+        "post_stpath_hf_upload_2025_06_14": true
+      },
+      "verdict": "PROVEN_DISJOINT",
+      "verdict_basis": "Post-cutoff submission & public release (earliest_public=2026-03-27, submission=2025-11-26) vs STPath checkpoint (2025-02-02) and STImage-1K4M (2024-08-23); zero identifier/author hits; max title Jaccard h11=0.1667, stimg=0.1538.",
+      "stimage_xenium_absent": "STImage-1K4M contains 0 Xenium slides",
+      "tenx_demo": false
+    },
+    {
+      "cohort": "P1",
+      "study_id": "GSE349917",
+      "modality": "Xenium",
+      "author_terms": [
+        "Pirani",
+        "Forero"
+      ],
+      "identifiers": [
+        "GSE349917",
+        "PRJNA1540701"
+      ],
+      "siblings": [],
+      "title": "Spatially Resolved Blood-Brain Barrier Stability States Across Gliomas and Brain Metastases",
+      "submission_date": "2026-10-07",
+      "release_date": "2026-11-23",
+      "last_update_date": "2026-12-02",
+      "earliest_public_date": "2026-11-23",
+      "pmids": [],
+      "dois": [],
+      "gsms": [
+        "GSM10103545",
+        "GSM10103546",
+        "GSM10103547",
+        "GSM10103548",
+        "GSM10103549",
+        "GSM10103550",
+        "GSM10103551",
+        "GSM10103552",
+        "GSM10103553",
+        "GSM10103554",
+        "GSM10103555",
+        "GSM10103556",
+        "GSM10103557",
+        "GSM10103558",
+        "GSM10103559",
+        "GSM10103560",
+        "GSM10103561",
+        "GSM10103562",
+        "GSM10103563",
+        "GSM10103564"
+      ],
+      "n_samples": 20,
+      "checks": {
+        "hest_v1_1_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1667,
+          "best_title": "Spatially resolved transcriptomic profiling of degraded"
+        },
+        "hest_v1_3_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1667,
+          "best_title": "Spatially resolved transcriptomic profiling of degraded"
+        },
+        "stimage_1k4m": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1579,
+          "best_title": "Title 1: Distinct phenotypic states and spatial distribution of CD8+ T cell clonotypes in human brain metastases. Title 2: Localization of T"
+        },
+        "post_stimage_upload_2024_08_23": true,
+        "post_stimage_typo_fix_2025_02_12": true,
+        "post_stpath_checkpoint_2025_02_02": true,
+        "post_stpath_hf_upload_2025_06_14": true
+      },
+      "verdict": "PROVEN_DISJOINT",
+      "verdict_basis": "Post-cutoff submission & public release (earliest_public=2026-11-23, submission=2026-10-07) vs STPath checkpoint (2025-02-02) and STImage-1K4M (2024-08-23); zero identifier/author hits; max title Jaccard h11=0.1667, stimg=0.1579.",
+      "stimage_xenium_absent": "STImage-1K4M contains 0 Xenium slides",
+      "tenx_demo": false
+    },
+    {
+      "cohort": "P1",
+      "study_id": "GSE312932",
+      "modality": "Xenium",
+      "author_terms": [
+        "Jarnagin",
+        "Whitfield"
+      ],
+      "identifiers": [
+        "41411065",
+        "GSE312932",
+        "PRJNA1377624"
+      ],
+      "siblings": [],
+      "title": "Spatial analyses of early, untreated SSc skin identify a proinflammatory vascular niche of macrophage-fibroblast signaling",
+      "submission_date": "2025-12-08",
+      "release_date": "2025-12-12",
+      "last_update_date": "2026-07-17",
+      "earliest_public_date": "2025-12-12",
+      "pmids": [
+        "41411065"
+      ],
+      "dois": [],
+      "gsms": [
+        "GSM9357155",
+        "GSM9357156",
+        "GSM9357157",
+        "GSM9357158",
+        "GSM9357159",
+        "GSM9357160",
+        "GSM9357161",
+        "GSM9357162",
+        "GSM9357163",
+        "GSM9357164"
+      ],
+      "n_samples": 10,
+      "checks": {
+        "hest_v1_1_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.0667,
+          "best_title": "Human Skin Data with Xenium Human Multi-Tissue and Cancer Panel"
+        },
+        "hest_v1_3_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.0667,
+          "best_title": "Human Skin Data with Xenium Human Multi-Tissue and Cancer Panel"
+        },
+        "stimage_1k4m": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1111,
+          "best_title": "Spatiotemporal signaling underlies progressive vascular rarefaction in myocardial infarction"
+        },
+        "post_stimage_upload_2024_08_23": true,
+        "post_stimage_typo_fix_2025_02_12": true,
+        "post_stpath_checkpoint_2025_02_02": true,
+        "post_stpath_hf_upload_2025_06_14": true
+      },
+      "verdict": "PROVEN_DISJOINT",
+      "verdict_basis": "Post-cutoff submission & public release (earliest_public=2025-12-12, submission=2025-12-08) vs STPath checkpoint (2025-02-02) and STImage-1K4M (2024-08-23); zero identifier/author hits; max title Jaccard h11=0.0667, stimg=0.1111.",
+      "stimage_xenium_absent": "STImage-1K4M contains 0 Xenium slides",
+      "tenx_demo": false
+    },
+    {
+      "cohort": "P1",
+      "study_id": "GSE335962",
+      "modality": "Xenium",
+      "author_terms": [
+        "Jahangiri",
+        "Aguilar-Navarro"
+      ],
+      "identifiers": [
+        "GSE308956",
+        "GSE335962",
+        "GSE335963",
+        "GSE336159",
+        "PRJNA1480062"
+      ],
+      "siblings": [
+        "GSE335963"
+      ],
+      "title": "Clonal Hematopoiesis Drives Fibrotic Remodeling of the Bone Marrow Microenvironment [dataset 2]",
+      "submission_date": "2026-06-19",
+      "release_date": "2026-08-13",
+      "last_update_date": "2026-08-14",
+      "earliest_public_date": "2026-08-13",
+      "pmids": [],
+      "dois": [],
+      "gsms": [
+        "GSM9824312",
+        "GSM9824313",
+        "GSM9824314",
+        "GSM9824315",
+        "GSM9824316",
+        "GSM9824317"
+      ],
+      "n_samples": 6,
+      "checks": {
+        "hest_v1_1_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1818,
+          "best_title": "Human Bone and Bone Marrow Data with Custom Add-on Panel"
+        },
+        "hest_v1_3_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1818,
+          "best_title": "Human Bone and Bone Marrow Data with Custom Add-on Panel"
+        },
+        "stimage_1k4m": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.0833,
+          "best_title": "Clonal relations in the mouse brain revealed by single-cell and spatial transcriptomics"
+        },
+        "post_stimage_upload_2024_08_23": true,
+        "post_stimage_typo_fix_2025_02_12": true,
+        "post_stpath_checkpoint_2025_02_02": true,
+        "post_stpath_hf_upload_2025_06_14": true
+      },
+      "verdict": "PROVEN_DISJOINT",
+      "verdict_basis": "Post-cutoff submission & public release (earliest_public=2026-08-13, submission=2026-06-19) vs STPath checkpoint (2025-02-02) and STImage-1K4M (2024-08-23); zero identifier/author hits; max title Jaccard h11=0.1818, stimg=0.0833.",
+      "stimage_xenium_absent": "STImage-1K4M contains 0 Xenium slides",
+      "tenx_demo": false
+    },
+    {
+      "cohort": "P1",
+      "study_id": "GSE300147",
+      "modality": "Xenium",
+      "author_terms": [
+        "McCord",
+        "Hudson"
+      ],
+      "identifiers": [
+        "41961948",
+        "GSE300147",
+        "PRJNA1279130"
+      ],
+      "siblings": [],
+      "title": "Xenium Spatial Transcriptomics of Head and Neck Single Cell Carcinoma",
+      "submission_date": "2025-06-18",
+      "release_date": "2025-08-06",
+      "last_update_date": "2026-06-22",
+      "earliest_public_date": "2025-08-06",
+      "pmids": [
+        "41961948"
+      ],
+      "dois": [],
+      "gsms": [
+        "GSM9054471",
+        "GSM9054472",
+        "GSM9054473",
+        "GSM9054474",
+        "GSM9054475",
+        "GSM9054476",
+        "GSM9054477",
+        "GSM9054478",
+        "GSM9054479",
+        "GSM9054480",
+        "GSM9054481",
+        "GSM9054482",
+        "GSM9054483",
+        "GSM9054484",
+        "GSM9054485",
+        "GSM9054486",
+        "GSM9054487",
+        "GSM9054488"
+      ],
+      "n_samples": 18,
+      "checks": {
+        "hest_v1_1_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.25,
+          "best_title": "Human squamous cell carcinoma"
+        },
+        "hest_v1_3_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.25,
+          "best_title": "Human squamous cell carcinoma"
+        },
+        "stimage_1k4m": {
+          "id_hits": [],
+          "author_surname_hits": [
+            "Hudson"
+          ],
+          "max_title_jaccard": 0.1111,
+          "best_title": "Visium spatial gene expression analyses of ovarian clear cell carcinoma (OCCC) [visium OCCC]"
+        },
+        "post_stimage_upload_2024_08_23": true,
+        "post_stimage_typo_fix_2025_02_12": true,
+        "post_stpath_checkpoint_2025_02_02": true,
+        "post_stpath_hf_upload_2025_06_14": true
+      },
+      "verdict": "PROVEN_DISJOINT",
+      "verdict_basis": "Post-cutoff submission & public release (earliest_public=2025-08-06, submission=2025-06-18) vs STPath checkpoint (2025-02-02) and STImage-1K4M (2024-08-23); zero identifier/author hits; max title Jaccard h11=0.25, stimg=0.1111.",
+      "stimage_xenium_absent": "STImage-1K4M contains 0 Xenium slides",
+      "tenx_demo": false
+    },
+    {
+      "cohort": "P1",
+      "study_id": "Zenodo:15789780",
+      "modality": "Xenium",
+      "author_terms": [
+        "Padvitski"
+      ],
+      "identifiers": [
+        "10.5281/zenodo.15746500",
+        "10.5281/zenodo.15789780",
+        "15746500",
+        "15746501",
+        "15789780"
+      ],
+      "siblings": [],
+      "title": "Human kidney Xenium spatial transcriptomics",
+      "submission_date": null,
+      "release_date": "2025-06-27",
+      "earliest_public_date": "2025-06-26",
+      "versions": [
+        {
+          "id": "15746501",
+          "version": "1.0",
+          "pub_date": "2025-06-26",
+          "created": "2025-06-26"
+        },
+        {
+          "id": "15789780",
+          "version": "1.1",
+          "pub_date": "2025-06-27",
+          "created": "2025-07-02"
+        }
+      ],
+      "pmids": [],
+      "dois": [
+        "10.5281/zenodo.15789780",
+        "10.5281/zenodo.15746500"
+      ],
+      "gsms": [],
+      "n_samples": null,
+      "checks": {
+        "hest_v1_1_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.3333,
+          "best_title": "Adult Mouse Kidney (FFPE)"
+        },
+        "hest_v1_3_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.3333,
+          "best_title": "Adult Mouse Kidney (FFPE)"
+        },
+        "stimage_1k4m": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1667,
+          "best_title": "An atlas of healthy and injured cell states and niches in the human kidney"
+        },
+        "post_stimage_upload_2024_08_23": true,
+        "post_stimage_typo_fix_2025_02_12": true,
+        "post_stpath_checkpoint_2025_02_02": true,
+        "post_stpath_hf_upload_2025_06_14": true
+      },
+      "verdict": "PROVEN_DISJOINT",
+      "verdict_basis": "Post-cutoff submission & public release (earliest_public=2025-06-26, submission=None) vs STPath checkpoint (2025-02-02) and STImage-1K4M (2024-08-23); zero identifier/author hits; max title Jaccard h11=0.3333, stimg=0.1667.",
+      "stimage_xenium_absent": "STImage-1K4M contains 0 Xenium slides",
+      "tenx_demo": false
+    },
+    {
+      "cohort": "P1",
+      "study_id": "Zenodo:17508360",
+      "modality": "Xenium",
+      "author_terms": [
+        "Zhang, He"
+      ],
+      "identifiers": [
+        "10.5281/zenodo.17508359",
+        "10.5281/zenodo.17508360",
+        "17508359",
+        "17508360"
+      ],
+      "siblings": [],
+      "title": "Non-diabetic vs. diabetic human spatial data set",
+      "submission_date": null,
+      "release_date": "2025-11-02",
+      "earliest_public_date": "2025-11-02",
+      "versions": [
+        {
+          "id": "17508360",
+          "version": null,
+          "pub_date": "2025-11-02",
+          "created": "2025-11-04"
+        }
+      ],
+      "pmids": [],
+      "dois": [
+        "10.5281/zenodo.17508360",
+        "10.5281/zenodo.17508359"
+      ],
+      "gsms": [],
+      "n_samples": null,
+      "checks": {
+        "hest_v1_1_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.125,
+          "best_title": "Spatial transcriptomics landscape of non-communicable inflammatory skin diseases"
+        },
+        "hest_v1_3_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.125,
+          "best_title": "Spatial transcriptomics landscape of non-communicable inflammatory skin diseases"
+        },
+        "stimage_1k4m": {
+          "id_hits": [],
+          "author_surname_hits": [
+            "Zhang"
+          ],
+          "max_title_jaccard": 0.0769,
+          "best_title": "Endothelial Phospholipase C\u03b32 Improves Outcomes of Diabetic Ischemic Limb Rescue Following VEGF Therapy"
+        },
+        "post_stimage_upload_2024_08_23": true,
+        "post_stimage_typo_fix_2025_02_12": true,
+        "post_stpath_checkpoint_2025_02_02": true,
+        "post_stpath_hf_upload_2025_06_14": true
+      },
+      "verdict": "PROVEN_DISJOINT",
+      "verdict_basis": "Post-cutoff submission & public release (earliest_public=2025-11-02, submission=None) vs STPath checkpoint (2025-02-02) and STImage-1K4M (2024-08-23); zero identifier/author hits; max title Jaccard h11=0.125, stimg=0.0769.",
+      "stimage_xenium_absent": "STImage-1K4M contains 0 Xenium slides",
+      "tenx_demo": false
+    },
+    {
+      "cohort": "P2",
+      "study_id": "GSE273378",
+      "modality": "Visium FFPE",
+      "author_terms": [
+        "Steiner",
+        "Lenburg",
+        "Beane-Ebel",
+        "Gower",
+        "Burks"
+      ],
+      "identifiers": [
+        "10.1038/s41467-026-70600-2",
+        "10.5281/zenodo.21842070",
+        "21842069",
+        "21842070",
+        "41876493",
+        "GSE273377",
+        "GSE273378",
+        "GSE273528",
+        "GSE298714",
+        "LM_SD_",
+        "PRJNA1141507",
+        "PRJNA1142049",
+        "V10N16"
+      ],
+      "siblings": [
+        "GSE273528",
+        "Zenodo:21842070"
+      ],
+      "title": "Vascular invasion-associated gene expression is detectable in pre-surgical biopsies of stage I lung adenocarcinoma [Spatial Transcriptomics]",
+      "submission_date": "2024-07-29",
+      "release_date": "2026-01-26",
+      "last_update_date": "2026-07-14",
+      "zenodo_pub_date": "2026-08-07",
+      "earliest_public_date": "2026-01-26",
+      "pmids": [
+        "41876493"
+      ],
+      "dois": [
+        "10.1038/s41467-026-70600-2",
+        "10.5281/zenodo.21842070"
+      ],
+      "gsms": [
+        "GSM8427428",
+        "GSM8427429",
+        "GSM8427430",
+        "GSM8427431",
+        "GSM8427432",
+        "GSM8427433",
+        "GSM8427434",
+        "GSM8427435",
+        "GSM8427436",
+        "GSM8427437",
+        "GSM8427438",
+        "GSM8427439",
+        "GSM8427440",
+        "GSM8427441",
+        "GSM8427442",
+        "GSM8427443"
+      ],
+      "n_samples": 16,
+      "checks": {
+        "hest_v1_1_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1429,
+          "best_title": "Visium HD Spatial Gene Expression Library, Human Pancreas (FFPE)"
+        },
+        "hest_v1_3_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.2,
+          "best_title": "Visium HD Spatial Gene Expression Libraries, Post-Xenium, Human Lung Cancer (FFPE)"
+        },
+        "stimage_1k4m": {
+          "id_hits": [],
+          "author_surname_hits": [
+            "Burks"
+          ],
+          "max_title_jaccard": 0.1429,
+          "best_title": "MacroH2A restricts inflammatory gene expression in melanoma cancer-associated fibroblasts by coordinating chromatin looping"
+        },
+        "post_stimage_upload_2024_08_23": true,
+        "post_stimage_typo_fix_2025_02_12": true,
+        "post_stpath_checkpoint_2025_02_02": true,
+        "post_stpath_hf_upload_2025_06_14": true
+      },
+      "verdict": "NO_MATCHING_IDENTIFIER_FOUND",
+      "verdict_basis": "Public release (2026-01-26) is after STPath checkpoint (2025-02-02), but submission_date (2024-07-29) precedes or is near the cutoff; zero ID/author hits found (and note STImage-1K4M contains 0 Xenium slides).",
+      "stimage_xenium_absent": null,
+      "tenx_demo": false
+    },
+    {
+      "cohort": "P2",
+      "study_id": "GSE359140",
+      "modality": "Visium CytAssist + Visium HD",
+      "author_terms": [
+        "Abreu Machado"
+      ],
+      "identifiers": [
+        "10.5281/zenodo.25015898",
+        "25015898",
+        "EGAD00001016794",
+        "GSE359140",
+        "PRJNA1576438",
+        "SIMPlex"
+      ],
+      "siblings": [],
+      "title": "Highly resolved tumor architecture via matched spatial and nucleus transcriptomics from a single tissue section",
+      "submission_date": "2026-12-10",
+      "release_date": "2026-12-15",
+      "last_update_date": "2026-12-15",
+      "earliest_public_date": "2026-12-15",
+      "pmids": [],
+      "dois": [],
+      "gsms": [
+        "GSM10279678",
+        "GSM10279679",
+        "GSM10279680",
+        "GSM10279681",
+        "GSM10279682",
+        "GSM10279683",
+        "GSM10279684",
+        "GSM10279685",
+        "GSM10279686",
+        "GSM10279687",
+        "GSM10279688",
+        "GSM10279689",
+        "GSM10279690",
+        "GSM10279691",
+        "GSM10279692",
+        "GSM10279693",
+        "GSM10279694",
+        "GSM10279695",
+        "GSM10279696",
+        "GSM10279697",
+        "GSM10279698",
+        "GSM10279699",
+        "GSM10279700",
+        "GSM10279701",
+        "GSM10279702",
+        "GSM10279703",
+        "GSM10279704",
+        "GSM10279705",
+        "GSM10279706",
+        "GSM10279707"
+      ],
+      "n_samples": 30,
+      "checks": {
+        "hest_v1_1_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1,
+          "best_title": "Human Breast Cancer (Block A Section 1)"
+        },
+        "hest_v1_3_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1,
+          "best_title": "Human Breast Cancer (Block A Section 1)"
+        },
+        "stimage_1k4m": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.0909,
+          "best_title": "A single-cell and spatially resolved atlas of human breast cancers"
+        },
+        "post_stimage_upload_2024_08_23": true,
+        "post_stimage_typo_fix_2025_02_12": true,
+        "post_stpath_checkpoint_2025_02_02": true,
+        "post_stpath_hf_upload_2025_06_14": true
+      },
+      "verdict": "PROVEN_DISJOINT",
+      "verdict_basis": "Post-cutoff submission & public release (earliest_public=2026-12-15, submission=2026-12-10) vs STPath checkpoint (2025-02-02) and STImage-1K4M (2024-08-23); zero identifier/author hits; max title Jaccard h11=0.1, stimg=0.0909.",
+      "stimage_xenium_absent": null,
+      "tenx_demo": false
+    },
+    {
+      "cohort": "P2",
+      "study_id": "Zenodo:24721402",
+      "modality": "Visium HD",
+      "author_terms": [
+        "Yakubovsky",
+        "Itzkovitz",
+        "Novoselsky"
+      ],
+      "identifiers": [
+        "10.5281/zenodo.14276368",
+        "10.5281/zenodo.24721402",
+        "14276368",
+        "14276369",
+        "14783760",
+        "14795270",
+        "14795740",
+        "16414453",
+        "17730701",
+        "17735506",
+        "19440000",
+        "21821264",
+        "24721402"
+      ],
+      "siblings": [],
+      "title": "A spatial transcriptomics atlas of live donors reveals unique zonation patterns in the healthy human liver",
+      "submission_date": null,
+      "release_date": "2026-12-01",
+      "earliest_public_date": "2024-12-10",
+      "versions": [
+        {
+          "id": "14276369",
+          "version": "1.0",
+          "pub_date": "2024-12-10",
+          "created": "2024-12-10"
+        },
+        {
+          "id": "14783760",
+          "version": null,
+          "pub_date": "2024-12-10",
+          "created": "2025-02-01"
+        },
+        {
+          "id": "14795270",
+          "version": null,
+          "pub_date": "2024-12-10",
+          "created": "2025-02-03"
+        },
+        {
+          "id": "14795740",
+          "version": null,
+          "pub_date": "2024-12-10",
+          "created": "2025-02-03"
+        },
+        {
+          "id": "16414453",
+          "version": null,
+          "pub_date": "2025-07-24",
+          "created": "2025-07-27"
+        },
+        {
+          "id": "17730701",
+          "version": null,
+          "pub_date": "2025-11-27",
+          "created": "2025-11-27"
+        },
+        {
+          "id": "17735506",
+          "version": null,
+          "pub_date": "2025-11-27",
+          "created": "2025-11-27"
+        },
+        {
+          "id": "19440000",
+          "version": "Version v8",
+          "pub_date": "2026-04-15",
+          "created": "2026-07-13"
+        },
+        {
+          "id": "21821264",
+          "version": "v9",
+          "pub_date": "2026-08-06",
+          "created": "2026-08-06"
+        },
+        {
+          "id": "24721402",
+          "version": "v10",
+          "pub_date": "2026-12-01",
+          "created": "2026-12-03"
+        }
+      ],
+      "pmids": [],
+      "dois": [
+        "10.5281/zenodo.24721402",
+        "10.5281/zenodo.14276368"
+      ],
+      "gsms": [],
+      "n_samples": null,
+      "checks": {
+        "hest_v1_1_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1538,
+          "best_title": "Single-cell and spatial transcriptomics characterisation of the immunological landscape in the healthy and PSC human liver"
+        },
+        "hest_v1_3_0": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1538,
+          "best_title": "Single-cell and spatial transcriptomics characterisation of the immunological landscape in the healthy and PSC human liver"
+        },
+        "stimage_1k4m": {
+          "id_hits": [],
+          "author_surname_hits": [],
+          "max_title_jaccard": 0.1538,
+          "best_title": "An atlas of healthy and injured cell states and niches in the human kidney"
+        },
+        "post_stimage_upload_2024_08_23": true,
+        "post_stimage_typo_fix_2025_02_12": false,
+        "post_stpath_checkpoint_2025_02_02": false,
+        "post_stpath_hf_upload_2025_06_14": false
+      },
+      "verdict": "NO_MATCHING_IDENTIFIER_FOUND",
+      "verdict_basis": "Zero ID/author hits in HEST v1.1.0, v1.3.0, or STImage-1K4M; however earliest public version (2024-12-10) predates STPath checkpoint (2025-02-02). Cannot prove temporal disjointness solely from release date; note STImage-1K4M VisiumHD has only 2 human 10x demos (Colon, Lung).",
+      "stimage_xenium_absent": null,
+      "tenx_demo": false
+    }
+  ],
+  "verdict_summary": {
+    "PROVEN_DISJOINT": 9,
+    "NO_MATCHING_IDENTIFIER_FOUND": 2
+  },
+  "stpath_inference_contract": {
+    "checkpoint": "tlhuang/STPath :: stfm.pth (196,728,540 bytes, gated=False, license=None/unstated)",
+    "backbone_required": "prov-gigapath/prov-gigapath (gated=auto on HF; Apache-2.0 cardData; 1536-d tile encoder vit_giant_patch14_dinov2, img_size=224, patch_size=16, ImageNet norm)",
+    "feature_dim": 1536,
+    "architecture": "STFM: EncodeInputs(img_embed+ge_embed+tech_embed+organ_embed) -> SpatialTransformer(d_model=512, n_layers=4, n_heads=4, mlp_ratio=2.0, gelu, FrameAveraging 2D pairwise bias) -> LayerNorm+Linear(512, 38984)",
+    "physical_patch_field": {
+      "hest": "Pre-extracted HEST patches (224x224 px at 0.50 um/px = 112 um FOV; stpath_app_preprocess_hest.py reads patches/{sample_id}.h5 directly)",
+      "stimage_1k4m": "Square crop (xaxis-r, yaxis-r, xaxis+r, yaxis+r) around spot radius r, resized to 224x224 + CenterCrop(224) + ImageNet norm",
+      "x56_warning": "56 um crops CANNOT recover STPath's 112 um HEST context; extract GigaPath from 112 um patches / original WSI pixels"
+    },
+    "coordinate_scaling": {
+      "function": "rescale_coords(coords, new_max=100) in stpath/data/dataset.py",
+      "formula": "(coords - min_coords) / (max_coords - min_coords) * 100",
+      "pitfall": "ANISOTROPIC: rescales x and y axes independently to [0, 100], distorting aspect ratio on non-square slides. Matches training because STData.__init__ uses the exact same function."
+    },
+    "tech_voc": [
+      "<pad>",
+      "Spatial Transcriptomics",
+      "Visium",
+      "Xenium",
+      "Visium HD"
+    ],
+    "organ_voc": [
+      "<pad>",
+      "<mask>",
+      "<unk>",
+      "Spinal cord",
+      "Brain",
+      "Breast",
+      "Bowel",
+      "Skin",
+      "Heart",
+      "Kidney",
+      "Prostate",
+      "Lung",
+      "Liver",
+      "Uterus",
+      "Bone",
+      "Muscle",
+      "Eye",
+      "Pancreas",
+      "Mouth",
+      "Ovary",
+      "Glioma",
+      "Glioblastoma",
+      "Stomach",
+      "Colon",
+      "Others"
+    ],
+    "organ_pitfall": "Note 'Bowel' and 'Colon' are both separate tokens; 'Lymphoid'/'Lymph node'/'Bladder'/'Cervix'/'Ovary' (HEST case) map to 'Others' (case-sensitive bug in organ_align_mapping: 'Ovary'->'Others' vs 'ovary'->'Ovary'!).",
+    "training_normalization": "log1pv2 = sc.pp.filter_genes(min_counts=3) then sc.pp.log1p(raw counts) \u2014 NOT CP10K!",
+    "output_scale": "log1p(raw counts) linear head output (unconstrained real values; trained with MSELoss on observed genes)",
+    "context_mode": {
+      "zero_context": "context_gene_exps=None -> all spots receive ge_tokenizer.mask_token (index 1)",
+      "in_context": "STPathInference.inference applies self._log1p(context_gene_exps) INTERNALLY \u2014 pass RAW counts, NEVER pre-log1p counts! Replaces masked_ge_tokens[context_ids] with one-hot scattered log1p vector."
+    },
+    "gene_vocab": {
+      "n_symbols": 138560,
+      "n_unique_ensembl": 38982,
+      "n_tokens_incl_pad_mask": 38984,
+      "case_sensitivity_pitfall": "symbol2id() does EXACT case match and prints warning without aligning save_gene_names length! P2 g* symbols C11ORF96 and C1ORF43 are silently dropped unless normalized to C11orf96 / C1orf43.",
+      "intersections": {
+        "molf_1386": {
+          "n_input": 1386,
+          "n_exact_hit": 1386,
+          "n_exact_miss": 0,
+          "exact_unique_ensembl": 1386,
+          "exact_miss_sample": [],
+          "n_case_insensitive_hit": 1386,
+          "n_case_insensitive_miss": 0,
+          "case_insensitive_unique_ensembl": 1386
+        },
+        "p1_external_union": {
+          "n_input": 5704,
+          "n_exact_hit": 5555,
+          "n_exact_miss": 149,
+          "exact_unique_ensembl": 5554,
+          "exact_miss_sample": [
+            "230322_CAAQNSGYSTLTF_TRA",
+            "230322_CAASIIGGSQGNLIF_TRA",
+            "230322_CAASLADGQKLLF_TRA",
+            "230322_CAFMKPRQWGGSQGNLIF_TRA",
+            "230322_CAMRESPHNTDKLIF_TRA",
+            "230322_CAPENSGNTPLVF_TRA",
+            "230322_CASSGDGTFEAFF_TRB",
+            "230322_CASSGQVCNQPQHF_TRB",
+            "230322_CASSLEQGTQYF_TRB",
+            "230322_CASSLGTSGFSYEQYF_TRB",
+            "230322_CASSNWSPGNTIYF_TRB",
+            "230322_CASTVSSDRNEQYF_TRB",
+            "230322_CAVMDSNYQLIW_TRA",
+            "230322_CIVRVVIGGSQGNLIF_TRA",
+            "230322_CSARDEGQGGYGYTF_TRB"
+          ],
+          "n_case_insensitive_hit": 5555,
+          "n_case_insensitive_miss": 149,
+          "case_insensitive_unique_ensembl": 5554
+        },
+        "p1_external_core18": {
+          "n_input": 18,
+          "n_exact_hit": 18,
+          "n_exact_miss": 0,
+          "exact_unique_ensembl": 18,
+          "exact_miss_sample": [],
+          "n_case_insensitive_hit": 18,
+          "n_case_insensitive_miss": 0,
+          "case_insensitive_unique_ensembl": 18
+        },
+        "p1_ext_intersect_molf": {
+          "n_input": 1216,
+          "n_exact_hit": 1216,
+          "n_exact_miss": 0,
+          "exact_unique_ensembl": 1216,
+          "exact_miss_sample": [],
+          "n_case_insensitive_hit": 1216,
+          "n_case_insensitive_miss": 0,
+          "case_insensitive_unique_ensembl": 1216
+        },
+        "hest60_union": {
+          "n_input": 6008,
+          "n_exact_hit": 5994,
+          "n_exact_miss": 14,
+          "exact_unique_ensembl": 5991,
+          "exact_miss_sample": [
+            "Clonotype1_TRA1",
+            "Clonotype1_TRA2",
+            "Clonotype1_TRB",
+            "HPV16-E6",
+            "HPV16-E7",
+            "HPV18-E7",
+            "Human_CTNNB1_G34E_ALT:A",
+            "Human_CTNNB1_S33C_WT:G",
+            "Human_FGFR3_D641N_ALT:A",
+            "Human_FGFR3_R248H_ALT:A",
+            "Human_FGFR3_R248H_WT:A",
+            "Human_PIK3CA_M1043I_ALT:A",
+            "Human_PIK3CA_M1043I_WT:A",
+            "Human_PTEN_G129E_ALT:A"
+          ],
+          "n_case_insensitive_hit": 5994,
+          "n_case_insensitive_miss": 14,
+          "case_insensitive_unique_ensembl": 5991
+        },
+        "p2_gstar": {
+          "L": {
+            "n_input": 1357,
+            "n_exact_hit": 1355,
+            "n_exact_miss": 2,
+            "exact_unique_ensembl": 1355,
+            "exact_miss_sample": [
+              "C11ORF96",
+              "C1ORF43"
+            ],
+            "n_case_insensitive_hit": 1357,
+            "n_case_insensitive_miss": 0,
+            "case_insensitive_unique_ensembl": 1357
+          },
+          "B-V": {
+            "n_input": 1364,
+            "n_exact_hit": 1362,
+            "n_exact_miss": 2,
+            "exact_unique_ensembl": 1362,
+            "exact_miss_sample": [
+              "C11ORF96",
+              "C1ORF43"
+            ],
+            "n_case_insensitive_hit": 1364,
+            "n_case_insensitive_miss": 0,
+            "case_insensitive_unique_ensembl": 1364
+          },
+          "B-HD": {
+            "n_input": 1364,
+            "n_exact_hit": 1362,
+            "n_exact_miss": 2,
+            "exact_unique_ensembl": 1362,
+            "exact_miss_sample": [
+              "C11ORF96",
+              "C1ORF43"
+            ],
+            "n_case_insensitive_hit": 1364,
+            "n_case_insensitive_miss": 0,
+            "case_insensitive_unique_ensembl": 1364
+          },
+          "H": {
+            "n_input": 1364,
+            "n_exact_hit": 1362,
+            "n_exact_miss": 2,
+            "exact_unique_ensembl": 1362,
+            "exact_miss_sample": [
+              "C11ORF96",
+              "C1ORF43"
+            ],
+            "n_case_insensitive_hit": 1364,
+            "n_case_insensitive_miss": 0,
+            "case_insensitive_unique_ensembl": 1364
+          }
+        }
+      }
+    }
+  },
+  "deepspotm_audit": {
+    "hf_repo": "ratschlab/DeepSpotM",
+    "hf_gated": "manual",
+    "weights_license": "CC-BY-NC-SA-4.0 (code: PolyForm Noncommercial 1.0.0)",
+    "backbone": "kaiko-ai/midnight (gated=False, MIT, bundled offline config dinov2-giant 1536-d, 224x224 tiles at ~20x)",
+    "training_cohorts": "15 10x Visium datasets spanning 14 cancer types (>1.14M spots; nonchev2026deepspotm medRxiv 2026.06.19.26356060). Exact 15-cohort manifest NOT published in GitHub repo or public HF card.",
+    "output_scale": "log1p-CPM (~19k genes in tokens.csv; queryable via evo2/orthrus/prott5/scgpt/apertus embeddings)",
+    "verdict": "DEFER_OR_DROP_FOR_PHASE_1_2: manually gated weights + unpublished 15-cohort manifest prevents provenance clearance."
+  },
+  "bleep_audit": {
+    "github_repo": "bowang-lab/BLEEP (Apache-2.0, last pushed 2024-10-22)",
+    "architecture": "Bi-modal CLIP-style contrastive learning: ImageEncoder -> ProjectionHead(dim->256: Linear+GELU+Linear+Dropout+Residual+LayerNorm) and SpotExpression -> ProjectionHead(dim->256), soft target softmax(((img@img.T + spot@spot.T)/2)/T), symmetric cross-entropy loss. Retrieval: L2-normalized dot similarity top-k=50 mean (or exp-MSE weighted mean) over training spot bank.",
+    "upstream_bugs_to_avoid": [
+      "models.py:74 (CLIPModel_ViT etc.) multiplies by self.temperature instead of dividing (unlike CLIPModel line 37 which divides).",
+      "dataset.py:62 calls image.permute(2,0,1) after TF.to_tensor(image) which is already CHW.",
+      "config.py targets Harmony-normalized top-3467 HVGs on 4 GSE240429 slices with 224x224 pixel crops."
+    ],
+    "controlled_reimplementation_recipe": "Replace ImageEncoder with frozen UNI2-h (1536-d) embeddings -> 2-layer residual ProjectionHead(1536->256, d=0.1, LayerNorm); SpotExpression = training-fold standardized log1p (and matched CP10K) target -> ProjectionHead(G->256); symmetric CLIP soft-target loss (consistent /tau division, tau=1.0 or tuned on val studies); AdamW lr=1e-3, wd=1e-3. Retrieve top-k=50 cosine neighbors (plus k=1..100 sweep & simple cosine kNN regression control directly on frozen UNI2-h features without learned projection!). Retrieval bank strictly approved HEST-1k source donors only."
+  },
+  "hf_models_status": {
+    "facebook/dinov2-base": {
+      "id": "facebook/dinov2-base",
+      "gated": false,
+      "private": false,
+      "disabled": false,
+      "license": "apache-2.0",
+      "last_modified": "2024-01-17T08:27:01.000Z",
+      "base_model": null,
+      "datasets": null
+    },
+    "owkin/phikon": {
+      "id": "owkin/phikon",
+      "gated": false,
+      "private": false,
+      "disabled": false,
+      "license": "other",
+      "last_modified": "2025-06-23T15:08:04.000Z",
+      "base_model": null,
+      "datasets": [
+        "owkin/nct-crc-he",
+        "owkin/camelyon16-features"
+      ]
+    },
+    "MahmoodLab/UNI2-h": {
+      "id": "MahmoodLab/UNI2-h",
+      "gated": "auto",
+      "private": false,
+      "disabled": false,
+      "license": "cc-by-nc-nd-4.0",
+      "last_modified": "2025-01-16T01:35:18.000Z",
+      "base_model": null,
+      "datasets": null
+    },
+    "prov-gigapath/prov-gigapath": {
+      "id": "prov-gigapath/prov-gigapath",
+      "gated": "auto",
+      "private": false,
+      "disabled": false,
+      "license": "apache-2.0",
+      "last_modified": "2026-08-07T17:30:48.000Z",
+      "base_model": null,
+      "datasets": null
+    },
+    "kaiko-ai/midnight": {
+      "id": "kaiko-ai/midnight",
+      "gated": false,
+      "private": false,
+      "disabled": false,
+      "license": "mit",
+      "last_modified": "2025-04-15T12:13:21.000Z",
+      "base_model": [
+        "facebook/dinov2-giant"
+      ],
+      "datasets": null
+    },
+    "tlhuang/STPath": {
+      "id": "tlhuang/STPath",
+      "gated": false,
+      "private": false,
+      "disabled": false,
+      "license": null,
+      "last_modified": "2025-06-14T20:55:57.000Z",
+      "base_model": null,
+      "datasets": null
+    },
+    "ratschlab/DeepSpotM": {
+      "id": "ratschlab/DeepSpotM",
+      "gated": "manual",
+      "private": false,
+      "disabled": false,
+      "license": "cc-by-nc-sa-4.0",
+      "last_modified": "2026-10-24T09:28:06.000Z",
+      "base_model": "kaiko-ai/midnight",
+      "datasets": [
+        "ratschlab/TCGA_virtual_spatial_transcriptomics_atlas",
+        "ratschlab/HEST_Xenium_virtual_spatial_transcriptomics"
+      ]
+    }
+  }
+}

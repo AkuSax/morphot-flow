@@ -1,0 +1,57 @@
+[
+  {
+    "id": "yield",
+    "source": "A2",
+    "population": "5 skin sections",
+    "comparison": "V-optimal vs random",
+    "budget": "4 × 250 µm",
+    "metric": "correlation gain",
+    "unit": "donor",
+    "uncertainty": "5 donors in one study",
+    "status": "historical pilot"
+  },
+  {
+    "id": "calibration",
+    "source": "A3",
+    "population": "historical studies",
+    "comparison": "cap 400 vs CV ridge",
+    "budget": "4 × 75 cells",
+    "metric": "percent gap closed",
+    "unit": "study",
+    "uncertainty": "see table intervals",
+    "status": "exploratory"
+  },
+  {
+    "id": "design",
+    "source": "draft",
+    "population": "8 historical Xenium studies",
+    "comparison": "V-optimal vs random",
+    "budget": "4 × 300 µm",
+    "metric": "noise-corrected correlation",
+    "unit": "study",
+    "uncertainty": "unknown",
+    "status": "planned"
+  },
+  {
+    "id": "freeze",
+    "source": "gate",
+    "population": "one future platform",
+    "comparison": "one contrast",
+    "budget": "unresolved",
+    "metric": "unresolved",
+    "unit": "study",
+    "uncertainty": "unknown",
+    "status": "closed to scoring"
+  },
+  {
+    "id": "failure",
+    "source": "H24",
+    "population": "8 studies",
+    "comparison": "fine-tuned correction",
+    "budget": "300 cells",
+    "metric": "gap closed",
+    "unit": "study",
+    "uncertainty": "p = 0.051",
+    "status": "failed"
+  }
+]

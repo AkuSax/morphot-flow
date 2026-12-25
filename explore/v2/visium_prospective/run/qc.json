@@ -1,0 +1,299 @@
+{
+ "GSM10279691": {
+  "n_units": 2255,
+  "median_total_rna": 9338.0,
+  "median_nuclei": 4.0,
+  "frac_zero_nuclei": 0.23680709534368072,
+  "r_logN_logT": 0.5002312982923673,
+  "r_od_logT": 0.6233863680396058,
+  "r_tissue_fraction_logT": -0.1254270745937838
+ },
+ "GSM10279693": {
+  "n_units": 6856,
+  "median_total_rna": 635.0,
+  "median_nuclei": 0.0,
+  "frac_zero_nuclei": 0.5460910151691949,
+  "r_logN_logT": 0.38987869881652343,
+  "r_od_logT": 0.45544413591249144,
+  "r_tissue_fraction_logT": -0.3755582877864778
+ },
+ "GSM10279694": {
+  "n_units": 2565,
+  "median_total_rna": 26687.0,
+  "median_nuclei": 5.0,
+  "frac_zero_nuclei": 0.15516569200779728,
+  "r_logN_logT": 0.5144409309335101,
+  "r_od_logT": 0.5588133769579069,
+  "r_tissue_fraction_logT": 0.05249595127960827
+ },
+ "GSM10279695": {
+  "n_units": 3500,
+  "median_total_rna": 18547.0,
+  "median_nuclei": 5.0,
+  "frac_zero_nuclei": 0.15057142857142858,
+  "r_logN_logT": 0.6496854439282874,
+  "r_od_logT": 0.6376387144123279,
+  "r_tissue_fraction_logT": 0.11683038235827181
+ },
+ "GSM10279696": {
+  "n_units": 2467,
+  "median_total_rna": 6564.0,
+  "median_nuclei": 3.0,
+  "frac_zero_nuclei": 0.17470612079448722,
+  "r_logN_logT": 0.5335387574469842,
+  "r_od_logT": 0.5994774027524712,
+  "r_tissue_fraction_logT": -0.17380988644836368
+ },
+ "GSM10279697": {
+  "n_units": 6077,
+  "median_total_rna": 3500.0,
+  "median_nuclei": 1.0,
+  "frac_zero_nuclei": 0.34441336185617905,
+  "r_logN_logT": 0.43167596106819234,
+  "r_od_logT": 0.6267407745144173,
+  "r_tissue_fraction_logT": -0.2589371395009129
+ },
+ "GSM10279698": {
+  "n_units": 1700,
+  "median_total_rna": 22636.0,
+  "median_nuclei": 2.0,
+  "frac_zero_nuclei": 0.23823529411764705,
+  "r_logN_logT": 0.5800005894647031,
+  "r_od_logT": 0.7144348545857332,
+  "r_tissue_fraction_logT": -0.14160397488840085
+ },
+ "GSM10279699": {
+  "n_units": 5026,
+  "median_total_rna": 7512.5,
+  "median_nuclei": 2.0,
+  "frac_zero_nuclei": 0.19120573020294468,
+  "r_logN_logT": 0.1519851921697205,
+  "r_od_logT": 0.2248532114421209,
+  "r_tissue_fraction_logT": -0.11824840290381768
+ },
+ "GSM10279700": {
+  "n_units": 12829,
+  "median_total_rna": 18033.0,
+  "median_nuclei": 2.0,
+  "frac_zero_nuclei": 0.16821264323018162,
+  "r_logN_logT": 0.4154905861567106,
+  "r_od_logT": 0.40545562045127154,
+  "r_tissue_fraction_logT": 0.02617634015924333
+ },
+ "GSM10279701": {
+  "n_units": 13609,
+  "median_total_rna": 11757.0,
+  "median_nuclei": 3.0,
+  "frac_zero_nuclei": 0.14365493423469763,
+  "r_logN_logT": 0.45903374718110923,
+  "r_od_logT": 0.4625737487017079,
+  "r_tissue_fraction_logT": 0.23813624193226776
+ },
+ "GSM10279703": {
+  "n_units": 1921,
+  "median_total_rna": 10504.0,
+  "median_nuclei": 20.0,
+  "frac_zero_nuclei": 0.006246746486205101,
+  "r_logN_logT": 0.5763669393970835,
+  "r_od_logT": 0.588153639639851,
+  "r_tissue_fraction_logT": -0.15264942965433553
+ },
+ "GSM10279704": {
+  "n_units": 4393,
+  "median_total_rna": 15491.0,
+  "median_nuclei": 14.0,
+  "frac_zero_nuclei": 0.008194855451855224,
+  "r_logN_logT": 0.6457148590134925,
+  "r_od_logT": 0.6343928585760459,
+  "r_tissue_fraction_logT": -0.28107553371367533
+ },
+ "GSM10279705": {
+  "n_units": 4425,
+  "median_total_rna": 5407.0,
+  "median_nuclei": 8.0,
+  "frac_zero_nuclei": 0.09401129943502824,
+  "r_logN_logT": 0.8178035528029733,
+  "r_od_logT": 0.6856562381656375,
+  "r_tissue_fraction_logT": 0.00030206078219061376
+ },
+ "GSM8427428": {
+  "n_units": 2017,
+  "median_total_rna": 5874.0,
+  "median_nuclei": 1.0,
+  "frac_zero_nuclei": 0.2915220624690134,
+  "r_logN_logT": 0.30648611439407913,
+  "r_od_logT": 0.3444273598230592,
+  "r_tissue_fraction_logT": -0.3883733953425214
+ },
+ "GSM8427429": {
+  "n_units": 1471,
+  "median_total_rna": 3942.0,
+  "median_nuclei": 4.0,
+  "frac_zero_nuclei": 0.07205982324949015,
+  "r_logN_logT": 0.2980444226761905,
+  "r_od_logT": 0.2827094228858271,
+  "r_tissue_fraction_logT": -0.40037586250748425
+ },
+ "GSM8427430": {
+  "n_units": 1183,
+  "median_total_rna": 6591.0,
+  "median_nuclei": 2.0,
+  "frac_zero_nuclei": 0.2764158918005072,
+  "r_logN_logT": 0.2704400204047856,
+  "r_od_logT": 0.1477639658034741,
+  "r_tissue_fraction_logT": -0.06088008024726525
+ },
+ "GSM8427431": {
+  "n_units": 1125,
+  "median_total_rna": 12952.0,
+  "median_nuclei": 3.0,
+  "frac_zero_nuclei": 0.14222222222222222,
+  "r_logN_logT": 0.268617361479861,
+  "r_od_logT": 0.33636217949162944,
+  "r_tissue_fraction_logT": 0.11673121287543765
+ },
+ "GSM8427432": {
+  "n_units": 2845,
+  "median_total_rna": 9879.0,
+  "median_nuclei": 5.0,
+  "frac_zero_nuclei": 0.043233743409490336,
+  "r_logN_logT": 0.03924197088059679,
+  "r_od_logT": -0.06465541893268305,
+  "r_tissue_fraction_logT": -0.08052798575860291
+ },
+ "GSM8427433": {
+  "n_units": 3203,
+  "median_total_rna": 10192.0,
+  "median_nuclei": 2.0,
+  "frac_zero_nuclei": 0.2672494536372151,
+  "r_logN_logT": 0.13468302527655512,
+  "r_od_logT": 0.16089867432673174,
+  "r_tissue_fraction_logT": -0.257852927238349
+ },
+ "GSM8427434": {
+  "n_units": 1252,
+  "median_total_rna": 12381.0,
+  "median_nuclei": 3.0,
+  "frac_zero_nuclei": 0.07348242811501597,
+  "r_logN_logT": 0.09750692723881232,
+  "r_od_logT": -0.012603703116386564,
+  "r_tissue_fraction_logT": 0.03435529437349723
+ },
+ "GSM8427435": {
+  "n_units": 1556,
+  "median_total_rna": 260.0,
+  "median_nuclei": 3.0,
+  "frac_zero_nuclei": 0.06876606683804627,
+  "r_logN_logT": 0.04481154978207455,
+  "r_od_logT": 0.05951625923555951,
+  "r_tissue_fraction_logT": -0.1586815125554136
+ },
+ "GSM8427436": {
+  "n_units": 2199,
+  "median_total_rna": 11743.0,
+  "median_nuclei": 2.0,
+  "frac_zero_nuclei": 0.20372896771259663,
+  "r_logN_logT": 0.028220616206704498,
+  "r_od_logT": 0.014123982504382853,
+  "r_tissue_fraction_logT": -0.2682226691477561
+ },
+ "GSM8427437": {
+  "n_units": 2476,
+  "median_total_rna": 4544.5,
+  "median_nuclei": 3.0,
+  "frac_zero_nuclei": 0.0981421647819063,
+  "r_logN_logT": -0.16478816802946886,
+  "r_od_logT": -0.057549331220655676,
+  "r_tissue_fraction_logT": -0.22507641742573622
+ },
+ "GSM8427438": {
+  "n_units": 1707,
+  "median_total_rna": 13048.0,
+  "median_nuclei": 1.0,
+  "frac_zero_nuclei": 0.2823667252489748,
+  "r_logN_logT": 0.04594065728962179,
+  "r_od_logT": 0.004599452088080633,
+  "r_tissue_fraction_logT": 0.1474667235072886
+ },
+ "GSM8427439": {
+  "n_units": 1617,
+  "median_total_rna": 10403.0,
+  "median_nuclei": 4.0,
+  "frac_zero_nuclei": 0.1038961038961039,
+  "r_logN_logT": 0.026010625029943554,
+  "r_od_logT": -0.009136069091852,
+  "r_tissue_fraction_logT": -0.12693960691819886
+ },
+ "GSM8427440": {
+  "n_units": 798,
+  "median_total_rna": 14676.5,
+  "median_nuclei": 4.0,
+  "frac_zero_nuclei": 0.05639097744360902,
+  "r_logN_logT": 0.2157742550447864,
+  "r_od_logT": 0.15072907660732224,
+  "r_tissue_fraction_logT": 0.04963833682025361
+ },
+ "GSM8427441": {
+  "n_units": 2171,
+  "median_total_rna": 13027.0,
+  "median_nuclei": 3.0,
+  "frac_zero_nuclei": 0.16628281897742975,
+  "r_logN_logT": 0.4560446991270852,
+  "r_od_logT": 0.5933933515174136,
+  "r_tissue_fraction_logT": 0.14106791952893177
+ },
+ "GSM8427442": {
+  "n_units": 979,
+  "median_total_rna": 12535.0,
+  "median_nuclei": 3.0,
+  "frac_zero_nuclei": 0.0898876404494382,
+  "r_logN_logT": 0.19464787814842796,
+  "r_od_logT": 0.17343386298006205,
+  "r_tissue_fraction_logT": -0.21188946348606885
+ },
+ "GSM8427443": {
+  "n_units": 1079,
+  "median_total_rna": 8044.0,
+  "median_nuclei": 3.0,
+  "frac_zero_nuclei": 0.08155699721964782,
+  "r_logN_logT": 0.125724808578765,
+  "r_od_logT": 0.2848717868620222,
+  "r_tissue_fraction_logT": -0.7424076397095658
+ },
+ "M1": {
+  "n_units": 1751,
+  "median_total_rna": 7246.0,
+  "median_nuclei": 4.0,
+  "frac_zero_nuclei": 0.10736721873215306,
+  "r_logN_logT": 0.3226755896397334,
+  "r_od_logT": 0.0008328733394333228,
+  "r_tissue_fraction_logT": 0.07284935785558741
+ },
+ "M2": {
+  "n_units": 2873,
+  "median_total_rna": 12428.0,
+  "median_nuclei": 5.0,
+  "frac_zero_nuclei": 0.06613296206056388,
+  "r_logN_logT": -0.13353858320022563,
+  "r_od_logT": -0.008754903651900929,
+  "r_tissue_fraction_logT": -0.18223413616476214
+ },
+ "M6": {
+  "n_units": 932,
+  "median_total_rna": 27032.0,
+  "median_nuclei": 7.0,
+  "frac_zero_nuclei": 0.00536480686695279,
+  "r_logN_logT": 0.08856084197985736,
+  "r_od_logT": 0.15993147531137406,
+  "r_tissue_fraction_logT": -0.23884075174398114
+ },
+ "M6_M2-M2tissue": {
+  "n_units": 2174,
+  "median_total_rna": 9914.5,
+  "median_nuclei": 7.0,
+  "frac_zero_nuclei": 0.0027598896044158236,
+  "r_logN_logT": -0.07587241917901996,
+  "r_od_logT": -0.15405161282616014,
+  "r_tissue_fraction_logT": 0.03264594722828184
+ }
+}

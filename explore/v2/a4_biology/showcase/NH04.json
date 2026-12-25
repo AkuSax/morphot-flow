@@ -1,0 +1,182 @@
+{
+ "study": "Zenodo 15789780 kidney",
+ "organ": "Kidney",
+ "id": "NH04",
+ "section_gain": 0.1466288568301366,
+ "study_gain": 0.13429182674960946,
+ "study_gap": 0.1566484528378003,
+ "role": "showcase",
+ "genes": {
+  "UMOD": {
+   "leaf": "Kidney",
+   "reliability": 0.88945,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.5739747877721653,
+      "map_200um": 0.6576783783456206
+     },
+     "random": {
+      "cell_corrected": 0.5841464064535328,
+      "map_200um": 0.6819945027855964
+     },
+     "vopt": {
+      "cell_corrected": 0.6190705179033261,
+      "map_200um": 0.7323894339736017
+     },
+     "reference": {
+      "cell_corrected": 0.6408192786633148,
+      "map_200um": 0.688956035702403
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.45700281718166963,
+      "map_200um": 0.5034698119812483
+     },
+     "random": {
+      "cell_corrected": 0.49215367823874223,
+      "map_200um": 0.5087691515309352
+     },
+     "vopt": {
+      "cell_corrected": 0.481059943177344,
+      "map_200um": 0.5079349371241181
+     },
+     "reference": {
+      "cell_corrected": 0.5284129103357025,
+      "map_200um": 0.5575220035918108
+     }
+    }
+   }
+  },
+  "CXCL9": {
+   "leaf": "Cytokine/interferon",
+   "reliability": 0.7812,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.0616326396129271,
+      "map_200um": 0.056004683087572345
+     },
+     "random": {
+      "cell_corrected": -0.0015675246708192732,
+      "map_200um": -0.052038918788071806
+     },
+     "vopt": {
+      "cell_corrected": 0.03365847188869289,
+      "map_200um": -0.07672969743881038
+     },
+     "reference": {
+      "cell_corrected": 0.0950954719932295,
+      "map_200um": 0.002964190742851472
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.03363018052115843,
+      "map_200um": 0.10723144027634378
+     },
+     "random": {
+      "cell_corrected": 0.014706179507777445,
+      "map_200um": 0.020641175326400193
+     },
+     "vopt": {
+      "cell_corrected": 0.01160486782608275,
+      "map_200um": 0.013710350878325875
+     },
+     "reference": {
+      "cell_corrected": 0.06562285263843136,
+      "map_200um": 0.2503530619201327
+     }
+    }
+   }
+  },
+  "SLC4A1": {
+   "leaf": "Marrow",
+   "reliability": 0.67725,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.2935468312923706,
+      "map_200um": 0.4304424484897542
+     },
+     "random": {
+      "cell_corrected": 0.3033088851809055,
+      "map_200um": 0.45508521927946877
+     },
+     "vopt": {
+      "cell_corrected": 0.30348318836673177,
+      "map_200um": 0.5010923837022068
+     },
+     "reference": {
+      "cell_corrected": 0.31676161277283865,
+      "map_200um": 0.5370773250370814
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.3001149889218516,
+      "map_200um": 0.28359533549312943
+     },
+     "random": {
+      "cell_corrected": 0.31697965372696957,
+      "map_200um": 0.331811184939716
+     },
+     "vopt": {
+      "cell_corrected": 0.3285300621754732,
+      "map_200um": 0.3560152286443143
+     },
+     "reference": {
+      "cell_corrected": 0.3468859790495922,
+      "map_200um": 0.48527046894171905
+     }
+    }
+   }
+  },
+  "CALB1": {
+   "leaf": "none",
+   "rule": "median map gain among spatial genes",
+   "map_gain": 0.29418,
+   "spatial_genes": 27,
+   "reliability": 0.43210000000000004,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.1070329719771977,
+      "map_200um": 0.02943915032018796
+     },
+     "random": {
+      "cell_corrected": 0.5089293646247851,
+      "map_200um": 0.5593961244396246
+     },
+     "vopt": {
+      "cell_corrected": 0.5349961795899129,
+      "map_200um": 0.5572493259713117
+     },
+     "reference": {
+      "cell_corrected": 0.5729130545317267,
+      "map_200um": 0.6421222133126168
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.1566641822040735,
+      "map_200um": 0.2143985417559885
+     },
+     "random": {
+      "cell_corrected": 0.6076950985149973,
+      "map_200um": 0.5018315477301317
+     },
+     "vopt": {
+      "cell_corrected": 0.5555069226256898,
+      "map_200um": 0.4500780656434167
+     },
+     "reference": {
+      "cell_corrected": 0.6147489454002885,
+      "map_200um": 0.5284877481792293
+     }
+    }
+   }
+  }
+ }
+}

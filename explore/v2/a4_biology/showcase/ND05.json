@@ -1,0 +1,182 @@
+{
+ "study": "GSE349917 brain tumours",
+ "organ": "Brain",
+ "id": "ND05",
+ "section_gain": 0.11624883936030553,
+ "study_gain": 0.11415313192355206,
+ "study_gap": 0.15265151352789516,
+ "role": "showcase",
+ "genes": {
+  "SULF1": {
+   "leaf": "ECM/fibrosis",
+   "reliability": 0.7243999999999999,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": -0.263503398744957,
+      "map_200um": -0.3373111392541172
+     },
+     "random": {
+      "cell_corrected": 0.5102939538748398,
+      "map_200um": 0.5854041168765919
+     },
+     "vopt": {
+      "cell_corrected": 0.6201911457083544,
+      "map_200um": 0.6393513659491866
+     },
+     "reference": {
+      "cell_corrected": 0.7281712997319633,
+      "map_200um": 0.8000827171716879
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": -0.26244139862868615,
+      "map_200um": -0.34619248053191165
+     },
+     "random": {
+      "cell_corrected": 0.5532634484769877,
+      "map_200um": 0.6597113924600184
+     },
+     "vopt": {
+      "cell_corrected": 0.6241689208559551,
+      "map_200um": 0.72672553415588
+     },
+     "reference": {
+      "cell_corrected": 0.7104407817371747,
+      "map_200um": 0.8185509396083593
+     }
+    }
+   }
+  },
+  "VIM": {
+   "leaf": "EMT/TGF-beta",
+   "reliability": 0.6959,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.012876468529722818,
+      "map_200um": -0.23427528596015632
+     },
+     "random": {
+      "cell_corrected": 0.41449809817554845,
+      "map_200um": 0.4870412793294511
+     },
+     "vopt": {
+      "cell_corrected": 0.5249327341162328,
+      "map_200um": 0.6991986081930782
+     },
+     "reference": {
+      "cell_corrected": 0.6060804814216126,
+      "map_200um": 0.7734817449604116
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.14889780392668608,
+      "map_200um": 0.08678368415237094
+     },
+     "random": {
+      "cell_corrected": 0.498235126423757,
+      "map_200um": 0.6299118910269463
+     },
+     "vopt": {
+      "cell_corrected": 0.5378830995004462,
+      "map_200um": 0.6826109782723413
+     },
+     "reference": {
+      "cell_corrected": 0.5449919390544995,
+      "map_200um": 0.632282070149829
+     }
+    }
+   }
+  },
+  "CLDN1": {
+   "leaf": "Epithelial",
+   "reliability": 0.6557,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.1955343905757455,
+      "map_200um": 0.20652581873333703
+     },
+     "random": {
+      "cell_corrected": 0.5001405723525546,
+      "map_200um": 0.5361102230412261
+     },
+     "vopt": {
+      "cell_corrected": 0.55070730090869,
+      "map_200um": 0.5927121668422695
+     },
+     "reference": {
+      "cell_corrected": 0.6489507584932439,
+      "map_200um": 0.7225468978260527
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.2930170170853399,
+      "map_200um": 0.42625055268964723
+     },
+     "random": {
+      "cell_corrected": 0.47592440609343584,
+      "map_200um": 0.6674717285875752
+     },
+     "vopt": {
+      "cell_corrected": 0.6336204317453724,
+      "map_200um": 0.8200712599570219
+     },
+     "reference": {
+      "cell_corrected": 0.6921991543657044,
+      "map_200um": 0.875724163921473
+     }
+    }
+   }
+  },
+  "SEMA3A": {
+   "leaf": "none",
+   "rule": "median map gain among spatial genes",
+   "map_gain": 0.10814500000000002,
+   "spatial_genes": 34,
+   "reliability": 0.3184,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.3296513082150192,
+      "map_200um": 0.5302974416277368
+     },
+     "random": {
+      "cell_corrected": 0.5927078834508973,
+      "map_200um": 0.5916800536545525
+     },
+     "vopt": {
+      "cell_corrected": 0.612046832626928,
+      "map_200um": 0.6176972367975945
+     },
+     "reference": {
+      "cell_corrected": 0.6413897088137727,
+      "map_200um": 0.6354909909427006
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.2544995495950885,
+      "map_200um": 0.5378075021009694
+     },
+     "random": {
+      "cell_corrected": 0.5303501282651089,
+      "map_200um": 0.6166362905324391
+     },
+     "vopt": {
+      "cell_corrected": 0.5933194553708561,
+      "map_200um": 0.7030404964940294
+     },
+     "reference": {
+      "cell_corrected": 0.6393857082827439,
+      "map_200um": 0.7389474884757199
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "AT2": {
+  "own": 0.22578095928596825,
+  "largest_other": 0.030086237589435964,
+  "largest_other_type": "fibroblast"
+ },
+ "AT1": {
+  "own": 0.0667674409559605,
+  "largest_other": 0.039181057328448,
+  "largest_other_type": "AT2"
+ },
+ "secretory": {
+  "own": 0.14631723593764112,
+  "largest_other": 0.0340250692104702,
+  "largest_other_type": "ciliated"
+ },
+ "ciliated": {
+  "own": 0.09019683801608099,
+  "largest_other": 0.05757104743964819,
+  "largest_other_type": "secretory"
+ },
+ "basal": {
+  "own": 0.11976105586353669,
+  "largest_other": 0.036351240736307515,
+  "largest_other_type": "secretory"
+ },
+ "epithelial_other": {
+  "own": 0.040631940067250204,
+  "largest_other": 0.038707170015472574,
+  "largest_other_type": "secretory"
+ },
+ "fibroblast": {
+  "own": 0.2308808495333723,
+  "largest_other": 0.017257369382876753,
+  "largest_other_type": "myeloid"
+ },
+ "endothelial": {
+  "own": 0.11431317328592774,
+  "largest_other": 0.03794840266061588,
+  "largest_other_type": "fibroblast"
+ },
+ "myeloid": {
+  "own": 0.16335632529265273,
+  "largest_other": 0.030476802487224664,
+  "largest_other_type": "fibroblast"
+ },
+ "T_NK": {
+  "own": 0.14335700034930104,
+  "largest_other": 0.049844705022214185,
+  "largest_other_type": "fibroblast"
+ },
+ "B_plasma": {
+  "own": 0.10718174043137793,
+  "largest_other": 0.05284893168824401,
+  "largest_other_type": "fibroblast"
+ },
+ "mast": {
+  "own": 0.25690425637619363,
+  "largest_other": 0.07092814031540387,
+  "largest_other_type": "fibroblast"
+ }
+}

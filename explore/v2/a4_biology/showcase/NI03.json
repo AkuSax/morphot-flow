@@ -1,0 +1,182 @@
+{
+ "study": "Zenodo 17508360 diabetic skin",
+ "organ": "Skin",
+ "id": "NI03",
+ "section_gain": 0.07985921042451385,
+ "study_gain": 0.08312819322157217,
+ "study_gap": 0.12465395890384667,
+ "role": "showcase",
+ "genes": {
+  "DSC3": {
+   "leaf": "Epithelial",
+   "reliability": 0.9268000000000001,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.9224497268456373,
+      "map_200um": 0.9564126620530434
+     },
+     "random": {
+      "cell_corrected": 0.9251354786257459,
+      "map_200um": 0.9401448263324877
+     },
+     "vopt": {
+      "cell_corrected": 0.9528005613477541,
+      "map_200um": 0.9700045087071838
+     },
+     "reference": {
+      "cell_corrected": 0.9654119748606755,
+      "map_200um": 0.981162665109979
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.9173141156236606,
+      "map_200um": 0.9344015695355898
+     },
+     "random": {
+      "cell_corrected": 0.9442784624027837,
+      "map_200um": 0.9510032882711288
+     },
+     "vopt": {
+      "cell_corrected": 0.9483203062012773,
+      "map_200um": 0.951431845795179
+     },
+     "reference": {
+      "cell_corrected": 0.9560105291646703,
+      "map_200um": 0.9616410275021107
+     }
+    }
+   }
+  },
+  "KRT2": {
+   "leaf": "Skin",
+   "reliability": 0.8678,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.4783733722007623,
+      "map_200um": 0.6858563703395583
+     },
+     "random": {
+      "cell_corrected": 0.46326473402625146,
+      "map_200um": 0.6850865750186743
+     },
+     "vopt": {
+      "cell_corrected": 0.5864396245892967,
+      "map_200um": 0.7817949586776041
+     },
+     "reference": {
+      "cell_corrected": 0.6985872233827999,
+      "map_200um": 0.8530930552155761
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.4703942377120131,
+      "map_200um": 0.6906357612931061
+     },
+     "random": {
+      "cell_corrected": 0.591248791845501,
+      "map_200um": 0.7944506995011745
+     },
+     "vopt": {
+      "cell_corrected": 0.5999435224149245,
+      "map_200um": 0.8097424057967022
+     },
+     "reference": {
+      "cell_corrected": 0.6729208356590358,
+      "map_200um": 0.8392575984362941
+     }
+    }
+   }
+  },
+  "COL1A1": {
+   "leaf": "ECM/fibrosis",
+   "reliability": 0.77335,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.7737637952806864,
+      "map_200um": 0.8566081707443883
+     },
+     "random": {
+      "cell_corrected": 0.8176273090846516,
+      "map_200um": 0.9134059136863507
+     },
+     "vopt": {
+      "cell_corrected": 0.7922335026906805,
+      "map_200um": 0.8435278477688024
+     },
+     "reference": {
+      "cell_corrected": 0.8298526476353165,
+      "map_200um": 0.9253947720200069
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.6843601495794339,
+      "map_200um": 0.7304824874119021
+     },
+     "random": {
+      "cell_corrected": 0.6806309515453789,
+      "map_200um": 0.7010820174220906
+     },
+     "vopt": {
+      "cell_corrected": 0.717768065109368,
+      "map_200um": 0.7475188716514914
+     },
+     "reference": {
+      "cell_corrected": 0.7521852848724379,
+      "map_200um": 0.8036585469664138
+     }
+    }
+   }
+  },
+  "MYL9": {
+   "leaf": "none",
+   "rule": "median map gain among spatial genes",
+   "map_gain": 0.036150000000000015,
+   "spatial_genes": 42,
+   "reliability": 0.3962,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.7419612922903216,
+      "map_200um": 0.7852382346324657
+     },
+     "random": {
+      "cell_corrected": 0.7939598216552848,
+      "map_200um": 0.8409465260916035
+     },
+     "vopt": {
+      "cell_corrected": 0.7751577099871438,
+      "map_200um": 0.8106105322627541
+     },
+     "reference": {
+      "cell_corrected": 0.798011347237748,
+      "map_200um": 0.8392527436368058
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.711137562020654,
+      "map_200um": 0.6795000982013292
+     },
+     "random": {
+      "cell_corrected": 0.7666252925155632,
+      "map_200um": 0.7065336488746308
+     },
+     "vopt": {
+      "cell_corrected": 0.7746684536241293,
+      "map_200um": 0.7348894612695016
+     },
+     "reference": {
+      "cell_corrected": 0.7993700076666637,
+      "map_200um": 0.7387319250161378
+     }
+    }
+   }
+  }
+ }
+}

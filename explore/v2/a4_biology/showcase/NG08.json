@@ -1,0 +1,182 @@
+{
+ "study": "GSE300147 head and neck",
+ "organ": "Head and neck",
+ "id": "NG08",
+ "section_gain": 0.06982142333802999,
+ "study_gain": 0.07319518921798189,
+ "study_gap": 0.13301727321135243,
+ "role": "showcase",
+ "genes": {
+  "DES": {
+   "leaf": "Fibroblast/mural",
+   "reliability": 0.66895,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.2582648034809538,
+      "map_200um": 0.5406027459270476
+     },
+     "random": {
+      "cell_corrected": 0.33905334586739944,
+      "map_200um": 0.634446759240503
+     },
+     "vopt": {
+      "cell_corrected": 0.29376352045127696,
+      "map_200um": 0.5127604713792819
+     },
+     "reference": {
+      "cell_corrected": 0.415105058136608,
+      "map_200um": 0.5323149278440036
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.04231125669625018,
+      "map_200um": -0.07551931862877964
+     },
+     "random": {
+      "cell_corrected": 0.10184792465434707,
+      "map_200um": 0.0005021162662789854
+     },
+     "vopt": {
+      "cell_corrected": 0.1133132397369951,
+      "map_200um": 0.0025649247410045035
+     },
+     "reference": {
+      "cell_corrected": 0.2097190815899838,
+      "map_200um": 0.09527823440730694
+     }
+    }
+   }
+  },
+  "TNC": {
+   "leaf": "ECM/fibrosis",
+   "reliability": 0.63185,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.4090741674341761,
+      "map_200um": 0.7055375113209936
+     },
+     "random": {
+      "cell_corrected": 0.33764051549958124,
+      "map_200um": 0.6035256953448118
+     },
+     "vopt": {
+      "cell_corrected": 0.4856099077300928,
+      "map_200um": 0.6128243959816628
+     },
+     "reference": {
+      "cell_corrected": 0.47539129946206854,
+      "map_200um": 0.7012706235940164
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.24776659096043532,
+      "map_200um": 0.4439656129154116
+     },
+     "random": {
+      "cell_corrected": 0.33973724611816486,
+      "map_200um": 0.6498465971106147
+     },
+     "vopt": {
+      "cell_corrected": 0.3515507395956363,
+      "map_200um": 0.6697707865857673
+     },
+     "reference": {
+      "cell_corrected": 0.3958772102136792,
+      "map_200um": 0.6378530035770958
+     }
+    }
+   }
+  },
+  "COL17A1": {
+   "leaf": "Epithelial",
+   "reliability": 0.61375,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.2856398933370197,
+      "map_200um": 0.4760354338270989
+     },
+     "random": {
+      "cell_corrected": 0.39891560184101843,
+      "map_200um": 0.6340117833991782
+     },
+     "vopt": {
+      "cell_corrected": 0.4141770401521741,
+      "map_200um": 0.4185397268517745
+     },
+     "reference": {
+      "cell_corrected": 0.4927031419672829,
+      "map_200um": 0.5062220826234405
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.08158525604760515,
+      "map_200um": -0.28612862586931276
+     },
+     "random": {
+      "cell_corrected": 0.13775539197657222,
+      "map_200um": -0.227169139246085
+     },
+     "vopt": {
+      "cell_corrected": 0.12992917954257283,
+      "map_200um": 0.006680764424542699
+     },
+     "reference": {
+      "cell_corrected": 0.3235486925540301,
+      "map_200um": 0.06527791357349759
+     }
+    }
+   }
+  },
+  "VCAN": {
+   "leaf": "ECM/fibrosis",
+   "rule": "median map gain among spatial genes",
+   "map_gain": 0.132015,
+   "spatial_genes": 30,
+   "reliability": 0.6065,
+   "scores_by_half": {
+    "0": {
+     "public": {
+      "cell_corrected": 0.6033695259888046,
+      "map_200um": 0.7642365451217538
+     },
+     "random": {
+      "cell_corrected": 0.6314486135188843,
+      "map_200um": 0.8109466014244732
+     },
+     "vopt": {
+      "cell_corrected": 0.6476497366670435,
+      "map_200um": 0.8562515805962041
+     },
+     "reference": {
+      "cell_corrected": 0.6608509728083198,
+      "map_200um": 0.9077842765909893
+     }
+    },
+    "1": {
+     "public": {
+      "cell_corrected": 0.570033873421065,
+      "map_200um": 0.5468732987778483
+     },
+     "random": {
+      "cell_corrected": 0.5959600538983753,
+      "map_200um": 0.6869040164248592
+     },
+     "vopt": {
+      "cell_corrected": 0.5806397230730483,
+      "map_200um": 0.7022375066709445
+     },
+     "reference": {
+      "cell_corrected": 0.5984766339323955,
+      "map_200um": 0.684222321480737
+     }
+    }
+   }
+  }
+ }
+}

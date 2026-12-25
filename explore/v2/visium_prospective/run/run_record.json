@@ -1,0 +1,406 @@
+{
+ "freeze_verification": {
+  "utc": "2026-12-24T17:26:55Z",
+  "n_entries": 36,
+  "n_ok": 36,
+  "mismatches": [],
+  "sanity_checks": true,
+  "entries": [
+   {
+    "name": "explore/v2/visium_prospective/PROTOCOL.md",
+    "frozen": "ac071c17966bbdfb9c76dd87ae936ff7cca8000e0bbb6b8e23a0ef0366c422d2",
+    "actual": "ac071c17966bbdfb9c76dd87ae936ff7cca8000e0bbb6b8e23a0ef0366c422d2",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/PROVENANCE_AUDIT.md",
+    "frozen": "0ca723a696e8e206cd57cb35f0f70d2948899716bd4ef6eb3dcf8e370e815ec5",
+    "actual": "0ca723a696e8e206cd57cb35f0f70d2948899716bd4ef6eb3dcf8e370e815ec5",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/provenance.json",
+    "frozen": "c4d08eebe8211f6c0768be2c6710f19c61a7733390ff7e652a9442adcc117e83",
+    "actual": "c4d08eebe8211f6c0768be2c6710f19c61a7733390ff7e652a9442adcc117e83",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/build_provenance.py",
+    "frozen": "c02b9c83df4f297dc3ffe6e42eb8210e0c3c0935d0611fe686cddf4ec46b11a8",
+    "actual": "c02b9c83df4f297dc3ffe6e42eb8210e0c3c0935d0611fe686cddf4ec46b11a8",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/test_provenance.py",
+    "frozen": "a1dacf15350cd5b32aedc395c1180bd0c35cf1f8e93f360abd778eed399209b6",
+    "actual": "a1dacf15350cd5b32aedc395c1180bd0c35cf1f8e93f360abd778eed399209b6",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/test_p2_e2e.py",
+    "frozen": "e93b007e8f373cab10f09553a27ce64fe3bc61fc07b1d44bcf72c24590c5a5c3",
+    "actual": "e93b007e8f373cab10f09553a27ce64fe3bc61fc07b1d44bcf72c24590c5a5c3",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/score_p2.py",
+    "frozen": "080443c97e860e3e7cc8d126fb35385b9117ad1990a19f25daa13029ad59a49d",
+    "actual": "080443c97e860e3e7cc8d126fb35385b9117ad1990a19f25daa13029ad59a49d",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/gates_vm.py",
+    "frozen": "7d4ea190e76f9501d3cc20cc116f79cb5962439eef43b9d3dcafcedc747ad2fb",
+    "actual": "7d4ea190e76f9501d3cc20cc116f79cb5962439eef43b9d3dcafcedc747ad2fb",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/build_gates_results.py",
+    "frozen": "a59985456c43bb71b9fdb381f81361e2097a31853763d739681e82041d3a1477",
+    "actual": "a59985456c43bb71b9fdb381f81361e2097a31853763d739681e82041d3a1477",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/recover_frames_vm.py",
+    "frozen": "06f928ea24292646cc0841b0e6fa89f22b52537a97fd0fa5d72743cf5b9d0581",
+    "actual": "06f928ea24292646cc0841b0e6fa89f22b52537a97fd0fa5d72743cf5b9d0581",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/build_hest_gates_vm.py",
+    "frozen": "a14b63517c17dc2b296e658b0eb11793bec1e36dcb13310f05e1626836ca1997",
+    "actual": "a14b63517c17dc2b296e658b0eb11793bec1e36dcb13310f05e1626836ca1997",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/hest_gates_startup.sh",
+    "frozen": "f68767063209bd88abbc042affefa76c19ac80564d3fd3c13bce08c5a396e9ff",
+    "actual": "f68767063209bd88abbc042affefa76c19ac80564d3fd3c13bce08c5a396e9ff",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/gates_results.json",
+    "frozen": "efdf785be9b373edcf8f05b8d91249992e1301e33b38ca62b891283a6925af6e",
+    "actual": "efdf785be9b373edcf8f05b8d91249992e1301e33b38ca62b891283a6925af6e",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/gates_summary.md",
+    "frozen": "d8b5fcb87595e223a95b5874f03384afcfad2e5048b5adffba1e1a60a4ea2812",
+    "actual": "d8b5fcb87595e223a95b5874f03384afcfad2e5048b5adffba1e1a60a4ea2812",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/gstar_lung.json",
+    "frozen": "601b341db4c9e401b94516774f2e6b80e4e4f0cc0040bc66c2b17eb6247a40bb",
+    "actual": "601b341db4c9e401b94516774f2e6b80e4e4f0cc0040bc66c2b17eb6247a40bb",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/gstar_brca_cytassist.json",
+    "frozen": "6dd9c742e28124a4e37ca07b3486531a4209d3483fe4925faf4424cc748c30a1",
+    "actual": "6dd9c742e28124a4e37ca07b3486531a4209d3483fe4925faf4424cc748c30a1",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/gstar_brca_hd.json",
+    "frozen": "b4fb967543182f9d57a394177e3006ddc2ef5b971f8d002922fc0f8e874e716b",
+    "actual": "b4fb967543182f9d57a394177e3006ddc2ef5b971f8d002922fc0f8e874e716b",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/gstar_liver.json",
+    "frozen": "28e12c570d09e09bbce06d9f30ab73c1a19bf1257e49966d07721683aa49ffd7",
+    "actual": "28e12c570d09e09bbce06d9f30ab73c1a19bf1257e49966d07721683aa49ffd7",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/gene_strata.json",
+    "frozen": "7790e693a8305606a6d4d29eba60df0dedf44292ca4591751357efa5ae089979",
+    "actual": "7790e693a8305606a6d4d29eba60df0dedf44292ca4591751357efa5ae089979",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/frozen_gates/hest_gate_tables.json.gz",
+    "frozen": "7892206e32073fb4144a858d782e63fe030f19197c0ecfbf099aac9367ec1596",
+    "actual": "7892206e32073fb4144a858d782e63fe030f19197c0ecfbf099aac9367ec1596",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/frozen_gates/hest_gates_summary.json",
+    "frozen": "7b53a71363ae03300e230932e209044521f6c06e89bc1a787d5d3ab3ac852317",
+    "actual": "7b53a71363ae03300e230932e209044521f6c06e89bc1a787d5d3ab3ac852317",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/frozen_gates/gate_models_split0.joblib",
+    "frozen": "7531f18c7c785fcf4a90dfa0101cef1b6704de8f0d9c47f85315bfafac3f2e8b",
+    "actual": "7531f18c7c785fcf4a90dfa0101cef1b6704de8f0d9c47f85315bfafac3f2e8b",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/frozen_gates/gate_models_split1.joblib",
+    "frozen": "f5afbdcd42a4157e7704a719f9d9e6e359e3798e64be69e93c87f161be3d809b",
+    "actual": "f5afbdcd42a4157e7704a719f9d9e6e359e3798e64be69e93c87f161be3d809b",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/visium_prospective/frozen_gates/model_weights_manifest.json",
+    "frozen": "4b655a6b2fea30c10d40038cd19c9e36f1b31087e3901236052c62d98497fc34",
+    "actual": "4b655a6b2fea30c10d40038cd19c9e36f1b31087e3901236052c62d98497fc34",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "explore/v2/molf_audit/molf_genes.yaml",
+    "frozen": "7d4be2511e8944027c6343244c626302aecbeea412fee07772121e533c983a4f",
+    "actual": "7d4be2511e8944027c6343244c626302aecbeea412fee07772121e533c983a4f",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "../work/staging_manifests/gse273378.json",
+    "frozen": "55008946c25894f2bd505b8d419dc0b2e19c9d708631d21ba8d798d307ab5652",
+    "actual": "55008946c25894f2bd505b8d419dc0b2e19c9d708631d21ba8d798d307ab5652",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "../work/staging_manifests/gse359140.json",
+    "frozen": "f5bc817410caee3613d1f47dfe4f5eb1d9f5ee0cc405ad90c5e8cf6cd9e3eabb",
+    "actual": "f5bc817410caee3613d1f47dfe4f5eb1d9f5ee0cc405ad90c5e8cf6cd9e3eabb",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "../work/staging_manifests/zenodo24721402.json",
+    "frozen": "f43188e315e928c1ccd8d17c19f05ba6c10bb70f99381a25e822918e41db2ced",
+    "actual": "f43188e315e928c1ccd8d17c19f05ba6c10bb70f99381a25e822918e41db2ced",
+    "len": 64,
+    "ok": true,
+    "checked": "file"
+   },
+   {
+    "name": "hf:HuSusu/MoLF/ckpt/latent_flow/latent_flow_split_0.pt",
+    "frozen": "9a58dc89931e54452520dd2483a32cd43eb3c419c617ff4b60729d69a9c58891",
+    "actual": "9a58dc89931e54452520dd2483a32cd43eb3c419c617ff4b60729d69a9c58891",
+    "len": 64,
+    "ok": true,
+    "checked": "manifest"
+   },
+   {
+    "name": "hf:HuSusu/MoLF/ckpt/latent_flow/latent_flow_split_1.pt",
+    "frozen": "55e2704efbc58d7723758ed3dbf67e46c9766253fa36e7b8f8efe58bc20797c9",
+    "actual": "55e2704efbc58d7723758ed3dbf67e46c9766253fa36e7b8f8efe58bc20797c9",
+    "len": 64,
+    "ok": true,
+    "checked": "manifest"
+   },
+   {
+    "name": "hf:HuSusu/MoLF/ckpt/latent_vae/latent_vae_split_0.pth",
+    "frozen": "b3f925d30db3532b06e6b895c05cfee19e816efbef66e36a31fc8e81bc22afa9",
+    "actual": "b3f925d30db3532b06e6b895c05cfee19e816efbef66e36a31fc8e81bc22afa9",
+    "len": 64,
+    "ok": true,
+    "checked": "manifest"
+   },
+   {
+    "name": "hf:HuSusu/MoLF/ckpt/latent_vae/latent_vae_split_1.pth",
+    "frozen": "959b420fc41d226dcd9e5bf1e9f1e2426055033073b753abee68af038a4ad612",
+    "actual": "959b420fc41d226dcd9e5bf1e9f1e2426055033073b753abee68af038a4ad612",
+    "len": 64,
+    "ok": true,
+    "checked": "manifest"
+   },
+   {
+    "name": "hf:MahmoodLab/UNI2-h@d517a8dd47902dd7c308b3c36f63bce47e7b9a43/pytorch_model.bin",
+    "frozen": "6e077eda234bebc595868d918d3458d9dd32a050199b0ff04443b2f46a0a3b1e",
+    "actual": "6e077eda234bebc595868d918d3458d9dd32a050199b0ff04443b2f46a0a3b1e",
+    "len": 64,
+    "ok": true,
+    "checked": "manifest"
+   },
+   {
+    "name": "stardist:2D_versatile_he/python_2D_versatile_he.zip",
+    "frozen": "f1696ef0631bd7e1c0e5c0d3017e2b4c6a95e284c6aab9c22fc2f08317817b28",
+    "actual": "f1696ef0631bd7e1c0e5c0d3017e2b4c6a95e284c6aab9c22fc2f08317817b28",
+    "len": 64,
+    "ok": true,
+    "checked": "manifest"
+   },
+   {
+    "name": "stardist:2D_versatile_he/weights_best.h5",
+    "frozen": "ce23a21f09511132c51e2c7b077054355b6b0c1cbece61066dd280054ee7178f",
+    "actual": "ce23a21f09511132c51e2c7b077054355b6b0c1cbece61066dd280054ee7178f",
+    "len": 64,
+    "ok": true,
+    "checked": "manifest"
+   },
+   {
+    "name": "stardist:2D_versatile_he/thresholds.json",
+    "frozen": "05a10c871bb32735e86a1ed2ff5c756e7d207beb1142b6d3c470198b41e93fa6",
+    "actual": "05a10c871bb32735e86a1ed2ff5c756e7d207beb1142b6d3c470198b41e93fa6",
+    "len": 64,
+    "ok": true,
+    "checked": "manifest"
+   }
+  ]
+ },
+ "vm": {
+  "name": "morphot-p2run-gpu",
+  "zone": "us-central1-c",
+  "machine": "a2-highgpu-1g SPOT",
+  "created_utc": "2026-12-24T17:35:48Z",
+  "instances": [
+   {
+    "created": "2026-12-24T17:35:48Z",
+    "ended": "2026-12-24T18:33:46Z",
+    "end": "preempted",
+    "hours": 0.97
+   },
+   {
+    "created": "2026-12-24T18:34:47Z",
+    "ended": "2026-12-24T19:34:17Z",
+    "end": "preempted",
+    "hours": 0.99
+   },
+   {
+    "created": "2026-12-24T19:37:48Z",
+    "ended": "2026-12-24T20:04:26Z",
+    "end": "preempted",
+    "hours": 0.44
+   },
+   {
+    "created": "2026-12-24T20:08:15Z",
+    "ended": "2026-12-24T20:39:59Z",
+    "end": "deleted after completion",
+    "hours": 0.53
+   }
+  ],
+  "total_hours": 2.93,
+  "cost_estimate_usd": {
+   "range": [
+    4,
+    7
+   ],
+   "note": "rough: assumed USD 1.1-2.0 per Spot A100 hour plus disks; not read from billing"
+  }
+ },
+ "vm_verification": {
+  "utc": "2026-12-24T20:15:15Z",
+  "frozen_entries": 36,
+  "frozen_mismatches": [],
+  "sanity_checks": true,
+  "data_and_stardist_checked": 23,
+  "data_mismatches": [],
+  "data_sha256": {
+   "stardist_zip": "f1696ef0631bd7e1c0e5c0d3017e2b4c6a95e284c6aab9c22fc2f08317817b28",
+   "stardist_config.json": "47531372d6436172c94be44882c4c74f8c8edeb4843dba47a89a7782673daccd",
+   "stardist_thresholds.json": "05a10c871bb32735e86a1ed2ff5c756e7d207beb1142b6d3c470198b41e93fa6",
+   "stardist_weights_best.h5": "ce23a21f09511132c51e2c7b077054355b6b0c1cbece61066dd280054ee7178f",
+   "lung_tar": "ab24cfbbffd5488318885e04adefa56656b59e6aec2c22b95b6a0d81318cda2c",
+   "zenodo_21842070/V10N16-321_A1.tif": "83d6461b7105d2346bc2b3f5acea33b7b67c017b2c550752886685dba5952365",
+   "zenodo_21842070/V10N16-322_C1.tif": "790ac286298c73aba14798cb4961b1acbdf56afc2d184103161bd8c2098e79d4",
+   "zenodo_21842070/V10N16-323_D1.tif": "fa62864c94b3eb1ce21e5677df730a636f8b2c7c85b5cd5d02755d84f3a32828",
+   "zenodo_21842070/V10N16-324_C1.tif": "4b1dc2e7822ec19c859068fc37cc2d7b9262841b8d41e713b568458e4a6f1366",
+   "zenodo_21842070/V10N16-323_C1.tif": "38bab96f968ee7d290a9e404be4b7d93424eb14ae28260ae4c299f6561690e82",
+   "zenodo_21842070/V10N16-321_B1.tif": "7f6857e90c73e297d9c712561b7cfcb62de4a1b916a4e640596309822897d362",
+   "zenodo_21842070/V10N16-322_D1.tif": "e73f798ae12af092efbe58d29d691312722b3d0de07e0a38bd3e3c4c34040941",
+   "zenodo_21842070/V10N16-321_D1_flipped.tif": "832dd0d574aa83b46fa70afdfb9f4feb0b2b2ff429705bee1fec5846f2f282f1",
+   "zenodo_21842070/V10N16-322_B1.tif": "0c749cd56d7d8e0e94727c40fab2ddf977f6463249d58acfc74e51488aa774e2",
+   "zenodo_21842070/V10N16-321_C1.tif": "9e7391262d2fee7c511b91a11d8314d2b442e07d418631a563a6e3290c342bd3",
+   "zenodo_21842070/V10N16-324_A1.tif": "7a0a8183562e2c8fc5c70409fb777390940427236f1c42293d683c503d8e330a",
+   "zenodo_21842070/V10N16-322_A1_flipped.tif": "2a529c55d73248e45da4e874051c1f60fecdc8f6cbe88bfcfd4aaa9b45455b6e",
+   "zenodo_21842070/V10N16-323_A1.tif": "8bc7786b5233664cec56c1e0ace4fe3f4ece2ab215c5a3433be153cfd160223c",
+   "zenodo_21842070/V10N16-323_B1.tif": "eed04e1c5369b99f3a3edeb65321064d424d5ceea93c6a7916c2e825a929b899",
+   "zenodo_21842070/V10N16-324_B1.tif": "c1e5de517e0cccb816475cf474555a023de7df39f1c0488214fe4abc59d62d45",
+   "zenodo_21842070/V10N16-324_D1.tif": "18eb99ed080ff8d34410de3039f3dfe276fc7339567f470aac727e8b01f84be7",
+   "brca_tar": "15c81e282696ed5f387987001f7169872d68988f876b5f9326f9f149deaaf272",
+   "liver_zip": "713489b90732085c51b4534766341a23d0e615584cc78803a50f023633e607b2"
+  }
+ },
+ "weights_verified": {
+  "ckpt/latent_flow/latent_flow_split_0.pt": "9a58dc89931e54452520dd2483a32cd43eb3c419c617ff4b60729d69a9c58891",
+  "ckpt/latent_vae/latent_vae_split_0.pth": "b3f925d30db3532b06e6b895c05cfee19e816efbef66e36a31fc8e81bc22afa9",
+  "ckpt/latent_flow/latent_flow_split_1.pt": "55e2704efbc58d7723758ed3dbf67e46c9766253fa36e7b8f8efe58bc20797c9",
+  "ckpt/latent_vae/latent_vae_split_1.pth": "959b420fc41d226dcd9e5bf1e9f1e2426055033073b753abee68af038a4ad612",
+  "uni2h_pytorch_model.bin": "6e077eda234bebc595868d918d3458d9dd32a050199b0ff04443b2f46a0a3b1e"
+ },
+ "cleanup": {
+  "verified_utc": "2026-12-24T20:41:00Z",
+  "command": "instances delete --delete-disks=all",
+  "morphot_p2run_vms_remaining": 0,
+  "morphot_p2run_disks_remaining": 0
+ },
+ "choices_fixed_before_any_count_was_opened": [
+  "Choices the protocol leaves open, fixed here BEFORE any count array was opened (also written to run_record.json):",
+  "primary covariate projector = score_p2.score_section default (4-df natural spline, PROTOCOL 5 formula); linear-in-D is a sensitivity",
+  "ridge halves: each direction's test half is scored on its own and the two halves are averaged; the concatenation is a sensitivity",
+  "ridge: features standardised with training-half mean / sd, sum-form penalty (X'X + lambda I), CV criterion = mean Pearson over genes,",
+  "5 folds = quantile strips along the axis perpendicular to the split, 200 um gap",
+  "A1' haematoxylin = column 0 of the pseudo-inverse deconvolution with the Macenko et al. 2009 matrix, I0 = 240, not clipped",
+  "a spot set with < 20 units in a section is not scored (counts are reported)",
+  "MoLF sequence order = raster (array_row, array_col) over the eligible units"
+ ],
+ "events": [
+  "test_p2_e2e.py errored (2 tests) under run.ps1 because that environment lacks cv2; both frozen suites passed (37 + 52, 0 skips) under the system interpreter before any count was opened",
+  "VM1: StarDist venv failed to build (no ensurepip, then no pkg_resources); rebuilt with virtualenv and setuptools<70 while the other stages ran; no result affected",
+  "VM1, VM2, VM3 preempted (Spot); finished sections were reused from the bucket, unfinished ones recomputed from scratch",
+  "scoring worker count changed 2 -> 6 and stage-wise uploads added between instances (scheduling only; scoring code unchanged)",
+  "one visual StarDist overlay (GSM8427437) inspected while scoring was running, before any hypothesis result was seen",
+  "analyze.py was run once on the 22 finished sections (all L, part of B-V) to check the code path; no analysis code or choice changed afterwards",
+  "after unsealing: analyze.py gained descriptive summaries only (A1' minus A3, shuffled/correct r, H4 on matched genes); no confirmatory quantity changed",
+  "after unsealing: test_common_mask_is_shared_by_all_arms first failed because it did not allow the frozen veto rule (PROTOCOL 2.3); it now requires every mask difference to be explained by that rule"
+ ],
+ "gcs": "gs://agrosbio-morphot-data/experiments/visium_prospective/run/"
+}

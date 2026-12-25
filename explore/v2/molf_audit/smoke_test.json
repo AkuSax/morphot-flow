@@ -1,0 +1,212 @@
+{
+  "checkpoint": {
+    "flow_top_keys": [
+      "epoch",
+      "model_state",
+      "optimizer_state",
+      "scheduler_state",
+      "best_val_loss"
+    ],
+    "flow_epoch": 157,
+    "vae_epoch": 727,
+    "n_flow_tensors": 165,
+    "n_vae_tensors": 31,
+    "gene_dim": 1386,
+    "vae_model_dim": 512,
+    "vae_latent_dim": 128,
+    "vae_layers": 1,
+    "use_spatial": true,
+    "spatial_layers": 1,
+    "img_emb_dim": 1536,
+    "onco_dim": 29,
+    "use_moe": true,
+    "num_experts": 6,
+    "expert_dim": 256,
+    "expert_layers": 1,
+    "vae_vs_flow_max_abs_diff": 0.0,
+    "has_pos_pe": true,
+    "pos_pe_max_len": 21000
+  },
+  "smoke": {
+    "NB01": {
+      "g2.0_n2_s1_matched": {
+        "time_s": 0.89,
+        "pred_min": -0.16997112333774567,
+        "pred_max": 6.2418293952941895,
+        "pred_mean": 0.5319438576698303,
+        "pred_std": 0.587385356426239,
+        "r_raw_half": 0.0374,
+        "r_corr": 0.0762,
+        "r_full_norm": 0.045,
+        "r_full_log1p": 0.0561
+      },
+      "g1.0_n2_s1_matched": {
+        "time_s": 0.2,
+        "pred_min": -0.16997119784355164,
+        "pred_max": 6.816439151763916,
+        "pred_mean": 0.9119445085525513,
+        "pred_std": 0.795549213886261,
+        "r_raw_half": 0.0368,
+        "r_corr": 0.076,
+        "r_full_norm": 0.044,
+        "r_full_log1p": 0.0625
+      },
+      "g3.0_n2_s1_matched": {
+        "time_s": 0.26,
+        "pred_min": -0.16994504630565643,
+        "pred_max": 5.9135966300964355,
+        "pred_mean": 0.4272286593914032,
+        "pred_std": 0.5036840438842773,
+        "r_raw_half": 0.0377,
+        "r_corr": 0.0767,
+        "r_full_norm": 0.0456,
+        "r_full_log1p": 0.0539
+      },
+      "g2.0_n10_s1_matched": {
+        "time_s": 1.0,
+        "pred_min": -0.16997022926807404,
+        "pred_max": 6.5871171951293945,
+        "pred_mean": 0.5615260004997253,
+        "pred_std": 0.6104788184165955,
+        "r_raw_half": 0.0334,
+        "r_corr": 0.068,
+        "r_full_norm": 0.0403,
+        "r_full_log1p": 0.0507
+      },
+      "g2.0_n2_s5_matched": {
+        "time_s": 1.15,
+        "pred_min": -0.16818349063396454,
+        "pred_max": 5.878579139709473,
+        "pred_mean": 0.5312914252281189,
+        "pred_std": 0.5746146440505981,
+        "r_raw_half": 0.0395,
+        "r_corr": 0.0806,
+        "r_full_norm": 0.0475,
+        "r_full_log1p": 0.0588
+      },
+      "g2.0_n2_s1_unknown": {
+        "time_s": 0.29,
+        "pred_min": -0.16995669901371002,
+        "pred_max": 5.88035774230957,
+        "pred_mean": 0.24647089838981628,
+        "pred_std": 0.3522312343120575,
+        "r_raw_half": 0.0322,
+        "r_corr": 0.0649,
+        "r_full_norm": 0.039,
+        "r_full_log1p": 0.0455
+      },
+      "g2.0_n2_s1_spatial_sort": {
+        "time_s": 0.31,
+        "pred_min": -0.16996225714683533,
+        "pred_max": 6.2755560874938965,
+        "pred_mean": 0.4999683201313019,
+        "pred_std": 0.5614450573921204,
+        "r_raw_half": 0.0379,
+        "r_corr": 0.0776,
+        "r_full_norm": 0.0458,
+        "r_full_log1p": 0.0557
+      },
+      "g2.0_n2_s1_te_only": {
+        "time_s": 0.14,
+        "pred_min": -0.16997119784355164,
+        "pred_max": 6.711291790008545,
+        "pred_mean": 0.8980305790901184,
+        "pred_std": 0.7852782607078552,
+        "r_raw_half": 0.0419,
+        "r_corr": 0.0884,
+        "r_full_norm": 0.049,
+        "r_full_log1p": 0.0881
+      }
+    },
+    "NE04": {
+      "g2.0_n2_s1_matched": {
+        "time_s": 0.15,
+        "pred_min": -0.16877290606498718,
+        "pred_max": 6.60845947265625,
+        "pred_mean": 0.30150967836380005,
+        "pred_std": 0.43891364336013794,
+        "r_raw_half": 0.0506,
+        "r_corr": 0.1071,
+        "r_full_norm": 0.0562,
+        "r_full_log1p": 0.1374
+      },
+      "g1.0_n2_s1_matched": {
+        "time_s": 0.07,
+        "pred_min": -0.16997116804122925,
+        "pred_max": 5.604951858520508,
+        "pred_mean": 0.18264321982860565,
+        "pred_std": 0.3033393621444702,
+        "r_raw_half": 0.0436,
+        "r_corr": 0.0919,
+        "r_full_norm": 0.0486,
+        "r_full_log1p": 0.1166
+      },
+      "g3.0_n2_s1_matched": {
+        "time_s": 0.12,
+        "pred_min": -0.16929644346237183,
+        "pred_max": 6.834402561187744,
+        "pred_mean": 0.4201063811779022,
+        "pred_std": 0.5256068706512451,
+        "r_raw_half": 0.0542,
+        "r_corr": 0.1147,
+        "r_full_norm": 0.0605,
+        "r_full_log1p": 0.1428
+      },
+      "g2.0_n10_s1_matched": {
+        "time_s": 0.47,
+        "pred_min": -0.1699681133031845,
+        "pred_max": 7.027453422546387,
+        "pred_mean": 0.3464077413082123,
+        "pred_std": 0.47591543197631836,
+        "r_raw_half": 0.0476,
+        "r_corr": 0.1009,
+        "r_full_norm": 0.0531,
+        "r_full_log1p": 0.1275
+      },
+      "g2.0_n2_s5_matched": {
+        "time_s": 0.51,
+        "pred_min": -0.16436144709587097,
+        "pred_max": 6.078551292419434,
+        "pred_mean": 0.3029566705226898,
+        "pred_std": 0.4220665991306305,
+        "r_raw_half": 0.0527,
+        "r_corr": 0.1114,
+        "r_full_norm": 0.0583,
+        "r_full_log1p": 0.1425
+      },
+      "g2.0_n2_s1_unknown": {
+        "time_s": 0.11,
+        "pred_min": -0.16997119784355164,
+        "pred_max": 6.313248634338379,
+        "pred_mean": 0.2485291063785553,
+        "pred_std": 0.39696499705314636,
+        "r_raw_half": 0.0538,
+        "r_corr": 0.1137,
+        "r_full_norm": 0.0601,
+        "r_full_log1p": 0.1416
+      },
+      "g2.0_n2_s1_spatial_sort": {
+        "time_s": 0.12,
+        "pred_min": -0.16997046768665314,
+        "pred_max": 7.001575469970703,
+        "pred_mean": 0.31620141863822937,
+        "pred_std": 0.4550526440143585,
+        "r_raw_half": 0.0555,
+        "r_corr": 0.1174,
+        "r_full_norm": 0.0615,
+        "r_full_log1p": 0.1482
+      },
+      "g2.0_n2_s1_te_only": {
+        "time_s": 0.06,
+        "pred_min": -0.1699574887752533,
+        "pred_max": 6.269901752471924,
+        "pred_mean": 0.264962375164032,
+        "pred_std": 0.4675515294075012,
+        "r_raw_half": 0.0482,
+        "r_corr": 0.1033,
+        "r_full_norm": 0.052,
+        "r_full_log1p": 0.1474
+      }
+    }
+  }
+}

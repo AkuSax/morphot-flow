@@ -1,0 +1,383 @@
+{
+  "accno" : "S-BIAD3080",
+  "attributes" : [ {
+    "name" : "Template",
+    "value" : "BioImages.v5"
+  }, {
+    "name" : "Title",
+    "value" : "High-resolution imaging of primary human breast cancer and matched lymph nodes for spatial transcriptomics"
+  }, {
+    "name" : "DOI",
+    "value" : "10.6019/S-BIAD3080"
+  }, {
+    "name" : "ReleaseDate",
+    "value" : "2026-10-21"
+  }, {
+    "name" : "AttachTo",
+    "value" : "BioImages"
+  } ],
+  "section" : {
+    "accno" : "study-0-o5a8",
+    "type" : "Study",
+    "attributes" : [ {
+      "name" : "Title",
+      "value" : "High-resolution imaging of primary human breast cancer and matched lymph nodes for spatial transcriptomics"
+    }, {
+      "name" : "ReleaseDate",
+      "value" : "2026-10-21"
+    }, {
+      "name" : "Description",
+      "value" : "This dataset provides high-resolution morphological imaging and spatial alignment files associated with a multi-resolution spatial transcriptomics atlas of human breast cancer and matched uninvolved lymph nodes. The cohort includes 32 patients representing various clinical subtypes. Tissues were profiled using 10x Genomics Visium, Visium HD, and Xenium platforms.\n\nThis repository contains:\n\n1) Aligned H&E Images (.ome.tif): High-resolution, pyramidal whole-slide images that match the coordinate system of the associated spatial transcriptomics data.\n\n2) CytAssist Images (.tif): Brightfield images of the spatial capture arrays used for spot registration (Visium and Visium HD).\n\n3) Alignment Files (.json / .csv): Loupe Browser JSON files and Xenium Explorer transformation matrices that record the spatial registration between the H&E images and the CytAssist images (Visium), or the transcript coordinates (Xenium).\n\n4) IHC Images (.ome.tif): Immunohistochemistry images staining for key proteins in the cGAS/STING pathway (cGAS, STING, pTBK1) from selected breast cancer samples (P17, P22, P24, P26, P29, P32). These images provide complementary protein-level validation of the spatial transcriptomic findings.\n\nThese files enable users to reconstruct spatial registrations, re-run Space Ranger, perform high-resolution spatial mapping of the accompanying transcriptomic data, and correlate protein expression patterns with transcript abundance."
+    }, {
+      "name" : "Keywords",
+      "value" : "breast cancer"
+    }, {
+      "name" : "Keywords",
+      "value" : "spatial transcriptomics"
+    }, {
+      "name" : "Keywords",
+      "value" : "visium"
+    }, {
+      "name" : "Keywords",
+      "value" : "xenium"
+    }, {
+      "name" : "Keywords",
+      "value" : "H&E"
+    }, {
+      "name" : "Keywords",
+      "value" : "IHC"
+    }, {
+      "name" : "License",
+      "value" : "CC0",
+      "valqual" : [ {
+        "name" : "URL",
+        "value" : "https://creativecommons.org/publicdomain/zero/1.0/legalcode"
+      } ]
+    } ],
+    "subsections" : [ {
+      "accno" : "publ-1-pnuj",
+      "type" : "Publication"
+    }, {
+      "accno" : "fund-3-wen9",
+      "type" : "Funding"
+    }, {
+      "accno" : "bios-4-2h5y",
+      "type" : "Biosample",
+      "attributes" : [ {
+        "name" : "Title",
+        "value" : "Breast cancer"
+      }, {
+        "name" : "Organism",
+        "value" : "Homo sapiens (human)"
+      }, {
+        "name" : "Description",
+        "value" : "Surgical resection of primary, untreated breast cancer."
+      }, {
+        "name" : "Biological entity",
+        "value" : "Human primary breast cancer tissue"
+      } ]
+    }, {
+      "accno" : "bios-0-lo0z-removable",
+      "type" : "Biosample",
+      "attributes" : [ {
+        "name" : "Title",
+        "value" : "Lymph node"
+      }, {
+        "name" : "Organism",
+        "value" : "Homo sapiens (human)"
+      }, {
+        "name" : "Description",
+        "value" : "Uninvolved lymph nodes from breast cancer patients."
+      }, {
+        "name" : "Biological entity",
+        "value" : "Human lymph node"
+      } ]
+    }, {
+      "accno" : "spec-5-icrn",
+      "type" : "Specimen",
+      "attributes" : [ {
+        "name" : "Title",
+        "value" : "H&E stained FFPE section"
+      }, {
+        "name" : "Sample preparation protocol",
+        "value" : "Formalin-fixed paraffin-embedded (FFPE) tissue blocks were sectioned at 5 µm thickness and mounted on compatible slides. H&E staining was performed before (Visium and Visium HD) or after (Xenium) running spatial transcriptomics according to standard 10x Genomics protocols."
+      } ]
+    }, {
+      "accno" : "spec-0-ne0s-removable",
+      "type" : "Specimen",
+      "attributes" : [ {
+        "name" : "Title",
+        "value" : "IHC stained FFPE section"
+      }, {
+        "name" : "Sample preparation protocol",
+        "value" : "Formalin-fixed paraffin-embedded (FFPE) tissue blocks from selected breast cancer samples were sectioned and mounted on slides. Automated immunohistochemistry was performed using a Leica Bond platform. Heat-induced epitope retrieval (HIER) was performed using Epitope Retrieval Solution 2 (ER2) for varying durations depending on the primary antibody.\n\nStaining was visualized using the Bond Polymer Refine Detection kit (Leica Biosystems). Sections were stained with the following primary antibodies:\n\n1) Rabbit anti-STING (Clone D2P2F, Cell Signaling Technology #13647, 1:600 dilution, HIER ER2 20 mins).\n\n2) Rabbit anti-cGAS (Clone D1D3G, Cell Signaling Technology #15102, 1:50 dilution, HIER ER2 40 mins).\n\n3) Rabbit anti-Phospho-TBK1/NAK Ser172 (Clone D52C2, Cell Signaling Technology #5483, 1:100 dilution, HIER ER2 30 mins)."
+      } ]
+    }, {
+      "accno" : "imag-6-q1v5",
+      "type" : "Image acquisition",
+      "attributes" : [ {
+        "name" : "Title",
+        "value" : "Nanozoomer slide scanning (Visium)"
+      }, {
+        "name" : "Imaging instrument",
+        "value" : "Hamamatsu NanoZoomer S210"
+      }, {
+        "name" : "Image acquisition parameters",
+        "value" : "Slides were scanned in 40x mode. Whole-slide H&E images were cropped to the Visium capture area and 2x downsampled before running Space Ranger."
+      }, {
+        "name" : "Imaging method",
+        "value" : "bright-field microscopy"
+      } ]
+    }, {
+      "accno" : "imag-0-gbqw-removable",
+      "type" : "Image acquisition",
+      "attributes" : [ {
+        "name" : "Title",
+        "value" : "Visium CytAssist imaging"
+      }, {
+        "name" : "Imaging instrument",
+        "value" : "10x Genomics Visium Cytassist"
+      }, {
+        "name" : "Image acquisition parameters",
+        "value" : "Brightfield image acquired using the automated internal camera of the 10x Genomics Visium CytAssist instrument for the purpose of tissue registration and spatial alignment."
+      }, {
+        "name" : "Imaging method",
+        "value" : "bright-field microscopy"
+      } ]
+    }, {
+      "accno" : "imag-1-fg1f-removable",
+      "type" : "Image acquisition",
+      "attributes" : [ {
+        "name" : "Title",
+        "value" : "Metafer slide scanning"
+      }, {
+        "name" : "Imaging instrument",
+        "value" : "Metafer Slide Scanning Platform (Metasystems)"
+      }, {
+        "name" : "Image acquisition parameters",
+        "value" : "Whole-slide images were acquired using a 20X objective. "
+      }, {
+        "name" : "Imaging method",
+        "value" : "bright-field microscopy"
+      } ]
+    }, {
+      "accno" : "stud-10-1tnt",
+      "type" : "Study Component",
+      "attributes" : [ {
+        "name" : "Name",
+        "value" : "Spatial Transcriptomics Imaging Dataset"
+      }, {
+        "name" : "Description",
+        "value" : "High-resolution H&E images, CytAssist registration images, and corresponding spatial alignment files (JSON/CSV) for human breast cancer and matched lymph node tissues. This dataset contains the morphological imaging components associated with 10x Genomics Visium, Visium HD, and Xenium spatial transcriptomics profiling."
+      }, {
+        "name" : "File List",
+        "value" : "bioimage_archive_file_list.json"
+      } ],
+      "subsections" : [ {
+        "accno" : "asso-11-j4n9",
+        "type" : "Associations",
+        "attributes" : [ {
+          "name" : "Biosample",
+          "value" : "Breast cancer"
+        }, {
+          "name" : "Specimen",
+          "value" : "H&E stained FFPE section"
+        }, {
+          "name" : "Image acquisition",
+          "value" : "Nanozoomer slide scanning (Visium)"
+        } ]
+      }, {
+        "type" : "Associations",
+        "attributes" : [ {
+          "name" : "Biosample",
+          "value" : "Breast cancer"
+        }, {
+          "name" : "Specimen",
+          "value" : "H&E stained FFPE section"
+        }, {
+          "name" : "Image acquisition",
+          "value" : "Metafer slide scanning"
+        } ]
+      }, {
+        "type" : "Associations",
+        "attributes" : [ {
+          "name" : "Biosample",
+          "value" : "Breast cancer"
+        }, {
+          "name" : "Specimen",
+          "value" : "H&E stained FFPE section"
+        }, {
+          "name" : "Image acquisition",
+          "value" : "Visium CytAssist imaging"
+        } ]
+      }, {
+        "type" : "Associations",
+        "attributes" : [ {
+          "name" : "Biosample",
+          "value" : "Lymph node"
+        }, {
+          "name" : "Specimen",
+          "value" : "H&E stained FFPE section"
+        }, {
+          "name" : "Image acquisition",
+          "value" : "Metafer slide scanning"
+        } ]
+      }, {
+        "type" : "Associations",
+        "attributes" : [ {
+          "name" : "Biosample",
+          "value" : "Lymph node"
+        }, {
+          "name" : "Specimen",
+          "value" : "H&E stained FFPE section"
+        }, {
+          "name" : "Image acquisition",
+          "value" : "Visium CytAssist imaging"
+        } ]
+      }, {
+        "type" : "Associations",
+        "attributes" : [ {
+          "name" : "Biosample",
+          "value" : "Breast cancer"
+        }, {
+          "name" : "Specimen",
+          "value" : "IHC stained FFPE section"
+        }, {
+          "name" : "Image acquisition",
+          "value" : "Nanozoomer slide scanning (Visium)"
+        } ]
+      } ]
+    }, {
+      "accno" : "author-1",
+      "type" : "Author",
+      "attributes" : [ {
+        "name" : "Name",
+        "value" : "Sophie van der Leij"
+      }, {
+        "name" : "E-mail",
+        "value" : "s.vanderleij@garvan.org.au"
+      }, {
+        "name" : "ORCID",
+        "value" : "0009-0008-4349-2806"
+      }, {
+        "name" : "Role",
+        "value" : "submitter"
+      }, {
+        "name" : "affiliation",
+        "value" : "o1",
+        "reference" : true
+      }, {
+        "name" : "Role",
+        "value" : "data acquisition"
+      } ]
+    }, {
+      "type" : "Author",
+      "attributes" : [ {
+        "name" : "Name",
+        "value" : "Leire Alonso Galicia"
+      }, {
+        "name" : "E-mail",
+        "value" : "leire.alonso@scilifelab.se"
+      }, {
+        "name" : "ORCID",
+        "value" : "0000-0001-8437-1332"
+      }, {
+        "name" : "Role"
+      }, {
+        "name" : "Role",
+        "value" : "data acquisition"
+      }, {
+        "name" : "affiliation",
+        "value" : "o2",
+        "reference" : true
+      } ]
+    }, {
+      "type" : "Author",
+      "attributes" : [ {
+        "name" : "Name",
+        "value" : "John Reeves"
+      }, {
+        "name" : "E-mail",
+        "value" : "j.reeves@garvan.org.au"
+      }, {
+        "name" : "ORCID",
+        "value" : "0000-0001-7368-7489"
+      }, {
+        "name" : "Role",
+        "value" : "data steward"
+      }, {
+        "name" : "affiliation",
+        "value" : "o1",
+        "reference" : true
+      } ]
+    }, {
+      "type" : "Author",
+      "attributes" : [ {
+        "name" : "Name",
+        "value" : "Joakim Lundeberg"
+      }, {
+        "name" : "E-mail",
+        "value" : "joakim.lundeberg@scilifelab.se"
+      }, {
+        "name" : "ORCID",
+        "value" : "0000-0003-4313-1601"
+      }, {
+        "name" : "Role"
+      }, {
+        "name" : "Role",
+        "value" : "corresponding author"
+      }, {
+        "name" : "affiliation",
+        "value" : "o3",
+        "reference" : true
+      } ]
+    }, {
+      "type" : "Author",
+      "attributes" : [ {
+        "name" : "Name",
+        "value" : "Alexander Swarbrick"
+      }, {
+        "name" : "E-mail",
+        "value" : "a.swarbrick@garvan.org.au"
+      }, {
+        "name" : "ORCID",
+        "value" : "0000-0002-3051-5676"
+      }, {
+        "name" : "Role",
+        "value" : "corresponding author"
+      }, {
+        "name" : "affiliation",
+        "value" : "o1",
+        "reference" : true
+      } ]
+    }, {
+      "accno" : "o1",
+      "type" : "organisation",
+      "attributes" : [ {
+        "name" : "Name",
+        "value" : "Garvan Institute of Medical Research"
+      }, {
+        "name" : "RORID",
+        "value" : "https://ror.org/01b3dvp57"
+      } ]
+    }, {
+      "accno" : "o2",
+      "type" : "organisation",
+      "attributes" : [ {
+        "name" : "Name",
+        "value" : "Science for Life Laboratory"
+      }, {
+        "name" : "RORID",
+        "value" : "https://ror.org/04ev03g22"
+      } ]
+    }, {
+      "accno" : "o3",
+      "type" : "organisation",
+      "attributes" : [ {
+        "name" : "Name",
+        "value" : "Science for life laboratory"
+      } ]
+    } ]
+  },
+  "type" : "submission"
+}

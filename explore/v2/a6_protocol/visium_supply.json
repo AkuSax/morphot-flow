@@ -1,0 +1,406 @@
+{
+ "source": "HEST_v1_3_0.csv",
+ "human_visium_studies": 30,
+ "sections": 388,
+ "studies_with_pixels_up_to_055": 20,
+ "studies_up_to_055_and_3_sections": 17,
+ "visium_hd_non_vendor_titles": 0,
+ "visium_hd_vendor_titles": 16,
+ "note": "Upper bounds. Donor overlap between titles, tissue quality, image alignment and gene overlap are not checked.",
+ "studies": [
+  {
+   "study": "A Spatial Transcriptomic atlas of the human kidney papilla identifies significant immune injury in patients with stone disease",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Kidney"
+   ],
+   "sections": 7,
+   "patients_stated": 0,
+   "um_per_pixel": 0.758,
+   "sections_at_055": 0
+  },
+  {
+   "study": "A new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Bladder"
+   ],
+   "sections": 4,
+   "patients_stated": 4,
+   "um_per_pixel": 0.488,
+   "sections_at_055": 4
+  },
+  {
+   "study": "A single-cell transcriptomic analysis of endometriosis",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Uterus"
+   ],
+   "sections": 2,
+   "patients_stated": 0,
+   "um_per_pixel": 0.503,
+   "sections_at_055": 2
+  },
+  {
+   "study": "A spatially resolved atlas of the human lung characterizes a gland-associated immune niche",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Lung"
+   ],
+   "sections": 20,
+   "patients_stated": 1,
+   "um_per_pixel": 0.456,
+   "sections_at_055": 20
+  },
+  {
+   "study": "Batf3-dendritic cells and 4-1BB-4-1BB ligand axis are required at the effector phase within the tumor microenvironment for PD-1-PD-L1 blockade efficacy",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Bladder"
+   ],
+   "sections": 2,
+   "patients_stated": 2,
+   "um_per_pixel": 0.623,
+   "sections_at_055": 0
+  },
+  {
+   "study": "COLON MAP: Colon Molecular Atlas Project",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Bowel"
+   ],
+   "sections": 41,
+   "patients_stated": 1,
+   "um_per_pixel": 0.276,
+   "sections_at_055": 41
+  },
+  {
+   "study": "Charting the Heterogeneity of Colorectal Cancer Consensus Molecular Subtypes using Spatial Transcriptomics: datasets",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Bowel"
+   ],
+   "sections": 14,
+   "patients_stated": 7,
+   "um_per_pixel": 0.46,
+   "sections_at_055": 14
+  },
+  {
+   "study": "GENE EXPRESSION WITHIN A HUMAN CHOROIDAL NEOVASCULAR MEMBRANE USING SPATIAL TRANSCRIPTOMICS",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Eye"
+   ],
+   "sections": 5,
+   "patients_stated": 0,
+   "um_per_pixel": 0.464,
+   "sections_at_055": 5
+  },
+  {
+   "study": "Genome-wide Spatial Expression Profiling in Formalin-fixed Tissues",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Kidney",
+    "Lung"
+   ],
+   "sections": 15,
+   "patients_stated": 0,
+   "um_per_pixel": 0.173,
+   "sections_at_055": 14
+  },
+  {
+   "study": "Human ileum, Visium",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Bowel"
+   ],
+   "sections": 4,
+   "patients_stated": 1,
+   "um_per_pixel": 0.172,
+   "sections_at_055": 4
+  },
+  {
+   "study": "Human squamous cell carcinoma",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Skin"
+   ],
+   "sections": 4,
+   "patients_stated": 1,
+   "um_per_pixel": 0.172,
+   "sections_at_055": 4
+  },
+  {
+   "study": "Identification of TREM1+CD163+ myeloid cells as a deleterious immune subset in HCC [Spatial Transcriptomics]",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Liver"
+   ],
+   "sections": 2,
+   "patients_stated": 2,
+   "um_per_pixel": 0.454,
+   "sections_at_055": 2
+  },
+  {
+   "study": "Integration of spatial and single cell transcriptomics localizes epithelial-immune cross-talk in kidney injury",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Kidney"
+   ],
+   "sections": 1,
+   "patients_stated": 0,
+   "um_per_pixel": 0.757,
+   "sections_at_055": 0
+  },
+  {
+   "study": "Multimodal decoding of human liver regeneration [st_human]",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Liver"
+   ],
+   "sections": 8,
+   "patients_stated": 0,
+   "um_per_pixel": 0.937,
+   "sections_at_055": 0
+  },
+  {
+   "study": "Prostate ST Internal",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Prostate"
+   ],
+   "sections": 5,
+   "patients_stated": 0,
+   "um_per_pixel": 0.615,
+   "sections_at_055": 0
+  },
+  {
+   "study": "SARS-CoV-2 Niches in Human Placenta Revealed by Spatial Transcriptomics",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Uterus"
+   ],
+   "sections": 15,
+   "patients_stated": 0,
+   "um_per_pixel": 0.91,
+   "sections_at_055": 0
+  },
+  {
+   "study": "Schwann Cells Shape Tumor Cells and Cancer-Associated Fibroblasts in the Pancreatic Ductal Adenocarcinoma Microenvironment [ST]",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Pancreas"
+   ],
+   "sections": 4,
+   "patients_stated": 0,
+   "um_per_pixel": 0.547,
+   "sections_at_055": 4
+  },
+  {
+   "study": "Single cell profiling of primary and paired metastatic lymph node tumors in breast cancer patients",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Lymph node"
+   ],
+   "sections": 4,
+   "patients_stated": 4,
+   "um_per_pixel": 0.274,
+   "sections_at_055": 4
+  },
+  {
+   "study": "Single-cell and spatial transcriptomics characterisation of the immunological landscape in the healthy and PSC human liver",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Liver"
+   ],
+   "sections": 4,
+   "patients_stated": 0,
+   "um_per_pixel": 0.304,
+   "sections_at_055": 4
+  },
+  {
+   "study": "Spatial Multimodal Analysis: MALDI-MSI and Spatial Transcriptomics within the same tissue section",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Brain"
+   ],
+   "sections": 5,
+   "patients_stated": 0,
+   "um_per_pixel": 0.172,
+   "sections_at_055": 5
+  },
+  {
+   "study": "Spatial localization with Spatial Transcriptomics for an atlas of healthy and injured cell states and niches in the human kidney [Visium ST]",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Kidney"
+   ],
+   "sections": 23,
+   "patients_stated": 22,
+   "um_per_pixel": 0.758,
+   "sections_at_055": 0
+  },
+  {
+   "study": "Spatial transcriptomics landscape of non-communicable inflammatory skin diseases",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Skin"
+   ],
+   "sections": 59,
+   "patients_stated": 0,
+   "um_per_pixel": 0.526,
+   "sections_at_055": 50
+  },
+  {
+   "study": "Spatial transcriptomics of adenoid cystic carcinoma of the lacrimal gland",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Eye"
+   ],
+   "sections": 1,
+   "patients_stated": 0,
+   "um_per_pixel": 1.01,
+   "sections_at_055": 0
+  },
+  {
+   "study": "Spatial transcriptomics reveal unnresolved wound repair as potential driver of PFA Ependymoma progression",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Brain"
+   ],
+   "sections": 14,
+   "patients_stated": 11,
+   "um_per_pixel": 0.797,
+   "sections_at_055": 2
+  },
+  {
+   "study": "Spatially resolved clonal copy number alterations in benign and malignant tissueJus",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Prostate"
+   ],
+   "sections": 23,
+   "patients_stated": 2,
+   "um_per_pixel": 0.349,
+   "sections_at_055": 16
+  },
+  {
+   "study": "Spatially resolved multiomics of human cardiac niches",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Heart"
+   ],
+   "sections": 41,
+   "patients_stated": 1,
+   "um_per_pixel": 0.456,
+   "sections_at_055": 34
+  },
+  {
+   "study": "Spatially resolved transcriptomic profiling of degraded",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Bowel",
+    "Brain",
+    "Lung",
+    "Prostate"
+   ],
+   "sections": 21,
+   "patients_stated": 0,
+   "um_per_pixel": 0.172,
+   "sections_at_055": 21
+  },
+  {
+   "study": "Spatiotemporally Deciphering the Unknown Role of Persistent HPV Infection in Precancer to Cervical Cancer Progression: Integrating Single-Cell RNA-Sequencing Landscape and Spatial Transcriptomics Atlas [Spatial Transcriptomics]",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Cervix"
+   ],
+   "sections": 4,
+   "patients_stated": 0,
+   "um_per_pixel": 0.882,
+   "sections_at_055": 0
+  },
+  {
+   "study": "Tertiary lymphoid structures generate and propagate anti-tumor antibody-producing plasma cells in renal cell cancer",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Kidney"
+   ],
+   "sections": 24,
+   "patients_stated": 24,
+   "um_per_pixel": 0.458,
+   "sections_at_055": 24
+  },
+  {
+   "study": "spatialLIBD",
+   "technology": [
+    "Visium"
+   ],
+   "organs": [
+    "Brain"
+   ],
+   "sections": 12,
+   "patients_stated": 1,
+   "um_per_pixel": 0.726,
+   "sections_at_055": 0
+  }
+ ]
+}
