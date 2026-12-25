@@ -13,8 +13,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import torch
-from einops import rearrange
 
 from audit_config import STPATH_ORGAN_VOC, STPATH_TECH_VOC, normalize_gene_symbol_for_stpath
 
@@ -66,6 +64,8 @@ def map_genes_exact(gene_symbols, symbol2gene, gene2id):
 def _install_chunked_attention(model, query_chunk=256):
     """Monkeypatch Attention.forward inside STPath's SpatialTransformer so that memory is
     O(query_chunk * N) instead of O(N^2), while attending over ALL N spots identically."""
+    import torch
+    from einops import rearrange
     from stpath.model.encoder.spatial_transformer import Attention
 
     def chunked_forward(self, x, coords, pad_mask=None):
@@ -122,6 +122,7 @@ class STPathRunner:
             AnnotationTokenizer, GeneExpTokenizer, IDTokenizer, ImageTokenizer, TokenizerTools,
         )
 
+        import torch
         self.device = torch.device(device)
         gene_voc_path = str(Path(stpath_repo) / "utils_data" / "symbol2ensembl.json")
         self.tokenizer = TokenizerTools(
@@ -153,6 +154,7 @@ class STPathRunner:
 
     def verify_chunked_attention(self, n=320, seed=0):
         """Assert chunked Attention matches upstream unchunked Attention on full-section coords."""
+        import torch
         from stpath.model.encoder.spatial_transformer import Attention
         torch.manual_seed(seed)
         feats = torch.randn(n, 1536, device=self.device)
@@ -186,12 +188,18 @@ class STPathRunner:
         _install_chunked_attention(self.model, query_chunk=self.query_chunk)
         return {"n": n, "chunk": 64, "max_abs_diff": max_abs, "min_cos": cos}
 
-    @torch.inference_mode()
     def predict_zero_context(self, coords_xy, gigapath_feats, tech_type, organ_type, gene_symbols,
                              max_full_n=256):
         """Run STPath strictly in zero-context mode (context_gene_exps=None).
         Full-section [0, 100] coordinate rescaling; returns dict with preds (N, G_mapped) float32
         and alignment audit metadata."""
+        import torch
+        with torch.inference_mode():
+            return self._predict_zero_context_impl(coords_xy, gigapath_feats, tech_type, organ_type, gene_symbols, max_full_n=max_full_n)
+
+    def _predict_zero_context_impl(self, coords_xy, gigapath_feats, tech_type, organ_type, gene_symbols,
+                                   max_full_n=256):
+        import torch
         if tech_type not in STPATH_TECH_VOC:
             raise ValueError(f"Unsupported STPath tech_type: {tech_type!r}")
         if organ_type not in STPATH_ORGAN_VOC:

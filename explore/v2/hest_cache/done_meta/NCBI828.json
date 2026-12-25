@@ -1,0 +1,36 @@
+{
+  "id": "NCBI828",
+  "ledger_meta": {
+    "id": "NCBI828",
+    "st_technology": "Visium",
+    "preservation_method": "Fresh Frozen",
+    "organ": "Liver",
+    "oncotree_code": "",
+    "disease_state": "Healthy",
+    "patient": "",
+    "dataset_title": "Multimodal decoding of human liver regeneration [st_human]",
+    "study_key": "link:https://www.nature.com/articles/s41586-024-07376-2",
+    "is_10x_demo": false,
+    "spots_under_tissue": 4992,
+    "nb_genes": 33538
+  },
+  "n_patches_raw": 2703,
+  "n_obs_st": 4992,
+  "n_aligned": 2703,
+  "n_var_st": 33538,
+  "is_integer_counts": true,
+  "count_min": 1.0,
+  "count_max": 4382.0,
+  "count_max_int_err": 0.0,
+  "n_zero_total": 0,
+  "T_b_median": 11080.0,
+  "var_names_sha256": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+  "has_gene_ids": true,
+  "feature_types_unique": [
+    "Gene Expression"
+  ],
+  "tf32_cos": {},
+  "patches_h5_bytes": 418571384,
+  "st_h5ad_bytes": 76425900,
+  "elapsed_sec": 44.52
+}

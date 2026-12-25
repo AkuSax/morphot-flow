@@ -13,6 +13,7 @@ def summarize_cohort(raw: dict) -> dict:
     def stats_for(gsms: list[str]) -> dict:
         mpps = [secs[g]["G1"]["mpp_pitch"] for g in gsms]
         nccs = [secs[g]["image_gates"]["hires_ncc"]["best_ncc"] for g in gsms]
+        id_dices = [secs[g]["image_gates"]["variants"]["min"]["G2"]["identity_dice"] for g in gsms]
         dices = [
             secs[g]["image_gates"]["variants"]["min"]["G2"]["dice_at_chosen"]
             if secs[g]["image_gates"]["variants"]["min"]["G2"]["dice_at_chosen"] is not None
@@ -22,6 +23,13 @@ def summarize_cohort(raw: dict) -> dict:
         dim_pass = sum(1 for g in gsms if secs[g]["gate_flags"]["dim_match_pass"])
         axis_pass = sum(1 for g in gsms if secs[g]["gate_flags"]["axis_ratio_pass"])
         ncc_pass = sum(1 for g in gsms if secs[g]["gate_flags"]["ncc_pass_ge_0.90"])
+        phys_pass = sum(
+            1 for g in gsms
+            if secs[g]["gate_flags"]["dim_match_pass"]
+            and secs[g]["gate_flags"]["axis_ratio_pass"]
+            and secs[g]["gate_flags"]["ncc_pass_ge_0.90"]
+            and secs[g]["image_gates"]["variants"]["min"]["G2"]["identity_dice"] >= 0.70
+        )
         actions: dict[str, int] = {}
         for g in gsms:
             a = secs[g]["gate_flags"]["min_action"]
@@ -32,11 +40,14 @@ def summarize_cohort(raw: dict) -> dict:
             "mpp_max": max(mpps) if mpps else None,
             "ncc_min": min(nccs) if nccs else None,
             "ncc_max": max(nccs) if nccs else None,
+            "identity_dice_min": min(id_dices) if id_dices else None,
+            "identity_dice_max": max(id_dices) if id_dices else None,
             "dice_min": min(dices) if dices else None,
             "dice_max": max(dices) if dices else None,
             "dim_match_pass": dim_pass,
             "axis_ratio_pass": axis_pass,
             "ncc_pass_ge_0.90": ncc_pass,
+            "physical_alignment_pass": phys_pass,
             "actions": dict(sorted(actions.items())),
         }
         if is_hd:
@@ -118,9 +129,10 @@ def render_markdown(combined: dict) -> str:
         f"- Staged prefix: `{f1['gcs_prefix']}` ({f1['total_gib']:.3f} GiB)",
         f"- Primary: {f1['component_graph_primary']['n_donors']} donors across {f1['component_graph_primary']['n_slides']} slides ({', '.join(sorted(f1['component_graph_primary']['slide_components']))})",
         f"- Sensitivity: {f1['component_graph_sensitivity']['n_donors']} donors (lower-res ~0.764 um/px)",
+        "- **Important G2 diagnostic (full-capture Visium HD arrays):** Every F1 section fills most of the 6.5 × 6.5 mm HD capture array, so shrinking the coordinate grid (`sc = 0.85–0.925`) pulls boundary bins slightly inward off the tissue edge and trips the raw `g2_rule` `shift_ok` heuristic (`action=drop` / `exclude`). Physically, all sections are verified `identity`-oriented by `hires_ncc` (`>= 0.957`, gap `> +0.4` over every non-identity transform on flagged sections like `GSM9824673` and `GSM9824678`). **Downstream extraction must apply `identity` on all F1 sections**, never the Dice-tie mask transform.",
         "",
-        "| GSM | Donor | Slide | Tier | mpp | axis_r | dim_err | tf (by) | NCC | Dice (`min`) | action | 6x6 comp | 6x6 ≥0.50 | 6x6 ≥0.90 | 6x6 ≥0.95 | 6x6 eroded | 3x3 ≥0.50 | 3x3 eroded | ctr≤2px |",
-        "|---|---|---|---|---:|---:|---:|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        "| GSM | Donor | Slide | Tier | mpp | axis_r | dim_err | NCC (`id`) | id_Dice | raw_tf (by) | raw_action | 6x6 comp | 6x6 ≥0.50 | 6x6 ≥0.90 | 6x6 ≥0.95 | 6x6 eroded | 3x3 ≥0.50 | 3x3 eroded | ctr≤2px |",
+        "|---|---|---|---|---:|---:|---:|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for gsm in sorted(f1["sections"]):
         s = f1["sections"][gsm]
@@ -130,13 +142,11 @@ def render_markdown(combined: dict) -> str:
         t6 = mv["G3_hd_tiles_6x6_96um"]
         t3 = mv["G3_hd_tiles_3x3_48um"]
         ctr_ok = t6.get("patch_center_check", {}).get("all_centers_match_within_2px", False)
-        dval = mv["G2"]["dice_at_chosen"]
-        ds = f"{dval:.3f}" if dval is not None else f"TIE({mv['G2']['best_dice']:.3f})"
         lines.append(
             f"| `{gsm}` | `{s['donor']}` | `{s['slide']}` | {s['tier']} | {g1['mpp_pitch']:.4f} | "
-            f"{g1['lattice']['axis_ratio_mpp_x_over_y']:.4f} | {g1['dim_max_rel_err']:.4f} | "
-            f"{mv['G3_transform_applied']} ({mv['G2']['chosen_by']}) | {ig['hires_ncc']['best_ncc']:.3f} | "
-            f"{ds} | {mv['G2']['action']} | "
+            f"{g1['lattice']['axis_ratio_mpp_x_over_y']:.4f} | {g1['dim_max_rel_err']:.5f} | "
+            f"{ig['hires_ncc']['identity_ncc']:.3f} | {mv['G2']['identity_dice']:.3f} | "
+            f"{mv['G3_transform_applied']} ({mv['G2']['chosen_by']}) | {mv['G2']['action']} | "
             f"{t6['tiles_complete']} | {t6['tiles_ge75pct_and_patch_tissue_ge_0.50']} | "
             f"{t6['tiles_ge75pct_and_patch_tissue_ge_0.90']} | {t6['tiles_ge75pct_and_patch_tissue_ge_0.95']} | "
             f"{t6['tiles_ge75pct_and_interior_eroded_56um']} | "
@@ -152,10 +162,11 @@ def render_markdown(combined: dict) -> str:
         "",
         f"- Staged prefix: `{f2['gcs_prefix']}` ({f2['total_gib']:.3f} GiB)",
         f"- Primary: {f2['component_graph_primary']['n_donors']} donors across {f2['component_graph_primary']['n_slides']} independent slides ({', '.join(sorted(f2['component_graph_primary']['slide_components']))})",
+        "- **Resolution note:** `mpp_pitch` (`100.0 / measured_pitch_px`) differs from naive `55.0 / spot_diameter_fullres` (`~0.362 um/px`) by the classic Space Ranger `65 um` vs `55 um` diameter ratio (`0.362 × 65/55 ≈ 0.427 um/px`); downstream extraction must use **`mpp_pitch`**.",
         f"- Excluded/Skipped: `{json.dumps(f2['excluded_or_skipped'])}`",
         "",
-        "| GSM | Donor | Slide | HPV | mpp | axis_r | dim_err | tf (by) | NCC | Dice (`min`) | action | in_tissue | E_full (≥0.50) | tf90 | tf95 | eroded 56um |",
-        "|---|---|---|---|---:|---:|---:|---|---:|---:|---|---:|---:|---:|---:|---:|",
+        "| GSM | Donor | Slide | HPV | mpp_pitch | mpp_sd55 | axis_r | dim_err | tf (by) | NCC | Dice (`min`) | action | in_tissue | E_full (≥0.50) | tf90 | tf95 | eroded 56um |",
+        "|---|---|---|---|---:|---:|---:|---:|---|---:|---:|---|---:|---:|---:|---:|---:|",
     ]
     for gsm in sorted(f2["sections"]):
         s = f2["sections"][gsm]
@@ -165,9 +176,11 @@ def render_markdown(combined: dict) -> str:
         g3 = mv["G3"]
         dval = mv["G2"]["dice_at_chosen"]
         ds = f"{dval:.3f}" if dval is not None else f"TIE({mv['G2']['best_dice']:.3f})"
+        sd55 = g1.get("mpp_spot_diameter")
+        sd55_s = f"{sd55:.4f}" if sd55 is not None else "n/a"
         lines.append(
-            f"| `{gsm}` | `{s['donor']}` | `{s['slide']}` | {'+' if s['hpv'] else '-'} | {g1['mpp_pitch']:.4f} | "
-            f"{g1['lattice']['axis_ratio_mpp_x_over_y']:.4f} | {g1['dim_max_rel_err']:.4f} | "
+            f"| `{gsm}` | `{s['donor']}` | `{s['slide']}` | {'+' if s['hpv'] else '-'} | {g1['mpp_pitch']:.4f} | {sd55_s} | "
+            f"{g1['lattice']['axis_ratio_mpp_x_over_y']:.4f} | {g1['dim_max_rel_err']:.5f} | "
             f"{mv['G3_transform_applied']} ({mv['G2']['chosen_by']}) | {ig['hires_ncc']['best_ncc']:.3f} | "
             f"{ds} | {mv['G2']['action']} | "
             f"{g3['n_units']} | {g3['tissue_fraction_ge_0.50']} | {g3['tissue_fraction_ge_0.90']} | "

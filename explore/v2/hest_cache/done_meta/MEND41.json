@@ -1,0 +1,36 @@
+{
+  "id": "MEND41",
+  "ledger_meta": {
+    "id": "MEND41",
+    "st_technology": "Visium",
+    "preservation_method": "PFA fixed",
+    "organ": "Lung",
+    "oncotree_code": "",
+    "disease_state": "Healthy",
+    "patient": "",
+    "dataset_title": "Genome-wide Spatial Expression Profiling in Formalin-fixed Tissues: Supplementary Data",
+    "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/36776149",
+    "is_10x_demo": false,
+    "spots_under_tissue": 439,
+    "nb_genes": 33538
+  },
+  "n_patches_raw": 431,
+  "n_obs_st": 439,
+  "n_aligned": 431,
+  "n_var_st": 33538,
+  "is_integer_counts": true,
+  "count_min": 1.0,
+  "count_max": 185.0,
+  "count_max_int_err": 0.0,
+  "n_zero_total": 0,
+  "T_b_median": 3356.0,
+  "var_names_sha256": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+  "has_gene_ids": true,
+  "feature_types_unique": [
+    "Gene Expression"
+  ],
+  "tf32_cos": {},
+  "patches_h5_bytes": 66756792,
+  "st_h5ad_bytes": 13847478,
+  "elapsed_sec": 7.24
+}

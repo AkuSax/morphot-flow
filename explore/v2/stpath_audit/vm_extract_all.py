@@ -167,7 +167,9 @@ def main():
         if (Path(f"/ssd/work/p2/{m['sid']}/DONE")).exists():
             continue
         tasks.append(("p2", m["sid"], idx, m))
-    log(f"REMAINING_TASKS={len(tasks)} (P1 total={len(p1_sids)}, P2 total={len(p2_items)})")
+    # Put kidney NH* sections VERY LAST so the A100 never blocks waiting for Zenodo download!
+    tasks.sort(key=lambda t: (1 if t[1].startswith("NH") else 0))
+    log(f"REMAINING_TASKS={len(tasks)} (P1 total={len(p1_sids)}, P2 total={len(p2_items)}, NH_last=True)")
 
     # Single-item lookahead CPU patch prefetcher (bounded RAM: max 1 section ahead)
     patch_q = queue.Queue(maxsize=1)
@@ -177,6 +179,9 @@ def main():
         try:
             for idx_t, (kind, sid, _, m) in enumerate(tasks):
                 if kind == "p1":
+                    if sid.startswith("NH"):
+                        while not Path("/ssd/KIDNEY_READY").exists():
+                            time.sleep(5)
                     p, pinfo = build_p1_patches(sid)
                     rem = [t[1] for t in tasks[idx_t + 1:] if t[0] == "p1"]
                     # Keep kidney image until all NH* are finished

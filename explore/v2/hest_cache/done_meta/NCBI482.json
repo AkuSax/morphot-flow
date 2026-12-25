@@ -1,0 +1,36 @@
+{
+  "id": "NCBI482",
+  "ledger_meta": {
+    "id": "NCBI482",
+    "st_technology": "Visium",
+    "preservation_method": "Fresh Frozen",
+    "organ": "Skin",
+    "oncotree_code": "",
+    "disease_state": "Diseased",
+    "patient": "",
+    "dataset_title": "Spatial transcriptomics landscape of non-communicable inflammatory skin diseases",
+    "study_key": "link:https://www.nature.com/articles/s41467-022-35319-w",
+    "is_10x_demo": false,
+    "spots_under_tissue": 625,
+    "nb_genes": 20613
+  },
+  "n_patches_raw": 623,
+  "n_obs_st": 625,
+  "n_aligned": 623,
+  "n_var_st": 20613,
+  "is_integer_counts": true,
+  "count_min": 1.0,
+  "count_max": 8224.0,
+  "count_max_int_err": 0.0,
+  "n_zero_total": 0,
+  "T_b_median": 696.0,
+  "var_names_sha256": "621469b527c19631e9bc8909e0a0e44e77034a3172be0b51a7a31bf4299be1f8",
+  "has_gene_ids": true,
+  "feature_types_unique": [
+    "Gene Expression"
+  ],
+  "patches_h5_bytes": 96483456,
+  "st_h5ad_bytes": 8900029,
+  "gpu_elapsed_sec": 10.55,
+  "worker": "fast_reverse_shard"
+}

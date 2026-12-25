@@ -1,0 +1,36 @@
+{
+  "id": "MEND37",
+  "ledger_meta": {
+    "id": "MEND37",
+    "st_technology": "Visium",
+    "preservation_method": "FFPE",
+    "organ": "Skin",
+    "oncotree_code": "",
+    "disease_state": "Cancer",
+    "patient": "Patient 1",
+    "dataset_title": "Human squamous cell carcinoma",
+    "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+    "is_10x_demo": false,
+    "spots_under_tissue": 2363,
+    "nb_genes": 33538
+  },
+  "n_patches_raw": 2334,
+  "n_obs_st": 2363,
+  "n_aligned": 2334,
+  "n_var_st": 33538,
+  "is_integer_counts": true,
+  "count_min": 1.0,
+  "count_max": 1438.0,
+  "count_max_int_err": 0.0,
+  "n_zero_total": 1,
+  "T_b_median": 1316.0,
+  "var_names_sha256": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+  "has_gene_ids": true,
+  "feature_types_unique": [
+    "Gene Expression"
+  ],
+  "tf32_cos": {},
+  "patches_h5_bytes": 361426992,
+  "st_h5ad_bytes": 27214758,
+  "elapsed_sec": 38.23
+}

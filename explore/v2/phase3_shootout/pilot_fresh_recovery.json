@@ -1,0 +1,28 @@
+{
+  "fresh_process_verified": true,
+  "fitting_disabled": true,
+  "manifest_sha256": "b3d4059f51ee4ca95187fb9df4e0a76775e7cfd9f5751fc6c0010118ae034f79",
+  "inputs_sha256": "29dc5efd1e47f7a89e761120cb66e9080916870d6b1d0a2a5709044f2df6ded2",
+  "code_sha256": "249385a95f3c9df88a5caac8b0ecc3ed31e0be8b6e615a25b0c56de466c4c9cd",
+  "pilot_fold": 1,
+  "n_checkpoints": 13,
+  "n_sections_per_arm": 79,
+  "n_seeds_per_arm": 3,
+  "total_records": 3081,
+  "elapsed_sec": 0.6485,
+  "arms": {
+    "bleep": 237,
+    "challenge_True_pathway": 237,
+    "cosine": 237,
+    "hematoxylin": 237,
+    "mult": 237,
+    "normalized": 237,
+    "raw": 237,
+    "ridge_pearson_0.5": 237,
+    "separable": 237,
+    "source_subtracted": 237,
+    "subtracted": 237,
+    "tissue": 237,
+    "total": 237
+  }
+}

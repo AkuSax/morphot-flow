@@ -1,0 +1,36 @@
+{
+  "id": "NCBI592",
+  "ledger_meta": {
+    "id": "NCBI592",
+    "st_technology": "Visium",
+    "preservation_method": "Fresh Frozen",
+    "organ": "Eye",
+    "oncotree_code": "",
+    "disease_state": "Diseased",
+    "patient": "",
+    "dataset_title": "GENE EXPRESSION WITHIN A HUMAN CHOROIDAL NEOVASCULAR MEMBRANE USING SPATIAL TRANSCRIPTOMICS",
+    "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10312719",
+    "is_10x_demo": false,
+    "spots_under_tissue": 721,
+    "nb_genes": 36601
+  },
+  "n_patches_raw": 688,
+  "n_obs_st": 721,
+  "n_aligned": 688,
+  "n_var_st": 36601,
+  "is_integer_counts": true,
+  "count_min": 1.0,
+  "count_max": 3563.0,
+  "count_max_int_err": 0.0,
+  "n_zero_total": 0,
+  "T_b_median": 1607.5,
+  "var_names_sha256": "f56d0841d2ccde63251ea0730c8a9e4f250e323275f3b7c19ad09eac28384dce",
+  "has_gene_ids": false,
+  "feature_types_unique": [
+    "Gene Expression"
+  ],
+  "patches_h5_bytes": 106547000,
+  "st_h5ad_bytes": 25490872,
+  "gpu_elapsed_sec": 12.1,
+  "worker": "fast_reverse_shard"
+}

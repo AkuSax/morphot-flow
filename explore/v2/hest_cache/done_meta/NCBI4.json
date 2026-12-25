@@ -1,0 +1,36 @@
+{
+  "id": "NCBI4",
+  "ledger_meta": {
+    "id": "NCBI4",
+    "st_technology": "Visium",
+    "preservation_method": "unspecified",
+    "organ": "Cervix",
+    "oncotree_code": "",
+    "disease_state": "Diseased",
+    "patient": "",
+    "dataset_title": "Spatiotemporally Deciphering the Unknown Role of Persistent HPV Infection in Precancer to Cervical Cancer Progression: Integrating Single-Cell RNA-Sequencing Landscape and Spatial Transcriptomics Atlas [Spatial Transcriptomics]",
+    "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10040725",
+    "is_10x_demo": false,
+    "spots_under_tissue": 1054,
+    "nb_genes": 20615
+  },
+  "n_patches_raw": 624,
+  "n_obs_st": 1054,
+  "n_aligned": 624,
+  "n_var_st": 20615,
+  "is_integer_counts": true,
+  "count_min": 1.0,
+  "count_max": 1069.0,
+  "count_max_int_err": 0.0,
+  "n_zero_total": 0,
+  "T_b_median": 8791.5,
+  "var_names_sha256": "a1721e3c2958eed05d7a105d91722572b4cff76513a0cc84736f9d66c731c467",
+  "has_gene_ids": true,
+  "feature_types_unique": [
+    "Gene Expression"
+  ],
+  "patches_h5_bytes": 96638112,
+  "st_h5ad_bytes": 36516792,
+  "gpu_elapsed_sec": 10.64,
+  "worker": "fast_reverse_shard"
+}

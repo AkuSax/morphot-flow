@@ -9,6 +9,7 @@ Includes:
 - Yield-swap 2x2 factorial transform
 - S(t) diagnostic wrapper (delegates to frozen allocation_audit/allocation.py read-only)
 """
+import hashlib
 import sys
 from pathlib import Path
 
@@ -16,9 +17,81 @@ import numpy as np
 
 TOL = 1e-12
 PRIMARY_FLOOR = 1e-3
+RETENTION_MIN_DENOM = 0.02
 
-_ALLOC_DIR = Path(__file__).resolve().parent.parent / "allocation_audit"
-if str(_ALLOC_DIR) not in sys.path:
+
+def stable_seed(*parts):
+    """Deterministic SHA-256 derived integer seed (immune to PYTHONHASHSEED)."""
+    key = "|".join(str(p) for p in parts).encode("utf-8")
+    return int.from_bytes(hashlib.sha256(key).digest()[:8], "little")
+
+
+def ratio_retention_summary(raw_vals, shuf_vals, weights=None, min_denom=RETENTION_MIN_DENOM):
+    """Exact ratio-of-means wrong-gene retention: 100 * mean(shuf_r) / mean(raw_r).
+
+    Uses identical paired finite mask for both means. Suppresses pct (None) when mean(raw_r) <= min_denom.
+    """
+    r = np.asarray(raw_vals, np.float64)
+    s = np.asarray(shuf_vals, np.float64)
+    ok = np.isfinite(r) & np.isfinite(s)
+    if not ok.any():
+        return {"raw_mean": float("nan"), "shuf_mean": float("nan"), "diff": float("nan"), "ret_pct": None, "n_paired": 0, "suppressed": True}
+    if weights is None:
+        rm = float(np.mean(r[ok]))
+        sm = float(np.mean(s[ok]))
+    else:
+        w = np.asarray(weights, np.float64)[ok]
+        ws = float(np.sum(w))
+        if ws <= 0:
+            return {"raw_mean": float("nan"), "shuf_mean": float("nan"), "diff": float("nan"), "ret_pct": None, "n_paired": 0, "suppressed": True}
+        rm = float(np.sum(w * r[ok]) / ws)
+        sm = float(np.sum(w * s[ok]) / ws)
+    suppressed = bool(rm <= min_denom)
+    return {
+        "raw_mean": rm,
+        "shuf_mean": sm,
+        "diff": float(rm - sm),
+        "ret_pct": None if suppressed else float(100.0 * sm / rm),
+        "n_paired": int(ok.sum()),
+        "suppressed": suppressed,
+    }
+
+
+def marginal_bias_diagnostics(P, Y_raw, R_pos=None, floor=PRIMARY_FLOOR):
+    """Floor-frequency and marginal-bias diagnostics on log1p scale."""
+    P = np.asarray(P, np.float64)
+    Y = np.asarray(Y_raw, np.float64)
+    valid = np.isfinite(P) & np.isfinite(Y)
+    if not valid.any():
+        return {
+            "frac_at_floor_1e3": float("nan"),
+            "mean_pred_log1p": float("nan"),
+            "mean_true_log1p": float("nan"),
+            "gene_mean_corr": float("nan"),
+        }
+    if R_pos is None:
+        R_pos = rates_from_log1p(np.where(valid, P, 0.0), floor=floor)
+    else:
+        R_pos = np.asarray(R_pos, np.float64)
+    frac_floor = float(np.mean(R_pos[valid] <= floor + 1e-15))
+    with np.errstate(invalid="ignore"):
+        mp = np.nanmean(np.where(valid, P, np.nan), axis=0)
+        my = np.nanmean(np.where(valid, Y, np.nan), axis=0)
+    gok = np.isfinite(mp) & np.isfinite(my)
+    gmc = float(pearson(mp[gok], my[gok])[0]) if gok.sum() >= 2 else float("nan")
+    return {
+        "frac_at_floor_1e3": frac_floor,
+        "mean_pred_log1p": float(np.mean(P[valid])),
+        "mean_true_log1p": float(np.mean(Y[valid])),
+        "gene_mean_corr": gmc,
+    }
+
+_HERE = Path(__file__).resolve().parent
+_ALLOC_DIR = _HERE.parent / "allocation_audit"
+if (_HERE / "allocation.py").exists():
+    if str(_HERE) not in sys.path:
+        sys.path.insert(0, str(_HERE))
+elif str(_ALLOC_DIR) not in sys.path:
     sys.path.insert(0, str(_ALLOC_DIR))
 import allocation as ALLOC  # noqa: E402
 
@@ -425,6 +498,7 @@ def score_section_arm(P, Y_raw, Y_cp_full, Y_cp_panel, D, strata_matched, mask_g
     Q_pos = composition_from_rates(R_pos)
     P_panel_cp10k = np.log1p(1e4 * Q_pos)
     out["cp_panel_pred_r"] = float(np.nanmean(pearson(P_panel_cp10k, Y_cp_panel)))
+    out.update(marginal_bias_diagnostics(P, Y_raw, R_pos=R_pos, floor=PRIMARY_FLOOR))
 
     # Wrong-gene scores (linear and spline, unrestricted and expression-matched)
     if ok.sum() >= 2:

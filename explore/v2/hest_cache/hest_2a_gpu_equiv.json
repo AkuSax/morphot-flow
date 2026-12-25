@@ -1,0 +1,149 @@
+{
+  "section": "NCBI521",
+  "n_patches": 464,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "torch_version": "2.9.1+cu129",
+  "frozen_tolerances": {
+    "min_cos_ge": 0.999,
+    "max_rel_norm_err_le": 0.01
+  },
+  "orig_tf32_false_vs_fast_tf32_true": {
+    "uni2h": {
+      "min_cos": 0.9999722526254454,
+      "mean_cos": 0.9999958274684669,
+      "p01_cos": 0.9999785732378071,
+      "max_rel_norm_err": 0.000929377338044124,
+      "mean_rel_norm_err": 0.00017190688184836898,
+      "max_abs_diff": 0.0107421875,
+      "pass_cos": true,
+      "pass_rel_norm": true,
+      "pass": true
+    },
+    "gigapath": {
+      "min_cos": 0.9999655758674555,
+      "mean_cos": 0.99999700114943,
+      "p01_cos": 0.9999891324878105,
+      "max_rel_norm_err": 0.0005351512255994338,
+      "mean_rel_norm_err": 0.00011374853317201088,
+      "max_abs_diff": 0.023193359375,
+      "pass_cos": true,
+      "pass_rel_norm": true,
+      "pass": true
+    },
+    "dinov2": {
+      "min_cos": 0.9999714614440488,
+      "mean_cos": 0.9999956408869332,
+      "p01_cos": 0.9999869381226171,
+      "max_rel_norm_err": 0.0011105661676968932,
+      "mean_rel_norm_err": 0.000155322847120691,
+      "max_abs_diff": 0.040283203125,
+      "pass_cos": true,
+      "pass_rel_norm": true,
+      "pass": true
+    },
+    "phikon": {
+      "min_cos": 0.9999915221705575,
+      "mean_cos": 0.999998316642586,
+      "p01_cos": 0.9999937587582964,
+      "max_rel_norm_err": 0.00031105940841967046,
+      "mean_rel_norm_err": 5.3195553232703614e-05,
+      "max_abs_diff": 0.04296875,
+      "pass_cos": true,
+      "pass_rel_norm": true,
+      "pass": true
+    }
+  },
+  "orig_vs_stored_gcs": {
+    "uni2h": {
+      "min_cos": 0.9999722526254454,
+      "mean_cos": 0.9999958274684669,
+      "p01_cos": 0.9999785732378071,
+      "max_rel_norm_err": 0.000929377338044124,
+      "mean_rel_norm_err": 0.00017190688184836898,
+      "max_abs_diff": 0.0107421875,
+      "pass_cos": true,
+      "pass_rel_norm": true,
+      "pass": true
+    },
+    "gigapath": {
+      "min_cos": 0.999965604551748,
+      "mean_cos": 0.9999970038280206,
+      "p01_cos": 0.9999891276377362,
+      "max_rel_norm_err": 0.0005304277257204721,
+      "mean_rel_norm_err": 0.00011290858935762803,
+      "max_abs_diff": 0.0233154296875,
+      "pass_cos": true,
+      "pass_rel_norm": true,
+      "pass": true
+    },
+    "dinov2": {
+      "min_cos": 0.9999714614440488,
+      "mean_cos": 0.9999956408869332,
+      "p01_cos": 0.9999869381226171,
+      "max_rel_norm_err": 0.0011105661676968932,
+      "mean_rel_norm_err": 0.000155322847120691,
+      "max_abs_diff": 0.040283203125,
+      "pass_cos": true,
+      "pass_rel_norm": true,
+      "pass": true
+    },
+    "phikon": {
+      "min_cos": 0.9999917819867118,
+      "mean_cos": 0.999998323487623,
+      "p01_cos": 0.9999938584331027,
+      "max_rel_norm_err": 0.0003228839421671723,
+      "mean_rel_norm_err": 5.196978980390514e-05,
+      "max_abs_diff": 0.04296875,
+      "pass_cos": true,
+      "pass_rel_norm": true,
+      "pass": true
+    }
+  },
+  "fast_vs_stored_gcs": {
+    "uni2h": {
+      "min_cos": 0.9999999999999998,
+      "mean_cos": 1.0,
+      "p01_cos": 0.9999999999999998,
+      "max_rel_norm_err": 0.0,
+      "mean_rel_norm_err": 0.0,
+      "max_abs_diff": 0.0,
+      "pass_cos": true,
+      "pass_rel_norm": true,
+      "pass": true
+    },
+    "gigapath": {
+      "min_cos": 0.9999998546056511,
+      "mean_cos": 0.9999999228859503,
+      "p01_cos": 0.9999998761885233,
+      "max_rel_norm_err": 6.734990441405341e-05,
+      "mean_rel_norm_err": 1.5853233667977026e-05,
+      "max_abs_diff": 0.001953125,
+      "pass_cos": true,
+      "pass_rel_norm": true,
+      "pass": true
+    },
+    "dinov2": {
+      "min_cos": 0.9999999999999998,
+      "mean_cos": 1.0,
+      "p01_cos": 0.9999999999999998,
+      "max_rel_norm_err": 0.0,
+      "mean_rel_norm_err": 0.0,
+      "max_abs_diff": 0.0,
+      "pass_cos": true,
+      "pass_rel_norm": true,
+      "pass": true
+    },
+    "phikon": {
+      "min_cos": 0.9999998968307862,
+      "mean_cos": 0.9999999519544848,
+      "p01_cos": 0.9999999110424083,
+      "max_rel_norm_err": 0.00012723713497555866,
+      "mean_rel_norm_err": 1.6899911533743047e-05,
+      "max_abs_diff": 0.015625,
+      "pass_cos": true,
+      "pass_rel_norm": true,
+      "pass": true
+    }
+  },
+  "all_4_encoders_pass": true
+}

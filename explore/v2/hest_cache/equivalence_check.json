@@ -1,0 +1,805 @@
+{
+  "section_checked": "NCBI521",
+  "section_worker": "fast_reverse_shard",
+  "n_patches_raw": 464,
+  "n_patches_aligned": 464,
+  "patch_shape": [
+    224,
+    224,
+    3
+  ],
+  "patch_dtype": "uint8",
+  "byte_equality_claimed": false,
+  "notes": [
+    "OpenCV cv2.cvtColor(RGB2GRAY) uses fixed-point rounding while build_hest389_fast_vm.py uses np.rint(0.299*R + 0.587*G + 0.114*B); small discrepancies in bright_bg_frac and laplacian_var are documented below.",
+    "build_hest389_vm.py saves compressed features.npz (np.savez_compressed); build_hest389_fast_vm.py saves uncompressed features.npz (np.savez). Both store identical FP16 arrays under identical keys."
+  ],
+  "covariates": {
+    "tissue_fraction": {
+      "orig_vs_fast": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "p99_abs_diff": 0.0,
+        "pearson_r": 1.0
+      },
+      "fast_vs_stored_units": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "p99_abs_diff": 0.0,
+        "pearson_r": 1.0
+      },
+      "tolerance": {
+        "max_abs_le": 0.0001
+      },
+      "passed": true
+    },
+    "macenko_h_od": {
+      "orig_vs_fast": {
+        "max_abs_diff": 4.0650367736816406e-05,
+        "mean_abs_diff": 3.2282299924128013e-06,
+        "p99_abs_diff": 2.4738684296607974e-05,
+        "pearson_r": 0.9999999977158243
+      },
+      "fast_vs_stored_units": {
+        "max_abs_diff": 1.4901161193847656e-08,
+        "mean_abs_diff": 1.924365341406444e-09,
+        "p99_abs_diff": 1.0882504284381869e-08,
+        "pearson_r": 0.9999999999999982
+      },
+      "tolerance": {
+        "max_abs_le": 0.001,
+        "pearson_r_ge": 0.9999
+      },
+      "passed": true
+    },
+    "rgb_mean": {
+      "orig_vs_fast": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "p99_abs_diff": 0.0,
+        "pearson_r": 1.0
+      },
+      "fast_vs_stored_units": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "p99_abs_diff": 0.0,
+        "pearson_r": 1.0
+      },
+      "tolerance": {
+        "max_abs_le": 0.01,
+        "pearson_r_ge": 0.99999
+      },
+      "passed": true
+    },
+    "laplacian_var": {
+      "orig_vs_fast": {
+        "max_abs_diff": 0.006359100341796875,
+        "mean_abs_diff": 0.0010206689094674998,
+        "p99_abs_diff": 0.0053806304931640625,
+        "pearson_r": 0.9999999911847477
+      },
+      "fast_vs_stored_units": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "p99_abs_diff": 0.0,
+        "pearson_r": 1.0
+      },
+      "tolerance": {
+        "max_abs_le": 0.05,
+        "pearson_r_ge": 0.99999
+      },
+      "passed": true
+    },
+    "bright_bg_frac": {
+      "orig_vs_fast": {
+        "max_abs_diff": 1.9929837435483932e-05,
+        "mean_abs_diff": 1.288557039766476e-07,
+        "p99_abs_diff": 0.0,
+        "pearson_r": 0.9999999994354402
+      },
+      "fast_vs_stored_units": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "p99_abs_diff": 0.0,
+        "pearson_r": 0.9999999999999999
+      },
+      "tolerance": {
+        "max_abs_le": 0.0001,
+        "pearson_r_ge": 0.99999
+      },
+      "passed": true
+    }
+  },
+  "all_frozen_tolerances_passed": true,
+  "sample_sections": {
+    "orig": {
+      "MISC52": {
+        "worker": "orig_forward_shard",
+        "n_aligned": 215,
+        "is_integer_counts": true,
+        "feature_keys": [
+          "dinov2",
+          "gigapath",
+          "phikon",
+          "uni2h"
+        ],
+        "unit_keys": [
+          "T_b",
+          "array_col",
+          "array_row",
+          "barcodes",
+          "bright_bg_frac",
+          "in_tissue",
+          "laplacian_var",
+          "macenko_h_od",
+          "n_detected_genes",
+          "patch_coords",
+          "patch_row_idx",
+          "rgb_mean",
+          "spatial_px",
+          "st_row_idx",
+          "tissue_fraction"
+        ],
+        "all_finite": true,
+        "units_all_finite": {
+          "T_b": true,
+          "n_detected_genes": true,
+          "tissue_fraction": true,
+          "macenko_h_od": true,
+          "rgb_mean": true,
+          "laplacian_var": true,
+          "bright_bg_frac": true
+        },
+        "exact_fp16": true,
+        "exact_dims": true,
+        "encoders": {
+          "uni2h": {
+            "shape": [
+              215,
+              1536
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 17.41756248474121
+          },
+          "gigapath": {
+            "shape": [
+              215,
+              1536
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 32.541412353515625
+          },
+          "dinov2": {
+            "shape": [
+              215,
+              768
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 48.9678955078125
+          },
+          "phikon": {
+            "shape": [
+              215,
+              768
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 49.30450439453125
+          }
+        },
+        "tf32_cos": {},
+        "features_npz_bytes": 1832232
+      },
+      "NCBI697": {
+        "worker": "orig_forward_shard",
+        "n_aligned": 303,
+        "is_integer_counts": true,
+        "feature_keys": [
+          "dinov2",
+          "gigapath",
+          "phikon",
+          "uni2h"
+        ],
+        "unit_keys": [
+          "T_b",
+          "array_col",
+          "array_row",
+          "barcodes",
+          "bright_bg_frac",
+          "in_tissue",
+          "laplacian_var",
+          "macenko_h_od",
+          "n_detected_genes",
+          "patch_coords",
+          "patch_row_idx",
+          "rgb_mean",
+          "spatial_px",
+          "st_row_idx",
+          "tissue_fraction"
+        ],
+        "all_finite": true,
+        "units_all_finite": {
+          "T_b": true,
+          "n_detected_genes": true,
+          "tissue_fraction": true,
+          "macenko_h_od": true,
+          "rgb_mean": true,
+          "laplacian_var": true,
+          "bright_bg_frac": true
+        },
+        "exact_fp16": true,
+        "exact_dims": true,
+        "encoders": {
+          "uni2h": {
+            "shape": [
+              303,
+              1536
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 16.73369789123535
+          },
+          "gigapath": {
+            "shape": [
+              303,
+              1536
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 32.74821853637695
+          },
+          "dinov2": {
+            "shape": [
+              303,
+              768
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 49.058345794677734
+          },
+          "phikon": {
+            "shape": [
+              303,
+              768
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 49.608177185058594
+          }
+        },
+        "tf32_cos": {},
+        "features_npz_bytes": 2582657
+      },
+      "ZEN45": {
+        "worker": "orig_forward_shard",
+        "n_aligned": 328,
+        "is_integer_counts": true,
+        "feature_keys": [
+          "dinov2",
+          "gigapath",
+          "phikon",
+          "uni2h"
+        ],
+        "unit_keys": [
+          "T_b",
+          "array_col",
+          "array_row",
+          "barcodes",
+          "bright_bg_frac",
+          "in_tissue",
+          "laplacian_var",
+          "macenko_h_od",
+          "n_detected_genes",
+          "patch_coords",
+          "patch_row_idx",
+          "rgb_mean",
+          "spatial_px",
+          "st_row_idx",
+          "tissue_fraction"
+        ],
+        "all_finite": true,
+        "units_all_finite": {
+          "T_b": true,
+          "n_detected_genes": true,
+          "tissue_fraction": true,
+          "macenko_h_od": true,
+          "rgb_mean": true,
+          "laplacian_var": true,
+          "bright_bg_frac": true
+        },
+        "exact_fp16": true,
+        "exact_dims": true,
+        "encoders": {
+          "uni2h": {
+            "shape": [
+              328,
+              1536
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 14.960532188415527
+          },
+          "gigapath": {
+            "shape": [
+              328,
+              1536
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 29.770030975341797
+          },
+          "dinov2": {
+            "shape": [
+              328,
+              768
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 48.99019241333008
+          },
+          "phikon": {
+            "shape": [
+              328,
+              768
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 48.00841522216797
+          }
+        },
+        "tf32_cos": {},
+        "features_npz_bytes": 2795363
+      }
+    },
+    "fast": {
+      "NCBI564": {
+        "worker": "fast_reverse_shard",
+        "n_aligned": 198,
+        "is_integer_counts": true,
+        "feature_keys": [
+          "dinov2",
+          "gigapath",
+          "phikon",
+          "uni2h"
+        ],
+        "unit_keys": [
+          "T_b",
+          "array_col",
+          "array_row",
+          "barcodes",
+          "bright_bg_frac",
+          "in_tissue",
+          "laplacian_var",
+          "macenko_h_od",
+          "n_detected_genes",
+          "patch_coords",
+          "patch_row_idx",
+          "rgb_mean",
+          "spatial_px",
+          "st_row_idx",
+          "tissue_fraction"
+        ],
+        "all_finite": true,
+        "units_all_finite": {
+          "T_b": true,
+          "n_detected_genes": true,
+          "tissue_fraction": true,
+          "macenko_h_od": true,
+          "rgb_mean": true,
+          "laplacian_var": true,
+          "bright_bg_frac": true
+        },
+        "exact_fp16": true,
+        "exact_dims": true,
+        "encoders": {
+          "uni2h": {
+            "shape": [
+              198,
+              1536
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 14.10732650756836
+          },
+          "gigapath": {
+            "shape": [
+              198,
+              1536
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 31.46004295349121
+          },
+          "dinov2": {
+            "shape": [
+              198,
+              768
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 49.01321792602539
+          },
+          "phikon": {
+            "shape": [
+              198,
+              768
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 48.27973556518555
+          }
+        },
+        "tf32_cos": {},
+        "features_npz_bytes": 1825768
+      },
+      "NCBI486": {
+        "worker": "fast_reverse_shard",
+        "n_aligned": 303,
+        "is_integer_counts": true,
+        "feature_keys": [
+          "dinov2",
+          "gigapath",
+          "phikon",
+          "uni2h"
+        ],
+        "unit_keys": [
+          "T_b",
+          "array_col",
+          "array_row",
+          "barcodes",
+          "bright_bg_frac",
+          "in_tissue",
+          "laplacian_var",
+          "macenko_h_od",
+          "n_detected_genes",
+          "patch_coords",
+          "patch_row_idx",
+          "rgb_mean",
+          "spatial_px",
+          "st_row_idx",
+          "tissue_fraction"
+        ],
+        "all_finite": true,
+        "units_all_finite": {
+          "T_b": true,
+          "n_detected_genes": true,
+          "tissue_fraction": true,
+          "macenko_h_od": true,
+          "rgb_mean": true,
+          "laplacian_var": true,
+          "bright_bg_frac": true
+        },
+        "exact_fp16": true,
+        "exact_dims": true,
+        "encoders": {
+          "uni2h": {
+            "shape": [
+              303,
+              1536
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 12.830423355102539
+          },
+          "gigapath": {
+            "shape": [
+              303,
+              1536
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 30.55443000793457
+          },
+          "dinov2": {
+            "shape": [
+              303,
+              768
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 48.16879653930664
+          },
+          "phikon": {
+            "shape": [
+              303,
+              768
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 50.55350112915039
+          }
+        },
+        "tf32_cos": {},
+        "features_npz_bytes": 2793448
+      },
+      "NCBI521": {
+        "worker": "fast_reverse_shard",
+        "n_aligned": 464,
+        "is_integer_counts": true,
+        "feature_keys": [
+          "dinov2",
+          "gigapath",
+          "phikon",
+          "uni2h"
+        ],
+        "unit_keys": [
+          "T_b",
+          "array_col",
+          "array_row",
+          "barcodes",
+          "bright_bg_frac",
+          "in_tissue",
+          "laplacian_var",
+          "macenko_h_od",
+          "n_detected_genes",
+          "patch_coords",
+          "patch_row_idx",
+          "rgb_mean",
+          "spatial_px",
+          "st_row_idx",
+          "tissue_fraction"
+        ],
+        "all_finite": true,
+        "units_all_finite": {
+          "T_b": true,
+          "n_detected_genes": true,
+          "tissue_fraction": true,
+          "macenko_h_od": true,
+          "rgb_mean": true,
+          "laplacian_var": true,
+          "bright_bg_frac": true
+        },
+        "exact_fp16": true,
+        "exact_dims": true,
+        "encoders": {
+          "uni2h": {
+            "shape": [
+              464,
+              1536
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 12.858061790466309
+          },
+          "gigapath": {
+            "shape": [
+              464,
+              1536
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 30.652545928955078
+          },
+          "dinov2": {
+            "shape": [
+              464,
+              768
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 47.30447769165039
+          },
+          "phikon": {
+            "shape": [
+              464,
+              768
+            ],
+            "dtype": "float16",
+            "all_finite": true,
+            "norm_mean": 50.3611946105957
+          }
+        },
+        "tf32_cos": {},
+        "features_npz_bytes": 4277224
+      }
+    }
+  },
+  "schema_parity_all_6": true,
+  "encoder_dimensions_expected": {
+    "uni2h": 1536,
+    "gigapath": 1536,
+    "dinov2": 768,
+    "phikon": 768
+  },
+  "encoder_dtype_expected": "float16",
+  "tf32_verification": {
+    "hest_build_orig_sections": {
+      "MISC140": {
+        "uni2h": 0.9999996423721313,
+        "gigapath": 0.9999998211860657,
+        "dinov2": 0.9999995231628418,
+        "phikon": 0.9999998211860657
+      },
+      "MISC141": {
+        "uni2h": 0.9999998211860657,
+        "gigapath": 0.9999992847442627,
+        "dinov2": 0.9999994039535522,
+        "phikon": 0.9999998211860657
+      },
+      "MISC142": {
+        "uni2h": 0.9999992847442627,
+        "gigapath": 0.9999997615814209,
+        "dinov2": 0.9999995231628418,
+        "phikon": 0.9999998807907104
+      }
+    },
+    "stpath_audit_NB01": {
+      "gigapath": {
+        "dim": 1536,
+        "tf32_min_cos": 0.9999993443489075,
+        "max_abs_diff": 0.0038754940032958984,
+        "std": 0.8621304035186768
+      },
+      "dinov2": {
+        "dim": 768,
+        "tf32_min_cos": 0.9999989867210388,
+        "max_abs_diff": 0.008504629135131836,
+        "std": 1.770212173461914
+      },
+      "phikon": {
+        "dim": 768,
+        "tf32_min_cos": 0.999998927116394,
+        "max_abs_diff": 0.010720491409301758,
+        "std": 1.7180274724960327
+      }
+    },
+    "all_min_cos_gt_0_999": true
+  },
+  "done_meta_summary": {
+    "total_sections": 389,
+    "orig_worker_sections": 244,
+    "fast_worker_sections": 145
+  },
+  "identical_patch_encoder_check": {
+    "section": "NCBI521",
+    "n_patches": 464,
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "torch_version": "2.9.1+cu129",
+    "frozen_tolerances": {
+      "min_cos_ge": 0.999,
+      "max_rel_norm_err_le": 0.01
+    },
+    "orig_tf32_false_vs_fast_tf32_true": {
+      "uni2h": {
+        "min_cos": 0.9999722526254454,
+        "mean_cos": 0.9999958274684669,
+        "p01_cos": 0.9999785732378071,
+        "max_rel_norm_err": 0.000929377338044124,
+        "mean_rel_norm_err": 0.00017190688184836898,
+        "max_abs_diff": 0.0107421875,
+        "pass_cos": true,
+        "pass_rel_norm": true,
+        "pass": true
+      },
+      "gigapath": {
+        "min_cos": 0.9999655758674555,
+        "mean_cos": 0.99999700114943,
+        "p01_cos": 0.9999891324878105,
+        "max_rel_norm_err": 0.0005351512255994338,
+        "mean_rel_norm_err": 0.00011374853317201088,
+        "max_abs_diff": 0.023193359375,
+        "pass_cos": true,
+        "pass_rel_norm": true,
+        "pass": true
+      },
+      "dinov2": {
+        "min_cos": 0.9999714614440488,
+        "mean_cos": 0.9999956408869332,
+        "p01_cos": 0.9999869381226171,
+        "max_rel_norm_err": 0.0011105661676968932,
+        "mean_rel_norm_err": 0.000155322847120691,
+        "max_abs_diff": 0.040283203125,
+        "pass_cos": true,
+        "pass_rel_norm": true,
+        "pass": true
+      },
+      "phikon": {
+        "min_cos": 0.9999915221705575,
+        "mean_cos": 0.999998316642586,
+        "p01_cos": 0.9999937587582964,
+        "max_rel_norm_err": 0.00031105940841967046,
+        "mean_rel_norm_err": 5.3195553232703614e-05,
+        "max_abs_diff": 0.04296875,
+        "pass_cos": true,
+        "pass_rel_norm": true,
+        "pass": true
+      }
+    },
+    "orig_vs_stored_gcs": {
+      "uni2h": {
+        "min_cos": 0.9999722526254454,
+        "mean_cos": 0.9999958274684669,
+        "p01_cos": 0.9999785732378071,
+        "max_rel_norm_err": 0.000929377338044124,
+        "mean_rel_norm_err": 0.00017190688184836898,
+        "max_abs_diff": 0.0107421875,
+        "pass_cos": true,
+        "pass_rel_norm": true,
+        "pass": true
+      },
+      "gigapath": {
+        "min_cos": 0.999965604551748,
+        "mean_cos": 0.9999970038280206,
+        "p01_cos": 0.9999891276377362,
+        "max_rel_norm_err": 0.0005304277257204721,
+        "mean_rel_norm_err": 0.00011290858935762803,
+        "max_abs_diff": 0.0233154296875,
+        "pass_cos": true,
+        "pass_rel_norm": true,
+        "pass": true
+      },
+      "dinov2": {
+        "min_cos": 0.9999714614440488,
+        "mean_cos": 0.9999956408869332,
+        "p01_cos": 0.9999869381226171,
+        "max_rel_norm_err": 0.0011105661676968932,
+        "mean_rel_norm_err": 0.000155322847120691,
+        "max_abs_diff": 0.040283203125,
+        "pass_cos": true,
+        "pass_rel_norm": true,
+        "pass": true
+      },
+      "phikon": {
+        "min_cos": 0.9999917819867118,
+        "mean_cos": 0.999998323487623,
+        "p01_cos": 0.9999938584331027,
+        "max_rel_norm_err": 0.0003228839421671723,
+        "mean_rel_norm_err": 5.196978980390514e-05,
+        "max_abs_diff": 0.04296875,
+        "pass_cos": true,
+        "pass_rel_norm": true,
+        "pass": true
+      }
+    },
+    "fast_vs_stored_gcs": {
+      "uni2h": {
+        "min_cos": 0.9999999999999998,
+        "mean_cos": 1.0,
+        "p01_cos": 0.9999999999999998,
+        "max_rel_norm_err": 0.0,
+        "mean_rel_norm_err": 0.0,
+        "max_abs_diff": 0.0,
+        "pass_cos": true,
+        "pass_rel_norm": true,
+        "pass": true
+      },
+      "gigapath": {
+        "min_cos": 0.9999998546056511,
+        "mean_cos": 0.9999999228859503,
+        "p01_cos": 0.9999998761885233,
+        "max_rel_norm_err": 6.734990441405341e-05,
+        "mean_rel_norm_err": 1.5853233667977026e-05,
+        "max_abs_diff": 0.001953125,
+        "pass_cos": true,
+        "pass_rel_norm": true,
+        "pass": true
+      },
+      "dinov2": {
+        "min_cos": 0.9999999999999998,
+        "mean_cos": 1.0,
+        "p01_cos": 0.9999999999999998,
+        "max_rel_norm_err": 0.0,
+        "mean_rel_norm_err": 0.0,
+        "max_abs_diff": 0.0,
+        "pass_cos": true,
+        "pass_rel_norm": true,
+        "pass": true
+      },
+      "phikon": {
+        "min_cos": 0.9999998968307862,
+        "mean_cos": 0.9999999519544848,
+        "p01_cos": 0.9999999110424083,
+        "max_rel_norm_err": 0.00012723713497555866,
+        "mean_rel_norm_err": 1.6899911533743047e-05,
+        "max_abs_diff": 0.015625,
+        "pass_cos": true,
+        "pass_rel_norm": true,
+        "pass": true
+      }
+    },
+    "all_4_encoders_pass": true
+  }
+}

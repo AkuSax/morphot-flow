@@ -1,0 +1,36 @@
+{
+  "id": "NCBI684",
+  "ledger_meta": {
+    "id": "NCBI684",
+    "st_technology": "Visium",
+    "preservation_method": "Fresh Frozen",
+    "organ": "Lymph node",
+    "oncotree_code": "IDC",
+    "disease_state": "Cancer",
+    "patient": "Patient 3",
+    "dataset_title": "Single cell profiling of primary and paired metastatic lymph node tumors in breast cancer patients",
+    "study_key": "link:https://www.nature.com/articles/s41467-022-34581-2",
+    "is_10x_demo": false,
+    "spots_under_tissue": 4992,
+    "nb_genes": 33931
+  },
+  "n_patches_raw": 4033,
+  "n_obs_st": 4992,
+  "n_aligned": 4033,
+  "n_var_st": 33931,
+  "is_integer_counts": true,
+  "count_min": 1.0,
+  "count_max": 4595.0,
+  "count_max_int_err": 0.0,
+  "n_zero_total": 0,
+  "T_b_median": 17813.0,
+  "var_names_sha256": "c066f5912db24568a94f849309e827752215e09c3e923e347946b14afb2f954d",
+  "has_gene_ids": true,
+  "feature_types_unique": [
+    "Gene Expression"
+  ],
+  "tf32_cos": {},
+  "patches_h5_bytes": 624532432,
+  "st_h5ad_bytes": 189714825,
+  "elapsed_sec": 65.97
+}

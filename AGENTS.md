@@ -1,3 +1,11 @@
+# Read first: sealed data and live cloud work (2026-12-25)
+
+These override anything below, for every person and agent with access to this repo or the GCP project.
+
+- **Partition F is sealed.** Do not open, download, list-and-read or summarize RNA count matrices or barcodes for GSE335979 or GSE268014, whether from `gs://agrosbio-morphot-data/staging_f/` or from GEO. Looking once cannot be undone and would invalidate the prospective test. See `explore/v2/partition_f/PHASE4_PROTOCOL_V2.md`.
+- **Investigate read-only.** A Phase 4 run is in progress. Do not create, stop or delete VMs or disks, write to or delete from GCS, or change IAM without the owner's yes.
+- This is a point-in-time snapshot. Files under `explore/v2/partition_f/` are still changing. Do not edit them in place: signed code digests depend on their bytes.
+
 # MorphOT Phase 2
 
 The active task is the partially paired lung benchmark. Coordinators start at START.md. Workers read phase2/CONTRACT.md and only their assigned phase2/briefs/<role>.md. Use the existing environment from the repository root. Keep data and credentials private. No new license acceptance, cloud spend, uploads, full downloads or real training in the scaffolding task. Never open Phase 1 replication outcomes. Only the coordinator owns shared files, Git and integration. Preserve unrelated work.

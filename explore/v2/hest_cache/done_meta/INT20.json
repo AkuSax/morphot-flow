@@ -1,0 +1,36 @@
+{
+  "id": "INT20",
+  "ledger_meta": {
+    "id": "INT20",
+    "st_technology": "Visium",
+    "preservation_method": "unspecified",
+    "organ": "Kidney",
+    "oncotree_code": "SCCRCC",
+    "disease_state": "Cancer",
+    "patient": "Patient 5",
+    "dataset_title": "Tertiary lymphoid structures generate and propagate anti-tumor antibody-producing plasma cells in renal cell cancer",
+    "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+    "is_10x_demo": false,
+    "spots_under_tissue": 4860,
+    "nb_genes": 17943
+  },
+  "n_patches_raw": 4860,
+  "n_obs_st": 4860,
+  "n_aligned": 4860,
+  "n_var_st": 17943,
+  "is_integer_counts": true,
+  "count_min": 1.0,
+  "count_max": 2704.0,
+  "count_max_int_err": 0.0,
+  "n_zero_total": 0,
+  "T_b_median": 4101.5,
+  "var_names_sha256": "48c1fba7c3dbac2649f91e1fd50ea4a0035e09516dd0e1f2ce67b6684524c648",
+  "has_gene_ids": true,
+  "feature_types_unique": [
+    "Gene Expression"
+  ],
+  "tf32_cos": {},
+  "patches_h5_bytes": 752596504,
+  "st_h5ad_bytes": 106244053,
+  "elapsed_sec": 79.63
+}

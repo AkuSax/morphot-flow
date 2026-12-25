@@ -1,0 +1,36 @@
+{
+  "id": "NCBI571",
+  "ledger_meta": {
+    "id": "NCBI571",
+    "st_technology": "Visium",
+    "preservation_method": "Fresh Frozen",
+    "organ": "Pancreas",
+    "oncotree_code": "PAAD",
+    "disease_state": "Cancer",
+    "patient": "",
+    "dataset_title": "Schwann Cells Shape Tumor Cells and Cancer-Associated Fibroblasts in the Pancreatic Ductal Adenocarcinoma Microenvironment [ST]",
+    "study_key": "link:https://www.nature.com/articles/s41467-023-40314-w",
+    "is_10x_demo": false,
+    "spots_under_tissue": 2498,
+    "nb_genes": 20615
+  },
+  "n_patches_raw": 2495,
+  "n_obs_st": 2498,
+  "n_aligned": 2495,
+  "n_var_st": 20615,
+  "is_integer_counts": true,
+  "count_min": 1.0,
+  "count_max": 26172.0,
+  "count_max_int_err": 0.0,
+  "n_zero_total": 0,
+  "T_b_median": 12883.0,
+  "var_names_sha256": "a1721e3c2958eed05d7a105d91722572b4cff76513a0cc84736f9d66c731c467",
+  "has_gene_ids": true,
+  "feature_types_unique": [
+    "Gene Expression"
+  ],
+  "patches_h5_bytes": 386359320,
+  "st_h5ad_bytes": 92868236,
+  "gpu_elapsed_sec": 42.63,
+  "worker": "fast_reverse_shard"
+}

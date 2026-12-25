@@ -1,0 +1,347 @@
+{
+  "stpath_commit": "3b10e6d67ad72e06b2291e2ca2ab801b2c0c511c",
+  "torch_version": "2.9.1+cu129",
+  "cuda_device": "NVIDIA A100-SXM4-40GB",
+  "load_encoders_s": 22.64,
+  "load_stpath_s": 1.33,
+  "preproc_meta": {
+    "gigapath": {
+      "image_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "image_std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "dinov2": {
+      "crop_size": {
+        "height": 224,
+        "width": 224
+      },
+      "do_center_crop": true,
+      "do_convert_rgb": true,
+      "do_normalize": true,
+      "do_rescale": true,
+      "do_resize": true,
+      "image_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "image_processor_type": "BitImageProcessor",
+      "image_std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "resample": 3,
+      "rescale_factor": 0.00392156862745098,
+      "size": {
+        "shortest_edge": 256
+      }
+    },
+    "phikon": {
+      "do_normalize": true,
+      "do_resize": true,
+      "image_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "image_std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "size": 224
+    }
+  },
+  "chunked_attention_check": {
+    "n": 320,
+    "chunk": 64,
+    "max_abs_diff": 0.0,
+    "min_cos": 0.9999998211860657
+  },
+  "organ_case_bug_check": {
+    "Ovary_upper_id": 24,
+    "ovary_lower_id": 19,
+    "Others_id": 0,
+    "confirms_upper_maps_to_others": false
+  },
+  "model_cache_manifest": {
+    "built_utc": "2026-12-25T07:46:36Z",
+    "models": {
+      "prov_gigapath": {
+        "repo_id": "prov-gigapath/prov-gigapath",
+        "files": {
+          "config.json": {
+            "bytes": 829,
+            "sha256": "6937eb16679f8de311d6edd824930c27a2b1a1029a24907be59ced33a908ae55"
+          },
+          "pytorch_model.bin": {
+            "bytes": 4540023137,
+            "sha256": "877947214318afa9e011754b74bbc3894a1f480a253afc7bc8045b8321dedd63"
+          }
+        }
+      },
+      "dinov2_base": {
+        "repo_id": "facebook/dinov2-base",
+        "files": {
+          "config.json": {
+            "bytes": 548,
+            "sha256": "f7ff4cfa73d2f70647dbf6950541ad25d73082d54c2e7e9bded160c7656b2a70"
+          },
+          "model.safetensors": {
+            "bytes": 346345912,
+            "sha256": "d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841"
+          },
+          "preprocessor_config.json": {
+            "bytes": 436,
+            "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828"
+          }
+        }
+      },
+      "phikon": {
+        "repo_id": "owkin/phikon",
+        "files": {
+          "config.json": {
+            "bytes": 492,
+            "sha256": "5348a14c94389d2eaed3c3a06727500e038a7723bc6d368acd03abd4bd2ce9eb"
+          },
+          "model.safetensors": {
+            "bytes": 345579424,
+            "sha256": "d01642bfeb683c6b039622eca273e0a8e4208065a4595b63edba178c1c4cfa68"
+          },
+          "preprocessor_config.json": {
+            "bytes": 171,
+            "sha256": "c7dd64586cb847a7f9e1155273afcdd67044052df86cd244b9df69df0d43289b"
+          }
+        }
+      },
+      "stpath": {
+        "repo_id": "tlhuang/STPath",
+        "files": {
+          "stfm.pth": {
+            "bytes": 196728540,
+            "sha256": "03d49af98103c22eaee064632a366ad6ba2c1e627adcf47e00b13746a3b348fe"
+          }
+        }
+      }
+    }
+  },
+  "sections": {
+    "NB01": {
+      "patch_info": {
+        "sid": "NB01",
+        "n_spots": 8181,
+        "mpp": 0.2212267554363199,
+        "patch_px": 506.2678778572929,
+        "image_wh": [
+          63172,
+          59136
+        ],
+        "seconds": 46.43,
+        "img_path": "/ssd/p1_raw/new/img/9d3b113eb4_P17-Xe5k.tif"
+      },
+      "encoder_stats": {
+        "gigapath": {
+          "patches": 8181,
+          "seconds": 43.605,
+          "patches_per_sec": 187.6,
+          "batch_size": 512
+        },
+        "dinov2": {
+          "patches": 8181,
+          "seconds": 6.422,
+          "patches_per_sec": 1274.0,
+          "batch_size": 1024
+        },
+        "phikon": {
+          "patches": 8181,
+          "seconds": 4.322,
+          "patches_per_sec": 1893.0,
+          "batch_size": 1024
+        }
+      },
+      "stpath_seconds": 0.66,
+      "stpath_raw_r": 0.44121700101533734,
+      "gene_count_requested": 1151,
+      "gene_count_mapped": 1151,
+      "missing_genes": [],
+      "n_ensembl_collisions": 0,
+      "tech_type": "Xenium",
+      "tech_id": 3,
+      "organ_type": "Breast",
+      "organ_id": 5,
+      "coords_min": [
+        0.0,
+        0.0
+      ],
+      "coords_max": [
+        100.0,
+        100.0
+      ],
+      "pred_stats": {
+        "pred_min": -1.6534465551376343,
+        "pred_max": 6.884556293487549,
+        "pred_mean": 1.157272458076477,
+        "pred_std": 0.6928858757019043
+      },
+      "rate_min": 0.001,
+      "rate_max": 976.0680420607827,
+      "query_chunk_used": 128
+    },
+    "GSM8427428": {
+      "patch_info": {
+        "sid": "GSM8427428",
+        "cohort": "L",
+        "n_units": 2017,
+        "mpp": 0.5025659106614122,
+        "transform": "identity",
+        "image_hw": [
+          15632,
+          16137
+        ],
+        "patch_side_px": 223,
+        "seconds": 2.92
+      },
+      "encoder_stats": {
+        "gigapath": {
+          "patches": 2017,
+          "seconds": 10.74,
+          "patches_per_sec": 187.8,
+          "batch_size": 512
+        },
+        "dinov2": {
+          "patches": 2017,
+          "seconds": 1.482,
+          "patches_per_sec": 1361.2,
+          "batch_size": 1024
+        },
+        "phikon": {
+          "patches": 2017,
+          "seconds": 1.064,
+          "patches_per_sec": 1895.7,
+          "batch_size": 1024
+        }
+      },
+      "stpath_seconds": 0.07,
+      "stpath_raw_r": 0.26451002932998163,
+      "gene_count_requested": 1357,
+      "gene_count_mapped": 1357,
+      "missing_genes": [],
+      "n_ensembl_collisions": 0,
+      "orf_genes_present": [
+        "C11ORF96",
+        "C1ORF43"
+      ],
+      "tech_type": "Visium",
+      "tech_id": 2,
+      "organ_type": "Lung",
+      "organ_id": 11,
+      "coords_min": [
+        0.0,
+        0.0
+      ],
+      "coords_max": [
+        100.0,
+        100.0
+      ],
+      "pred_stats": {
+        "pred_min": -1.3441413640975952,
+        "pred_max": 7.788266181945801,
+        "pred_mean": 0.9367444515228271,
+        "pred_std": 0.7715060710906982
+      },
+      "query_chunk_used": 256
+    },
+    "GSM10279704": {
+      "patch_info": {
+        "sid": "GSM10279704",
+        "cohort": "B-HD",
+        "n_units": 4393,
+        "mpp": 0.5019044630013544,
+        "transform": "identity",
+        "image_hw": [
+          22664,
+          23708
+        ],
+        "patch_side_px": 223,
+        "seconds": 29.91
+      },
+      "encoder_stats": {
+        "gigapath": {
+          "patches": 4393,
+          "seconds": 23.304,
+          "patches_per_sec": 188.5,
+          "batch_size": 512
+        },
+        "dinov2": {
+          "patches": 4393,
+          "seconds": 3.222,
+          "patches_per_sec": 1363.2,
+          "batch_size": 1024
+        },
+        "phikon": {
+          "patches": 4393,
+          "seconds": 2.309,
+          "patches_per_sec": 1902.2,
+          "batch_size": 1024
+        }
+      },
+      "stpath_seconds": 0.2,
+      "stpath_raw_r": 0.28500493620489337,
+      "gene_count_requested": 1364,
+      "gene_count_mapped": 1364,
+      "missing_genes": [],
+      "n_ensembl_collisions": 0,
+      "orf_genes_present": [
+        "C11ORF96",
+        "C1ORF43"
+      ],
+      "tech_type": "Visium HD",
+      "tech_id": 4,
+      "organ_type": "Prostate",
+      "organ_id": 10,
+      "coords_min": [
+        0.0,
+        0.0
+      ],
+      "coords_max": [
+        100.0,
+        100.0
+      ],
+      "pred_stats": {
+        "pred_min": -1.154171109199524,
+        "pred_max": 5.240383148193359,
+        "pred_mean": 0.30902326107025146,
+        "pred_std": 0.3111218214035034
+      },
+      "query_chunk_used": 256
+    }
+  },
+  "tf32_check_NB01": {
+    "gigapath": {
+      "dim": 1536,
+      "tf32_min_cos": 0.9999993443489075,
+      "max_abs_diff": 0.0038754940032958984,
+      "std": 0.8621304035186768
+    },
+    "dinov2": {
+      "dim": 768,
+      "tf32_min_cos": 0.9999989867210388,
+      "max_abs_diff": 0.008504629135131836,
+      "std": 1.770212173461914
+    },
+    "phikon": {
+      "dim": 768,
+      "tf32_min_cos": 0.999998927116394,
+      "max_abs_diff": 0.010720491409301758,
+      "std": 1.7180274724960327
+    }
+  }
+}

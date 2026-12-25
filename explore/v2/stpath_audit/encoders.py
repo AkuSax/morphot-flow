@@ -30,6 +30,8 @@ class EncoderBundle:
     def __init__(self, cache_root="/ssd/model_cache", device="cuda"):
         os.environ["HF_HUB_OFFLINE"] = "1"
         os.environ["TRANSFORMERS_OFFLINE"] = "1"
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
         self.cache_root = Path(cache_root)
         self.device = torch.device(device)
         self.models = {}

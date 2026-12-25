@@ -1,0 +1,766 @@
+{
+  "version": 1,
+  "seal": "image only; no RNA access",
+  "source_sha256": "43e7530a010200d191f541c31cb2fdb6a333023f5b53b709c3ba4f9d28ed7299",
+  "inference": "Nest donors within slide. Use two-sided slide sign flips.",
+  "tf_min": 0.5,
+  "unresolved": "quarantine",
+  "cohorts": {
+    "F1": {
+      "accession": "GSE335979",
+      "provenance": "PROVEN_DISJOINT",
+      "required": [
+        "dim",
+        "axis",
+        "NCC"
+      ],
+      "scale": "native pitch",
+      "slide_p_min": 0.03125,
+      "sections": {
+        "GSM9824666": {
+          "slide": "HD6",
+          "donor": "1013Y",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.9579324815028939
+          },
+          "original_dim_error": 2.535637583348488e-07,
+          "mpp_pitch": 0.3803701083508236,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824667": {
+          "slide": "HD7",
+          "donor": "1385",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.9748346863420744
+          },
+          "original_dim_error": 1.3718321103056147e-05,
+          "mpp_pitch": 0.38410782133455423,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824668": {
+          "slide": "HD8",
+          "donor": "1512",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.9014505153890239
+          },
+          "original_dim_error": 7.883502225983029e-05,
+          "mpp_pitch": 0.38062656834868175,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824669": {
+          "slide": "HD1",
+          "donor": "1756",
+          "tier": "sensitivity",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.9886369200724703
+          },
+          "original_dim_error": 5.3759233227758264e-06,
+          "mpp_pitch": 0.7638549768105927,
+          "transform": "identity",
+          "status": "sensitivity_only",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824670": {
+          "slide": "HD7",
+          "donor": "2721",
+          "tier": "sensitivity",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.9631774292571301
+          },
+          "original_dim_error": 1.640040581682848e-05,
+          "mpp_pitch": 0.7647421517464282,
+          "transform": "identity",
+          "status": "sensitivity_only",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824671": {
+          "slide": "HD2",
+          "donor": "3192Y",
+          "tier": "sensitivity",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.9994978745256912
+          },
+          "original_dim_error": 1.4674718749923254e-05,
+          "mpp_pitch": 0.7638495693704349,
+          "transform": "identity",
+          "status": "sensitivity_only",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824672": {
+          "slide": "HD8",
+          "donor": "5893",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.9501817010902065
+          },
+          "original_dim_error": 2.7050598845639804e-05,
+          "mpp_pitch": 0.38062458949204575,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824673": {
+          "slide": "HD2",
+          "donor": "845Y",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "exclude",
+            "min_dice": null
+          },
+          "original_dim_error": 0.00011448849754617949,
+          "mpp_pitch": 0.3805107736799499,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824674": {
+          "slide": "HD1",
+          "donor": "BEB19014A053",
+          "tier": "sensitivity",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.9826986221499371
+          },
+          "original_dim_error": 0.00011608784675900462,
+          "mpp_pitch": 0.7636621671697831,
+          "transform": "identity",
+          "status": "sensitivity_only",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824675": {
+          "slide": "HD3",
+          "donor": "BEB19070A062",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.8832787710904054
+          },
+          "original_dim_error": 4.928733199597108e-05,
+          "mpp_pitch": 0.3804689602552092,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824676": {
+          "slide": "HD6",
+          "donor": "BEB19137A041",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.9716853184013705
+          },
+          "original_dim_error": 7.90748847926172e-05,
+          "mpp_pitch": 0.38044485664347255,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824677": {
+          "slide": "HD3",
+          "donor": "BEB21171A008",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.9520710476956467
+          },
+          "original_dim_error": 3.589210425049449e-05,
+          "mpp_pitch": 0.3804011898865544,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824678": {
+          "slide": "HD5",
+          "donor": "Hct15HAAA038",
+          "tier": "sensitivity",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "exclude",
+            "min_dice": null
+          },
+          "original_dim_error": 8.137820039747191e-05,
+          "mpp_pitch": 0.7640412235177312,
+          "transform": "identity",
+          "status": "sensitivity_only",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824679": {
+          "slide": "HD5",
+          "donor": "Hct15HABA021",
+          "tier": "sensitivity",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.9027714619308056
+          },
+          "original_dim_error": 0.00012816242484964483,
+          "mpp_pitch": 0.7641541652588764,
+          "transform": "identity",
+          "status": "sensitivity_only",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824680": {
+          "slide": "HD4",
+          "donor": "HCT17HFKA030",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.8560901736763409
+          },
+          "original_dim_error": 1.7646844174372292e-05,
+          "mpp_pitch": 0.38042983828085897,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": "full capture shrink only"
+        },
+        "GSM9824681": {
+          "slide": "HD4",
+          "donor": "HCTZZVA029",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.9900547504025765
+          },
+          "original_dim_error": 0.00011216920898964326,
+          "mpp_pitch": 0.38044046978413276,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": "full capture shrink only"
+        }
+      },
+      "complete_units": [
+        6,
+        6
+      ],
+      "ctr_max_px": 2,
+      "ignore": "shrink-only gains on full capture"
+    },
+    "F2": {
+      "accession": "GSE268014",
+      "provenance": "NO_MATCHING_IDENTIFIER_FOUND",
+      "required": [
+        "dim",
+        "axis",
+        "NCC"
+      ],
+      "scale": "mpp_pitch",
+      "slide_p_min": 0.015625,
+      "sections": {
+        "GSM8283897": {
+          "slide": "Visium8",
+          "donor": "P5909",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.9860174781523097
+          },
+          "original_dim_error": 5.5840815047014106e-05,
+          "mpp_pitch": 0.4267659160680256,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283898": {
+          "slide": "Visium8",
+          "donor": "P5903",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.9959603378626515
+          },
+          "original_dim_error": 8.630662680415213e-05,
+          "mpp_pitch": 0.4267073448378552,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283899": {
+          "slide": "Visium7",
+          "donor": "P5767",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.9801647848642051
+          },
+          "original_dim_error": 0.00027257156330090634,
+          "mpp_pitch": 0.4267951006769775,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283900": {
+          "slide": "Visium6",
+          "donor": "P5766",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.975736568457539
+          },
+          "original_dim_error": 0.00035027118279556995,
+          "mpp_pitch": 0.4266662999784627,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283901": {
+          "slide": "Visium6",
+          "donor": "P5764",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.8858770984136762
+          },
+          "original_dim_error": 0.00033997641618510106,
+          "mpp_pitch": 0.4264683898831194,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283902": {
+          "slide": "Visium7",
+          "donor": "P5756",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.9431885197562414
+          },
+          "original_dim_error": 0.0002494610065293185,
+          "mpp_pitch": 0.42654703320592036,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283903": {
+          "slide": "Visium5",
+          "donor": "P5751",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.9518473122045176
+          },
+          "original_dim_error": 8.21941805344959e-05,
+          "mpp_pitch": 0.42726111511566445,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283904": {
+          "slide": "Visium5",
+          "donor": "P5736",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.9197320742286154
+          },
+          "original_dim_error": 1.5536540652518467e-05,
+          "mpp_pitch": 0.427431245253513,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": "shrink only; retain native pitch"
+        },
+        "GSM8283905": {
+          "slide": "Visium4",
+          "donor": "P5735",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.991805314129625
+          },
+          "original_dim_error": 0.00011055255179389169,
+          "mpp_pitch": 0.4265307616820857,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283906": {
+          "slide": "Visium4",
+          "donor": "P5710",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.9607278241091736
+          },
+          "original_dim_error": 7.797138175856136e-05,
+          "mpp_pitch": 0.4268475359574272,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283907": {
+          "slide": "Visium7",
+          "donor": "P5709",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.8290065766701281
+          },
+          "original_dim_error": 5.812873846156747e-05,
+          "mpp_pitch": 0.4266607827951298,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283908": {
+          "slide": "Visium6",
+          "donor": "P5707",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.9541223404255319
+          },
+          "original_dim_error": 0.00015209922187180714,
+          "mpp_pitch": 0.42653396479596417,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283909": {
+          "slide": "Visium8",
+          "donor": "P5692",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.9968720250237998
+          },
+          "original_dim_error": 0.00014719942148764634,
+          "mpp_pitch": 0.4266476301540775,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283910": {
+          "slide": "Visium3",
+          "donor": "P5684",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.9913582982495014
+          },
+          "original_dim_error": 5.0449768637447714e-05,
+          "mpp_pitch": 0.4265721663139365,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283911": {
+          "slide": "Visium4",
+          "donor": "P5666",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.8354755784061697
+          },
+          "original_dim_error": 8.936432033722545e-05,
+          "mpp_pitch": 0.4266672866567089,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283912": {
+          "slide": "Visium6",
+          "donor": "P5659",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "drop",
+            "min_dice": 0.6678700361010831
+          },
+          "original_dim_error": 1.129913294795627e-05,
+          "mpp_pitch": 0.42657361451232284,
+          "transform": "identity",
+          "status": "quarantine",
+          "exception": "mask; NCC 0.996 and Dice 0.668",
+          "release_requires": [
+            "documented image review"
+          ]
+        },
+        "GSM8283913": {
+          "slide": "Visium8",
+          "donor": "P5636",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.9907215067165213
+          },
+          "original_dim_error": 0.00011712291645573316,
+          "mpp_pitch": 0.426825454438617,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283914": {
+          "slide": "Visium3",
+          "donor": "P5624",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.9815824370119346
+          },
+          "original_dim_error": 9.881942918693972e-05,
+          "mpp_pitch": 0.42683711627344906,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283915": {
+          "slide": "Visium7",
+          "donor": "P5612",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.9227188081936686
+          },
+          "original_dim_error": 0.00017989144050107095,
+          "mpp_pitch": 0.4263974055816406,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283916": {
+          "slide": "Visium1",
+          "donor": "P5469",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": false,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": false,
+            "min_action": "drop",
+            "min_dice": 0.5333333333333333
+          },
+          "original_dim_error": 0.17350337076115488,
+          "mpp_pitch": 0.4264187025379091,
+          "transform": null,
+          "status": "excluded",
+          "exception": null
+        },
+        "GSM8283917": {
+          "slide": "Visium2",
+          "donor": "P5456",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": false,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep_apply_transform",
+            "min_dice": 0.9832420773187324
+          },
+          "original_dim_error": 0.02616723122113916,
+          "mpp_pitch": 0.42689882893281544,
+          "transform": "transpose_once",
+          "status": "quarantine",
+          "exception": null,
+          "release_requires": [
+            "post-transpose dimensions",
+            "corners",
+            "overlay",
+            "axis",
+            "NCC"
+          ]
+        },
+        "GSM8283918": {
+          "slide": "Visium1",
+          "donor": "P5448",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": false,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": false,
+            "min_action": "drop",
+            "min_dice": 0.65234375
+          },
+          "original_dim_error": 0.27260464002749996,
+          "mpp_pitch": 0.42633649666126566,
+          "transform": null,
+          "status": "excluded",
+          "exception": null
+        },
+        "GSM8283919": {
+          "slide": "Visium2",
+          "donor": "P5418",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": false,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep_apply_transform",
+            "min_dice": 0.9631299307679922
+          },
+          "original_dim_error": 0.05374083413593252,
+          "mpp_pitch": 0.4268490200099295,
+          "transform": "transpose_once",
+          "status": "quarantine",
+          "exception": null,
+          "release_requires": [
+            "post-transpose dimensions",
+            "corners",
+            "overlay",
+            "axis",
+            "NCC"
+          ]
+        },
+        "GSM8283920": {
+          "slide": "Visium3",
+          "donor": "P5219",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.9669231807749427
+          },
+          "original_dim_error": 0.00014270333670376968,
+          "mpp_pitch": 0.42674490566496537,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        },
+        "GSM8283921": {
+          "slide": "Visium3",
+          "donor": "P5217",
+          "tier": "primary",
+          "original_flags": {
+            "dim_match_pass": true,
+            "axis_ratio_pass": true,
+            "ncc_pass_ge_0.90": true,
+            "min_action": "keep",
+            "min_dice": 0.903041825095057
+          },
+          "original_dim_error": 5.774027083341661e-05,
+          "mpp_pitch": 0.42681993502414767,
+          "transform": "identity",
+          "status": "eligible",
+          "exception": null
+        }
+      },
+      "max_donors": 23,
+      "max_slides": 7,
+      "pitch_um": 100,
+      "mpp_range_rounded": [
+        0.4263,
+        0.4274
+      ],
+      "mandatory_sensitivity_exclude": [
+        "GSM8283912"
+      ]
+    }
+  }
+}

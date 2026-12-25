@@ -26,6 +26,7 @@ done) > /dev/null 2>&1 &
 
 # Install dependencies (system packages first, then pip)
 apt-get update -qq && apt-get install -y -qq aria2 > /dev/null 2>&1 || true
+pip uninstall -y torchaudio > /dev/null 2>&1 || true
 pip install -q "timm>=1.0.9" "transformers>=4.44" "safetensors" "anndata" "scanpy" \
   "einops" "openslide-python" "openslide-bin" "polars" "opencv-python-headless" \
   "tifffile" "imagecodecs" "h5py" "scipy" "pyyaml" "scikit-learn" "pandas" \

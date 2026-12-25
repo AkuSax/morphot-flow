@@ -1,0 +1,36 @@
+{
+  "id": "NCBI855",
+  "ledger_meta": {
+    "id": "NCBI855",
+    "st_technology": "Visium",
+    "preservation_method": "FFPE",
+    "organ": "Bladder",
+    "oncotree_code": "BLCA",
+    "disease_state": "Cancer",
+    "patient": "Patient 10",
+    "dataset_title": "Batf3-dendritic cells and 4-1BB-4-1BB ligand axis are required at the effector phase within the tumor microenvironment for PD-1-PD-L1 blockade efficacy",
+    "study_key": "link:https://www.sciencedirect.com/science/article/pii/s2211124724004698?via%3dihub#app2",
+    "is_10x_demo": false,
+    "spots_under_tissue": 1432,
+    "nb_genes": 17943
+  },
+  "n_patches_raw": 1430,
+  "n_obs_st": 1432,
+  "n_aligned": 1430,
+  "n_var_st": 17943,
+  "is_integer_counts": true,
+  "count_min": 1.0,
+  "count_max": 1790.0,
+  "count_max_int_err": 0.0,
+  "n_zero_total": 0,
+  "T_b_median": 813.0,
+  "var_names_sha256": "970c703a2cfb53c2b89b6150135d7883bda2a582aeb8111f3ff3408155e3a59f",
+  "has_gene_ids": false,
+  "feature_types_unique": [
+    "Gene Expression"
+  ],
+  "tf32_cos": {},
+  "patches_h5_bytes": 221443504,
+  "st_h5ad_bytes": 210334631,
+  "elapsed_sec": 23.45
+}

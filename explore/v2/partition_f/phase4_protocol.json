@@ -1,0 +1,644 @@
+{
+  "title": "Phase 4 Prospective Selection-Reversal Protocol",
+  "version": 1,
+  "date": "2026-12-25",
+  "zero_rna_count_access": true,
+  "rna_files_touched": [],
+  "unseal_authorized": false,
+  "seal": {
+    "forbidden": [
+      "Partition F RNA before signed freeze",
+      "GSE250346 at all times"
+    ],
+    "fit_on_F": false,
+    "tune_on_F": false,
+    "calibrate_on_F": false,
+    "expression_gene_filter": false,
+    "impute_missing_probes": false
+  },
+  "source_sha256": {
+    "gates_f_results.json": "43e7530a010200d191f541c31cb2fdb6a333023f5b53b709c3ba4f9d28ed7299",
+    "eligibility_amendment.json": "dfe4f33630978c9726d2c4ca49b889844a304a836761039da462ea77db601b60",
+    "eligibility_amendment_v2.json": "dcd3bb44515048bbdb964a0c41ed281cf461bc3ef3ccd3c535083a8f11b0338b",
+    "f2_quarantine_review.json": "4ff1587955afab5e93b3f2a3668b645542215a4376ce7002a9edd36118f86a24",
+    "manifests/gse335979.json": "1284dbddc998d99f809649d60d69612f8401e109fff774e397d403bbf4b13633",
+    "manifests/gse268014.json": "bb7e00df6cb29ac2024f98e944d12e0f592ccf743735b8ad7b4e4aac9cfc2216",
+    "stage_and_gate_f.py": "352726cbf84e9148cd7c689b6e7034f8450c57b5dc51f57ebca362ae1fe961c4",
+    "verify_f2_quarantine.py": "73569ac93bc6a680f637bf4119be0ab34aca5bc18c6b4a06707ba40f5a6c5f3d"
+  },
+  "phase3_static_sha256": {
+    "gpu_pilot_report.json": "e7a80610456390741b2a11bea68b7391407de50ddef352a91be36f0d701dea79",
+    "learning_curves.py": "f99e86f4a8c8153c4a5ce8b2973fa0730e5fafa0f3e7e33819c3cdaff843de0a",
+    "manifest.py": "a04cb5bd6c1c17a01c9306b83280d374c35f27e838afcf30332d9c19acf6915c",
+    "MANIFEST_V1.json": "c9ea4cd8ac96dc12090dc0cc6856155783b9be93a097fcf4f3047a31ce497f4a",
+    "metrics.py": "55af071142a78e0b7ef6a7d16d9ccc849d3f51063e092c9ea3adfcc19a68b771",
+    "models.py": "c26437cc749a4df70278876a5837e6c837be1bbd603c79db8aaf6469be9444e7",
+    "run.py": "c50a77c4a966c354fe4fc7babf10bf7b70361f58c4f72bc7b2af061a3db1694b"
+  },
+  "phase3": {
+    "manifest_sha256": "b3d4059f51ee4ca95187fb9df4e0a76775e7cfd9f5751fc6c0010118ae034f79",
+    "code_sha256": "249385a95f3c9df88a5caac8b0ecc3ed31e0be8b6e615a25b0c56de466c4c9cd",
+    "source": "clean HEST-1k",
+    "sections": 389,
+    "panel_size": 1321,
+    "encoder": "uni2h",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "steps": 2000,
+    "floor": 0.001,
+    "grid": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0
+    ],
+    "temperature_weight": "equal component",
+    "temperature_tie": "lowest",
+    "ridge_grid": [
+      1,
+      100,
+      10000
+    ],
+    "programs": {
+      "B_cell": [
+        206,
+        207,
+        748
+      ],
+      "cadherin": [
+        213,
+        216,
+        214,
+        215
+      ],
+      "collagen": [
+        263,
+        264,
+        265,
+        266
+      ],
+      "contractile": [
+        20,
+        1184
+      ],
+      "cyclin": [
+        170,
+        171,
+        172,
+        173
+      ],
+      "epithelium": [
+        644,
+        645,
+        646,
+        397
+      ],
+      "interferon": [
+        313,
+        306,
+        307
+      ],
+      "replication": [
+        715,
+        716,
+        717,
+        718,
+        732,
+        1236
+      ],
+      "vascular": [
+        1293,
+        195
+      ]
+    },
+    "pairs": [
+      [
+        263,
+        264
+      ],
+      [
+        206,
+        207
+      ],
+      [
+        716,
+        717
+      ]
+    ],
+    "rule": {
+      "G": 0.001,
+      "adjustment": "Bonferroni across G, panel and each program",
+      "alpha": 0.05,
+      "baseline": "Rule A",
+      "comparison": "last two folds only",
+      "fallback": "Rule A",
+      "missing": "abort",
+      "panel": 0.005,
+      "program_loss": "absolute covariance and contrast errors",
+      "program_tolerance": 0.0,
+      "tie": "lexical arm"
+    }
+  },
+  "cohort_order": [
+    "F1",
+    "F2"
+  ],
+  "pool_cohorts": false,
+  "image": {
+    "required": [
+      "dim",
+      "axis",
+      "NCC"
+    ],
+    "patch_um": 112,
+    "inside_min": 0.999,
+    "mask": "stage_and_gate_f.py",
+    "unresolved": "quarantine"
+  },
+  "cohorts": {
+    "F1": {
+      "accession": "GSE335979",
+      "provenance": "PROVEN_DISJOINT",
+      "tissue": "Brain DLPFC",
+      "assay": "Visium HD",
+      "bin_um": 16,
+      "transform": "identity",
+      "scale": "native pitch",
+      "ctr_max_px": 2,
+      "anchor": "floor(array_row/K), floor(array_col/K)",
+      "primary": {
+        "sections": 10,
+        "donors": 10,
+        "slides": [
+          "HD2",
+          "HD3",
+          "HD4",
+          "HD6",
+          "HD7",
+          "HD8"
+        ],
+        "slide_count": 6,
+        "p_min": 0.03125,
+        "tf_min": 0.5,
+        "unit_um": 96,
+        "grid_bins": [
+          6,
+          6
+        ],
+        "min_in_tissue": 27,
+        "exclude": []
+      },
+      "sensitivity": {
+        "all_16": {
+          "sections": 16,
+          "donors": 16,
+          "slides": [
+            "HD1",
+            "HD2",
+            "HD3",
+            "HD4",
+            "HD5",
+            "HD6",
+            "HD7",
+            "HD8"
+          ],
+          "slide_count": 8,
+          "p_min": 0.0078125,
+          "tf_min": 0.5,
+          "unit_um": 96,
+          "grid_bins": [
+            6,
+            6
+          ],
+          "min_in_tissue": 27,
+          "exclude": []
+        },
+        "small": {
+          "sections": 10,
+          "donors": 10,
+          "slides": [
+            "HD2",
+            "HD3",
+            "HD4",
+            "HD6",
+            "HD7",
+            "HD8"
+          ],
+          "slide_count": 6,
+          "p_min": 0.03125,
+          "tf_min": 0.5,
+          "unit_um": 48,
+          "grid_bins": [
+            3,
+            3
+          ],
+          "min_in_tissue": 7,
+          "exclude": []
+        },
+        "dense": {
+          "sections": 10,
+          "donors": 10,
+          "slides": [
+            "HD2",
+            "HD3",
+            "HD4",
+            "HD6",
+            "HD7",
+            "HD8"
+          ],
+          "slide_count": 6,
+          "p_min": 0.03125,
+          "tf_min": 0.95,
+          "unit_um": 96,
+          "grid_bins": [
+            6,
+            6
+          ],
+          "min_in_tissue": 27,
+          "exclude": []
+        }
+      }
+    },
+    "F2": {
+      "accession": "GSE268014",
+      "provenance": "NO_MATCHING_IDENTIFIER_FOUND",
+      "tissue": "HNSCC",
+      "assay": "Visium",
+      "spot_um": 55,
+      "scale": "mpp_pitch",
+      "pitch_um": 100,
+      "mpp_range_rounded": [
+        0.4263,
+        0.4274
+      ],
+      "transform": "identity",
+      "transpose_once": [
+        "GSM8283917",
+        "GSM8283919"
+      ],
+      "excluded": [
+        "GSM8283916",
+        "GSM8283918"
+      ],
+      "shrink_exception": "GSM8283904",
+      "mask_exception": "GSM8283912",
+      "primary": {
+        "sections": 23,
+        "donors": 23,
+        "slides": [
+          "Visium2",
+          "Visium3",
+          "Visium4",
+          "Visium5",
+          "Visium6",
+          "Visium7",
+          "Visium8"
+        ],
+        "slide_count": 7,
+        "p_min": 0.015625,
+        "tf_min": 0.5,
+        "unit_um": 55,
+        "grid_bins": [
+          1,
+          1
+        ],
+        "min_in_tissue": 1,
+        "exclude": []
+      },
+      "sensitivity": {
+        "without_GSM8283912": {
+          "sections": 22,
+          "donors": 22,
+          "slides": [
+            "Visium2",
+            "Visium3",
+            "Visium4",
+            "Visium5",
+            "Visium6",
+            "Visium7",
+            "Visium8"
+          ],
+          "slide_count": 7,
+          "p_min": 0.015625,
+          "tf_min": 0.5,
+          "unit_um": 55,
+          "grid_bins": [
+            1,
+            1
+          ],
+          "min_in_tissue": 1,
+          "exclude": [
+            "GSM8283912"
+          ]
+        },
+        "dense": {
+          "sections": 23,
+          "donors": 23,
+          "slides": [
+            "Visium2",
+            "Visium3",
+            "Visium4",
+            "Visium5",
+            "Visium6",
+            "Visium7",
+            "Visium8"
+          ],
+          "slide_count": 7,
+          "p_min": 0.015625,
+          "tf_min": 0.95,
+          "unit_um": 55,
+          "grid_bins": [
+            1,
+            1
+          ],
+          "min_in_tissue": 1,
+          "exclude": []
+        }
+      },
+      "repeat_dense_without_GSM8283912": true
+    }
+  },
+  "panel": {
+    "input": "independent count-free Gene Expression assay manifests",
+    "operation": "ordered Phase 3 intersection across all included sections including sensitivities",
+    "strip_prefix": "^GRCh38_+",
+    "ensembl_version_separator": ".",
+    "priority": [
+      "gene_ids ENSG",
+      "exact symbol",
+      "var_names ENSG"
+    ],
+    "duplicates_or_conflicts": "abort",
+    "require_all_program_and_pair_genes": true,
+    "min_genes": 2
+  },
+  "winners": {
+    "rule_A_winner": null,
+    "rule_B_winner": null
+  },
+  "selection_keys": {
+    "rule_A_winner": "rule_A",
+    "rule_B_winner": "rule_B"
+  },
+  "same_id": "reuse predictions, zero contrast, p=1, no reversal",
+  "advance_is_selection_filter": false,
+  "comparators": [
+    "rule_A_winner",
+    "rule_B_winner",
+    "separable",
+    "hematoxylin",
+    "tissue",
+    "molf",
+    "stpath"
+  ],
+  "prediction": {
+    "fit": "389 HEST sections, full Phase 3 panel",
+    "T": "maximize grouped HEST OOF G on full Phase 3 panel",
+    "tie_tolerance": 1e-12,
+    "reference": "normalize HEST pooled counts + 0.5 per gene on cohort panel",
+    "separable": "HEST ridge 100 yield times p_ref",
+    "controls_T": 1,
+    "external_T": 1,
+    "molf": {
+      "splits": [
+        0,
+        1
+      ],
+      "draw_seeds": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032
+      ],
+      "solver": "Euler",
+      "steps": 2,
+      "guidance": 2.0,
+      "oncotree": {
+        "F1": "Unknown",
+        "F2": "Cancer_Unspecified"
+      }
+    },
+    "stpath": {
+      "context": "none",
+      "encoder": "Prov-GigaPath",
+      "F1": [
+        "Brain",
+        "Visium HD"
+      ],
+      "F2": [
+        "Others",
+        "Visium"
+      ],
+      "F2_disjoint_claim": false
+    },
+    "external_conversion": "max(expm1(min(log1p_output,50)),0.001)",
+    "save_predictions_before_rna": true
+  },
+  "scores": {
+    "shared_units": "positive observed panel total",
+    "min_units_per_section": 2,
+    "constant_norm_threshold_per_sqrt_n": 1e-09,
+    "constant_r": 0,
+    "G_s": "sum(c * ln(q_T / p_ref)) / sum(c)",
+    "unit": "nats/panel molecule",
+    "panel_r": "gene mean Pearson(log1p(10000*q_T),log1p(10000*c/row_sum(c)))",
+    "raw_r": "gene mean Pearson(log1p(R),log1p(c))",
+    "program_error": "abs(pred_cov-obs_cov)+abs(pred_contrast-obs_contrast)",
+    "separable_G_s": 0,
+    "invariance_atol": 1e-12
+  },
+  "hypotheses": {
+    "H-F1": {
+      "contrast": "B-A",
+      "order": [
+        "G_s",
+        "panel_r"
+      ],
+      "null": 0,
+      "require_positive": true,
+      "program_guard": "each of nine programs and near_identical",
+      "max_error_increase": 0.0,
+      "guard_is_inferential": false,
+      "practical_gains": {
+        "G_s": 0.001,
+        "panel_r": 0.005
+      }
+    },
+    "H-F2": {
+      "raw_contrasts": [
+        "A-B",
+        "separable-B"
+      ],
+      "require": "positive raw contrast and both B-A composition gains positive",
+      "ties": "no reversal"
+    },
+    "H-F3": {
+      "models": [
+        "molf",
+        "stpath"
+      ],
+      "H1": "all off-diagonal mean raw r - 0.5 * raw_r",
+      "H2": "raw_r - panel_r",
+      "retention_min_raw_exclusive": 0.02,
+      "swap_pairs": [
+        [
+          "rule_A_winner",
+          "rule_B_winner"
+        ],
+        [
+          "rule_A_winner",
+          "molf"
+        ],
+        [
+          "rule_B_winner",
+          "molf"
+        ],
+        [
+          "rule_A_winner",
+          "stpath"
+        ],
+        [
+          "rule_B_winner",
+          "stpath"
+        ],
+        [
+          "molf",
+          "stpath"
+        ]
+      ],
+      "flip": "product of own and exchanged raw differences < 0"
+    }
+  },
+  "inference": {
+    "alpha": 0.05,
+    "scope": "per cohort",
+    "weights": [
+      "paired seeds",
+      "sections within donor",
+      "donors within slide",
+      "slides"
+    ],
+    "equal_weights": true,
+    "test": "exact two-sided slide sign flip",
+    "null_assumptions": [
+      "independent slides",
+      "symmetric slide contrasts about zero"
+    ],
+    "ties": "inclusive",
+    "relative_slack": 1e-13,
+    "bootstrap": {
+      "unit": "slide",
+      "replacement": true,
+      "draws": 10000,
+      "seed": 0,
+      "rng": "PCG64",
+      "quantiles": [
+        0.025,
+        0.975
+      ],
+      "method": "linear"
+    },
+    "confirmatory": {
+      "method": "fixed sequence",
+      "families": [
+        [
+          "G_s"
+        ],
+        [
+          "panel_r"
+        ]
+      ],
+      "adjustment": "Holm-Bonferroni within stage",
+      "stop_on_failure": true,
+      "adjusted_p": "running maximum",
+      "success": "both stages pass and each program guard passes"
+    },
+    "secondary": {
+      "method": "Holm-Bonferroni",
+      "family": [
+        "raw_A_minus_B",
+        "raw_separable_minus_B",
+        "molf_H1",
+        "molf_H2",
+        "stpath_H1",
+        "stpath_H2"
+      ],
+      "confirmatory": false
+    },
+    "descriptive": [
+      "program errors",
+      "yield swaps",
+      "sensitivity arms",
+      "equal donor",
+      "leave one slide out",
+      "G_T1",
+      "retention percent"
+    ],
+    "missing": "stop affected analysis and report incomplete, never remove a slide to rescue inference"
+  },
+  "freeze": {
+    "file": "FREEZE.sha256",
+    "require_signature": true,
+    "require_utc": true,
+    "require_all_hashes": true,
+    "require_zero_skips": true,
+    "fixed": [
+      "PHASE4_PROTOCOL.md",
+      "phase4_protocol.json",
+      "test_phase4_protocol.py",
+      "gates_f_results.json",
+      "eligibility_amendment.json",
+      "eligibility_amendment_v2.json",
+      "f2_quarantine_review.json",
+      "manifests/gse335979.json",
+      "manifests/gse268014.json",
+      "stage_and_gate_f.py",
+      "verify_f2_quarantine.py",
+      "phase3_shootout/MANIFEST_V1.json",
+      "phase3_shootout/manifest.py",
+      "phase3_shootout/run.py",
+      "phase3_shootout/metrics.py",
+      "phase3_shootout/models.py",
+      "phase3_shootout/learning_curves.py",
+      "phase3_shootout/gpu_pilot_report.json",
+      "selection.json",
+      "inputs.json",
+      "phase4_eval.py",
+      "environment.lock",
+      "execution.json",
+      "preflight.json"
+    ],
+    "inventories": [
+      "phase3_checkpoints.json",
+      "hest_oof.json",
+      "hest_fits.json",
+      "external_models.json",
+      "code_inventory.json",
+      "image_inputs.json",
+      "assay_F1.json",
+      "assay_F2.json",
+      "panel_F1.json",
+      "panel_F2.json",
+      "units_F1.json",
+      "units_F2.json",
+      "predictions_F1.json",
+      "predictions_F2.json"
+    ],
+    "hash_each_inventory_member": true,
+    "hash_checkout_and_execution_bytes": true,
+    "hash_sealed_rna": false,
+    "fail_closed": true
+  }
+}

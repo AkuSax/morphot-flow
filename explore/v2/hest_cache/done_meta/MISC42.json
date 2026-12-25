@@ -1,0 +1,36 @@
+{
+  "id": "MISC42",
+  "ledger_meta": {
+    "id": "MISC42",
+    "st_technology": "Visium",
+    "preservation_method": "FFPE",
+    "organ": "Bowel",
+    "oncotree_code": "COAD",
+    "disease_state": "Cancer",
+    "patient": "",
+    "dataset_title": "COLON MAP: Colon Molecular Atlas Project",
+    "study_key": "link:https://www.cell.com/cell/fulltext/s0092-8674(23)01222-9?_returnurl=https%3a%2f%2flinkinghub.elsevier.com%2fretrieve%2fpii%2fs0092867423012229%3fshowall%3dtrue#secsectitle0020",
+    "is_10x_demo": false,
+    "spots_under_tissue": 659,
+    "nb_genes": 19304
+  },
+  "n_patches_raw": 643,
+  "n_obs_st": 659,
+  "n_aligned": 643,
+  "n_var_st": 19304,
+  "is_integer_counts": true,
+  "count_min": 1.0,
+  "count_max": 5750.0,
+  "count_max_int_err": 0.0,
+  "n_zero_total": 0,
+  "T_b_median": 1526.0,
+  "var_names_sha256": "01064fc32a8d3f4816142ce7be535e1c2a0d9cd1a820f6bb628c8a8cea0cefc1",
+  "has_gene_ids": true,
+  "feature_types_unique": [
+    "Gene Expression"
+  ],
+  "tf32_cos": {},
+  "patches_h5_bytes": 99587480,
+  "st_h5ad_bytes": 15243779,
+  "elapsed_sec": 10.64
+}

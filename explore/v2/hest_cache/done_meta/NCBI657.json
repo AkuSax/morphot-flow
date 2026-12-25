@@ -1,0 +1,36 @@
+{
+  "id": "NCBI657",
+  "ledger_meta": {
+    "id": "NCBI657",
+    "st_technology": "Visium",
+    "preservation_method": "Fresh Frozen",
+    "organ": "Brain",
+    "oncotree_code": "",
+    "disease_state": "Diseased",
+    "patient": "",
+    "dataset_title": "Spatial Multimodal Analysis: MALDI-MSI and Spatial Transcriptomics within the same tissue section",
+    "study_key": "link:https://www.nature.com/articles/s41587-023-01937-y",
+    "is_10x_demo": false,
+    "spots_under_tissue": 3900,
+    "nb_genes": 36601
+  },
+  "n_patches_raw": 3897,
+  "n_obs_st": 3900,
+  "n_aligned": 3897,
+  "n_var_st": 36601,
+  "is_integer_counts": true,
+  "count_min": 1.0,
+  "count_max": 450.0,
+  "count_max_int_err": 0.0,
+  "n_zero_total": 0,
+  "T_b_median": 555.0,
+  "var_names_sha256": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+  "has_gene_ids": true,
+  "feature_types_unique": [
+    "Gene Expression"
+  ],
+  "patches_h5_bytes": 603477408,
+  "st_h5ad_bytes": 20174299,
+  "gpu_elapsed_sec": 225.68,
+  "worker": "fast_reverse_shard"
+}

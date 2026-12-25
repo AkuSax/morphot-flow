@@ -1,0 +1,2868 @@
+{
+  "code_hash": "249385a95f3c9df88a5caac8b0ecc3ed31e0be8b6e615a25b0c56de466c4c9cd",
+  "development_folds": [
+    0,
+    1,
+    2
+  ],
+  "encoder": "uni2h",
+  "holdout": [
+    3,
+    4
+  ],
+  "ledger_sha256": "7c3ea88da948b2232253bda0361a9bca94f5bbb0ac554e3408c36a3d7e23c3b9",
+  "manifest_sha256": "b3d4059f51ee4ca95187fb9df4e0a76775e7cfd9f5751fc6c0010118ae034f79",
+  "organs": {
+    "Bladder": {
+      "all": {
+        "aligned_spots": 6132,
+        "components": 2,
+        "donor_labeled_components": 2,
+        "folds": {
+          "0": 4,
+          "3": 2
+        },
+        "known_donors": 6,
+        "missing_donor_sections": 0,
+        "preservation": {
+          "FFPE": 2,
+          "unspecified": 4
+        },
+        "raw_study_keys": 2,
+        "sections": 6,
+        "spots_under_tissue": 6217,
+        "studies": 2,
+        "unknown_chemistry_sections": 6
+      },
+      "development": {
+        "aligned_spots": 4005,
+        "components": 1,
+        "donor_labeled_components": 1,
+        "folds": {
+          "0": 4
+        },
+        "known_donors": 4,
+        "missing_donor_sections": 0,
+        "preservation": {
+          "unspecified": 4
+        },
+        "raw_study_keys": 1,
+        "sections": 4,
+        "spots_under_tissue": 4086,
+        "studies": 1,
+        "unknown_chemistry_sections": 4
+      },
+      "holdout": {
+        "aligned_spots": 2127,
+        "components": 1,
+        "donor_labeled_components": 1,
+        "folds": {
+          "3": 2
+        },
+        "known_donors": 2,
+        "missing_donor_sections": 0,
+        "preservation": {
+          "FFPE": 2
+        },
+        "raw_study_keys": 1,
+        "sections": 2,
+        "spots_under_tissue": 2131,
+        "studies": 1,
+        "unknown_chemistry_sections": 2
+      }
+    },
+    "Bowel": {
+      "all": {
+        "aligned_spots": 159768,
+        "components": 4,
+        "donor_labeled_components": 2,
+        "folds": {
+          "0": 9,
+          "2": 55
+        },
+        "known_donors": 8,
+        "missing_donor_sections": 46,
+        "preservation": {
+          "FFPE": 41,
+          "Fresh Frozen": 19,
+          "unspecified": 4
+        },
+        "raw_study_keys": 5,
+        "sections": 64,
+        "spots_under_tissue": 162133,
+        "studies": 4,
+        "unknown_chemistry_sections": 64
+      },
+      "development": {
+        "aligned_spots": 159768,
+        "components": 4,
+        "donor_labeled_components": 2,
+        "folds": {
+          "0": 9,
+          "2": 55
+        },
+        "known_donors": 8,
+        "missing_donor_sections": 46,
+        "preservation": {
+          "FFPE": 41,
+          "Fresh Frozen": 19,
+          "unspecified": 4
+        },
+        "raw_study_keys": 5,
+        "sections": 64,
+        "spots_under_tissue": 162133,
+        "studies": 4,
+        "unknown_chemistry_sections": 64
+      },
+      "holdout": {
+        "aligned_spots": 0,
+        "components": 0,
+        "donor_labeled_components": 0,
+        "folds": {},
+        "known_donors": 0,
+        "missing_donor_sections": 0,
+        "preservation": {},
+        "raw_study_keys": 0,
+        "sections": 0,
+        "spots_under_tissue": 0,
+        "studies": 0,
+        "unknown_chemistry_sections": 0
+      }
+    },
+    "Brain": {
+      "all": {
+        "aligned_spots": 112798,
+        "components": 4,
+        "donor_labeled_components": 1,
+        "folds": {
+          "0": 18,
+          "1": 5,
+          "4": 14
+        },
+        "known_donors": 11,
+        "missing_donor_sections": 23,
+        "preservation": {
+          "Fresh Frozen": 23,
+          "unspecified": 14
+        },
+        "raw_study_keys": 4,
+        "sections": 37,
+        "spots_under_tissue": 113377,
+        "studies": 4,
+        "unknown_chemistry_sections": 37
+      },
+      "development": {
+        "aligned_spots": 79908,
+        "components": 3,
+        "donor_labeled_components": 0,
+        "folds": {
+          "0": 18,
+          "1": 5
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 23,
+        "preservation": {
+          "Fresh Frozen": 23
+        },
+        "raw_study_keys": 3,
+        "sections": 23,
+        "spots_under_tissue": 80163,
+        "studies": 3,
+        "unknown_chemistry_sections": 23
+      },
+      "holdout": {
+        "aligned_spots": 32890,
+        "components": 1,
+        "donor_labeled_components": 1,
+        "folds": {
+          "4": 14
+        },
+        "known_donors": 11,
+        "missing_donor_sections": 0,
+        "preservation": {
+          "unspecified": 14
+        },
+        "raw_study_keys": 1,
+        "sections": 14,
+        "spots_under_tissue": 33214,
+        "studies": 1,
+        "unknown_chemistry_sections": 14
+      }
+    },
+    "Breast": {
+      "all": {
+        "aligned_spots": 4973,
+        "components": 1,
+        "donor_labeled_components": 0,
+        "folds": {
+          "3": 1
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 1,
+        "preservation": {
+          "Fresh Frozen": 1
+        },
+        "raw_study_keys": 1,
+        "sections": 1,
+        "spots_under_tissue": 4992,
+        "studies": 1,
+        "unknown_chemistry_sections": 1
+      },
+      "development": {
+        "aligned_spots": 0,
+        "components": 0,
+        "donor_labeled_components": 0,
+        "folds": {},
+        "known_donors": 0,
+        "missing_donor_sections": 0,
+        "preservation": {},
+        "raw_study_keys": 0,
+        "sections": 0,
+        "spots_under_tissue": 0,
+        "studies": 0,
+        "unknown_chemistry_sections": 0
+      },
+      "holdout": {
+        "aligned_spots": 4973,
+        "components": 1,
+        "donor_labeled_components": 0,
+        "folds": {
+          "3": 1
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 1,
+        "preservation": {
+          "Fresh Frozen": 1
+        },
+        "raw_study_keys": 1,
+        "sections": 1,
+        "spots_under_tissue": 4992,
+        "studies": 1,
+        "unknown_chemistry_sections": 1
+      }
+    },
+    "Cervix": {
+      "all": {
+        "aligned_spots": 4148,
+        "components": 1,
+        "donor_labeled_components": 0,
+        "folds": {
+          "4": 4
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 4,
+        "preservation": {
+          "unspecified": 4
+        },
+        "raw_study_keys": 1,
+        "sections": 4,
+        "spots_under_tissue": 4983,
+        "studies": 1,
+        "unknown_chemistry_sections": 4
+      },
+      "development": {
+        "aligned_spots": 0,
+        "components": 0,
+        "donor_labeled_components": 0,
+        "folds": {},
+        "known_donors": 0,
+        "missing_donor_sections": 0,
+        "preservation": {},
+        "raw_study_keys": 0,
+        "sections": 0,
+        "spots_under_tissue": 0,
+        "studies": 0,
+        "unknown_chemistry_sections": 0
+      },
+      "holdout": {
+        "aligned_spots": 4148,
+        "components": 1,
+        "donor_labeled_components": 0,
+        "folds": {
+          "4": 4
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 4,
+        "preservation": {
+          "unspecified": 4
+        },
+        "raw_study_keys": 1,
+        "sections": 4,
+        "spots_under_tissue": 4983,
+        "studies": 1,
+        "unknown_chemistry_sections": 4
+      }
+    },
+    "Eye": {
+      "all": {
+        "aligned_spots": 8100,
+        "components": 2,
+        "donor_labeled_components": 0,
+        "folds": {
+          "1": 1,
+          "4": 5
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 6,
+        "preservation": {
+          "FFPE": 1,
+          "Fresh Frozen": 5
+        },
+        "raw_study_keys": 2,
+        "sections": 6,
+        "spots_under_tissue": 8302,
+        "studies": 2,
+        "unknown_chemistry_sections": 6
+      },
+      "development": {
+        "aligned_spots": 3525,
+        "components": 1,
+        "donor_labeled_components": 0,
+        "folds": {
+          "1": 1
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 1,
+        "preservation": {
+          "FFPE": 1
+        },
+        "raw_study_keys": 1,
+        "sections": 1,
+        "spots_under_tissue": 3584,
+        "studies": 1,
+        "unknown_chemistry_sections": 1
+      },
+      "holdout": {
+        "aligned_spots": 4575,
+        "components": 1,
+        "donor_labeled_components": 0,
+        "folds": {
+          "4": 5
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 5,
+        "preservation": {
+          "Fresh Frozen": 5
+        },
+        "raw_study_keys": 1,
+        "sections": 5,
+        "spots_under_tissue": 4718,
+        "studies": 1,
+        "unknown_chemistry_sections": 5
+      }
+    },
+    "Heart": {
+      "all": {
+        "aligned_spots": 99097,
+        "components": 1,
+        "donor_labeled_components": 0,
+        "folds": {
+          "1": 41
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 41,
+        "preservation": {
+          "FFPE": 3,
+          "Fresh Frozen": 38
+        },
+        "raw_study_keys": 1,
+        "sections": 41,
+        "spots_under_tissue": 100593,
+        "studies": 1,
+        "unknown_chemistry_sections": 41
+      },
+      "development": {
+        "aligned_spots": 99097,
+        "components": 1,
+        "donor_labeled_components": 0,
+        "folds": {
+          "1": 41
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 41,
+        "preservation": {
+          "FFPE": 3,
+          "Fresh Frozen": 38
+        },
+        "raw_study_keys": 1,
+        "sections": 41,
+        "spots_under_tissue": 100593,
+        "studies": 1,
+        "unknown_chemistry_sections": 41
+      },
+      "holdout": {
+        "aligned_spots": 0,
+        "components": 0,
+        "donor_labeled_components": 0,
+        "folds": {},
+        "known_donors": 0,
+        "missing_donor_sections": 0,
+        "preservation": {},
+        "raw_study_keys": 0,
+        "sections": 0,
+        "spots_under_tissue": 0,
+        "studies": 0,
+        "unknown_chemistry_sections": 0
+      }
+    },
+    "Kidney": {
+      "all": {
+        "aligned_spots": 114084,
+        "components": 5,
+        "donor_labeled_components": 2,
+        "folds": {
+          "0": 29,
+          "1": 24,
+          "2": 8
+        },
+        "known_donors": 46,
+        "missing_donor_sections": 14,
+        "preservation": {
+          "Fresh Frozen": 30,
+          "PFA": 3,
+          "PFA fixed": 3,
+          "unspecified": 25
+        },
+        "raw_study_keys": 5,
+        "sections": 61,
+        "spots_under_tissue": 115270,
+        "studies": 5,
+        "unknown_chemistry_sections": 61
+      },
+      "development": {
+        "aligned_spots": 114084,
+        "components": 5,
+        "donor_labeled_components": 2,
+        "folds": {
+          "0": 29,
+          "1": 24,
+          "2": 8
+        },
+        "known_donors": 46,
+        "missing_donor_sections": 14,
+        "preservation": {
+          "Fresh Frozen": 30,
+          "PFA": 3,
+          "PFA fixed": 3,
+          "unspecified": 25
+        },
+        "raw_study_keys": 5,
+        "sections": 61,
+        "spots_under_tissue": 115270,
+        "studies": 5,
+        "unknown_chemistry_sections": 61
+      },
+      "holdout": {
+        "aligned_spots": 0,
+        "components": 0,
+        "donor_labeled_components": 0,
+        "folds": {},
+        "known_donors": 0,
+        "missing_donor_sections": 0,
+        "preservation": {},
+        "raw_study_keys": 0,
+        "sections": 0,
+        "spots_under_tissue": 0,
+        "studies": 0,
+        "unknown_chemistry_sections": 0
+      }
+    },
+    "Liver": {
+      "all": {
+        "aligned_spots": 37168,
+        "components": 3,
+        "donor_labeled_components": 1,
+        "folds": {
+          "1": 4,
+          "3": 10
+        },
+        "known_donors": 2,
+        "missing_donor_sections": 12,
+        "preservation": {
+          "Fresh Frozen": 10,
+          "unspecified": 4
+        },
+        "raw_study_keys": 3,
+        "sections": 14,
+        "spots_under_tissue": 64152,
+        "studies": 3,
+        "unknown_chemistry_sections": 14
+      },
+      "development": {
+        "aligned_spots": 9800,
+        "components": 1,
+        "donor_labeled_components": 0,
+        "folds": {
+          "1": 4
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 4,
+        "preservation": {
+          "unspecified": 4
+        },
+        "raw_study_keys": 1,
+        "sections": 4,
+        "spots_under_tissue": 19968,
+        "studies": 1,
+        "unknown_chemistry_sections": 4
+      },
+      "holdout": {
+        "aligned_spots": 27368,
+        "components": 2,
+        "donor_labeled_components": 1,
+        "folds": {
+          "3": 10
+        },
+        "known_donors": 2,
+        "missing_donor_sections": 8,
+        "preservation": {
+          "Fresh Frozen": 10
+        },
+        "raw_study_keys": 2,
+        "sections": 10,
+        "spots_under_tissue": 44184,
+        "studies": 2,
+        "unknown_chemistry_sections": 10
+      }
+    },
+    "Lung": {
+      "all": {
+        "aligned_spots": 54762,
+        "components": 3,
+        "donor_labeled_components": 0,
+        "folds": {
+          "0": 15,
+          "2": 20
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 35,
+        "preservation": {
+          "FFPE": 5,
+          "Fresh Frozen": 22,
+          "PFA": 4,
+          "PFA fixed": 4
+        },
+        "raw_study_keys": 3,
+        "sections": 35,
+        "spots_under_tissue": 59590,
+        "studies": 3,
+        "unknown_chemistry_sections": 35
+      },
+      "development": {
+        "aligned_spots": 54762,
+        "components": 3,
+        "donor_labeled_components": 0,
+        "folds": {
+          "0": 15,
+          "2": 20
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 35,
+        "preservation": {
+          "FFPE": 5,
+          "Fresh Frozen": 22,
+          "PFA": 4,
+          "PFA fixed": 4
+        },
+        "raw_study_keys": 3,
+        "sections": 35,
+        "spots_under_tissue": 59590,
+        "studies": 3,
+        "unknown_chemistry_sections": 35
+      },
+      "holdout": {
+        "aligned_spots": 0,
+        "components": 0,
+        "donor_labeled_components": 0,
+        "folds": {},
+        "known_donors": 0,
+        "missing_donor_sections": 0,
+        "preservation": {},
+        "raw_study_keys": 0,
+        "sections": 0,
+        "spots_under_tissue": 0,
+        "studies": 0,
+        "unknown_chemistry_sections": 0
+      }
+    },
+    "Lymph node": {
+      "all": {
+        "aligned_spots": 18582,
+        "components": 1,
+        "donor_labeled_components": 1,
+        "folds": {
+          "4": 4
+        },
+        "known_donors": 4,
+        "missing_donor_sections": 0,
+        "preservation": {
+          "Fresh Frozen": 4
+        },
+        "raw_study_keys": 1,
+        "sections": 4,
+        "spots_under_tissue": 19964,
+        "studies": 1,
+        "unknown_chemistry_sections": 4
+      },
+      "development": {
+        "aligned_spots": 0,
+        "components": 0,
+        "donor_labeled_components": 0,
+        "folds": {},
+        "known_donors": 0,
+        "missing_donor_sections": 0,
+        "preservation": {},
+        "raw_study_keys": 0,
+        "sections": 0,
+        "spots_under_tissue": 0,
+        "studies": 0,
+        "unknown_chemistry_sections": 0
+      },
+      "holdout": {
+        "aligned_spots": 18582,
+        "components": 1,
+        "donor_labeled_components": 1,
+        "folds": {
+          "4": 4
+        },
+        "known_donors": 4,
+        "missing_donor_sections": 0,
+        "preservation": {
+          "Fresh Frozen": 4
+        },
+        "raw_study_keys": 1,
+        "sections": 4,
+        "spots_under_tissue": 19964,
+        "studies": 1,
+        "unknown_chemistry_sections": 4
+      }
+    },
+    "Pancreas": {
+      "all": {
+        "aligned_spots": 12990,
+        "components": 1,
+        "donor_labeled_components": 0,
+        "folds": {
+          "3": 4
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 4,
+        "preservation": {
+          "Fresh Frozen": 4
+        },
+        "raw_study_keys": 1,
+        "sections": 4,
+        "spots_under_tissue": 13001,
+        "studies": 1,
+        "unknown_chemistry_sections": 4
+      },
+      "development": {
+        "aligned_spots": 0,
+        "components": 0,
+        "donor_labeled_components": 0,
+        "folds": {},
+        "known_donors": 0,
+        "missing_donor_sections": 0,
+        "preservation": {},
+        "raw_study_keys": 0,
+        "sections": 0,
+        "spots_under_tissue": 0,
+        "studies": 0,
+        "unknown_chemistry_sections": 0
+      },
+      "holdout": {
+        "aligned_spots": 12990,
+        "components": 1,
+        "donor_labeled_components": 0,
+        "folds": {
+          "3": 4
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 4,
+        "preservation": {
+          "Fresh Frozen": 4
+        },
+        "raw_study_keys": 1,
+        "sections": 4,
+        "spots_under_tissue": 13001,
+        "studies": 1,
+        "unknown_chemistry_sections": 4
+      }
+    },
+    "Prostate": {
+      "all": {
+        "aligned_spots": 97776,
+        "components": 3,
+        "donor_labeled_components": 1,
+        "folds": {
+          "0": 4,
+          "4": 28
+        },
+        "known_donors": 2,
+        "missing_donor_sections": 9,
+        "preservation": {
+          "Fresh Frozen": 27,
+          "unspecified": 5
+        },
+        "raw_study_keys": 3,
+        "sections": 32,
+        "spots_under_tissue": 98260,
+        "studies": 3,
+        "unknown_chemistry_sections": 32
+      },
+      "development": {
+        "aligned_spots": 15682,
+        "components": 1,
+        "donor_labeled_components": 0,
+        "folds": {
+          "0": 4
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 4,
+        "preservation": {
+          "Fresh Frozen": 4
+        },
+        "raw_study_keys": 1,
+        "sections": 4,
+        "spots_under_tissue": 15684,
+        "studies": 1,
+        "unknown_chemistry_sections": 4
+      },
+      "holdout": {
+        "aligned_spots": 82094,
+        "components": 2,
+        "donor_labeled_components": 1,
+        "folds": {
+          "4": 28
+        },
+        "known_donors": 2,
+        "missing_donor_sections": 5,
+        "preservation": {
+          "Fresh Frozen": 23,
+          "unspecified": 5
+        },
+        "raw_study_keys": 2,
+        "sections": 28,
+        "spots_under_tissue": 82576,
+        "studies": 2,
+        "unknown_chemistry_sections": 28
+      }
+    },
+    "Skin": {
+      "all": {
+        "aligned_spots": 62394,
+        "components": 2,
+        "donor_labeled_components": 1,
+        "folds": {
+          "0": 59,
+          "1": 4
+        },
+        "known_donors": 1,
+        "missing_donor_sections": 59,
+        "preservation": {
+          "FFPE": 4,
+          "Fresh Frozen": 59
+        },
+        "raw_study_keys": 2,
+        "sections": 63,
+        "spots_under_tissue": 63178,
+        "studies": 2,
+        "unknown_chemistry_sections": 63
+      },
+      "development": {
+        "aligned_spots": 62394,
+        "components": 2,
+        "donor_labeled_components": 1,
+        "folds": {
+          "0": 59,
+          "1": 4
+        },
+        "known_donors": 1,
+        "missing_donor_sections": 59,
+        "preservation": {
+          "FFPE": 4,
+          "Fresh Frozen": 59
+        },
+        "raw_study_keys": 2,
+        "sections": 63,
+        "spots_under_tissue": 63178,
+        "studies": 2,
+        "unknown_chemistry_sections": 63
+      },
+      "holdout": {
+        "aligned_spots": 0,
+        "components": 0,
+        "donor_labeled_components": 0,
+        "folds": {},
+        "known_donors": 0,
+        "missing_donor_sections": 0,
+        "preservation": {},
+        "raw_study_keys": 0,
+        "sections": 0,
+        "spots_under_tissue": 0,
+        "studies": 0,
+        "unknown_chemistry_sections": 0
+      }
+    },
+    "Uterus": {
+      "all": {
+        "aligned_spots": 20254,
+        "components": 2,
+        "donor_labeled_components": 0,
+        "folds": {
+          "2": 2,
+          "3": 15
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 17,
+        "preservation": {
+          "Fresh Frozen": 15,
+          "unspecified": 2
+        },
+        "raw_study_keys": 2,
+        "sections": 17,
+        "spots_under_tissue": 21434,
+        "studies": 2,
+        "unknown_chemistry_sections": 17
+      },
+      "development": {
+        "aligned_spots": 3310,
+        "components": 1,
+        "donor_labeled_components": 0,
+        "folds": {
+          "2": 2
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 2,
+        "preservation": {
+          "unspecified": 2
+        },
+        "raw_study_keys": 1,
+        "sections": 2,
+        "spots_under_tissue": 3348,
+        "studies": 1,
+        "unknown_chemistry_sections": 2
+      },
+      "holdout": {
+        "aligned_spots": 16944,
+        "components": 1,
+        "donor_labeled_components": 0,
+        "folds": {
+          "3": 15
+        },
+        "known_donors": 0,
+        "missing_donor_sections": 15,
+        "preservation": {
+          "Fresh Frozen": 15
+        },
+        "raw_study_keys": 1,
+        "sections": 15,
+        "spots_under_tissue": 18086,
+        "studies": 1,
+        "unknown_chemistry_sections": 15
+      }
+    }
+  },
+  "pairs": [
+    [
+      263,
+      264
+    ],
+    [
+      206,
+      207
+    ],
+    [
+      716,
+      717
+    ]
+  ],
+  "panel_sha256": "0d50e2cdb29ac2fca0cd0a2a2ad1f400be317a42b11d181dc690f9b35cd6638e",
+  "programs": {
+    "B_cell": [
+      206,
+      207,
+      748
+    ],
+    "cadherin": [
+      213,
+      216,
+      214,
+      215
+    ],
+    "collagen": [
+      263,
+      264,
+      265,
+      266
+    ],
+    "contractile": [
+      20,
+      1184
+    ],
+    "cyclin": [
+      170,
+      171,
+      172,
+      173
+    ],
+    "epithelium": [
+      644,
+      645,
+      646,
+      397
+    ],
+    "interferon": [
+      313,
+      306,
+      307
+    ],
+    "replication": [
+      715,
+      716,
+      717,
+      718,
+      732,
+      1236
+    ],
+    "vascular": [
+      1293,
+      195
+    ]
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "splits": {
+    "Bowel": {
+      "base_spatial_train": [
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "disease_state": "Cancer",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009|Patient 1",
+          "fold": 1,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "MEND37",
+          "metadata_sha256": "6b390c15ee15801372b97c42365bce1ddefedae47139a709e5d176720bc5bc61",
+          "n": 2334,
+          "nb_genes": 33538,
+          "organ": "Skin",
+          "preservation": "FFPE",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2363,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "disease_state": "Cancer",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009|Patient 1",
+          "fold": 1,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "MEND38",
+          "metadata_sha256": "177774e3637f977a6a24bd80dd3bc4b9e4a408c18297cffebe79b8e7beab525b",
+          "n": 2732,
+          "nb_genes": 33538,
+          "organ": "Skin",
+          "preservation": "FFPE",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2752,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "disease_state": "Cancer",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009|Patient 1",
+          "fold": 1,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "MEND39",
+          "metadata_sha256": "825cf5f243315f452bab708a80f28a4446ce4d67905c354c5ac78d7ece9ebcbe",
+          "n": 2489,
+          "nb_genes": 33538,
+          "organ": "Skin",
+          "preservation": "FFPE",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2496,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "disease_state": "Cancer",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009|Patient 1",
+          "fold": 1,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "MEND40",
+          "metadata_sha256": "e54d0056bfd9f0b016595cfc3fec36f3dbd3eca6cf6698e57bf500ac4704259b",
+          "n": 2782,
+          "nb_genes": 33538,
+          "organ": "Skin",
+          "preservation": "FFPE",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2793,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "disease_state": "Cancer",
+          "donor": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer|Patient 4",
+          "fold": 0,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "NCBI600",
+          "metadata_sha256": "cc4539467777f467c7161c2d1f3bd9d4043cfbfed7be9ba0df1e77adf8fcf10e",
+          "n": 798,
+          "nb_genes": 33538,
+          "organ": "Bladder",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 832,
+          "study": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_key": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "disease_state": "Cancer",
+          "donor": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer|Patient 3",
+          "fold": 0,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "NCBI601",
+          "metadata_sha256": "0fe31cf20040ab85b2f20730fe0ef5749cd0202c94cca2fa48b64f68625893bc",
+          "n": 1464,
+          "nb_genes": 33538,
+          "organ": "Bladder",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1469,
+          "study": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_key": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "disease_state": "Cancer",
+          "donor": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer|Patient 2",
+          "fold": 0,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "NCBI602",
+          "metadata_sha256": "3c79264117406677c46699e4a4f17edca9bcd0e8d8df14ab2ba3ca64c39d8fc8",
+          "n": 976,
+          "nb_genes": 33538,
+          "organ": "Bladder",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1017,
+          "study": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_key": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "disease_state": "Cancer",
+          "donor": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer|Patient 1",
+          "fold": 0,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "NCBI603",
+          "metadata_sha256": "7acbe2c08849df8c8adcc95c52cafe65f94520f33b6839986b189e2386ec6c65",
+          "n": 767,
+          "nb_genes": 33538,
+          "organ": "Bladder",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 768,
+          "study": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_key": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_link": null
+        }
+      ],
+      "pseudobulk_bags": [
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "disease_state": "Cancer",
+          "donor": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2|Patient 4",
+          "fold": 2,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "ZEN39",
+          "metadata_sha256": "f429b47a07dd457f81c071a56ff65aeed1947323efe8e4ef55c9e105e9e95dae",
+          "n": 1219,
+          "nb_genes": 36601,
+          "organ": "Bowel",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1219,
+          "study": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "study_key": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "disease_state": "Cancer",
+          "donor": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2|Patient 7",
+          "fold": 2,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "ZEN40",
+          "metadata_sha256": "ca32afaeb459dcdebce8e03dd119607a7caf829e141ef91384ddb6c450354bea",
+          "n": 2128,
+          "nb_genes": 36601,
+          "organ": "Bowel",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2128,
+          "study": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "study_key": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "disease_state": "Healthy",
+          "donor": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2|Patient 6",
+          "fold": 2,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "ZEN41",
+          "metadata_sha256": "67585c92330973f6e492b2f53fe9a9200431fecc804e2dbd90d721b918b186a4",
+          "n": 1685,
+          "nb_genes": 36601,
+          "organ": "Bowel",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1685,
+          "study": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "study_key": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "disease_state": "Cancer",
+          "donor": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2|Patient 5",
+          "fold": 2,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "ZEN42",
+          "metadata_sha256": "d3bd2242b45e1e7379ec1098a57f4abdf55f558b5a771e99f500f5d584db56bb",
+          "n": 1192,
+          "nb_genes": 36601,
+          "organ": "Bowel",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1192,
+          "study": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "study_key": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "disease_state": "Cancer",
+          "donor": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2|Patient 3",
+          "fold": 2,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "ZEN44",
+          "metadata_sha256": "c6ab11b9736f4fe3ab147300ce3e4baad993425b5894c587f165e1c92f1252f1",
+          "n": 1048,
+          "nb_genes": 36601,
+          "organ": "Bowel",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1048,
+          "study": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "study_key": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "disease_state": "Cancer",
+          "donor": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2|Patient 2",
+          "fold": 2,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "ZEN47",
+          "metadata_sha256": "bd182d9d6594d1d71813f744c5840e5349dea6b8d8f76f92c6cbdfac5cb682df",
+          "n": 2317,
+          "nb_genes": 36601,
+          "organ": "Bowel",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2317,
+          "study": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "study_key": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "disease_state": "Cancer",
+          "donor": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2|Patient 1",
+          "fold": 2,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "ZEN48",
+          "metadata_sha256": "a3b2d0c8fa96616c237da0238f6a356f237e7f70264a4ba4405c14039000a700",
+          "n": 2385,
+          "nb_genes": 36601,
+          "organ": "Bowel",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2385,
+          "study": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "study_key": "link:https://www.biorxiv.org/content/10.1101/2023.01.23.525135v2",
+          "study_link": null
+        }
+      ],
+      "query_eval": [
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/34845373",
+          "disease_state": "Healthy",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/34845373|Patient 1",
+          "fold": 0,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "MEND33",
+          "metadata_sha256": "3ef31dcaf042d05b2bae9c6ba924cd53f227669d9ed2e9e92218ccbb0df651e4",
+          "n": 3271,
+          "nb_genes": 33538,
+          "organ": "Bowel",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 3291,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/34845373",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/34845373",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/34845373",
+          "disease_state": "Healthy",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/34845373|Patient 1",
+          "fold": 0,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "MEND34",
+          "metadata_sha256": "efafb047ec48b955b6b07630113a65eb56e899831e93daf3e7b62c57f010da20",
+          "n": 3252,
+          "nb_genes": 33538,
+          "organ": "Bowel",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 3294,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/34845373",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/34845373",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/34845373",
+          "disease_state": "Healthy",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/34845373|Patient 1",
+          "fold": 0,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "MEND35",
+          "metadata_sha256": "568f047b6a0d2e71d632d6932dfa40b10dbbfac4d244401735d2d4336ca2c50b",
+          "n": 3273,
+          "nb_genes": 33538,
+          "organ": "Bowel",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 3320,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/34845373",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/34845373",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/34845373",
+          "disease_state": "Healthy",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/34845373|Patient 1",
+          "fold": 0,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "MEND36",
+          "metadata_sha256": "dcf90b6897713551c2c802910817f2682f0351d358c2e4937b3255a0f2239a70",
+          "n": 2029,
+          "nb_genes": 33538,
+          "organ": "Bowel",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 3214,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/34845373",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/34845373",
+          "study_link": null
+        }
+      ],
+      "shuffles": {
+        "0": {
+          "within_site": {
+            "ZEN39": "ZEN44",
+            "ZEN40": "ZEN39",
+            "ZEN41": "ZEN48",
+            "ZEN42": "ZEN47",
+            "ZEN44": "ZEN41",
+            "ZEN47": "ZEN40",
+            "ZEN48": "ZEN42"
+          },
+          "within_tissue": {
+            "ZEN39": "ZEN40",
+            "ZEN40": "ZEN41",
+            "ZEN41": "ZEN44",
+            "ZEN42": "ZEN48",
+            "ZEN44": "ZEN42",
+            "ZEN47": "ZEN39",
+            "ZEN48": "ZEN47"
+          }
+        },
+        "1": {
+          "within_site": {
+            "ZEN39": "ZEN42",
+            "ZEN40": "ZEN41",
+            "ZEN41": "ZEN44",
+            "ZEN42": "ZEN48",
+            "ZEN44": "ZEN39",
+            "ZEN47": "ZEN40",
+            "ZEN48": "ZEN47"
+          },
+          "within_tissue": {
+            "ZEN39": "ZEN40",
+            "ZEN40": "ZEN44",
+            "ZEN41": "ZEN48",
+            "ZEN42": "ZEN47",
+            "ZEN44": "ZEN41",
+            "ZEN47": "ZEN39",
+            "ZEN48": "ZEN42"
+          }
+        },
+        "2": {
+          "within_site": {
+            "ZEN39": "ZEN44",
+            "ZEN40": "ZEN48",
+            "ZEN41": "ZEN39",
+            "ZEN42": "ZEN40",
+            "ZEN44": "ZEN42",
+            "ZEN47": "ZEN41",
+            "ZEN48": "ZEN47"
+          },
+          "within_tissue": {
+            "ZEN39": "ZEN40",
+            "ZEN40": "ZEN47",
+            "ZEN41": "ZEN42",
+            "ZEN42": "ZEN44",
+            "ZEN44": "ZEN39",
+            "ZEN47": "ZEN48",
+            "ZEN48": "ZEN41"
+          }
+        }
+      },
+      "summaries": {
+        "base_spatial_train": {
+          "aligned_spots": 14342,
+          "components": 2,
+          "donor_labeled_components": 2,
+          "folds": {
+            "0": 4,
+            "1": 4
+          },
+          "known_donors": 5,
+          "missing_donor_sections": 0,
+          "preservation": {
+            "FFPE": 4,
+            "unspecified": 4
+          },
+          "raw_study_keys": 2,
+          "sections": 8,
+          "spots_under_tissue": 14490,
+          "studies": 2,
+          "unknown_chemistry_sections": 8
+        },
+        "pseudobulk_bags": {
+          "aligned_spots": 11974,
+          "components": 1,
+          "donor_labeled_components": 1,
+          "folds": {
+            "2": 7
+          },
+          "known_donors": 7,
+          "missing_donor_sections": 0,
+          "preservation": {
+            "Fresh Frozen": 7
+          },
+          "raw_study_keys": 1,
+          "sections": 7,
+          "spots_under_tissue": 11974,
+          "studies": 1,
+          "unknown_chemistry_sections": 7
+        },
+        "query_eval": {
+          "aligned_spots": 11825,
+          "components": 1,
+          "donor_labeled_components": 1,
+          "folds": {
+            "0": 4
+          },
+          "known_donors": 1,
+          "missing_donor_sections": 0,
+          "preservation": {
+            "unspecified": 4
+          },
+          "raw_study_keys": 1,
+          "sections": 4,
+          "spots_under_tissue": 13119,
+          "studies": 1,
+          "unknown_chemistry_sections": 4
+        }
+      },
+      "unused_bag_siblings": [
+        "ZEN36",
+        "ZEN37",
+        "ZEN38",
+        "ZEN43",
+        "ZEN45",
+        "ZEN46",
+        "ZEN49"
+      ]
+    },
+    "Kidney": {
+      "base_spatial_train": [
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "disease_state": "Cancer",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009|Patient 1",
+          "fold": 1,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "MEND37",
+          "metadata_sha256": "6b390c15ee15801372b97c42365bce1ddefedae47139a709e5d176720bc5bc61",
+          "n": 2334,
+          "nb_genes": 33538,
+          "organ": "Skin",
+          "preservation": "FFPE",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2363,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "disease_state": "Cancer",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009|Patient 1",
+          "fold": 1,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "MEND38",
+          "metadata_sha256": "177774e3637f977a6a24bd80dd3bc4b9e4a408c18297cffebe79b8e7beab525b",
+          "n": 2732,
+          "nb_genes": 33538,
+          "organ": "Skin",
+          "preservation": "FFPE",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2752,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "disease_state": "Cancer",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009|Patient 1",
+          "fold": 1,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "MEND39",
+          "metadata_sha256": "825cf5f243315f452bab708a80f28a4446ce4d67905c354c5ac78d7ece9ebcbe",
+          "n": 2489,
+          "nb_genes": 33538,
+          "organ": "Skin",
+          "preservation": "FFPE",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2496,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "disease_state": "Cancer",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009|Patient 1",
+          "fold": 1,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "MEND40",
+          "metadata_sha256": "e54d0056bfd9f0b016595cfc3fec36f3dbd3eca6cf6698e57bf500ac4704259b",
+          "n": 2782,
+          "nb_genes": 33538,
+          "organ": "Skin",
+          "preservation": "FFPE",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2793,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc7391009",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "disease_state": "Cancer",
+          "donor": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer|Patient 4",
+          "fold": 0,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "NCBI600",
+          "metadata_sha256": "cc4539467777f467c7161c2d1f3bd9d4043cfbfed7be9ba0df1e77adf8fcf10e",
+          "n": 798,
+          "nb_genes": 33538,
+          "organ": "Bladder",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 832,
+          "study": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_key": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "disease_state": "Cancer",
+          "donor": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer|Patient 3",
+          "fold": 0,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "NCBI601",
+          "metadata_sha256": "0fe31cf20040ab85b2f20730fe0ef5749cd0202c94cca2fa48b64f68625893bc",
+          "n": 1464,
+          "nb_genes": 33538,
+          "organ": "Bladder",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1469,
+          "study": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_key": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "disease_state": "Cancer",
+          "donor": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer|Patient 2",
+          "fold": 0,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "NCBI602",
+          "metadata_sha256": "3c79264117406677c46699e4a4f17edca9bcd0e8d8df14ab2ba3ca64c39d8fc8",
+          "n": 976,
+          "nb_genes": 33538,
+          "organ": "Bladder",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1017,
+          "study": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_key": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "disease_state": "Cancer",
+          "donor": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer|Patient 1",
+          "fold": 0,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "NCBI603",
+          "metadata_sha256": "7acbe2c08849df8c8adcc95c52cafe65f94520f33b6839986b189e2386ec6c65",
+          "n": 767,
+          "nb_genes": 33538,
+          "organ": "Bladder",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 768,
+          "study": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_key": "title:a new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer",
+          "study_link": null
+        }
+      ],
+      "pseudobulk_bags": [
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 24",
+          "fold": 1,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "INT1",
+          "metadata_sha256": "09596d5b8cf6b95b1c3eb246b66e2eaf7d1f0b0bd1429b76538ccb9fc41ee888",
+          "n": 1032,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1084,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 15",
+          "fold": 1,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "INT10",
+          "metadata_sha256": "e508f03fb619662c284f8d2ab87b851b03cb8e0f21e64fcc23450525e8549891",
+          "n": 1971,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1983,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 14",
+          "fold": 1,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "INT11",
+          "metadata_sha256": "fb9663b67f8e8864aa5908fcb728af9bda89f6998a9888b58d212c03e419bb69",
+          "n": 1400,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1439,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 13",
+          "fold": 1,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "INT12",
+          "metadata_sha256": "210e00015e496c7882483412679bedd9cb760c1fa2d5243ebfe004eaadca715a",
+          "n": 1450,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1451,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 12",
+          "fold": 1,
+          "gene_order": "48c1fba7c3dbac2649f91e1fd50ea4a0035e09516dd0e1f2ce67b6684524c648",
+          "id": "INT13",
+          "metadata_sha256": "4207262de435950151d8faf9968b1763ffa116d1716b38b0cf753835ee687247",
+          "n": 4359,
+          "nb_genes": 17943,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 4359,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 11",
+          "fold": 1,
+          "gene_order": "48c1fba7c3dbac2649f91e1fd50ea4a0035e09516dd0e1f2ce67b6684524c648",
+          "id": "INT14",
+          "metadata_sha256": "aadcb5a81f1dbeede8545e740ecc6105cf56a00123ee2ccd0546e2fb61dffaf9",
+          "n": 4559,
+          "nb_genes": 17943,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 4562,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 10",
+          "fold": 1,
+          "gene_order": "48c1fba7c3dbac2649f91e1fd50ea4a0035e09516dd0e1f2ce67b6684524c648",
+          "id": "INT15",
+          "metadata_sha256": "046e7545b11e7cc4ac928b8fa06fc1b706c0655ac977ae61a8c3cb440cbf0269",
+          "n": 4940,
+          "nb_genes": 17943,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 4940,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 9",
+          "fold": 1,
+          "gene_order": "48c1fba7c3dbac2649f91e1fd50ea4a0035e09516dd0e1f2ce67b6684524c648",
+          "id": "INT16",
+          "metadata_sha256": "53fdc27ba1a4e641040023c7bfd7dc696b4c86b7f8f04d6577101e18026f6f10",
+          "n": 3202,
+          "nb_genes": 17943,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 3206,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 8",
+          "fold": 1,
+          "gene_order": "48c1fba7c3dbac2649f91e1fd50ea4a0035e09516dd0e1f2ce67b6684524c648",
+          "id": "INT17",
+          "metadata_sha256": "61a3fba2e5ee7cf91c48bbf4b0806761087fd4210259137ff73b67c8b2708609",
+          "n": 3584,
+          "nb_genes": 17943,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 3585,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 7",
+          "fold": 1,
+          "gene_order": "48c1fba7c3dbac2649f91e1fd50ea4a0035e09516dd0e1f2ce67b6684524c648",
+          "id": "INT18",
+          "metadata_sha256": "9799bb3dde3f6b91ff100ac8d81498741cf47c3e3827f13859fd402148277ca7",
+          "n": 4914,
+          "nb_genes": 17943,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 4915,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 6",
+          "fold": 1,
+          "gene_order": "48c1fba7c3dbac2649f91e1fd50ea4a0035e09516dd0e1f2ce67b6684524c648",
+          "id": "INT19",
+          "metadata_sha256": "8a6643a85c6da8ddda6ce07aea43de9faeec776cc5dbbffd5f119cb9edd10f80",
+          "n": 4948,
+          "nb_genes": 17943,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 4948,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 23",
+          "fold": 1,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "INT2",
+          "metadata_sha256": "b734366bc900f24252704555c3ba14862b958ad0170971f0880608bd3aabd1a4",
+          "n": 2541,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2580,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 5",
+          "fold": 1,
+          "gene_order": "48c1fba7c3dbac2649f91e1fd50ea4a0035e09516dd0e1f2ce67b6684524c648",
+          "id": "INT20",
+          "metadata_sha256": "b01994b5a328dc6057d733d6185c78408e49d701b2e191e0161a5ba923c78246",
+          "n": 4860,
+          "nb_genes": 17943,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 4860,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 4",
+          "fold": 1,
+          "gene_order": "48c1fba7c3dbac2649f91e1fd50ea4a0035e09516dd0e1f2ce67b6684524c648",
+          "id": "INT21",
+          "metadata_sha256": "c7cc0466c3d64ad7e08abd15e395526b52734e55e31d304835939c9731ceb875",
+          "n": 4960,
+          "nb_genes": 17943,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 4975,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 3",
+          "fold": 1,
+          "gene_order": "48c1fba7c3dbac2649f91e1fd50ea4a0035e09516dd0e1f2ce67b6684524c648",
+          "id": "INT22",
+          "metadata_sha256": "b6ad53f52bd44bfab8cf0cd2c966131b3ee50fd1bc8652e7db32b6dc00b04ec4",
+          "n": 3826,
+          "nb_genes": 17943,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 3829,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 2",
+          "fold": 1,
+          "gene_order": "48c1fba7c3dbac2649f91e1fd50ea4a0035e09516dd0e1f2ce67b6684524c648",
+          "id": "INT23",
+          "metadata_sha256": "f461af8816a976d34d2eaae7e163f1f8544684d518e608b522d71d171915a3cb",
+          "n": 4755,
+          "nb_genes": 17943,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 4755,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 1",
+          "fold": 1,
+          "gene_order": "48c1fba7c3dbac2649f91e1fd50ea4a0035e09516dd0e1f2ce67b6684524c648",
+          "id": "INT24",
+          "metadata_sha256": "2b0a4cdd9fa29f804877c53d318f776b20ca8ec03ce2a2e9c82e74e9ca0f86fe",
+          "n": 4483,
+          "nb_genes": 17943,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 4510,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 22",
+          "fold": 1,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "INT3",
+          "metadata_sha256": "92ac266e59c71b0241425ca98110a2c5bf1d2484b97660915b5727a89ed15adc",
+          "n": 1973,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2007,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 21",
+          "fold": 1,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "INT4",
+          "metadata_sha256": "2e289e948cda16d2d95aba2abc9e34680b3af88df5b81d9b143556a6d9326f4e",
+          "n": 1255,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1349,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 20",
+          "fold": 1,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "INT5",
+          "metadata_sha256": "4c7c69eb17909b2a20f9b7a109799f0ed54e680dddd28334a5e668a6c24bfc02",
+          "n": 1158,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1186,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 19",
+          "fold": 1,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "INT6",
+          "metadata_sha256": "1cc77e500cf1ebca84bf820e5ec8e04023ac8cdb6ea33746a0e0b7f07e7313cf",
+          "n": 1667,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1678,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 18",
+          "fold": 1,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "INT7",
+          "metadata_sha256": "8a2dd74a635f757aea2c1b20a63633a2674cad0502a3ff9a3378491c235915ce",
+          "n": 2361,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2374,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 17",
+          "fold": 1,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "INT8",
+          "metadata_sha256": "2dd53e04da2347e718214a753190908954573d0ccfb21f4403e164c3df1ff09a",
+          "n": 1924,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1949,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "disease_state": "Cancer",
+          "donor": "link:https://pubmed.ncbi.nlm.nih.gov/35231421|Patient 16",
+          "fold": 1,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "INT9",
+          "metadata_sha256": "16010f82afd5c972f9fd13002a88971d1fe71fd5015983d18b99ab3374a81aaa",
+          "n": 1691,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "unspecified",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1696,
+          "study": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_key": "link:https://pubmed.ncbi.nlm.nih.gov/35231421",
+          "study_link": null
+        }
+      ],
+      "query_eval": [
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 22",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI692",
+          "metadata_sha256": "3a5ad8daa99668fdb4fdb593f5975c66573c10b170c7f7a74e81cfd947f50127",
+          "n": 357,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 370,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 21",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI693",
+          "metadata_sha256": "3c416a63759a4a1bee63d609c2df9c3bd122ec0fdb21c9f381dc3f5009f32579",
+          "n": 502,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 507,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 20",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI694",
+          "metadata_sha256": "ccfbf10c8a538a0faa8772d2b2f1db5f65ee106585efc892c07af9cb9cc558bc",
+          "n": 640,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 640,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 19",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI695",
+          "metadata_sha256": "21f3612be72e63a579676a6f68e108685f253764bfd2d1860c7ea3c7b5e36fa6",
+          "n": 671,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 673,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 18",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI696",
+          "metadata_sha256": "fd3c8ca8ebaa108c9c07e5fc20473f24eaca57997d244d446f3afa82f6f35d96",
+          "n": 645,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 645,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 17",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI697",
+          "metadata_sha256": "c57309fbf7164e67c38e75d1c36cbd5deb238c455d5ce1355eaf011d1f591dd1",
+          "n": 303,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 317,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 16",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI698",
+          "metadata_sha256": "d1077d18e5c3bc4bc3e151138be921f303f86f07b49f5ae9e6c9db879416106a",
+          "n": 405,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 407,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 15",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI699",
+          "metadata_sha256": "4db1a14f7786e7de72d8381d3b7669efb4f35afeb580994d93a6f8d4a0304e69",
+          "n": 787,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 787,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 14",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI700",
+          "metadata_sha256": "ec079d5a549127baa5aa04db081e2195e464133eb8a710bc049eba46cf62f02b",
+          "n": 601,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 601,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 13",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI701",
+          "metadata_sha256": "5e439c0f222ba4b8ef9a56861ea66c214d9696927c8dcdffc3d2227c754a6512",
+          "n": 903,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 904,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 13",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI702",
+          "metadata_sha256": "2098c6db49effc9e991c3a3c8990f731855eac6909fa7f2f6fb8e082c9ac67cc",
+          "n": 458,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 461,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 12",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI703",
+          "metadata_sha256": "93f3bcbe11f747090d7635f58eef44e400614f833b1fee534b36d32bafb51de4",
+          "n": 450,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 453,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 11",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI704",
+          "metadata_sha256": "31c20cae78b074e2a4c2db84805c520583d998a5f31f6d6822a4ae6ec9ab1d37",
+          "n": 524,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 534,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 10",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI705",
+          "metadata_sha256": "cdf26bc14cad02d4cc3909c084078cd91b44473bad4aea690260ff40ef74858d",
+          "n": 551,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 560,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 9",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI706",
+          "metadata_sha256": "c6bc1466f78055b5f8b1a20078b52376130e8dc9569866a6706b39660ac82a02",
+          "n": 664,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 673,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 8",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI707",
+          "metadata_sha256": "fb7c3649efba87adbe606cbc6f0e8a7f9bc01c98fa8a05b3ed83d3388cbe311b",
+          "n": 673,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 673,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Diseased",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 7",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI708",
+          "metadata_sha256": "bfdd69c7f60bffe36a70d9c481bcedd619f2cfacd9cb3bd1a0bbd17d38fa568b",
+          "n": 1276,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1322,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Healthy",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 6",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI709",
+          "metadata_sha256": "940210fb360ba4db082daa2508f1e9070e2fdb05db91f50cfcb6a85f2f8ebcca",
+          "n": 1029,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 1034,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Healthy",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 5",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI710",
+          "metadata_sha256": "46d8ed64985a5c424a6e8527b6f19d59ecc904905ad364e645b5e887a429fc81",
+          "n": 951,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 956,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Healthy",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 4",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI711",
+          "metadata_sha256": "2f4465757083e5b89711748fcd668630d3519462a1b7942365baebbb9dbbe08a",
+          "n": 2622,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 2627,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Healthy",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 3",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI712",
+          "metadata_sha256": "36ce6dac73516a31c23dedda21206ab0ab52cab92a4b535c002e23f0352dddb7",
+          "n": 4159,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 4166,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Healthy",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 2",
+          "fold": 0,
+          "gene_order": "313dd422d730ed7f35ad478bcd45e31122e9debd6a3442f2c9d6b46a30aef064",
+          "id": "NCBI713",
+          "metadata_sha256": "56585067aa315a99ef585f127f1142fcbf8287875406a8d82c8f25b58868d603",
+          "n": 3622,
+          "nb_genes": 36601,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 3627,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        },
+        {
+          "assay": "Visium",
+          "chemistry": null,
+          "component_id": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "disease_state": "Healthy",
+          "donor": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613|Patient 1",
+          "fold": 0,
+          "gene_order": "0cbd85a66c61929d0e59da26e5a47f7c29ea293dc24430c0189eb326a2720794",
+          "id": "NCBI714",
+          "metadata_sha256": "a630ad57f464b8aef8965473087f9da3b0e6ab6f53c7cbf677aef16564482ae8",
+          "n": 3003,
+          "nb_genes": 33538,
+          "organ": "Kidney",
+          "preservation": "Fresh Frozen",
+          "species": "Homo sapiens",
+          "spots_under_tissue": 3007,
+          "study": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_key": "link:https://www.ncbi.nlm.nih.gov/pmc/articles/pmc10356613",
+          "study_link": null
+        }
+      ],
+      "shuffles": {
+        "0": {
+          "within_site": {
+            "INT1": "INT17",
+            "INT10": "INT9",
+            "INT11": "INT21",
+            "INT12": "INT14",
+            "INT13": "INT5",
+            "INT14": "INT24",
+            "INT15": "INT19",
+            "INT16": "INT2",
+            "INT17": "INT20",
+            "INT18": "INT7",
+            "INT19": "INT12",
+            "INT2": "INT10",
+            "INT20": "INT23",
+            "INT21": "INT13",
+            "INT22": "INT15",
+            "INT23": "INT11",
+            "INT24": "INT3",
+            "INT3": "INT18",
+            "INT4": "INT16",
+            "INT5": "INT4",
+            "INT6": "INT8",
+            "INT7": "INT1",
+            "INT8": "INT22",
+            "INT9": "INT6"
+          },
+          "within_tissue": {
+            "INT1": "INT24",
+            "INT10": "INT23",
+            "INT11": "INT8",
+            "INT12": "INT6",
+            "INT13": "INT7",
+            "INT14": "INT3",
+            "INT15": "INT9",
+            "INT16": "INT14",
+            "INT17": "INT1",
+            "INT18": "INT10",
+            "INT19": "INT2",
+            "INT2": "INT11",
+            "INT20": "INT5",
+            "INT21": "INT16",
+            "INT22": "INT18",
+            "INT23": "INT4",
+            "INT24": "INT20",
+            "INT3": "INT22",
+            "INT4": "INT13",
+            "INT5": "INT21",
+            "INT6": "INT17",
+            "INT7": "INT19",
+            "INT8": "INT15",
+            "INT9": "INT12"
+          }
+        },
+        "1": {
+          "within_site": {
+            "INT1": "INT16",
+            "INT10": "INT19",
+            "INT11": "INT21",
+            "INT12": "INT24",
+            "INT13": "INT12",
+            "INT14": "INT8",
+            "INT15": "INT4",
+            "INT16": "INT11",
+            "INT17": "INT9",
+            "INT18": "INT2",
+            "INT19": "INT14",
+            "INT2": "INT5",
+            "INT20": "INT23",
+            "INT21": "INT3",
+            "INT22": "INT13",
+            "INT23": "INT10",
+            "INT24": "INT1",
+            "INT3": "INT18",
+            "INT4": "INT7",
+            "INT5": "INT6",
+            "INT6": "INT15",
+            "INT7": "INT17",
+            "INT8": "INT22",
+            "INT9": "INT20"
+          },
+          "within_tissue": {
+            "INT1": "INT18",
+            "INT10": "INT7",
+            "INT11": "INT20",
+            "INT12": "INT13",
+            "INT13": "INT14",
+            "INT14": "INT17",
+            "INT15": "INT5",
+            "INT16": "INT3",
+            "INT17": "INT1",
+            "INT18": "INT22",
+            "INT19": "INT12",
+            "INT2": "INT11",
+            "INT20": "INT19",
+            "INT21": "INT15",
+            "INT22": "INT4",
+            "INT23": "INT6",
+            "INT24": "INT9",
+            "INT3": "INT24",
+            "INT4": "INT21",
+            "INT5": "INT10",
+            "INT6": "INT2",
+            "INT7": "INT16",
+            "INT8": "INT23",
+            "INT9": "INT8"
+          }
+        },
+        "2": {
+          "within_site": {
+            "INT1": "INT15",
+            "INT10": "INT6",
+            "INT11": "INT17",
+            "INT12": "INT3",
+            "INT13": "INT1",
+            "INT14": "INT9",
+            "INT15": "INT12",
+            "INT16": "INT10",
+            "INT17": "INT7",
+            "INT18": "INT4",
+            "INT19": "INT2",
+            "INT2": "INT5",
+            "INT20": "INT19",
+            "INT21": "INT11",
+            "INT22": "INT8",
+            "INT23": "INT16",
+            "INT24": "INT22",
+            "INT3": "INT21",
+            "INT4": "INT23",
+            "INT5": "INT13",
+            "INT6": "INT20",
+            "INT7": "INT24",
+            "INT8": "INT14",
+            "INT9": "INT18"
+          },
+          "within_tissue": {
+            "INT1": "INT23",
+            "INT10": "INT8",
+            "INT11": "INT2",
+            "INT12": "INT13",
+            "INT13": "INT17",
+            "INT14": "INT12",
+            "INT15": "INT9",
+            "INT16": "INT15",
+            "INT17": "INT10",
+            "INT18": "INT14",
+            "INT19": "INT21",
+            "INT2": "INT19",
+            "INT20": "INT4",
+            "INT21": "INT1",
+            "INT22": "INT24",
+            "INT23": "INT7",
+            "INT24": "INT16",
+            "INT3": "INT18",
+            "INT4": "INT11",
+            "INT5": "INT22",
+            "INT6": "INT5",
+            "INT7": "INT3",
+            "INT8": "INT6",
+            "INT9": "INT20"
+          }
+        }
+      },
+      "summaries": {
+        "base_spatial_train": {
+          "aligned_spots": 14342,
+          "components": 2,
+          "donor_labeled_components": 2,
+          "folds": {
+            "0": 4,
+            "1": 4
+          },
+          "known_donors": 5,
+          "missing_donor_sections": 0,
+          "preservation": {
+            "FFPE": 4,
+            "unspecified": 4
+          },
+          "raw_study_keys": 2,
+          "sections": 8,
+          "spots_under_tissue": 14490,
+          "studies": 2,
+          "unknown_chemistry_sections": 8
+        },
+        "pseudobulk_bags": {
+          "aligned_spots": 73813,
+          "components": 1,
+          "donor_labeled_components": 1,
+          "folds": {
+            "1": 24
+          },
+          "known_donors": 24,
+          "missing_donor_sections": 0,
+          "preservation": {
+            "unspecified": 24
+          },
+          "raw_study_keys": 1,
+          "sections": 24,
+          "spots_under_tissue": 74220,
+          "studies": 1,
+          "unknown_chemistry_sections": 24
+        },
+        "query_eval": {
+          "aligned_spots": 25796,
+          "components": 1,
+          "donor_labeled_components": 1,
+          "folds": {
+            "0": 23
+          },
+          "known_donors": 22,
+          "missing_donor_sections": 0,
+          "preservation": {
+            "Fresh Frozen": 23
+          },
+          "raw_study_keys": 1,
+          "sections": 23,
+          "spots_under_tissue": 25944,
+          "studies": 1,
+          "unknown_chemistry_sections": 23
+        }
+      },
+      "unused_bag_siblings": []
+    }
+  },
+  "steps": 2000,
+  "thresholds": {
+    "G": 0.001,
+    "panel": 0.005,
+    "program_tolerance": 0.0
+  },
+  "totals": {
+    "all": {
+      "aligned_spots": 813026,
+      "components": 31,
+      "donor_labeled_components": 11,
+      "folds": {
+        "0": 138,
+        "1": 79,
+        "2": 85,
+        "3": 32,
+        "4": 55
+      },
+      "known_donors": 80,
+      "missing_donor_sections": 271,
+      "preservation": {
+        "FFPE": 56,
+        "Fresh Frozen": 257,
+        "PFA": 7,
+        "PFA fixed": 7,
+        "unspecified": 62
+      },
+      "raw_study_keys": 32,
+      "sections": 389,
+      "spots_under_tissue": 855446,
+      "studies": 31,
+      "unknown_chemistry_sections": 389
+    },
+    "development": {
+      "aligned_spots": 606335,
+      "components": 19,
+      "donor_labeled_components": 6,
+      "folds": {
+        "0": 138,
+        "1": 79,
+        "2": 85
+      },
+      "known_donors": 59,
+      "missing_donor_sections": 229,
+      "preservation": {
+        "FFPE": 54,
+        "Fresh Frozen": 195,
+        "PFA": 7,
+        "PFA fixed": 7,
+        "unspecified": 39
+      },
+      "raw_study_keys": 20,
+      "sections": 302,
+      "spots_under_tissue": 627597,
+      "studies": 19,
+      "unknown_chemistry_sections": 302
+    },
+    "holdout": {
+      "aligned_spots": 206691,
+      "components": 12,
+      "donor_labeled_components": 5,
+      "folds": {
+        "3": 32,
+        "4": 55
+      },
+      "known_donors": 21,
+      "missing_donor_sections": 42,
+      "preservation": {
+        "FFPE": 2,
+        "Fresh Frozen": 62,
+        "unspecified": 23
+      },
+      "raw_study_keys": 12,
+      "sections": 87,
+      "spots_under_tissue": 227849,
+      "studies": 12,
+      "unknown_chemistry_sections": 87
+    }
+  },
+  "version": 1
+}
