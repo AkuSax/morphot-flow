@@ -2,12 +2,10 @@
 
 Research on predicting spatial gene expression from H&E pathology slides: how much accuracy is lost on a new slide, what sets that loss, and what buys it back.
 
-**This repository is private and unpublished. Please don't share it further.**
-
 ## Where to start
 
-1. [explore/LIMITS.md](explore/LIMITS.md): the main results, including the hypotheses that failed.
-2. [explore/PAPER.md](explore/PAPER.md): status of the paper "What Is a Slide Worth?" (ICML 2027 draft), with claims we must not make.
+1. [explore/LIMITS.md](explore/LIMITS.md): main results
+2. [explore/PAPER.md](explore/PAPER.md): paper as it stands
 3. [explore/paper/tex](explore/paper/tex): the draft itself ([PDF](explore/paper/tex/main.pdf)).
 
 ## Layout
