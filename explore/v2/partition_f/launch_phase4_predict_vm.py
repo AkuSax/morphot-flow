@@ -31,7 +31,7 @@ HERE = Path(__file__).resolve().parent
 VM_NAME = "morphot-f-predict-gpu"
 ROOT = "gs://agrosbio-morphot-data/experiments/phase4_blinded_predictions_v2"
 INPUT_ROOT = "gs://agrosbio-morphot-data/experiments/phase4_milestone1"
-SERVICE_ACCOUNT = "phase4-predict@agrosbio.iam.gserviceaccount.com"
+SERVICE_ACCOUNT = "784323310453-compute@developer.gserviceaccount.com"
 # Every file that the VM imports, tests or freezes. A release holds the same bytes.
 CODE = (
     "CATALOG_AMENDMENT_V1_1_DRAFT.md", "catalog_amendment_v1_1_draft.json",
