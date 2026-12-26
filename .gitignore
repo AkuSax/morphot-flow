@@ -1,0 +1,5 @@
+.person
+.lock/
+outbox/
+drafts/
+__pycache__/
