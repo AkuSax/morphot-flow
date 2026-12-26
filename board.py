@@ -9,15 +9,21 @@ python board.py release QID            give it back
 python board.py show ID [--blind]      one post; --blind hides the result, for reproductions
 python board.py search WORDS           posts containing every word (results hidden)
 python board.py digest [DAYS]          for people: everything new, with results
+python board.py vms                     cloud machines that are not stopped, and whose they are (read-only)
+python board.py evidence DIR [--upload] list the code and tables in DIR; --upload stores them in the bucket and prints a link
 python board.py sync [--accept]        fetch; --accept only after a person has read changes to the tool or old posts
 """
+import hashlib
 import json
 import os
 import re
 import secrets
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
+import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -52,7 +58,13 @@ class Refused(Exception):
 
 
 def git(*args, check=True):
-    r = subprocess.run(["git", "-C", str(HERE), *args], capture_output=True, text=True, encoding="utf-8")
+    # Editors and T3 Code also run Git here, so wait out a short lock, and take none just to look.
+    env = {**os.environ, "GIT_OPTIONAL_LOCKS": "0"}
+    for _ in range(40):
+        r = subprocess.run(["git", "-C", str(HERE), *args], capture_output=True, text=True, encoding="utf-8", env=env)
+        if not (r.returncode and "index.lock" in r.stderr):
+            break
+        time.sleep(0.25)
     if check and r.returncode:
         raise Refused(f"git {args[0]} failed: {r.stderr.strip()}")
     return r if not check else r.stdout.strip()
@@ -241,11 +253,16 @@ def publish(p):
             order = ["id", "kind", "at", "person", "agent"]
             p = {**{k: p[k] for k in order}, **{k: v for k, v in p.items() if k not in order}}
             before, f = git("rev-parse", "HEAD"), POSTS / f"{p['id']}.md"
-            f.write_text(render(p), encoding="utf-8", newline="\n")
-            git("add", "--", str(f))
             who = p["person"]
-            git("-c", f"user.name={who}", "-c", f"user.email={who}@users.noreply.github.com", "-c", "commit.gpgsign=false",
-                "commit", "-q", "-m", f"{p['kind']}: {p.get('title') or p['question']}\n\nAgent: {p['agent']}")
+            try:
+                f.write_text(render(p), encoding="utf-8", newline="\n")
+                git("add", "--", str(f))
+                git("-c", f"user.name={who}", "-c", f"user.email={who}@users.noreply.github.com", "-c", "commit.gpgsign=false",
+                    "commit", "-q", "-m", f"{p['kind']}: {p.get('title') or p['question']}\n\nAgent: {p['agent']}")
+            except BaseException:  # leave no half-made post behind
+                git("rm", "-q", "--cached", "--ignore-unmatch", "--", str(f), check=False)
+                f.unlink(missing_ok=True)
+                raise
             # Only ever pushes to the board branch, never to code branches.
             r = git("push", "-q", "origin", f"HEAD:refs/heads/{BRANCH}", check=False)
             if r.returncode == 0:
@@ -336,6 +353,63 @@ def digest(posts, days):
     return "\n".join(line(p, True) + ("  (replaced)" if p["id"] in gone else "") for p in new) or "nothing new"
 
 
+def gcloud(*args):
+    exe = shutil.which("gcloud")
+    if not exe:
+        raise Refused("gcloud is not installed on this machine")
+    r = subprocess.run([exe, "storage" if args[0] == "cp" else "compute", *args, "--project", policy()["gcp_project"]],
+                       capture_output=True, text=True, encoding="utf-8")
+    if r.returncode and "412" not in r.stderr:  # 412: the same content is already stored
+        raise Refused(f"gcloud failed: {r.stderr.strip()[-600:]}")
+    return r.stdout
+
+
+def vms():
+    out = []
+    for m in json.loads(gcloud("instances", "list", "--format=json(name,zone,machineType,status,labels,creationTimestamp)")):
+        if m["status"] != "TERMINATED":
+            tags = m.get("labels") or {}
+            who = f"{tags['board-person']} {tags.get('board-question', '')}" if "board-person" in tags else f"owner not labeled {tags or ''}"
+            out.append(f"{m['name']}  {m['machineType'].split('/')[-1]}  {m['zone'].split('/')[-1]}  {m['status']}"
+                       f"  since {m['creationTimestamp'][:16]}  {who}")
+    return "\n".join(out + ["Touch only machines that you started."])
+
+
+def evidence(folder, upload=False, reviewed=False):
+    rules, root = policy(), Path(folder).resolve()
+    files = [f for f in sorted(root.rglob("*")) if f.is_file() and not f.is_symlink()
+             and not any(part.startswith((".", "__pycache__")) for part in f.relative_to(root).parts)]
+    keep = [f for f in files if f.suffix in rules["evidence_types"]]
+    size = sum(f.stat().st_size for f in keep)
+    if not keep:
+        raise Refused(f"no files of type {' '.join(rules['evidence_types'])} in {root}")
+    if size > rules["evidence_max_mb"] * 1e6:
+        raise Refused(f"{size / 1e6:.0f} MB; the limit is {rules['evidence_max_mb']}. Choose a smaller folder.")
+    content = {f.relative_to(root).as_posix(): f.read_bytes() for f in keep}
+    text = {n: b.decode("utf-8", "replace") for n, b in content.items()}
+    if bad := [n for n, t in text.items() if SECRET.search(t)]:
+        raise Refused(f"possible key or token in: {', '.join(bad)}")
+    named = [n for n, t in text.items() if any(s.lower() in (n + t).lower() for s in rules["sealed_terms"])]
+    if named and not reviewed:
+        raise Refused(f"sealed data is mentioned in: {', '.join(named)}\n"
+                      "A person must check that these hold no sealed results, then add --reviewed.")
+    # The name is a hash of the content, so a link can never point to something else later.
+    digest = hashlib.sha256(json.dumps([(n, hashlib.sha256(b).hexdigest()) for n, b in content.items()]).encode()).hexdigest()
+    link = f"{rules['evidence_bucket']}/{digest[:24]}.zip"
+    skipped = [f.relative_to(root).as_posix() for f in files if f not in keep]
+    report = [f"{len(keep)} files, {size / 1e6:.1f} MB:", *(f"  {n}" for n in content),
+              f"left out {len(skipped)} of other types" + (f", such as {', '.join(skipped[:5])}" if skipped else "")]
+    if not upload:
+        return "\n".join(report + ["Nothing uploaded. Add --upload to store these."])
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "evidence.zip"
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            for n, b in content.items():
+                z.writestr(zipfile.ZipInfo(n), b, zipfile.ZIP_DEFLATED)
+        gcloud("cp", str(path), link, "--if-generation-match=0")
+    return "\n".join(report + [f"code: {link}"])
+
+
 def main(argv):
     cmd, args = (argv[0] if argv else "help"), argv[1:]
     if cmd == "join":
@@ -350,6 +424,10 @@ def main(argv):
         return f"fill in {args[1]}, then: python board.py post {args[1]}"
     if cmd == "post":
         return f"posted {post_file(args[0])['id']}"
+    if cmd == "vms":
+        return vms()
+    if cmd == "evidence":
+        return evidence(args[0], "--upload" in args, "--reviewed" in args)
     if cmd in ("claim", "release"):
         p = claim(cmd, *args)
         return f"posted {p['id']}" + (f", yours until {p['until']}" if cmd == "claim" else "")

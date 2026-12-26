@@ -6,7 +6,9 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+import zipfile
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
@@ -114,7 +116,6 @@ class Board(unittest.TestCase):
             self.ok(winner, "claim", q, agent=winner)  # renew
             self.ok(winner, "release", q, agent=winner)
         self.ok("ann", "claim", q, "0.0003", agent="gone")  # about one second
-        import time
         time.sleep(2)
         self.ok("bob", "claim", q, agent="next")
 
@@ -144,6 +145,59 @@ class Board(unittest.TestCase):
         self.assertEqual(sh("git", "status", "--porcelain", cwd=self.tmp / "ann"), "")
         (self.tmp / "away").rename(self.tmp / "remote")
         self.post("ann", Q)
+
+    def test_busy_git_folder(self):
+        ann = self.tmp / "ann"
+        lock = ann / ".git/index.lock"
+        lock.touch()
+        slow = self.start("ann", "post", self.file(Q))
+        time.sleep(4)
+        self.assertIsNone(slow.poll())  # waiting, not failed
+        lock.unlink()
+        out = slow.communicate()
+        self.assertEqual(slow.returncode, 0, out)
+        hook = ann / ".git/hooks/pre-commit"
+        hook.write_text("#!/bin/sh\nexit 1\n", newline="\n")
+        hook.chmod(0o755)
+        self.no("REFUSED", "ann", "post", self.file(Q))
+        self.assertEqual(sh("git", "status", "--porcelain", cwd=ann), "")
+        hook.unlink()
+        self.post("ann", Q)
+
+    def test_cloud(self):
+        """A stand-in gcloud records its arguments. Nothing reaches Google."""
+        fake = self.tmp / "bin"
+        fake.mkdir()
+        (fake / "fake.py").write_text(
+            "import sys, json, shutil, pathlib\na = sys.argv[1:]\nhere = pathlib.Path(__file__).parent\n"
+            "open(here / 'log', 'a').write(json.dumps(a) + '\\n')\n"
+            "if a[1] == 'cp': shutil.copy(a[2], here / a[3].split('/')[-1])\n"
+            "else: print(json.dumps([{'name': n, 'zone': 'z/us', 'machineType': 'm/n2', 'status': s, 'labels': l, "
+            "'creationTimestamp': '2026-12-26T00:00:00'} for n, s, l in [('one', 'RUNNING', {'board-person': 'ann', "
+            "'board-question': 'q1'}), ('two', 'RUNNING', None), ('off', 'TERMINATED', None)]]))\n")
+        (fake / "gcloud.cmd").write_text(f'@"{sys.executable}" "%~dp0fake.py" %*\n')
+        (fake / "gcloud").write_text(f'#!/bin/sh\nexec "{sys.executable}" "$(dirname "$0")/fake.py" "$@"\n', newline="\n")
+        (fake / "gcloud").chmod(0o755)
+        old = os.environ["PATH"]
+        self.addCleanup(os.environ.__setitem__, "PATH", old)
+        os.environ["PATH"] = str(fake) + os.pathsep + old
+        out = self.ok("ann", "vms")
+        self.assertIn("ann q1", out)
+        self.assertIn("two  n2  us  RUNNING  since 2026-12-26T00:00  owner not labeled", out)
+        self.assertNotIn("off", out)
+        work = self.tmp / "work"
+        work.mkdir()
+        (work / "a.py").write_text("x = 1\n")
+        (work / "big.h5ad").write_text("data")
+        self.assertIn("Nothing uploaded", self.ok("ann", "evidence", str(work)))
+        links = {re.search(r"code: (\S+)", self.ok("ann", "evidence", str(work), "--upload"))[1] for _ in range(2)}
+        self.assertEqual(len(links), 1)  # same content, same link
+        self.assertEqual(zipfile.ZipFile(fake / links.pop().split("/")[-1]).namelist(), ["a.py"])
+        self.assertIn("--if-generation-match=0", (fake / "log").read_text())  # can never overwrite
+        (work / "b.md").write_text("Partition F")
+        self.no("sealed data is mentioned in: b.md", "ann", "evidence", str(work), "--upload")
+        (work / "c.md").write_text("hf_" + "a" * 30)
+        self.no("possible key", "ann", "evidence", str(work), "--upload", "--reviewed")
 
     def test_templates(self):
         for kind in ("question", "plan", "finding", "repro", "data", "decision", "note"):
