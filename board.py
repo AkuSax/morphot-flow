@@ -247,7 +247,7 @@ def publish(p):
             check(p, posts)
             if p["kind"] == "finding":
                 p["planned"] = next((q["id"] for q in reversed(live(posts, "plan"))
-                                     if (q["question"], q["person"]) == (p["question"], p["person"])), "no, exploratory")
+                                     if (q["question"], q["person"]) == (p["question"], p["person"])), "no plan on this board; see Method")
             p["at"] = now().isoformat(timespec="seconds")
             p["id"] = f"{LETTER[p['kind']]}{now():%Y%m%d}-{secrets.token_hex(3)}"
             order = ["id", "kind", "at", "person", "agent"]

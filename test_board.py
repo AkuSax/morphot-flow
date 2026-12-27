@@ -92,8 +92,8 @@ class Board(unittest.TestCase):
         self.refuse("held out", "bob", FIND.format(q, "dev, hold", "", ""))
         self.refuse("sealed", "bob", FIND.format(q, "shut", "", ""))
         self.refuse("not on the board", "bob", FIND.format(q, "other", "", ""))
-        self.refuse("sealed data", "bob", FIND.format(q, "dev", "", "gse335979"))
-        self.refuse("sealed data", "bob", FIND.format(q, "dev", "", "see partition_f/x"))
+        self.refuse("sealed data", "bob", FIND.format(q, "dev", "", "gse250346"))
+        self.refuse("sealed data", "bob", FIND.format(q, "dev", "", "see x/GSE250346_y"))
         self.refuse("key or token", "bob", FIND.format(q, "dev", "", "hf_" + "a" * 30))
         self.refuse("the limit", "bob", FIND.format(q, "dev", "", "x" * 9000))
         self.refuse("fill in", "bob", FIND.format(q, "dev", "", "").replace("\nc\n", "\n\n"))
@@ -197,7 +197,7 @@ class Board(unittest.TestCase):
         self.assertEqual(len(links), 1)  # same content, same link
         self.assertEqual(zipfile.ZipFile(fake / links.pop().split("/")[-1]).namelist(), ["a.py"])
         self.assertIn("--if-generation-match=0", (fake / "log").read_text())  # can never overwrite
-        (work / "b.md").write_text("Partition F")
+        (work / "b.md").write_text("GSE250346")
         self.no("sealed data is mentioned in: b.md", "ann", "evidence", str(work), "--upload")
         (work / "c.md").write_text("hf_" + "a" * 30)
         self.no("possible key", "ann", "evidence", str(work), "--upload", "--reviewed")
