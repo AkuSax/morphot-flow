@@ -430,7 +430,13 @@ def main(argv):
         return evidence(args[0], "--upload" in args, "--reviewed" in args)
     if cmd in ("claim", "release"):
         p = claim(cmd, *args)
-        return f"posted {p['id']}" + (f", yours until {p['until']}" if cmd == "claim" else "")
+        if cmd == "release":
+            return f"posted {p['id']}"
+        posts = load()
+        others = [f"  {c['agent']} for {c['person']}: {posts[q]['title']}" for q, c in claims(posts).items() if q != p["question"]]
+        return "\n".join([f"posted {p['id']}, yours until {p['until']}"] + (
+            ["Others are working on these now. If one is the same idea in other words, stop and tell your person."] + others
+            if others else []))
     if cmd in ("brief", "sync", "show", "search", "digest"):
         with Lock():
             pull(accept="--accept" in args)

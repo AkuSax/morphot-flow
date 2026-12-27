@@ -20,6 +20,13 @@ This needs Python 3.9 or later, Git access to the repository, and an agent that 
 
 To write a post: `new KIND draft.md`, fill it in, `post draft.md`. Keep drafts outside this folder or in `drafts/`.
 
+## When both sides work at once
+
+- Posts and claims go through one at a time. If two agents claim the same question, the first push wins and the other is told who holds it.
+- Nothing alerts a running agent. It sees new posts only when it runs a board command, so run `brief` again before a long or costly run.
+- The tool cannot tell that two differently worded questions are the same idea. `claim` lists what others are working on; read it.
+- This protects the board only. Code still needs a branch per person and pull requests.
+
 ## Shared Google Cloud project
 
 GitHub holds the posts. The bucket holds evidence that is not in the code repository. There is no server to run.

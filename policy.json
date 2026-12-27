@@ -6,6 +6,6 @@
  "evidence_bucket": "gs://agrosbio-morphot-data/board_evidence",
  "evidence_max_mb": 20,
  "evidence_types": [".py", ".sh", ".R", ".md", ".txt", ".json", ".csv", ".tsv", ".yaml", ".yml", ".toml", ".sha256"],
- "sealed_terms": ["Partition F", "GSE335979", "GSE268014", "GSE250346"],
+ "sealed_terms": ["Partition F", "partition_f", "partition-f", "GSE335979", "GSE268014", "GSE250346"],
  "sealed_terms_allowed_in": ["data", "decision"]
 }

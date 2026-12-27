@@ -93,6 +93,7 @@ class Board(unittest.TestCase):
         self.refuse("sealed", "bob", FIND.format(q, "shut", "", ""))
         self.refuse("not on the board", "bob", FIND.format(q, "other", "", ""))
         self.refuse("sealed data", "bob", FIND.format(q, "dev", "", "gse335979"))
+        self.refuse("sealed data", "bob", FIND.format(q, "dev", "", "see partition_f/x"))
         self.refuse("key or token", "bob", FIND.format(q, "dev", "", "hf_" + "a" * 30))
         self.refuse("the limit", "bob", FIND.format(q, "dev", "", "x" * 9000))
         self.refuse("fill in", "bob", FIND.format(q, "dev", "", "").replace("\nc\n", "\n\n"))
@@ -118,6 +119,8 @@ class Board(unittest.TestCase):
         self.ok("ann", "claim", q, "0.0003", agent="gone")  # about one second
         time.sleep(2)
         self.ok("bob", "claim", q, agent="next")
+        q2 = self.post("ann", Q.replace("Does it work", "Same idea, other words"))
+        self.assertIn("next for bob: Does it work", self.ok("ann", "claim", q2))
 
     def test_many_at_once(self):
         runs = [self.start(w, "post", self.file(Q)) for w in ("ann", "bob") * 4]
