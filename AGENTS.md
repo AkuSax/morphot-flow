@@ -1,9 +1,10 @@
-# Read first: sealed data and live cloud work (2026-12-25)
+# Read first: data status and live cloud work (2026-12-27)
 
 These override anything below, for every person and agent with access to this repo or the GCP project.
 
-- **Partition F is sealed.** Do not open, download, list-and-read or summarize RNA count matrices or barcodes for GSE335979 or GSE268014, whether from `gs://agrosbio-morphot-data/staging_f/` or from GEO. Looking once cannot be undone and would invalidate the prospective test. See `explore/v2/partition_f/PHASE4_PROTOCOL_V2.md`.
-- **Investigate read-only.** A Phase 4 run is in progress. Do not create, stop or delete VMs or disks, write to or delete from GCS, or change IAM without the owner's yes.
+- **Partition F is open and used up.** GSE335979 and GSE268014 were scored on 26 December 2026 under the signed Phase 4 V2 protocol, and the results were independently audited. The earlier seal is lifted. Treat both studies as development data: they can never again serve as an unseen or prospective test. Results and evidence are on the shared findings board described below. Protocols that exclude Partition F still exclude it.
+- **GSE250346 is still sealed.** Do not open, download or summarize its counts or barcodes.
+- **Investigate read-only.** The Phase 4 run is finished, but other cloud work is running. Do not create, stop or delete VMs or disks, write to or delete from GCS, or change IAM without the owner's yes.
 - This is a point-in-time snapshot. Files under `explore/v2/partition_f/` are still changing. Do not edit them in place: signed code digests depend on their bytes.
 
 # Shared findings board
