@@ -180,3 +180,21 @@ Deliverables under `explore/v2/jepa/`:
 ### Phase 3 — Xenium Extension & Decision Gate (`explore/v2/jepa/REPORT.md`)
 - Document all dev metrics, seed stability, collapse diagnostics ($(q, k)$, effective rank of $H$ and $Z$), ablations, and negative findings in `explore/v2/jepa/REPORT.md`.
 - Only after owner review and protocol freeze would reserved folds (3–4) or any external test cohort ever be touched.
+
+---
+
+## 8. Next Goal (Queued After `jepa_cal_v4`): 0-Shot H&E → Spatial Transcriptomics SOTA
+
+Once `jepa_cal_v4` (4-window calibration + `jepa_4win_own` across 3 seeds) finishes and is evaluated:
+
+1. **Benchmark against the real 0-shot frontier (same dev folds 0–2):**
+   - Implement **CGL-Linear** (*Component-Guided Loss*, Sep 2026) on UNI2-h alongside `public_ridge`, `smooth_ridge`, and `STPath` (where cached/available).
+   - Score every 0-shot model on `G_s`, `G_const`, `ΔG_spatial`, `panel_r`, `comp_Δ_id`, and `shuf_r`.
+2. **Whole-slide global context + multi-scale spatial encoder:**
+   - Add a **slide-level global context token / pooled attention** alongside local k-NN attention (`k=32, ≤700 µm`) so the 0-shot model can infer organ/disease baseline (`G_const`) and regional tissue context (`ΔG_spatial`) simultaneously.
+3. **Explicit CGL-style loss decomposition for 0-shot:**
+   - Separate slide-mean composition loss from within-slide centered gene-contrast loss so capacity isn't wasted on global slide offsets.
+4. **Unlabeled H&E Spatial JEPA pretraining (SIGReg + SADL):**
+   - Test whether pretraining the multi-scale H&E Spatial Transformer on unlabeled pathology slides (zero RNA required) before fine-tuning on HEST Visium creates a decisive 0-shot margin over pure supervised training.
+5. **Feed the stronger 0-shot prior back into `DifferentiableSlideCal`:**
+   - Verify whether a SOTA 0-shot prior `q_0` further boosts 4-window `JEPA-Cal` as well.

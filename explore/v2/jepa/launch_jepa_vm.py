@@ -26,7 +26,7 @@ from typing import Dict, List, Sequence
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[2]
 PROJECT = "agrosbio"
-OUT_ROOT = "gs://agrosbio-morphot-data/experiments/jepa_cal_v4"
+OUT_ROOT = "gs://agrosbio-morphot-data/experiments/jepa_cal_v5"
 SERVICE_ACCOUNT = "784323310453-compute@developer.gserviceaccount.com"
 
 # Exact self-contained files bundled onto the VM (read-only copies of metrics & SlideCal).
@@ -135,6 +135,8 @@ def build_gcloud_command(
     max_duration: str = "6h",
     startup_script_path: str = "/tmp/jepa_startup.sh",
     gcloud: str = "gcloud",
+    board_person: str = "bnovey",
+    board_question: str = "",
 ) -> List[str]:
     if not vm_name.startswith("morphot-"):
         raise ValueError("All VMs must be named morphot-* (DATA_STORAGE.md rule 2)")
@@ -166,6 +168,13 @@ def build_gcloud_command(
         "--metadata=install-nvidia-driver=True",
         "--metadata-from-file=startup-script=" + startup_script_path,
     ]
+    labels = []
+    if board_person:
+        labels.append(f"board-person={board_person.lower()}")
+    if board_question:
+        labels.append(f"board-question={board_question.lower()}")
+    if labels:
+        cmd.append("--labels=" + ",".join(labels))
     return cmd
 
 
@@ -181,6 +190,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--ablations", type=str, default="jepa_sadl,supervised_only")
     parser.add_argument("--max-duration", type=str, default="6h")
     parser.add_argument("--out-root", type=str, default=OUT_ROOT)
+    parser.add_argument("--board-person", type=str, default="bnovey")
+    parser.add_argument("--board-question", type=str, default="")
     parser.add_argument("--launch", action="store_true", help="Actually create the GCP VM (needs owner OK)")
     args = parser.parse_args(argv)
 
@@ -204,6 +215,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             max_duration=args.max_duration,
             startup_script_path=str(script_path),
             gcloud=gcloud,
+            board_person=args.board_person,
+            board_question=args.board_question,
         )
         if not args.launch:
             print(f"[DRY RUN] GPU={args.gpu} ({GPU_PRESETS[args.gpu]['approx_usd_hr']}), Spot={use_spot}")

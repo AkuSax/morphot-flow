@@ -242,10 +242,11 @@ class DifferentiableSlideCal(nn.Module):
         self.prog_rank = int(prog_rank)
         self.log_lambda = nn.Parameter(torch.tensor(math.log(float(init_lambda))))
         self.log_tau = nn.Parameter(torch.tensor(math.log(float(init_tau))))
+        # Light EB prior for pooled 4-window slide distribution (separate from per-spot tau).
+        self.log_tau_slide = nn.Parameter(torch.tensor(math.log(5.0)))
         # Learnable mixing weights (constrained via sigmoid / softplus in forward).
         self.raw_img_mix = nn.Parameter(torch.tensor(0.0))   # weight on raw UNI2-h X_img
         self.raw_prog_mix = nn.Parameter(torch.tensor(0.8))  # shrinkage onto top-K gene programs
-        self.bias_scale = nn.Parameter(torch.tensor(1.0))
         self.slope_scale = nn.Parameter(torch.tensor(0.85))
 
     def _build_basis(
@@ -291,37 +292,62 @@ class DifferentiableSlideCal(nn.Module):
 
         return torch.log(p_eb.clamp_min(1e-7)) - log_q0
 
-    def _pooled_slide_shift(
+    def _exact_mle_intercept(
         self,
+        u_a: torch.Tensor,
         comp_logits_0_a: torch.Tensor,
         counts_a: Optional[torch.Tensor],
         y_comp_a: Optional[torch.Tensor],
+        n_iters: int = 6,
     ) -> torch.Tensor:
-        """Pooled Empirical-Bayes slide-mean log-odds shift across all anchor UMIs.
+        """Exact post-softmax multinomial MLE slide intercept b* on the anchor spots.
 
-        Pools raw anchor counts before taking logs so the slide intercept uses the
-        full anchor UMI depth (~100k+ UMIs across 4 windows) instead of averaging
-        per-spot shrunk log-ratios (which under-estimates G_const via per-spot
-        shrinkage and Jensen's inequality).
+        Solves the exact multinomial score equation in float64 via Sinkhorn/IPF:
+            sum_{i in A} w_i * softmax(u_i + b*) == p_slide
+        where p_slide is the pooled Empirical-Bayes composition across all anchor UMIs.
+        Eliminates Jensen's inequality / softmax mean-shift bias on G_const while
+        automatically adjusting for non-representative anchor tissue composition.
         """
-        q0 = F.softmax(comp_logits_0_a.detach().float(), dim=-1)
-        q0_bar = q0.mean(dim=0, keepdim=True).clamp_min(1e-7)
-        tau = self.log_tau.clamp(-2.0, 6.0).exp()
+        na, g = u_a.shape
+        q0_bar = (
+            F.softmax(comp_logits_0_a.detach().double(), dim=-1)
+            .mean(dim=0, keepdim=True)
+            .clamp_min(1e-8)
+        )
+        tau_s = self.log_tau_slide.clamp(-3.0, 5.0).exp().double()
 
         if counts_a is not None:
-            c_tot = counts_a.float().clamp_min(0.0).sum(dim=0, keepdim=True)
-            t_tot = c_tot.sum(dim=-1, keepdim=True)
-            p_slide = (c_tot + tau * q0_bar) / (t_tot + tau).clamp_min(1e-6)
+            c = counts_a.double().clamp_min(0.0)
+            t_i = c.sum(dim=-1, keepdim=True)  # (Na, 1)
+            t_tot = t_i.sum()
+            if float(t_tot.item()) > 1e-3:
+                w_a = t_i / t_tot
+            else:
+                w_a = torch.full((na, 1), 1.0 / max(na, 1), device=u_a.device, dtype=torch.float64)
+            c_tot = c.sum(dim=0, keepdim=True)  # (1, G)
+            p_slide = (c_tot + 0.5 + tau_s * q0_bar) / (
+                t_tot + 0.5 * float(g) + tau_s
+            ).clamp_min(1e-6)
         elif y_comp_a is not None:
-            raw_p = torch.expm1(y_comp_a.float().clamp(0.0, 20.0)).clamp_min(0.0)
-            raw_p = raw_p / raw_p.sum(dim=-1, keepdim=True).clamp_min(1e-6)
+            raw_p = torch.expm1(y_comp_a.double().clamp(0.0, 20.0)).clamp_min(0.0)
+            raw_p = raw_p / raw_p.sum(dim=-1, keepdim=True).clamp_min(1e-8)
+            w_a = torch.full((na, 1), 1.0 / max(na, 1), device=u_a.device, dtype=torch.float64)
             p_bar = raw_p.mean(dim=0, keepdim=True)
-            w = tau / (100.0 * float(y_comp_a.shape[0]) + tau)
-            p_slide = (1.0 - w) * p_bar + w * q0_bar
+            w_eb = tau_s / (100.0 * float(na) + tau_s)
+            p_slide = (1.0 - w_eb) * p_bar + w_eb * q0_bar
         else:
-            return torch.zeros_like(q0_bar)
+            return torch.zeros((1, g), device=u_a.device, dtype=torch.float64)
 
-        return torch.log(p_slide.clamp_min(1e-7)) - torch.log(q0_bar)
+        p_slide = p_slide / p_slide.sum(dim=-1, keepdim=True).clamp_min(1e-8)
+        log_p = torch.log(p_slide.clamp_min(1e-10))
+        u_a64 = u_a.double()
+        b = torch.zeros_like(log_p)
+        for _ in range(n_iters):
+            q_a = F.softmax(u_a64 + b, dim=-1)  # (Na, G)
+            q_bar = (w_a * q_a).sum(dim=0, keepdim=True).clamp_min(1e-10)
+            b = b + (log_p - torch.log(q_bar))
+            b = b - b.mean(dim=-1, keepdim=True)
+        return b
 
     def _shrink_gene_programs(self, res_a: torch.Tensor) -> torch.Tensor:
         """5-line low-rank SVD gene-program shrinkage (shares strength across genes)."""
@@ -377,9 +403,11 @@ class DifferentiableSlideCal(nn.Module):
             return z_img.new_zeros((z_img.shape[0], g))
 
         err_a = self._eb_log_odds_residual(comp_logits_0_a, counts_a, y_comp_a)
-        mean_shift = self._pooled_slide_shift(comp_logits_0_a, counts_a, y_comp_a)  # (1, G)
         if na < 4:
-            return self.bias_scale * mean_shift.expand(z_img.shape[0], -1)
+            b_slide = self._exact_mle_intercept(
+                comp_logits_0_a, comp_logits_0_a, counts_a, y_comp_a
+            )
+            return b_slide.to(z_img.dtype).expand(z_img.shape[0], -1)
 
         res_a = self._shrink_gene_programs(
             (err_a - err_a.mean(dim=0, keepdim=True)).double()
@@ -398,8 +426,13 @@ class DifferentiableSlideCal(nn.Module):
         l_mat = torch.linalg.cholesky(0.5 * (gram_aa + gram_aa.T) + lam * eye)
         dual_w = torch.cholesky_solve(res_a, l_mat)        # (Na, G)
         spatial_shift = (phi @ phi_a.T) @ dual_w           # (N, G)
+        spatial_term = self.slope_scale * spatial_shift.to(z_img.dtype)
 
-        return self.bias_scale * mean_shift + self.slope_scale * spatial_shift.to(z_img.dtype)
+        # Solve exact post-softmax multinomial MLE intercept AFTER adding spatial_term
+        # so anchor UMI-weighted predicted mean composition matches pooled p_slide exactly.
+        u_a = comp_logits_0_a + spatial_term[anchor_idx]
+        b_slide = self._exact_mle_intercept(u_a, comp_logits_0_a, counts_a, y_comp_a)
+        return b_slide.to(z_img.dtype) + spatial_term
 
 
 class MultimodalSpatialJEPA(nn.Module):

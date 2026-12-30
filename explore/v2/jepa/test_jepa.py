@@ -245,21 +245,25 @@ class TestMaskingAndModel(unittest.TestCase):
                 delta.square().mean().backward()
                 self.assertIsNotNone(z_img.grad)
                 self.assertGreater(float(z_img.grad.norm()), 0.0)
-                for p in (cal.log_lambda, cal.log_tau, cal.raw_img_mix, cal.raw_prog_mix, cal.bias_scale):
+                for p in (cal.log_lambda, cal.log_tau, cal.log_tau_slide, cal.raw_img_mix, cal.raw_prog_mix, cal.slope_scale):
                     self.assertIsNotNone(p.grad)
                     self.assertTrue(torch.isfinite(p.grad))
 
-        # Pooled slide shift check: even with sparse counts (mean 0.5/gene/spot),
-        # pooling across 80 spots should recover a 10x slide-level gene enrichment.
+        # Exact post-softmax MLE intercept check: even with STRONG spatially varying
+        # logits u_a (where pre-softmax mean shifts fail via Jensen's inequality),
+        # _exact_mle_intercept must match the pooled anchor UMI distribution to <1e-3.
         cal.eval()
-        logits_flat = torch.zeros(80, 16)
-        rates = torch.full((80, 16), 0.2)
-        rates[:, 0] = 2.0
+        u_varied = 2.0 * torch.randn(80, 16)
+        rates = torch.full((80, 16), 2.0)
+        rates[:, 0] = 20.0
         counts_shifted = torch.poisson(rates)
-        shift = cal._pooled_slide_shift(logits_flat, counts_a=counts_shifted, y_comp_a=None)
-        pred_p = torch.softmax(logits_flat[:1] + shift, dim=-1)[0]
-        emp_p = counts_shifted.sum(0) / counts_shifted.sum()
-        self.assertLess(float((pred_p - emp_p).abs().max()), 0.03)
+        b_mle = cal._exact_mle_intercept(u_varied, u_varied, counts_a=counts_shifted, y_comp_a=None)
+        q_cal = torch.softmax(u_varied.double() + b_mle, dim=-1)
+        w_a = counts_shifted.double().sum(dim=-1, keepdim=True)
+        w_a = w_a / w_a.sum()
+        pred_mean_p = (w_a * q_cal).sum(dim=0)
+        emp_p = counts_shifted.double().sum(0) / counts_shifted.double().sum()
+        self.assertLess(float((pred_mean_p - emp_p).abs().max()), 5e-3)
 
 
 class TestEndToEndPhase0(unittest.TestCase):

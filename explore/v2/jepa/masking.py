@@ -185,6 +185,8 @@ def select_physical_windows(
     method: str = "v_optimal",
     ridge_reg: float = 1e-2,
     seed: int = 0,
+    scale_invariant: bool = False,
+    include_intercept: bool = False,
 ) -> np.ndarray:
     """Select `num_windows` non-overlapping physical windows from `acq_idx`.
 
@@ -239,10 +241,22 @@ def select_physical_windows(
     if x.shape[1] > 64 and x.shape[0] > 64:
         _, _, vt = np.linalg.svd(x, full_matrices=False)
         x = x @ vt[:64].T
+    if scale_invariant:
+        # Normalize feature scale so ridge_reg is invariant to unit-norm vs raw UNI2-h norms.
+        rms = float(np.sqrt(np.mean(np.sum(x * x, axis=1))) + 1e-8)
+        x = x / rms
+    if include_intercept:
+        # Append constant column so V-optimal design jointly minimizes slide-mean (G_const)
+        # AND within-slide spatial slope (ΔG_spatial) estimation variance.
+        x = np.concatenate([np.ones((len(x), 1), dtype=np.float64), x], axis=1)
     d = x.shape[1]
     xt = x[test_idx]
     target_cov = (xt.T @ xt) / max(len(xt), 1)
-    gram = ridge_reg * np.eye(d, dtype=np.float64)
+    if scale_invariant:
+        eff_reg = max(float(ridge_reg) * float(np.trace(target_cov)) / max(d, 1), 1e-6)
+    else:
+        eff_reg = float(ridge_reg)
+    gram = eff_reg * np.eye(d, dtype=np.float64)
 
     chosen_centers = []
     picked = []

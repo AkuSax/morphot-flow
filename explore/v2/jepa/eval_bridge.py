@@ -532,7 +532,10 @@ def evaluate_slidecal_ladder(
                 num_windows=int(nw),
                 window_radius_um=window_radius_um,
                 method="v_optimal",
+                ridge_reg=0.05,
                 seed=spec["slide_idx"],
+                scale_invariant=True,
+                include_intercept=True,
             )
             jepa_own = predict_slide_jepa(model, slide, anchor_idx=win_own, device=device)[test_idx]
             jepa_bucket[f"jepa_{nw}win_own"].append(
