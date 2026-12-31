@@ -6,13 +6,17 @@ This guide documents the December 2026 GCP spend audit and the concrete rules fo
 
 ---
 
-## 1. Project Separation: Use `hande-519404` for New H&E / MorphOT Runs
+## 1. Full Migration Off `agrosbio` → `hande-519404`
 
-Per board decision `X20261231-2d6974`:
+Per updated owner decision (`Bnovey`, 2026-12-31):
 
-- **All new Akul (`AkuSax` / `as22836@nyu.edu`) H&E and MorphOT VM launches MUST use `--project=hande-519404`** (display name `HandE`, `$500/month` budget cap).
-- **Shared data bucket stays the same:** `1055931643914-compute@developer.gserviceaccount.com` already has `roles/storage.objectAdmin` on `gs://agrosbio-morphot-data`. Running in **`us-central1`** gives **$0 GCS egress**.
-- **`agrosbio`** is reserved for Bowman's runs once existing `morphot-d016-*` workers finish.
+- **Move EVERYTHING for H&E / MorphOT off `agrosbio` and onto `--project=hande-519404`** (both Bowman's and Akul's runs — no new MorphOT/H&E VMs on `agrosbio`).
+- **Budget cap:** `$500/month` on `hande-519404` (alerts at `$250`, `$450`, `$500`; note GCP budgets alert only and do not auto-stop VMs).
+- **Current `hande-519404` `us-central1` GPU quotas:**
+  - `NVIDIA_A100_80GB_GPUS = 0` & `PREEMPTIBLE_NVIDIA_A100_80GB_GPUS = 0` (80 GB A100s are blocked at the quota level).
+  - `PREEMPTIBLE_NVIDIA_A100_GPUS = 16`, `NVIDIA_A100_GPUS = 1`, `NVIDIA_L4_GPUS = 8`, `PREEMPTIBLE_NVIDIA_L4_GPUS = 8`.
+  - **Note:** `A2_CPUS` is currently `12` (= max 1× `a2-highgpu-1g` at a time); request an `A2_CPUS` increase to `48`–`96` (4–8 workers) if parallel Spot A100s are needed.
+- **Data bucket transition:** `1055931643914-compute@developer.gserviceaccount.com` already has `roles/storage.objectAdmin` on `gs://agrosbio-morphot-data` ($0 same-region egress in `us-central1`). Once the existing `morphot-d016-*` VMs finish on `agrosbio`, copy `gs://agrosbio-morphot-data` to a bucket in `hande-519404` (`us-central1`, $0 transfer egress) and decommission MorphOT storage/VMs on `agrosbio`.
 
 ---
 
