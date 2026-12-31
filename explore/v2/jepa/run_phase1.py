@@ -23,12 +23,12 @@ import numpy as np
 import torch
 
 try:
-    from .eval_bridge import evaluate_slidecal_ladder, precompute_fold_baselines
+    from .eval_bridge import SCORER_VERSION, evaluate_slidecal_ladder, precompute_fold_baselines
     from .hest_loader import ALLOWED_DEV_FOLDS, DEFAULT_MANIFEST, load_hest_dev_slides
     from .model import JEPAConfig, MultimodalSpatialJEPA
     from .train import SlideSample, TrainConfig, make_synthetic_cohort, train_model
 except ImportError:
-    from eval_bridge import evaluate_slidecal_ladder, precompute_fold_baselines
+    from eval_bridge import SCORER_VERSION, evaluate_slidecal_ladder, precompute_fold_baselines
     from hest_loader import ALLOWED_DEV_FOLDS, DEFAULT_MANIFEST, load_hest_dev_slides
     from model import JEPAConfig, MultimodalSpatialJEPA
     from train import SlideSample, TrainConfig, make_synthetic_cohort, train_model
@@ -146,30 +146,62 @@ def run_phase1(
     dev = auto_device(device)
     out_dir = Path(out_dir)
     done_dir = out_dir / "done"
+    base_dir = out_dir / "baselines"
+    weights_dir = out_dir / "weights"
     done_dir.mkdir(parents=True, exist_ok=True)
+    base_dir.mkdir(parents=True, exist_ok=True)
+    weights_dir.mkdir(parents=True, exist_ok=True)
 
     folds = sorted({fold_map[s.slide_id] for s in slides})
     img_dim = int(slides[0].x_img.shape[1])
     n_genes = int(slides[0].counts.shape[1])
 
-    # Precompute fair CV-tuned linear baselines & 4-window SlideCal ONCE per fold (~3x faster!).
+    # Precompute (or load cached) fair CV-tuned linear baselines & 4-window SlideCal ONCE per fold.
     win_radius = 300.0 if run_mode == "dev" else 220.0
     fold_baselines: Dict[int, Dict] = {}
     for val_fold in folds:
         tr_f = [s for s in slides if fold_map[s.slide_id] != val_fold]
         va_f = [s for s in slides if fold_map[s.slide_id] == val_fold]
         if tr_f and va_f:
+            val_ids = [s.slide_id for s in va_f]
+            b_path = base_dir / f"fold{val_fold}.pt"
+            loaded = None
+            if b_path.is_file():
+                try:
+                    cand = torch.load(b_path, map_location="cpu", weights_only=False)
+                    if (
+                        isinstance(cand, dict)
+                        and cand.get("scorer_version") == SCORER_VERSION
+                        and cand.get("val_slide_ids") == val_ids
+                        and float(cand.get("win_radius", -1.0)) == float(win_radius)
+                    ):
+                        loaded = cand
+                except Exception:
+                    loaded = None
+
             t_b = time.time()
-            fold_baselines[val_fold] = precompute_fold_baselines(
-                train_slides=tr_f,
-                test_slides=va_f,
-                window_counts=(4,),
-                window_radius_um=win_radius,
-                guard_um=200.0,
-            )
+            if loaded is not None:
+                fold_baselines[val_fold] = loaded
+                tag = "[baselines-cache]"
+            else:
+                fb = precompute_fold_baselines(
+                    train_slides=tr_f,
+                    test_slides=va_f,
+                    window_counts=(4,),
+                    window_radius_um=win_radius,
+                    guard_um=200.0,
+                )
+                fb["val_slide_ids"] = val_ids
+                fb["win_radius"] = float(win_radius)
+                tmp_b = b_path.with_suffix(".pt.tmp")
+                torch.save(fb, tmp_b)
+                os.replace(tmp_b, b_path)
+                fold_baselines[val_fold] = fb
+                tag = "[baselines]"
+
             bs = fold_baselines[val_fold]["baseline_summary"]
             print(
-                f"[baselines] fold={val_fold} ({time.time() - t_b:.1f}s) "
+                f"{tag} fold={val_fold} ({time.time() - t_b:.1f}s) "
                 f"alpha_pub={fold_baselines[val_fold]['alpha_public']:.0f} | "
                 f"pub r={bs['public_ridge']['panel_r']:+.4f} | "
                 f"slidecal4 r={bs['slidecal_4win']['panel_r']:+.4f} "
@@ -189,9 +221,15 @@ def run_phase1(
                 ckpt_path = done_dir / f"{mode}_fold{val_fold}_seed{seed}.json"
                 if ckpt_path.is_file():
                     rec = json.loads(ckpt_path.read_text(encoding="utf-8"))
-                    records.append(rec)
-                    print(f"[resume] {ckpt_path.name}", flush=True)
-                    continue
+                    if rec.get("scorer_version") == SCORER_VERSION:
+                        records.append(rec)
+                        print(f"[resume] {ckpt_path.name}", flush=True)
+                        continue
+                    print(
+                        f"[ignore-legacy] {ckpt_path.name} "
+                        f"(got scorer_version={rec.get('scorer_version')!r}, need {SCORER_VERSION!r})",
+                        flush=True,
+                    )
 
                 t0 = time.time()
                 jcfg = JEPAConfig(
@@ -224,7 +262,7 @@ def run_phase1(
                     device=dev,
                 )
                 hist = train_model(model, train_slides, tcfg)
-                ladder = evaluate_slidecal_ladder(
+                ladder, per_slide = evaluate_slidecal_ladder(
                     model=model,
                     train_slides=train_slides,
                     test_slides=val_slides,
@@ -233,8 +271,31 @@ def run_phase1(
                     guard_um=200.0,
                     device=dev,
                     baseline_cache=fold_baselines[val_fold],
+                    return_per_slide=True,
                 )
+
+                # Save compact float16 weights for independent replay/auditing without retraining.
+                w_path = weights_dir / f"{mode}_fold{val_fold}_seed{seed}.pt"
+                tmp_w = w_path.with_suffix(".pt.tmp")
+                state_f16 = {
+                    k: (v.detach().cpu().half() if v.is_floating_point() else v.detach().cpu())
+                    for k, v in model.state_dict().items()
+                }
+                torch.save(
+                    {
+                        "scorer_version": SCORER_VERSION,
+                        "mode": mode,
+                        "fold": int(val_fold),
+                        "seed": int(seed),
+                        "jcfg": jcfg.__dict__,
+                        "state_dict": state_f16,
+                    },
+                    tmp_w,
+                )
+                os.replace(tmp_w, w_path)
+
                 rec = {
+                    "scorer_version": SCORER_VERSION,
                     "mode": mode,
                     "fold": int(val_fold),
                     "seed": int(seed),
@@ -243,6 +304,8 @@ def run_phase1(
                     "elapsed_sec": round(time.time() - t0, 2),
                     "final_epoch": hist[-1],
                     "ladder": ladder,
+                    "per_slide": per_slide,
+                    "weights_file": f"weights/{w_path.name}",
                 }
                 _atomic_write_json(ckpt_path, rec)
                 records.append(rec)
@@ -258,6 +321,7 @@ def run_phase1(
                 )
 
     meta = {
+        "scorer_version": SCORER_VERSION,
         "run_mode": run_mode,
         "device": dev,
         "n_slides": len(slides),

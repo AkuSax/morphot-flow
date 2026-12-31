@@ -267,6 +267,24 @@ class TestMaskingAndModel(unittest.TestCase):
 
 
 class TestEndToEndPhase0(unittest.TestCase):
+    def test_constant_prediction_has_zero_spatial_gain(self) -> None:
+        """Regression test (F20261230-4d0159): constant predictions must give delta_G_spatial == 0."""
+        g = 1321
+        row = np.ones(g, dtype=np.float64)
+        row[0] = 1320.0
+        rates = np.tile(row, (6, 1))
+        counts = rates.copy()
+        counts[:, 1] += np.arange(6, dtype=np.float64)  # unequal depths across spots
+        p_ref = np.full(g, 1.0 / g, dtype=np.float64)
+
+        res = evaluate_predictions(counts, rates, p_ref)
+        q = rates / rates.sum(axis=1, keepdims=True)
+        direct_g_s = float((counts * np.log(q / p_ref[None, :])).sum() / counts.sum())
+
+        self.assertAlmostEqual(res["G_s"], direct_g_s, delta=1e-12)
+        self.assertAlmostEqual(res["G_const"], direct_g_s, delta=1e-12)
+        self.assertAlmostEqual(res["delta_G_spatial"], 0.0, delta=1e-12)
+
     def test_training_all_modes_and_slidecal_ladder(self) -> None:
         slides = make_synthetic_cohort(
             n_studies=4, slides_per_study=2, grid_side=10, img_dim=32, n_genes=12, seed=42

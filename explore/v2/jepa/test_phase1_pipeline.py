@@ -98,11 +98,22 @@ class TestPhase1RunnerAndLauncher(unittest.TestCase):
 
             payload = json.loads(res_path.read_text(encoding="utf-8"))
             self.assertEqual(set(payload["summary"].keys()), {"jepa_sadl", "supervised_only"})
-            # 3 folds x 2 modes x 1 seed = 6 atomic checkpoint files.
+            # 3 folds x 2 modes x 1 seed = 6 atomic checkpoint files + weights + 3 cached baselines.
             done_files = list((out_dir / "done").glob("*.json"))
             self.assertEqual(len(done_files), 6)
+            self.assertEqual(len(list((out_dir / "weights").glob("*.pt"))), 6)
+            self.assertEqual(len(list((out_dir / "baselines").glob("fold*.pt"))), 3)
+            sample_rec = json.loads(done_files[0].read_text(encoding="utf-8"))
+            self.assertEqual(sample_rec.get("scorer_version"), "v2_no_qconst_floor")
+            self.assertTrue(len(sample_rec.get("per_slide", [])) > 0)
 
-            # Re-running with the same --out should resume cleanly from done/ checkpoints.
+            # Corrupt one checkpoint to look like a legacy (pre-fix) checkpoint; resume must recompute it.
+            legacy_path = done_files[0]
+            legacy_obj = json.loads(legacy_path.read_text(encoding="utf-8"))
+            legacy_obj.pop("scorer_version", None)
+            legacy_path.write_text(json.dumps(legacy_obj), encoding="utf-8")
+
+            # Re-running with the same --out should resume valid checkpoints & recompute legacy ones.
             rc2 = run_phase1_main(
                 [
                     "--mode",
@@ -120,6 +131,8 @@ class TestPhase1RunnerAndLauncher(unittest.TestCase):
                 ]
             )
             self.assertEqual(rc2, 0)
+            repaired = json.loads(legacy_path.read_text(encoding="utf-8"))
+            self.assertEqual(repaired.get("scorer_version"), "v2_no_qconst_floor")
 
     def test_launcher_l4_and_t4_dry_run_bundle_under_limit(self) -> None:
         script = build_startup_script(epochs=40, d_model=256)

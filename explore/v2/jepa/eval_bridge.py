@@ -53,6 +53,7 @@ _SLIDECAL = _load_module(
 )
 
 # Log-spaced ridge and SlideCal grids spanning both 32-d synthetic and 1536-d real UNI2-h.
+SCORER_VERSION: str = "v2_no_qconst_floor"
 RIDGE_ALPHAS: Tuple[float, ...] = (10.0, 100.0, 1e3, 1e4, 1e5)
 SLIDECAL_SCALES: Tuple[float, ...] = (
     0.0, 1e-6, 5e-6, 1.4e-5, 5e-5, 2e-4, 1e-3, 5e-3, 2e-2, 1e-1
@@ -125,9 +126,11 @@ def evaluate_predictions(
 
     # Spatial specificity diagnostic (PHASE4_PROTOCOL_V2.md §5):
     # Replace each spot's predicted composition with the unweighted slide mean composition.
+    # Pass probability matrix q_const directly (no 1e-3 rate floor on probabilities,
+    # which would flatten rare genes < 1/G and inflate delta_G_spatial on constant predictions).
     q = _P3_METRICS.fractions(rates)
     q_const = np.broadcast_to(q.mean(axis=0, keepdims=True), q.shape).copy()
-    g_const, _ = _P3_METRICS.gain(c, np.clip(q_const, 1e-3, None), p_ref)
+    g_const, _ = _P3_METRICS.gain(c, q_const, p_ref)
     delta_g_spatial = float(g_s - g_const)
 
     # Pure-composition correlation (panel_r) — completely independent of total mass.
@@ -435,6 +438,8 @@ def precompute_fold_baselines(
         slide_specs.append(
             {
                 "slide_idx": s_idx,
+                "slide_id": slide.slide_id,
+                "study_id": slide.study_id,
                 "acq_idx": acq_idx,
                 "test_idx": test_idx,
                 "win_map": win_map,
@@ -450,11 +455,13 @@ def precompute_fold_baselines(
         for arm, rows in bucket.items()
     }
     return {
+        "scorer_version": SCORER_VERSION,
         "p_ref": p_ref,
         "alpha_public": alpha_pub,
         "alpha_smooth": alpha_sm,
         "window_counts": list(window_counts),
         "baseline_summary": baseline_summary,
+        "baseline_per_slide": bucket,
         "slide_specs": slide_specs,
     }
 
@@ -469,7 +476,8 @@ def evaluate_slidecal_ladder(
     guard_um: float = 200.0,
     device: str = "cpu",
     baseline_cache: Optional[Dict] = None,
-) -> Dict[str, Dict[str, float]]:
+    return_per_slide: bool = False,
+):
     """Head-to-head 4-window benchmark: SlideCal vs JEPA-Cal (same windows & JEPA's own picks)."""
     if window_counts is None:
         window_counts = (int(num_windows),)
@@ -549,4 +557,26 @@ def evaluate_slidecal_ladder(
             if rows
             else {}
         )
-    return summary
+    if not return_per_slide:
+        return summary
+
+    keep_keys = ("G_s", "G_const", "delta_G_spatial", "panel_r", "comp_delta_id_res", "shuf_r")
+    base_ps = baseline_cache.get("baseline_per_slide", {})
+    per_slide: List[Dict] = []
+    for idx, spec in enumerate(baseline_cache["slide_specs"]):
+        slide = test_slides[spec["slide_idx"]]
+        arms_row: Dict[str, Dict[str, float]] = {}
+        for arm, rows in base_ps.items():
+            if idx < len(rows):
+                arms_row[arm] = {k: round(float(rows[idx][k]), 6) for k in keep_keys if k in rows[idx]}
+        for arm, rows in jepa_bucket.items():
+            if idx < len(rows):
+                arms_row[arm] = {k: round(float(rows[idx][k]), 6) for k in keep_keys if k in rows[idx]}
+        per_slide.append(
+            {
+                "slide_id": spec.get("slide_id", slide.slide_id),
+                "study_id": spec.get("study_id", slide.study_id),
+                "arms": arms_row,
+            }
+        )
+    return summary, per_slide

@@ -26,7 +26,7 @@ from typing import Dict, List, Sequence
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[2]
 PROJECT = "agrosbio"
-OUT_ROOT = "gs://agrosbio-morphot-data/experiments/jepa_cal_v5"
+OUT_ROOT = "gs://agrosbio-morphot-data/experiments/jepa_cal_v5_clean"
 SERVICE_ACCOUNT = "784323310453-compute@developer.gserviceaccount.com"
 
 # Exact self-contained files bundled onto the VM (read-only copies of metrics & SlideCal).
@@ -104,11 +104,13 @@ python3 -m pip install --quiet anndata gcsfs scipy
 export PYTHONPATH=/opt/morphot-jepa
 export PYTORCH_ALLOC_CONF=expandable_segments:True
 
-# Pull any prior Spot checkpoints to resume cleanly
+# Pull any prior Spot checkpoints, cached baselines, and weights to resume cleanly
 gcloud storage rsync --recursive "{out_root}/out/done" /opt/morphot-jepa/out/done || true
+gcloud storage rsync --recursive "{out_root}/out/baselines" /opt/morphot-jepa/out/baselines || true
+gcloud storage rsync --recursive "{out_root}/out/weights" /opt/morphot-jepa/out/weights || true
 
 # Background sync loop every 60s so Spot preemption loses at most one checkpoint & logs stay live
-(while true; do sleep 60; gcloud storage rsync --recursive /opt/morphot-jepa/out/done "{out_root}/out/done" || true; gcloud storage cp /opt/morphot-jepa/logs/startup.log "{out_root}/logs/startup.log" || true; done) &
+(while true; do sleep 60; gcloud storage rsync --recursive /opt/morphot-jepa/out/done "{out_root}/out/done" || true; gcloud storage rsync --recursive /opt/morphot-jepa/out/baselines "{out_root}/out/baselines" || true; gcloud storage rsync --recursive /opt/morphot-jepa/out/weights "{out_root}/out/weights" || true; gcloud storage cp /opt/morphot-jepa/logs/startup.log "{out_root}/logs/startup.log" || true; done) &
 SYNC_PID=$!
 
 python3 -u -m explore.v2.jepa.run_phase1 \\
