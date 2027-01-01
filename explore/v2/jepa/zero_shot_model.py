@@ -54,6 +54,7 @@ class ZeroShotJEPAConfig:
     head_width: int = 256
     dropout: float = 0.15
     macro_dropout: float = 0.25
+    micro_lin_dropout: float = 0.35
     stop_grad_target: bool = True
 
 
@@ -246,9 +247,16 @@ class ZeroShotSpatialJEPA(nn.Module):
         )
 
         # 5. Component-Guided Multinomial Readout:
-        #    (a) Macro slide baseline head b_slide(X_img): regularized linear skip + nonlinear MLP
+        #    (a) Macro slide baseline head b_slide = log(p_ref) + delta_b(X_img):
+        #        Anchored at the fold's empirical source prior `p_ref` with a low-rank skip +
+        #        regularized MLP so ~12 training studies cannot overfit `G_const`.
+        self.register_buffer("log_p_ref", torch.zeros(1, cfg.n_genes))
+        macro_rank = min(64, cfg.head_width)
         self.macro_drop = nn.Dropout(cfg.macro_dropout)
-        self.macro_linear = nn.Linear(cfg.img_dim, cfg.n_genes)
+        self.macro_linear = nn.Sequential(
+            nn.Linear(cfg.img_dim, macro_rank, bias=False),
+            nn.Linear(macro_rank, cfg.n_genes),
+        )
         self.macro_mlp = nn.Sequential(
             nn.Linear(2 * cfg.img_dim + cfg.d_model, cfg.head_width),
             nn.LayerNorm(cfg.head_width),
@@ -256,7 +264,19 @@ class ZeroShotSpatialJEPA(nn.Module):
             nn.Dropout(cfg.macro_dropout),
             nn.Linear(cfg.head_width, cfg.n_genes),
         )
-        #    (b) Micro within-slide spatial contrast head Delta_i(Z_hat_0, g_slide) (zero-mean)
+        # Small-scale init on residual macro/micro outputs so epoch 0 starts cleanly near p_ref.
+        nn.init.normal_(self.macro_linear[-1].weight, std=0.01)
+        nn.init.zeros_(self.macro_linear[-1].bias)
+        nn.init.normal_(self.macro_mlp[-1].weight, std=0.01)
+        nn.init.zeros_(self.macro_mlp[-1].bias)
+
+        #    (b) Micro within-slide spatial contrast head Delta_i (zero-mean):
+        #        1) Full-rank bottleneck-free linear skip from [x_c, x_nbr_c] (strict superset
+        #           of CGL-Linear & CGL-Smooth, avoiding rank-256 bottleneck on 1321 genes).
+        #        2) Multi-scale nonlinear Spatial JEPA contrast head on [Z_hat_0, g_slide].
+        self.micro_lin_drop = nn.Dropout(cfg.micro_lin_dropout)
+        self.micro_linear = nn.Linear(2 * cfg.img_dim, cfg.n_genes, bias=False)
+        nn.init.normal_(self.micro_linear.weight, std=0.005)
         self.micro_head = nn.Sequential(
             nn.Linear(cfg.d_proj + cfg.d_model, cfg.head_width),
             nn.LayerNorm(cfg.head_width),
@@ -264,6 +284,17 @@ class ZeroShotSpatialJEPA(nn.Module):
             nn.Dropout(cfg.dropout),
             nn.Linear(cfg.head_width, cfg.n_genes),
         )
+        nn.init.normal_(self.micro_head[-1].weight, std=0.01)
+        nn.init.zeros_(self.micro_head[-1].bias)
+        # Per-slide heterogeneity gate in (0, 2), initialized to exact 1.0 so homogeneous
+        # slides can automatically damp noisy spatial amplitudes while heterogeneous slides keep full signal.
+        self.slide_gate = nn.Sequential(
+            nn.Linear(cfg.d_model, 32),
+            nn.GELU(),
+            nn.Linear(32, 1),
+        )
+        nn.init.zeros_(self.slide_gate[-1].weight)
+        nn.init.zeros_(self.slide_gate[-1].bias)
         # Learnable positive spatial amplitude scale initialized smoothly near ~0.7
         self.raw_alpha_spatial = nn.Parameter(torch.tensor(math.log(math.expm1(0.7))))
 
@@ -273,6 +304,15 @@ class ZeroShotSpatialJEPA(nn.Module):
             nn.GELU(),
             nn.Linear(cfg.head_width, 1),
         )
+
+    def set_p_ref(self, p_ref: torch.Tensor) -> None:
+        """Anchor `b_slide` at the training fold's pooled gene prior `p_ref` (zero leakage)."""
+        p = torch.as_tensor(p_ref, dtype=torch.float32, device=self.log_p_ref.device).reshape(1, -1)
+        p = p.clamp_min(1e-10)
+        p = p / p.sum(dim=-1, keepdim=True)
+        log_p = torch.log(p)
+        log_p = log_p - log_p.mean(dim=-1, keepdim=True)
+        self.log_p_ref.copy_(log_p)
 
     @property
     def alpha_spatial(self) -> torch.Tensor:
@@ -286,6 +326,7 @@ class ZeroShotSpatialJEPA(nn.Module):
         graph: Optional[SpatialGraph] = None,
         compute_targets: bool = False,
         tau_override: Optional[float] = None,
+        tau_macro_override: Optional[float] = None,
     ) -> Dict[str, torch.Tensor]:
         if graph is None:
             graph = build_knn_graph(
@@ -298,21 +339,33 @@ class ZeroShotSpatialJEPA(nn.Module):
         z_img = self.img_projector(h_img)
         z_hat_0 = self.predictor(z_img=z_img, graph=graph)
 
-        # 2. Macro slide baseline b_slide: (1, G)
+        # 2. Macro slide baseline b_slide = log(p_ref) + tau_m * b_slide_delta: (1, G)
         macro_in = torch.cat([x_mean, x_std, g_slide], dim=-1)
-        b_slide = self.macro_linear(self.macro_drop(x_mean)) + self.macro_mlp(macro_in)
-        b_slide = b_slide - b_slide.mean(dim=-1, keepdim=True)
+        b_slide_delta = self.macro_linear(self.macro_drop(x_mean)) + self.macro_mlp(macro_in)
+        b_slide_delta = b_slide_delta - b_slide_delta.mean(dim=-1, keepdim=True)
+        tau_m = 1.0 if tau_macro_override is None else float(tau_macro_override)
+        b_slide = self.log_p_ref + tau_m * b_slide_delta
 
         # 3. Micro zero-mean within-slide spatial contrast Delta_i: (N, G)
+        #    Combine full-rank centered [x_c, x_nbr_c] linear skip + multi-scale JEPA nonlinear head.
+        xf = x_img.float()
+        x_c = xf - x_mean if xf.shape[0] > 1 else torch.zeros_like(xf)
+        nbr_x = x_c[graph.knn_idx]  # (N, k, img_dim)
+        nbr_w = graph.knn_valid.float().unsqueeze(-1)  # (N, k, 1)
+        x_nbr_c = (nbr_x * nbr_w).sum(dim=1) / nbr_w.sum(dim=1).clamp_min(1.0)
+        delta_lin = self.micro_linear(self.micro_lin_drop(torch.cat([x_c, x_nbr_c], dim=-1)))
+
         g_exp = g_slide.expand(z_hat_0.shape[0], -1)
-        raw_delta = self.micro_head(torch.cat([z_hat_0, g_exp], dim=-1))
+        delta_net = self.micro_head(torch.cat([z_hat_0, g_exp], dim=-1))
+        raw_delta = delta_lin + delta_net
         if raw_delta.shape[0] > 1:
             delta_logits = raw_delta - raw_delta.mean(dim=0, keepdim=True)
         else:
             delta_logits = torch.zeros_like(raw_delta)
 
+        gate = 2.0 * torch.sigmoid(self.slide_gate(g_slide))  # (1, 1) in (0, 2)
         alpha = self.alpha_spatial if tau_override is None else (self.alpha_spatial * float(tau_override))
-        scaled_delta = alpha * delta_logits
+        scaled_delta = (alpha * gate) * delta_logits
         comp_logits = b_slide + scaled_delta
 
         pred_probs = F.softmax(comp_logits, dim=-1)
@@ -325,6 +378,8 @@ class ZeroShotSpatialJEPA(nn.Module):
             "z_hat_0": z_hat_0,
             "g_slide": g_slide,
             "b_slide": b_slide,
+            "b_slide_delta": b_slide_delta,
+            "slide_gate": gate,
             "delta_logits": delta_logits,
             "scaled_delta": scaled_delta,
             "comp_logits": comp_logits,
@@ -363,16 +418,20 @@ class CGLMultinomialLoss(nn.Module):
         w_within: float = 1.0,
         w_joint: float = 0.5,
         w_corr: float = 0.25,
+        w_cp_mse: float = 0.0,
         w_orth: float = 0.15,
         w_mass: float = 0.5,
+        w_gate_reg: float = 0.0,
     ) -> None:
         super().__init__()
         self.w_macro = float(w_macro)
         self.w_within = float(w_within)
         self.w_joint = float(w_joint)
         self.w_corr = float(w_corr)
+        self.w_cp_mse = float(w_cp_mse)
         self.w_orth = float(w_orth)
         self.w_mass = float(w_mass)
+        self.w_gate_reg = float(w_gate_reg)
 
     @staticmethod
     def _equal_mult_nll(logits: torch.Tensor, c: torch.Tensor, t_panel: torch.Tensor) -> torch.Tensor:
@@ -391,6 +450,7 @@ class CGLMultinomialLoss(nn.Module):
         pred_mass: torch.Tensor,
         counts: torch.Tensor,
         totals: Optional[torch.Tensor] = None,
+        slide_gate: Optional[torch.Tensor] = None,
     ) -> Tuple[torch.Tensor, Dict[str, float]]:
         c = counts.float().clamp_min(0.0)
         t_panel = c.sum(dim=1)
@@ -412,12 +472,13 @@ class CGLMultinomialLoss(nn.Module):
         # 3. Joint end-to-end multinomial NLL
         loss_joint = self._equal_mult_nll(comp_logits, c, t_panel)
 
-        # 4. Within-slide positive gene correlation + density-orthogonalization on q_within
+        # 4. Within-slide positive gene correlation, equal-gene CP10K MSE & density-orthogonalization
         q_within = F.softmax(within_logits, dim=-1)
         u = torch.log1p(1e4 * q_within)
         v = torch.log1p(1e4 * c / t_panel.unsqueeze(1).clamp_min(1.0))
         u_c = u - u.mean(dim=0, keepdim=True)
         v_c = v - v.mean(dim=0, keepdim=True)
+        loss_cp_mse = F.mse_loss(u_c, v_c) if self.w_cp_mse > 0.0 else comp_logits.new_zeros(())
         u_n = u_c.norm(dim=0)
         v_n = v_c.norm(dim=0)
         active = (u_n > 1e-6) & (v_n > 1e-6)
@@ -441,7 +502,13 @@ class CGLMultinomialLoss(nn.Module):
             loss_corr = comp_logits.new_zeros(())
             loss_orth = comp_logits.new_zeros(())
 
-        # 5. Decoupled total RNA mass loss
+        # 5. Gentle centering prior on slide_gate so training amplitudes don't drift upward
+        if slide_gate is not None and self.w_gate_reg > 0.0:
+            loss_gate = (slide_gate.float() - 1.0).square().mean()
+        else:
+            loss_gate = comp_logits.new_zeros(())
+
+        # 6. Decoupled total RNA mass loss
         t_true = t_panel if totals is None else totals.float().reshape(-1)
         loss_mass = F.mse_loss(
             torch.log1p(pred_mass.float().reshape(-1).clamp_min(1e-4)),
@@ -453,15 +520,19 @@ class CGLMultinomialLoss(nn.Module):
             + self.w_within * loss_within
             + self.w_joint * loss_joint
             + self.w_corr * loss_corr
+            + self.w_cp_mse * loss_cp_mse
             + self.w_orth * loss_orth
             + self.w_mass * loss_mass
+            + self.w_gate_reg * loss_gate
         )
         stats = {
             "loss_macro": float(loss_macro.detach().cpu()),
             "loss_within": float(loss_within.detach().cpu()),
             "loss_joint": float(loss_joint.detach().cpu()),
             "loss_corr": float(loss_corr.detach().cpu()),
+            "loss_cp_mse": float(loss_cp_mse.detach().cpu()),
             "loss_orth": float(loss_orth.detach().cpu()),
             "loss_mass": float(loss_mass.detach().cpu()),
+            "loss_gate": float(loss_gate.detach().cpu()),
         }
         return total, stats
