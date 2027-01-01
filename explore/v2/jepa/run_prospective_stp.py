@@ -235,7 +235,7 @@ def extract_uni2h_features_for_cohort(
             with h5py.File(g_dir / f"{sid}.h5", "r") as gf:
                 xg = np.asarray(gf["features"][:], dtype=np.float16)
 
-        # 2. Target 3x3 sub-crops (N, 9, 1536)
+        # 2. Target 3x3 sub-crops (N, 9, 1536) — GPU bilinear resize for 3-4x faster extraction
         if not (t_dir / f"{sid}.h5").is_file():
             ch, cw = h_px // 3, w_px // 3
             xt = np.empty((n_spots, 9, 1536), dtype=np.float16)
@@ -243,17 +243,17 @@ def extract_uni2h_features_for_cohort(
             for s in range(0, n_spots, chunk_spots):
                 e = min(n_spots, s + chunk_spots)
                 c = e - s
+                full_gpu = torch.from_numpy(imgs[s:e]).to(dev, non_blocking=True).permute(0, 3, 1, 2).float() / 255.0
                 sub_list = []
                 for r_i in range(3):
                     for c_i in range(3):
                         r0, c0 = r_i * ch, c_i * cw
                         r1 = h_px if r_i == 2 else (r_i + 1) * ch
                         c1 = w_px if c_i == 2 else (c_i + 1) * cw
-                        crop = torch.from_numpy(imgs[s:e, r0:r1, c0:c1, :]).permute(0, 3, 1, 2).float() / 255.0
-                        crop = F.interpolate(crop, size=(224, 224), mode="bilinear", align_corners=False)
+                        crop = F.interpolate(full_gpu[:, :, r0:r1, c0:c1], size=(224, 224), mode="bilinear", align_corners=False)
                         sub_list.append(crop)
                 # Stack (c, 9, 3, 224, 224) -> (c*9, 3, 224, 224)
-                batch_t = torch.stack(sub_list, dim=1).reshape(c * 9, 3, 224, 224).to(dev, non_blocking=True)
+                batch_t = torch.stack(sub_list, dim=1).reshape(c * 9, 3, 224, 224)
                 batch_t = (batch_t - mean) / std
                 with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=amp_enabled):
                     f_sub = model(batch_t)
