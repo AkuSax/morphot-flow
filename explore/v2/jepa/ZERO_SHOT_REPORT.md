@@ -45,28 +45,31 @@ Verified development-split results for **JEPA-Zero** across both active 0-shot b
 
 ## 2. Official STP-Bench Lung (`stp-ncche-xenium`, 16 dev slides, 302 genes, 5 folds)
 
-- **Code:** [stp_bench_jepa_v4.py](stp_bench_jepa_v4.py) (v4), [stp_bench_jepa.py](stp_bench_jepa.py) (v1–v3), [launch_stp_bench_vm.py](launch_stp_bench_vm.py)
+- **Code:** [unified_model.py](unified_model.py), [run_unified_stp.py](run_unified_stp.py), [stp_bench_jepa_v4.py](stp_bench_jepa_v4.py), [stp_bench_jepa.py](stp_bench_jepa.py), [launch_unified_vm.py](launch_unified_vm.py)
 - **Protocol:** Exact pinned STP-Bench `ids.csv` (`0a109ca6...`) and `genes.json` (`5ff15d5d...`), precomputed frozen `UNI2-h` features (`global + target(9) + neighbor(25)`), strict validation-slide (`val_ids`) epoch selection, exact `score.py` per-gene Pearson + identical density-shuffle (`shuf_r`, `id_lift`) and pure-composition (`panel_r`) audits on official upstream test-slide `.h5ad` predictions.
-- **Board / GCS:** Findings `F20261231-58b4f0` (v1), `F20261231-4571be` (v2), `F20270101-6f554c` (v3), `F20270101-06d2b6` (v4); `gs://agrosbio-morphot-data/experiments/jepa_stp_ncche_xenium_v{1,2,3,4}/out/`
+- **Board / GCS:** Findings `F20261231-58b4f0` (v1), `F20261231-4571be` (v2), `F20270101-6f554c` (v3), `F20270101-06d2b6` (v4), `F20270101-00bb82` (Unified 55-fold 3-seed + component ablations); `gs://agrosbio-morphot-data/experiments/morpho_jepa_stp_3seed_ablation/out/`
 
-### 5-Fold Official Leaderboard
+### 5-Fold Official Leaderboard (55-Fold 3-Seed Confirmation & Component Ablations)
 
-| Model | `median` ↑ | `genes ≥ 0.7` ↑ | `hmhvg_200` ↑ | `all_302` ↑ | `panel_r` ↑ | `shuf_r` | `id_lift` ↑ |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `LinearProb` *(official)* | 0.4979 | 25 | 0.5424 | 0.4549 | 0.3312 | 0.2205 | 0.2345 |
-| `Path2Space` *(official)* | 0.5297 | 41 | 0.5706 | 0.4852 | 0.3686 | 0.2450 | 0.2401 |
-| `DeepSpot` *(official, frozen UNI2-h)* | 0.5422 | 58 | 0.5938 | 0.5053 | 0.3940 | 0.2738 | 0.2315 |
-| `TRIPLEX` *(official, raw patches + UNI2-h)* | **0.5562** | 58 | 0.5981 | 0.5083 | **0.4090** | 0.2479 | 0.2605 |
-| `JEPA-Zero-STP v1 (jepa_sadl)` | 0.5305 | 53 | 0.5837 | 0.4943 | 0.3665 | 0.2464 | 0.2479 |
-| `JEPA-Zero-STP v2 (supervised_only)` | 0.5377 | 55 | 0.5942 | 0.5020 | 0.3971 | 0.2341 | 0.2679 |
-| `JEPA-Zero-STP v3 (Masked JEPA)` | 0.5357 | 50 | 0.5899 | 0.4985 | 0.3911 | 0.2329 | 0.2656 |
-| `JEPA-Zero-STP v4 (supervised_only)` | 0.5513 | **64** | 0.6006 | 0.5102 | 0.4072 | 0.2352 | 0.2750 |
-| **`JEPA-Zero-STP v4 (Masked JEPA)`** | **0.5508** | **64** | **0.6008** | **0.5105** | **0.4078** | **0.2343** | **0.2762** |
+| Model | Seeds | `median` ↑ | `genes ≥ 0.7` ↑ | `hmhvg_200` ↑ | `all_302` ↑ | `panel_r` ↑ | `shuf_r` | `id_lift` ↑ | `rankH` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `LinearProb` *(official)* | 1 | 0.4979 | 25 | 0.5424 | 0.4549 | 0.3312 | 0.2205 | 0.2345 | — |
+| `Path2Space` *(official)* | 1 | 0.5297 | 41 | 0.5706 | 0.4852 | 0.3686 | 0.2450 | 0.2401 | — |
+| `DeepSpot` *(official, frozen UNI2-h)* | 1 | 0.5422 | 58 | 0.5938 | 0.5053 | 0.3940 | 0.2738 | 0.2315 | — |
+| `TRIPLEX` *(official, raw patches + UNI2-h)* | 1 | 0.5562 | 58 | 0.5981 | 0.5083 | 0.4090 | 0.2479 | 0.2605 | — |
+| `MorphoJEPA (no_spatial)` | 1 | 0.5408 | 57 | 0.5923 | 0.5034 | 0.3942 | 0.2497 | 0.2537 | 87.8 |
+| `MorphoJEPA (single_head)` | 1 | 0.5461 | 61 | 0.6005 | 0.5093 | 0.4044 | 0.2356 | 0.2738 | 94.3 |
+| `MorphoJEPA (full_jepa + skip)` | 3 | 0.5516 ± 0.0002 | 61.0 ± 1.0 | 0.6014 ± 0.0012 | 0.5107 ± 0.0008 | 0.4059 ± 0.0005 | 0.2352 | **0.2755 ± 0.0003** | 104.2 |
+| `MorphoJEPA (supervised_only + skip)` | 3 | 0.5514 ± 0.0021 | 62.0 ± 1.7 | 0.6015 ± 0.0016 | 0.5109 ± 0.0013 | 0.4066 ± 0.0010 | 0.2348 | **0.2761 ± 0.0009** | 91.4 |
+| **`MorphoJEPA (no_skip — locked candidate)`** | **3** | **0.5536 ± 0.0048** | **65.0 ± 1.0** | **0.6046 ± 0.0013** | **0.5162 ± 0.0009** | **0.4184 ± 0.0022** | **0.2433** | **0.2729 ± 0.0023** | **104.8** |
 
 ### Key STP-Bench Findings
-1. **New frozen-`UNI2-h` SOTA:** `JEPA-Zero-STP v4` beat official `DeepSpot` across all 7 metrics (`+0.0086` median, `+6` genes ≥ 0.7, `+0.0070` `hmhvg_200`, `+0.0138` `panel_r`, `+0.0447` `id_lift`).
-2. **Beat official `TRIPLEX` on 4 headline metrics without raw-pixel patch fine-tuning:** `64` vs `58` genes ≥ 0.7 (`+6`), `0.6008` vs `0.5981` `hmhvg_200`, `0.5105` vs `0.5083` `all_302`, and `0.2762` vs `0.2605` `id_lift` (`+0.0157`), while using `-0.0136` less density shortcut (`shuf_r` `0.2343` vs `0.2479`).
-3. **Architecture vs Masked JEPA attribution:** The major v2/v3 → v4 jump (`0.5377 → 0.5508`, `55 → 64` genes ≥ 0.7) came from switching to shuffled cross-slide mini-batching (`batch_size = 256`), `d_model = 512` 5-scale encoding (sub-spot 2D cross-attention + dual uncentered/slide-centered contrast + neighbor 2D cross-attention + self-excluded `knn8`/`knn32` spatial graph + whole-slide context), and an 8-head deep ensemble readout with Polyak EMA (`0.995`). Zero-leakage Masked Spatial JEPA (hiding center spot + all 9 target tiles + 40% of neighbor tiles to predict spatial RNA latents `[y_std, y_knn16_std]`) added a consistent, rank-preserving lift on 5/7 metrics (`hmhvg_200`, `all_302`, `panel_r`, `id_lift` `+0.0012`, `comp_id_lift`) and boosted `H_img` effective rank by +12% (`108.0` vs `96.3`), while tying on `genes ≥ 0.7` (`64`) and sitting `-0.0005` on median (single seed 0).
+1. **3-seed locked winner (`MorphoJEPA no_skip`, Seeds 0/1/2: `median = 0.5494 / 0.5589 / 0.5526`, `genes ≥ 0.7 = 65 / 64 / 66`):** Removing the 2.8M-parameter raw linear skip forced 100% of learning through the 5-scale spatial cross-attention + 8-head deep ensemble + Masked JEPA, beating official `DeepSpot` across **7/7 metrics** (`+0.0114` median, `+7` genes ≥ 0.7, `+0.0108` `hmhvg_200`, `+0.0244` `panel_r`, `+0.0414` `id_lift`) and beating official raw-patch `TRIPLEX` by **>4 SD across 3/3 seeds** on `genes ≥ 0.7` (`65.0` vs `58`), `hmhvg_200` (`0.6046` vs `0.5981`), `all_302` (`0.5162` vs `0.5083`), `panel_r` (`0.4184` vs `0.4090`), and `id_lift` (`0.2729` vs `0.2605`) while matching `TRIPLEX` on raw median (`0.5536 ± 0.0048` vs `0.5562`, Seed 1 = `0.5589`) with lower density shortcut (`shuf_r = 0.2433` vs `0.2479`).
+2. **Clean component attribution:**
+   - **Multi-scale spatial context (`no_spatial`):** Removing `5×5 neighbor` + self-excluded `knn8`/`knn32` caused a `-0.0128` median drop (`0.5536 → 0.5408`), `-8` genes ≥ 0.7 (`65 → 57`), and `-0.0192` `id_lift` drop.
+   - **8-head deep ensemble (`single_head`):** Dropping from 8 heads to 1 cost `-0.0055` median (`0.5516 → 0.5461`).
+   - **Masked Spatial JEPA (`full_jepa` vs `supervised_only`, 3 seeds):** Tied on mean (`0.5516` vs `0.5514` median) while cutting seed-to-seed median variance by **10×** (`±0.0002` vs `±0.0021`) and lifting `H_img` effective rank by **+14%** (`104.2` vs `91.4`).
+3. **Prospective next step:** See locked protocol [PROSPECTIVE_STP_PROTOCOL.md](PROSPECTIVE_STP_PROTOCOL.md) (awaiting explicit owner sign-off before opening untouched held-out STP-Bench cohorts).
 
 ---
 
