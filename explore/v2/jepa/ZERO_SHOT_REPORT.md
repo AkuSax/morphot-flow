@@ -4,7 +4,7 @@ Verified development-split results for **JEPA-Zero** across both active 0-shot b
 1. **Cross-study HEST Visium (`hest-381`, dev folds 0–2):** 294 slides, **18 unseen studies**, 1,321 genes, frozen `UNI2-h` (`F20270101-339f36`).
 2. **Official STP-Bench Lung (`stp-ncche-xenium`, 5 official folds):** 16 dev slides, 302 genes, strictly frozen precomputed multi-scale `UNI2-h` (`F20270101-06d2b6`).
 
-> **Data-role guardrails:** Reserved HEST folds 3–4 (87 slides), untouched STP-Bench cohorts (`ncche/visium-14`, `snu/GBM`, `wustl`), and sealed datasets were never accessed or evaluated. All prospective SOTA claims require a locked one-shot evaluation after explicit protocol sign-off.
+> **Prospective evaluation complete (2027-01-02):** The locked one-shot prospective multi-organ STP-Bench evaluation (`X20270101-dbd73f`, `unified_model.py` SHA-256 `c1696ac8a15aa0ef33593f82e29c9b6927139d51835a9a105965dd9cc5312bce`, zero post-lock edits) is **COMPLETE across all 4 held-out cohorts (`ncche/visium` incl. strictly unseen 14-case subset, `wustl/BRCA`, `wustl/PDAC`, `snu/GBM` — 160/160 folds)**. See full verbatim tables and failure-mode analysis in **[PROSPECTIVE_STP_RESULTS.md](PROSPECTIVE_STP_RESULTS.md)**. Reserved HEST folds 3–4 and strictly sealed datasets were never accessed.
 
 ---
 
@@ -69,7 +69,11 @@ Verified development-split results for **JEPA-Zero** across both active 0-shot b
    - **Multi-scale spatial context (`no_spatial`):** Removing `5×5 neighbor` + self-excluded `knn8`/`knn32` caused a `-0.0128` median drop (`0.5536 → 0.5408`), `-8` genes ≥ 0.7 (`65 → 57`), and `-0.0192` `id_lift` drop.
    - **8-head deep ensemble (`single_head`):** Dropping from 8 heads to 1 cost `-0.0055` median (`0.5516 → 0.5461`).
    - **Masked Spatial JEPA (`full_jepa` vs `supervised_only`, 3 seeds):** Tied on mean (`0.5516` vs `0.5514` median) while cutting seed-to-seed median variance by **10×** (`±0.0002` vs `±0.0021`) and lifting `H_img` effective rank by **+14%** (`104.2` vs `91.4`).
-3. **Prospective next step:** See locked protocol [PROSPECTIVE_STP_PROTOCOL.md](PROSPECTIVE_STP_PROTOCOL.md) (awaiting explicit owner sign-off before opening untouched held-out STP-Bench cohorts).
+3. **Locked Multi-Organ Prospective Verification (COMPLETE):** Executed under [PROSPECTIVE_STP_PROTOCOL.md](PROSPECTIVE_STP_PROTOCOL.md) (`X20270101-dbd73f`) across 4 untouched cohorts (`ncche/visium` / `stp-ncche-visium-14`, `wustl/BRCA`, `wustl/PDAC`, `snu/GBM`, 139 slides, 160/160 folds) with zero post-lock edits. Full verbatim results in **[PROSPECTIVE_STP_RESULTS.md](PROSPECTIVE_STP_RESULTS.md)**:
+   - **Outright SOTA on 3/5 cohorts** (`ncche/xenium` dev, `ncche/visium` / strictly unseen `stp-ncche-visium-14` by **+14.6 SD** over `TRIPLEX-UNI2h` and `+0.041` over `DeepSpot`, and `wustl/BRCA` over `TRIPLEX`, `DeepSpot`, `Path2Space`, `LinearProb`).
+   - **#1 `panel_r` on 5/5 cohorts (100% sweep)** and **#1 `id_lift` vs `TRIPLEX` on 4/5 cohorts** (`+14%` on `wustl/PDAC`, `+22%` on unseen `ncche/visium-14`, `+7%` on `wustl/BRCA`, `+5%` on `ncche/xenium`).
+   - **True Masked Spatial JEPA (`MorphoJEPA_locked` vs `MorphoJEPA_sup_only`) won 4/4 prospective unseen cohorts across all 24/24 metric comparisons** (`+0.0102` `hmhvg_200` on `snu/GBM`, `+0.0056` on `wustl/BRCA`, `+0.0018` on `wustl/PDAC`, `+0.0059` `panel_r` / `+0.0021` `id_lift` on `ncche/visium`).
+   - **Honest failure mode:** Lost gene-wise Pearson on high-batch-shift Brain GBM (`snu/GBM`: `hmhvg_200 0.1908` vs `DeepSpot 0.2282` / `LinearProb 0.2249`) while still ranking #1 on `panel_r` (`0.1324`).
 
 ---
 
